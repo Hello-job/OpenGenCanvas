@@ -1,0 +1,2429 @@
+[
+  {
+    "id": "chatgpt-4o-latest",
+    "name": "chatgpt-4o-latest",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-3-7-sonnet-20250219-thinking",
+    "name": "claude-3-7-sonnet-20250219-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-fable-5",
+    "name": "claude-fable-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000
+    }
+  },
+  {
+    "id": "claude-fable-5.1",
+    "name": "claude-fable-5.1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "claude-haiku-4-5-20251001",
+    "name": "claude-haiku-4-5-20251001",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "claude-haiku-4-5-20251001-thinking",
+    "name": "claude-haiku-4-5-20251001-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-haiku-5-5",
+    "name": "claude-haiku-5-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000
+    }
+  },
+  {
+    "id": "claude-opus-4-5-20251101",
+    "name": "claude-opus-4-5-20251101",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-opus-4-5-20251101-thinking",
+    "name": "claude-opus-4-5-20251101-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-opus-4-6",
+    "name": "claude-opus-4-6",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "claude-opus-4-6-thinking",
+    "name": "claude-opus-4-6-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-opus-4-7",
+    "name": "claude-opus-4-7",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "claude-opus-4-8",
+    "name": "claude-opus-4-8",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "claude-opus-5",
+    "name": "claude-opus-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "claude-opus-5-5",
+    "name": "claude-opus-5-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "claude-sonnet-4-5-20250929",
+    "name": "claude-sonnet-4-5-20250929",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "claude-sonnet-4-5-20250929-thinking",
+    "name": "claude-sonnet-4-5-20250929-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-sonnet-4-6",
+    "name": "claude-sonnet-4-6",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "claude-sonnet-4-6-thinking",
+    "name": "claude-sonnet-4-6-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "claude-sonnet-5",
+    "name": "claude-sonnet-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000
+    }
+  },
+  {
+    "id": "claude-sonnet-5-5",
+    "name": "claude-sonnet-5-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/claude",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000
+    }
+  },
+  {
+    "id": "deepseek-ocr",
+    "name": "deepseek-ocr",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-r1",
+    "name": "deepseek-r1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-r1-0528",
+    "name": "deepseek-r1-0528",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-r1-250528",
+    "name": "deepseek-r1-250528",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-v3-0324",
+    "name": "deepseek-v3-0324",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-v3.1-terminus",
+    "name": "deepseek-v3.1-terminus",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-v3.2",
+    "name": "deepseek-v3.2",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-v3.2-exp",
+    "name": "deepseek-v3.2-exp",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "deepseek-v4-flash",
+    "name": "deepseek-v4-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "deepseek-v4-pro",
+    "name": "deepseek-v4-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "deepseek-v4.1-flash",
+    "name": "deepseek-v4.1-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "deepseek-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/deepseek",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "gemini-2.0-flash",
+    "name": "gemini-2.0-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-2.5-flash",
+    "name": "gemini-2.5-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-2.5-flash-lite",
+    "name": "gemini-2.5-flash-lite",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-2.5-flash-nothinking",
+    "name": "gemini-2.5-flash-nothinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-2.5-flash-thinking",
+    "name": "gemini-2.5-flash-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-2.5-pro",
+    "name": "gemini-2.5-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-2.5-pro-nothinking",
+    "name": "gemini-2.5-pro-nothinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-2.5-pro-thinking",
+    "name": "gemini-2.5-pro-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3-flash-preview",
+    "name": "gemini-3-flash-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3-flash-preview-nothinking",
+    "name": "gemini-3-flash-preview-nothinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3-flash-preview-thinking",
+    "name": "gemini-3-flash-preview-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3-pro-preview",
+    "name": "gemini-3-pro-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3-pro-preview-thinking",
+    "name": "gemini-3-pro-preview-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3.1-flash-lite-preview",
+    "name": "gemini-3.1-flash-lite-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3.1-pro-preview",
+    "name": "gemini-3.1-pro-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3.1-pro-preview-thinking",
+    "name": "gemini-3.1-pro-preview-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3.5-flash",
+    "name": "gemini-3.5-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3.5-flash-lite",
+    "name": "gemini-3.5-flash-lite",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gemini-3.6-flash",
+    "name": "gemini-3.6-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1050000,
+      "maxOutputTokens": 65536
+    }
+  },
+  {
+    "id": "gemini-3.7-flash",
+    "name": "gemini-3.7-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536
+    }
+  },
+  {
+    "id": "gemini-3.8-flash",
+    "name": "gemini-3.8-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gemini",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1048576,
+      "maxOutputTokens": 65536
+    }
+  },
+  {
+    "id": "gemini-4-argon",
+    "name": "gemini-4-argon",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "gemini-native-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://docs.apimart.ai/en/api-reference/texts/gemini/quickstart",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000,
+      "supportsImages": true,
+      "maxImages": 16,
+      "supportsVideos": true,
+      "maxVideos": 2
+    }
+  },
+  {
+    "id": "glm-4.6",
+    "name": "glm-4.6",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/glm",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "glm-4.7",
+    "name": "glm-4.7",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/glm",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "glm-5",
+    "name": "glm-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/glm",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "glm-5.1",
+    "name": "glm-5.1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/glm",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "glm-5.2",
+    "name": "glm-5.2",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/glm",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "glm-5.3",
+    "name": "glm-5.3",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/glm",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "glm-5.3-flash",
+    "name": "glm-5.3-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/glm",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-3.5-turbo",
+    "name": "GPT-3.5 Turbo",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-3.5-turbo-0125",
+    "name": "gpt-3.5-turbo-0125",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-3.5-turbo-0613",
+    "name": "gpt-3.5-turbo-0613",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-3.5-turbo-1106",
+    "name": "gpt-3.5-turbo-1106",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-3.5-turbo-16k",
+    "name": "gpt-3.5-turbo-16k",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-3.5-turbo-16k-0613",
+    "name": "gpt-3.5-turbo-16k-0613",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4-0125-preview",
+    "name": "gpt-4-0125-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4-1106-preview",
+    "name": "gpt-4-1106-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4-32k",
+    "name": "gpt-4-32k",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4-32k-0613",
+    "name": "gpt-4-32k-0613",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4-vision-preview",
+    "name": "gpt-4-vision-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4.1",
+    "name": "gpt-4.1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-4.1-2025-04-14",
+    "name": "gpt-4.1-2025-04-14",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4.1-mini",
+    "name": "gpt-4.1-mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-4.1-mini-2025-04-14",
+    "name": "gpt-4.1-mini-2025-04-14",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4.1-nano",
+    "name": "gpt-4.1-nano",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-4.1-nano-2025-04-14",
+    "name": "gpt-4.1-nano-2025-04-14",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4.5-preview",
+    "name": "gpt-4.5-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4.5-preview-2025-02-27",
+    "name": "gpt-4.5-preview-2025-02-27",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4o",
+    "name": "GPT-4o",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-4o-2024-05-13",
+    "name": "gpt-4o-2024-05-13",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-4o-2024-11-20",
+    "name": "gpt-4o-2024-11-20",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-4o-mini",
+    "name": "GPT-4o Mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5",
+    "name": "gpt-5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5-2025-08-07",
+    "name": "gpt-5-2025-08-07",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-chat-latest",
+    "name": "gpt-5-chat-latest",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-codex",
+    "name": "gpt-5-codex",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-mini",
+    "name": "gpt-5-mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5-mini-2025-08-07",
+    "name": "gpt-5-mini-2025-08-07",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-nano",
+    "name": "gpt-5-nano",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5-nano-2025-08-07",
+    "name": "gpt-5-nano-2025-08-07",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-pro",
+    "name": "gpt-5-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-pro-2025-10-06",
+    "name": "gpt-5-pro-2025-10-06",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-search-api",
+    "name": "gpt-5-search-api",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5-search-api-2025-10-14",
+    "name": "gpt-5-search-api-2025-10-14",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.1",
+    "name": "gpt-5.1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5.1-2025-11-13",
+    "name": "gpt-5.1-2025-11-13",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.1-chat-latest",
+    "name": "gpt-5.1-chat-latest",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.1-codex",
+    "name": "gpt-5.1-codex",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.1-codex-max",
+    "name": "gpt-5.1-codex-max",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.1-codex-mini",
+    "name": "gpt-5.1-codex-mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.2",
+    "name": "gpt-5.2",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5.2-chat-latest",
+    "name": "gpt-5.2-chat-latest",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.2-codex",
+    "name": "gpt-5.2-codex",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.2-pro",
+    "name": "gpt-5.2-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5.3-codex",
+    "name": "gpt-5.3-codex",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "gpt-5.4",
+    "name": "gpt-5.4",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-5.4-mini",
+    "name": "gpt-5.4-mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5.4-nano",
+    "name": "gpt-5.4-nano",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "gpt-5.4-pro",
+    "name": "gpt-5.4-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-5.5",
+    "name": "gpt-5.5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-5.6-luna",
+    "name": "gpt-5.6-luna",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 922000,
+      "maxOutputTokens": 128000
+    }
+  },
+  {
+    "id": "gpt-5.6-sol",
+    "name": "gpt-5.6-sol",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 922000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-5.6-terra",
+    "name": "gpt-5.6-terra",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 922000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-6-astra",
+    "name": "gpt-6-astra",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 922000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-6-luna",
+    "name": "gpt-6-luna",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 922000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-6-sol",
+    "name": "gpt-6-sol",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 922000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "gpt-6.1-sol",
+    "name": "gpt-6.1-sol",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 922000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "grok-4.20-0309-non-reasoning",
+    "name": "grok-4.20-0309-non-reasoning",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "grok-4.20-0309-reasoning",
+    "name": "grok-4.20-0309-reasoning",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "grok-4.20-multi-agent-0309",
+    "name": "grok-4.20-multi-agent-0309",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "grok-4.3",
+    "name": "grok-4.3",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/grok",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "grok-4.5",
+    "name": "grok-4.5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/grok",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "grok-4.6",
+    "name": "grok-4.6",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/grok",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 500000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "grok-4.7",
+    "name": "grok-4.7",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/grok",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 500000,
+      "maxOutputTokens": 12800
+    }
+  },
+  {
+    "id": "grok-build-0.1",
+    "name": "grok-build-0.1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/grok",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "kimi-k2-instruct",
+    "name": "kimi-k2-instruct",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/kimi",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "kimi-k2-thinking",
+    "name": "kimi-k2-thinking",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/kimi",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "kimi-k2.5",
+    "name": "kimi-k2.5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/kimi",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "kimi-k2.6",
+    "name": "kimi-k2.6",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/kimi",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "kimi-k2.7-code",
+    "name": "kimi-k2.7-code",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/kimi",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "kimi-k2.7-code-highspeed",
+    "name": "kimi-k2.7-code-highspeed",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/kimi",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "kimi-k3",
+    "name": "kimi-k3",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/kimi",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 1000000,
+      "maxOutputTokens": 104857
+    }
+  },
+  {
+    "id": "mimo-v2.5-pro",
+    "name": "mimo-v2.5-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/last",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "minimax-m2.1",
+    "name": "minimax-m2.1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/minimax",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "minimax-m2.5",
+    "name": "minimax-m2.5",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/minimax",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "minimax-m2.7",
+    "name": "minimax-m2.7",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/minimax",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "minimax-m3",
+    "name": "minimax-m3",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/minimax",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o1",
+    "name": "o1",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "o1-2024-12-17",
+    "name": "o1-2024-12-17",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o1-mini",
+    "name": "o1-mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o1-mini-2024-09-12",
+    "name": "o1-mini-2024-09-12",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o1-preview",
+    "name": "o1-preview",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o1-preview-2024-09-12",
+    "name": "o1-preview-2024-09-12",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o1-pro",
+    "name": "o1-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o1-pro-2025-03-19",
+    "name": "o1-pro-2025-03-19",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3",
+    "name": "o3",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-2025-04-16",
+    "name": "o3-2025-04-16",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "o3-deep-research",
+    "name": "o3-deep-research",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-deep-research-2025-06-26",
+    "name": "o3-deep-research-2025-06-26",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-mini",
+    "name": "o3-mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "o3-mini-2025-01-31",
+    "name": "o3-mini-2025-01-31",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-mini-2025-01-31-high",
+    "name": "o3-mini-2025-01-31-high",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-mini-2025-01-31-low",
+    "name": "o3-mini-2025-01-31-low",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-mini-2025-01-31-medium",
+    "name": "o3-mini-2025-01-31-medium",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-mini-high",
+    "name": "o3-mini-high",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-mini-low",
+    "name": "o3-mini-low",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-mini-medium",
+    "name": "o3-mini-medium",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-pro",
+    "name": "o3-pro",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o3-pro-2025-06-10",
+    "name": "o3-pro-2025-06-10",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o4-mini",
+    "name": "o4-mini",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 128000,
+      "maxOutputTokens": 16000
+    }
+  },
+  {
+    "id": "o4-mini-2025-04-16",
+    "name": "o4-mini-2025-04-16",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/gpt",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o4-mini-deep-research",
+    "name": "o4-mini-deep-research",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "o4-mini-deep-research-2025-06-26",
+    "name": "o4-mini-deep-research-2025-06-26",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "openai-chat-v1",
+      "maxTokensField": "max_completion_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/api/pricing/models/all",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "qwen-turbo",
+    "name": "qwen-turbo",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "qwen3.6-flash",
+    "name": "qwen3.6-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "qwen3.6-plus",
+    "name": "qwen3.6-plus",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "qwen3.7-flash",
+    "name": "qwen3.7-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 983616,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "qwen3.7-max",
+    "name": "qwen3.7-max",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "qwen3.7-plus",
+    "name": "qwen3.7-plus",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  },
+  {
+    "id": "qwen3.8-2.4t-a95b",
+    "name": "qwen3.8-2.4t-a95b",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 983616,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "qwen3.8-27b",
+    "name": "qwen3.8-27b",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 983616,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "qwen3.8-flash",
+    "name": "qwen3.8-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 983616,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "qwen3.8-max",
+    "name": "qwen3.8-max",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 983616,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "qwen3.8-max-0902",
+    "name": "qwen3.8-max-0902",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/qwen",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default",
+      "contextWindow": 983616,
+      "maxOutputTokens": 131072
+    }
+  },
+  {
+    "id": "step-3.7-flash",
+    "name": "step-3.7-flash",
+    "provider": "apimart",
+    "config": {
+      "compatibilityProfile": "generic-chat-v1",
+      "maxTokensField": "max_tokens",
+      "includeUsage": false,
+      "capabilitySource": "https://apimart.ai/model/llm/last",
+      "allowedReasoningEfforts": [],
+      "reasoningEffort": "provider-default"
+    }
+  }
+]

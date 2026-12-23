@@ -1,0 +1,64 @@
+name: Agent harness
+
+on:
+  pull_request:
+    paths: &harness-paths
+      - 'apps/server/**'
+      - 'apps/agent-runtime/**'
+      - 'apps/skill-runtime/**'
+      - 'packages/contracts/**'
+      - 'tests/integration/test-agent-harness.py'
+      - 'tests/integration/fixtures/agent-harness/**'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'package.json'
+      - 'Makefile'
+      - '.github/workflows/agent-harness.yml'
+  push:
+    paths: *harness-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_PASSWORD: harness
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:harness@127.0.0.1:5432/postgres?sslmode=disable
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version-file: apps/server/go.mod
+          cache-dependency-path: apps/server/go.sum
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: npm install --global pnpm@10.28.2
+      - run: pnpm --filter @openmera/agent-runtime... install --frozen-lockfile
+      - name: Reserve disk space for the sandbox image and Go test binary
+        if: runner.environment == 'github-hosted'
+        run: |
+          # Neither SDK is used by the harness. Only remove them on ephemeral GitHub VMs.
+          sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet
+          df -h /
+      - run: make skill-sandbox
+      - run: make test-agent-harness
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-harness-core
+          path: .runtime/agent-harness/core-*/*.json
+          include-hidden-files: true

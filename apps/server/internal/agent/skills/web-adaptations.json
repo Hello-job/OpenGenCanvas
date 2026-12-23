@@ -1,0 +1,15 @@
+{
+  "mm-voice-design": "当前网页后端未接入按描述创建可复用音色的供应商接口。开始前说明此缺口，不调用 hub_design_voice，不伪造 voice_id。可以保存声音设计简报与试听文本；用户选择已有音色时，通过 list_audio_voices 和 generate_media 试听，但明确这是已有音色，不是创建自定义音色。",
+  "mm-voice-clone": "克隆执行入口是网页音频节点编辑器中的原生音色库，包含授权、上传、异步克隆和试听。当前 Agent 不直接提交克隆。说明需要在音色库完成该步骤；之后 list_audio_voices 可读取本人已完成的音色并用于生成。不得把自选 voiceId 或用户一句同意当作已经创建音色。",
+  "mm-director-stage": "可编辑场景必须通过网页 3D 导演台节点的专用会话执行。普通技能会话没有绑定场景时，不执行任何伪造的 director_* 工具，也不擅自寻找其他场景。说明需要打开目标导演台节点后在其对话入口继续；当前可保存制作方案，不能声称场景已修改。",
+  "mm-depth-guided-animation-generator": "本运行镜像没有 torch/transformers 深度模型权重；不得调用包内深度提取脚本假装成功，更不能以灰度滤镜替代真实深度。先检查已选模型是否同时支持深度视频和风格图；缺深度处理或参考输入支持时明确阻塞。用户提供真实深度素材后，只执行实际支持的后续步骤。",
+  "mm-video-transcript": "网页端以 transcribe_skill_media 的离线 Whisper base 为当前 ASR。先 inspect_skill_media 检查音轨；分窗口转写并读取全部 SRT/JSON，绝对时间戳不需重复加偏移。合并按时间排序，检查空段、重复和疑似识别错误。每段保留原稿，完整后再整理逐字稿；有画布时保存文本节点，无画布保存草稿和字幕下载。",
+  "mm-short-drama-multilingual-dubbing": "原文已有字幕时直接读取；无字幕时可离线转写，但 Whisper 不提供可靠说话人分离或重音乐人声分离。用户确认角色分配、译文及现有音色后才生成分段配音，通过脚本按原时间轴拼接、测时并归档。不能把语音合成说成已完成音色克隆或口型同步。",
+  "mm-podcast-marketing": "hub_audio_transcribe_lyrics 改用 transcribe_skill_media 分段识别并读取 SRT。对音乐/歌词内容明确识别不确定性，优先使用用户提供歌词，不把未识别内容猜写成原话。生成音频卡片使用已选音频模型与离线脚本，文件归档后再交付。",
+  "mm-skill-reviewer": "只审查用户本轮提供的 SKILL.md/正文与附属文档，不能读取电脑目录或其他未选技能包。原市场 meta.yaml、.ci、命名规范仅用于原市场审查，不作为 OpenGenCanvas 上架要求；未提供的规范列为未核对，不报缺文件为执行失败。",
+  "mm-deepwhite-blender-previs": "采用离线 Blender 后台制作 .blend 与预览，脚本通过 subprocess 调用 blender -b -t 2。通过 execute_skill_script inputs 传回上次 .blend 续改，不能连接用户桌面 Blender。复杂镜头按用户认可范围分段，保存工程、实际渲染预览并用 read_skill_output 看图；命令运行通过不代表完整成片验收。",
+  "mm-blender-product-film": "采用离线 Blender 后台制作工程与成片；bpy/mathutils 需在 blender -b -t 2 --python 中执行，不能直接由 python3 导入。分镜渲染后逐段归档再合并；每次结束前保存 .blend。用实际预览验收构图，长时间或超限渲染应说明具体限制，不能静默降低用户规格。",
+  "mm-crayon-picture-book-animation": "网络 edge_tts/Kokoro 不是网页端默认配音入口。使用已选音频模型生成授权配音，或采用用户提供录音；离线 ASR 可帮助时间轴核对，不执行模板中的在线依赖安装。Python/JS 渲染使用预装库，当前容器之外的文件必须通过 inputs 提供。",
+  "mm-sticker-science-explainer-mg": "音频合成库和图形依赖已预装；rembg 模型未预装。需要抠图时使用用户提供的透明素材或实际支持去背的已选模型，不用伪造蒙版替代。脚本写 /workspace/out，PNG 预览需要实际看图检查后再导出成片。",
+  "mm-frontend-slides": "在隔离环境生成 HTML/PPTX/PDF，可用 python-pptx 和 Chromium。先将在线字体、CDN 和外链素材换为包内或已授权输入资源，检查中文字体和分页。交付实际输出文件，不把下载链接称为网站已发布，也不打开或修改用户电脑上的演示文稿。"
+}

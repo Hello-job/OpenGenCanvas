@@ -1,0 +1,439 @@
+{
+  "format": 2,
+  "scale": 1000000,
+  "channels": [
+    {
+      "bundle": {
+        "format": 1,
+        "name": "APIMart 媒体",
+        "provider": "apimart",
+        "baseUrl": "https://api.apimart.ai/v1",
+        "newApiReceipts": false,
+        "requestTimeoutSeconds": 120,
+        "concurrencyLimit": 2,
+        "models": [
+          {
+            "name": "Z-Image Turbo",
+            "templateId": "apimart:z-image-turbo",
+            "overrides": {},
+            "presentation": {
+              "tags": [],
+              "description": "文生图，适合快速出草图和素材。"
+            }
+          },
+          {
+            "name": "Qwen Image 3.0 Pro",
+            "templateId": "apimart:qwen-image-3.0-pro",
+            "overrides": {},
+            "presentation": {
+              "tags": [],
+              "description": "适合中文海报、复杂文字排版和参考图编辑。"
+            }
+          },
+          {
+            "name": "PixVerse V6 Max",
+            "templateId": "apimart:pixverse-v6-max",
+            "overrides": {},
+            "presentation": {
+              "tags": [],
+              "description": "支持文生视频和单图生视频，可切换原生音频。"
+            }
+          },
+          {
+            "name": "Kling 4.0",
+            "templateId": "apimart:kling-v4",
+            "overrides": {},
+            "presentation": {
+              "tags": [],
+              "description": "支持文生视频和首尾帧图生视频，生成原生立体声音频。"
+            }
+          }
+        ]
+      },
+      "prices": [
+        {
+          "rules": [
+            {
+              "action": "generation",
+              "when": {
+                "promptExtend": false
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.01"
+              },
+              "rate": "2800000",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "promptExtend": true
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.02"
+              },
+              "rate": "5600000",
+              "free": false
+            }
+          ],
+          "procurement": [
+            {
+              "action": "generation",
+              "when": {
+                "promptExtend": false
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.01"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "promptExtend": true
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.02"
+              }
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1K"
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0285712",
+                "referenceImage": "0.0022856"
+              },
+              "rate": "7999936",
+              "free": false,
+              "referenceImageRate": "639968"
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "2K"
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0571432",
+                "referenceImage": "0.0022856"
+              },
+              "rate": "16000096",
+              "free": false,
+              "referenceImageRate": "639968"
+            }
+          ],
+          "procurement": [
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1K"
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0285712",
+                "referenceImage": "0.0022856"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "2K"
+              },
+              "unit": "request",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0571432",
+                "referenceImage": "0.0022856"
+              }
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "360p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0213336"
+              },
+              "rate": "5973408",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "360p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.032"
+              },
+              "rate": "8960000",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "540p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.032"
+              },
+              "rate": "8960000",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "540p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0391112"
+              },
+              "rate": "10951136",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "720p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0391112"
+              },
+              "rate": "10951136",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "720p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0533336"
+              },
+              "rate": "14933408",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1080p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0782224"
+              },
+              "rate": "21902272",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1080p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0995552"
+              },
+              "rate": "27875456",
+              "free": false
+            }
+          ],
+          "procurement": [
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "360p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0213336"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "360p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.032"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "540p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.032"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "540p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0391112"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "720p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0391112"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "720p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0533336"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1080p",
+                "audio": false
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0782224"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1080p",
+                "audio": true
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.0995552"
+              }
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "720p"
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.14"
+              },
+              "rate": "39200000",
+              "free": false
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1080p"
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.21"
+              },
+              "rate": "58800000",
+              "free": false
+            }
+          ],
+          "procurement": [
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "720p"
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.14"
+              }
+            },
+            {
+              "action": "generation",
+              "when": {
+                "resolution": "1080p"
+              },
+              "unit": "second",
+              "cost": {
+                "currency": "USD",
+                "rate": "0.21"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

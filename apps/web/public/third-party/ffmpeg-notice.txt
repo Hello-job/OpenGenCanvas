@@ -1,0 +1,21 @@
+OpenGenCanvas video processing dependencies
+
+@ffmpeg/ffmpeg 0.12.15 — MIT (ffmpeg-wasm-MIT.txt)
+@ffmpeg/core 0.12.10 — GPL-2.0-or-later (ffmpeg-core-GPL-2.0.txt)
+
+The unmodified single-thread core is loaded on demand in a browser worker.
+It includes FFmpeg and codecs including x264 and LAME. This core is not MIT.
+
+Upstream source and build scripts:
+https://github.com/ffmpegwasm/ffmpeg.wasm
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/packages/core
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/main/build
+https://github.com/FFmpeg/FFmpeg/tree/n5.1.4
+https://www.videolan.org/developers/x264.html
+https://lame.sourceforge.io/
+
+Published, unmodified distribution used by the lockfile:
+https://registry.npmjs.org/@ffmpeg/core/-/core-0.12.10.tgz
+https://registry.npmjs.org/@ffmpeg/ffmpeg/-/ffmpeg-0.12.15.tgz
+
+License texts and notices are distributed with this app at /third-party/.

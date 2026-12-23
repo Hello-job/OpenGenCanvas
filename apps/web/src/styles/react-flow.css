@@ -1,0 +1,74 @@
+/* These selectors belong to React Flow's DOM and its positioned node toolbar. */
+@layer components {
+  .react-flow {
+    --xy-background-color: var(--color-canvas);
+    --xy-edge-stroke: var(--color-muted-foreground);
+    --xy-edge-stroke-selected: var(--color-selection);
+    --xy-controls-button-background-color: var(--color-surface);
+    --xy-controls-button-color: var(--color-foreground);
+    --xy-controls-button-border-color: var(--color-line);
+  }
+
+  /* Keep Flow's native selection drag surface; the retained gesture frame draws its skin. */
+  .react-flow:has([data-retained-selection]) .react-flow__nodesselection-rect {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  /* Our group renderer owns the only frame; suppress React Flow's built-in group skin. */
+  .react-flow .react-flow__node-group {
+    --xy-node-boxshadow-hover: none;
+    --xy-node-boxshadow-selected: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  /* Hand mode must pan even when a node's inline style enables pointer events. */
+  .react-flow[data-navigation-tool='hand'] :is(.react-flow__node, .react-flow__edge),
+  .react-flow[data-navigation-tool='hand'] :is(.react-flow__node, .react-flow__edge) * {
+    pointer-events: none !important;
+  }
+
+  .react-flow__handle {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    background: var(--color-surface-dim);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .react-flow__handle-left {
+    left: 0;
+  }
+
+  .react-flow__handle-right {
+    right: 0;
+  }
+
+  .react-flow__handle svg {
+    pointer-events: none;
+  }
+
+  .react-flow__controls-button svg {
+    width: 14px;
+    height: 14px;
+    max-width: 14px;
+    max-height: 14px;
+  }
+
+  .react-flow__controls-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .canvas-workspace .react-flow__node:focus,
+  .canvas-workspace .react-flow__node:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}

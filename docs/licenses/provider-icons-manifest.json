@@ -1,0 +1,29 @@
+{
+  "package": "@lobehub/icons-static-svg",
+  "version": "1.102.0",
+  "license": "MIT for Lobe SVGs; official favicons retain their respective brand rights",
+  "files": {
+    "alibabacloud.svg": {
+      "sha256": "73ea97baf919edb3d888a77cd45b21574e190a80124a59e199ea6953a28a959c",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/alibabacloud-color.svg"
+    },
+    "tencentcloud.svg": {
+      "sha256": "f860dae064a3afd24970efd2bc5892f39438526bf52c3a9748f61fc05c1cfd58",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/tencentcloud-color.svg"
+    },
+    "volcengine.svg": {
+      "sha256": "84f9e2cd1da7e73dc6c9a0f2521745d39cae96c008752cdb1baf57a8c94393a1",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/volcengine-color.svg"
+    },
+    "apimart.png": {
+      "source": "https://apimart.ai/icon.png",
+      "sha256": "10040b945285b9d7c605b50331a218615d49d5a1487646af60c4d42b3bcccbde",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "metaso.png": {
+      "source": "https://metaso.cn/apple-touch-icon.png",
+      "sha256": "4b7ad3e6babf39cca0e5685c1d5adfae7d9b618a7aac2118d319671d96879a20",
+      "license": "Official website favicon; brand rights retained, not covered by Lobe Icons MIT"
+    }
+  }
+}

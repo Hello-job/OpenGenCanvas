@@ -1,0 +1,154 @@
+@media (prefers-reduced-motion: no-preference) {
+  .canvas-cinema-overlay[data-state='open'] {
+    animation: canvas-cinema-fade-in 180ms ease-out both;
+  }
+
+  .canvas-cinema-overlay[data-state='closed'] {
+    animation: canvas-cinema-fade-out 140ms ease-in both;
+  }
+
+  .canvas-cinema-dialog[data-state='open'] {
+    animation: canvas-cinema-dialog-in 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .canvas-cinema-dialog[data-state='closed'] {
+    animation: canvas-cinema-dialog-out 140ms ease-in both;
+  }
+}
+
+.canvas-cinema-dialog[data-state='closed'] {
+  pointer-events: none;
+}
+
+@keyframes canvas-cinema-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes canvas-cinema-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes canvas-cinema-dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes canvas-cinema-dialog-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+.canvas-cinema-icon {
+  position: relative;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  pointer-events: none;
+}
+
+.canvas-cinema-style-icon::before,
+.canvas-cinema-style-icon-cover {
+  position: absolute;
+  border: 1px solid rgb(231 234 255 / 0.7);
+  border-radius: 4px;
+}
+
+.canvas-cinema-style-icon::before {
+  content: '';
+  inset: 2px 1px 6px 5px;
+  rotate: 13deg;
+  background: linear-gradient(145deg, #bcb4ff, #7865bf);
+}
+
+.canvas-cinema-style-icon-cover {
+  inset: 6px 3px 1px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 29%, #fff0ad 2px, transparent 2.7px),
+    linear-gradient(150deg, transparent 65%, #5146a9 66%),
+    linear-gradient(26deg, #7760d6 34%, transparent 36%),
+    linear-gradient(164deg, #61dae6, #8b8af1 60%, #c393e9);
+  box-shadow: 0 1px 3px rgb(12 9 35 / 0.45);
+}
+
+.canvas-cinema-palette-icon {
+  position: absolute;
+  inset: 3px 1px;
+  display: flex;
+  overflow: hidden;
+  rotate: -8deg;
+  border: 1px solid #808797;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgb(12 9 35 / 0.45);
+}
+
+.canvas-cinema-palette-icon > span {
+  flex: 1;
+  background-image: linear-gradient(rgb(255 255 255 / 0.22), transparent 45%, rgb(31 35 65 / 0.24));
+}
+
+.canvas-cinema-palette-icon > span + span {
+  border-inline-start: 1px solid rgb(31 35 65 / 0.22);
+}
+
+.canvas-cinema-camera-icon {
+  position: absolute;
+  inset: 6px 1px 3px;
+  border: 1px solid #9e7761;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 84% 28%, #fff1c9 0.8px, transparent 1.2px),
+    linear-gradient(160deg, #ffd6a1, #d49980 54%, #a26763);
+  box-shadow: 0 1px 3px rgb(12 9 35 / 0.45);
+}
+
+.canvas-cinema-camera-icon::before,
+.canvas-cinema-camera-icon::after {
+  position: absolute;
+  content: '';
+}
+
+.canvas-cinema-camera-icon::before {
+  inset: -4px auto auto 2px;
+  inline-size: 7px;
+  block-size: 3px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(#f0d0ad, #9e7761);
+}
+
+.canvas-cinema-camera-icon::after {
+  inset: 50% auto auto 50%;
+  inline-size: 11px;
+  block-size: 11px;
+  translate: -50% -50%;
+  border: 1px solid #f9dec0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #abb8ff, #5b66ad 36%, #292841 72%);
+  box-shadow: 0 0 0 1px #665270;
+}
+
+.canvas-cinema-camera-icon[data-configured]::after {
+  background: radial-gradient(circle at 36% 30%, #c6fff5, #3cb0b7 36%, #273958 72%);
+}

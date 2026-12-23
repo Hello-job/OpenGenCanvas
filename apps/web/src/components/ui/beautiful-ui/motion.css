@@ -1,0 +1,76 @@
+/* Selected Beautiful UI foundation keyframes (MIT). No global theme/reset import. */
+.beautiful-agent {
+  --ink: var(--color-foreground);
+  --ink-2: var(--color-soft);
+  --ink-3: var(--color-soft);
+  --line: var(--color-line);
+  --line-strong: var(--color-border-strong);
+  --canvas: var(--color-background);
+}
+.beautiful-shimmer {
+  color: var(--color-soft);
+  background: linear-gradient(
+    90deg,
+    var(--color-soft) 35%,
+    var(--color-foreground) 50%,
+    var(--color-soft) 65%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: beautiful-shimmer 1.4s linear infinite;
+}
+@keyframes beautiful-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes beautiful-pixel {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  18%,
+  42% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.15;
+  }
+}
+@keyframes beautiful-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes beautiful-fade-in {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes beautiful-fade-up {
+  from {
+    opacity: 0.7;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .beautiful-shimmer {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  .beautiful-agent [style*='beautiful-'] {
+    animation: none !important;
+  }
+}

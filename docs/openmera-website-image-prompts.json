@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-12",
+  "tool": "built-in image_gen",
+  "prompts": [
+    {
+      "key": "hero",
+      "prompt": "Use case: ads-marketing. Asset type: original full-bleed hero photograph for OpenGenCanvas, an AI creative workspace. Create one original cinematic studio still life, wide landscape composition at approximately 2:1. Sculptural burgundy silk moves around a suspended polished smoked-glass loop and brushed silver ribbon. A tangible, editorial art-direction image, precise material detail, grain-free photographic quality, soft directional light, deep wine red background with subtle warm shadows. Keep the left 55% dark and uncluttered for white website typography; the intriguing sculpture is on the right half, with enough breathing room and useful mobile center crop. Palette wine #3f0808, charcoal, muted rose highlights, warm stone. No text, no logos, no UI, no watermarks, no people. It must be a newly authored brand artwork, not a replica of any existing website image."
+    },
+    {
+      "key": "product",
+      "prompt": "Use case: product-mockup. Asset type: original portrait editorial campaign image for OpenGenCanvas's product image creation section. A beautiful unbranded translucent plum perfume bottle on a pale warm stone plinth, glossy wine-red liquid, one folded burgundy satin ribbon, precise caustics and soft studio shadows, slight macro material detail. Restrained modern luxury still-life photography with warm cream background, deep burgundy and rose color notes. Portrait 4:5 composition, subject slightly right of center and generous negative space, bottle completely visible. This is an example creative image, not a customer testimonial. No lettering on the bottle, no logo, no text, no interface, no watermarks."
+    },
+    {
+      "key": "scene",
+      "prompt": "Use case: ads-marketing. Asset type: original cinematic landscape creative image for OpenGenCanvas's video and storyboard sections. Wide 16:9 film still of a solitary young adult wearing a dark burgundy coat standing on a pale salt flat, with two large curved red fabric sails in a distant wind, dusty lavender dusk sky and a low warm sun. Natural believable body proportions, expressive scale, carefully composed photographic storytelling, subtle film texture, sophisticated muted wine, cream and charcoal palette. Subject on the right third, sky and scenery left open. Original fictional scene, no existing film references, no celebrities, no logos, no text, no UI, no watermark."
+    },
+    {
+      "key": "campaign",
+      "prompt": "Use case: ads-marketing. Asset type: original wide editorial product campaign artwork for OpenGenCanvas creative tools. A sculptural unbranded cream running shoe with burgundy fabric details floating just above a warm grey stone platform, a ribbon of translucent rose material arcs behind it, rich wine-red backdrop, subtle soft shadows. High-end real studio product photography, tactile knit and sole detail, restrained composition, object fully within frame. Wide landscape 16:9 crop, enough clear area around subject. No lettering, no brand marks, no logos, no text, no UI, no watermarks. Original image for a creative software website."
+    }
+  ]
+}

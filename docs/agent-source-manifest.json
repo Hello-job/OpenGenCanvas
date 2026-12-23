@@ -1,0 +1,66 @@
+{
+  "repository": "open-ai-canvas",
+  "revision": "39b8116d",
+  "files": [
+    {
+      "source": "lib/canvas/agent-canvas-actions.ts",
+      "sourceSha256": "354304807955ea06f8b634442883b49875ca57845265453f7efc4354e7cc4bb3",
+      "destination": "apps/web/src/pages/agent/open-ai-canvas/agent-canvas-actions.ts"
+    },
+    {
+      "source": "lib/canvas/agent-canvas-undo.ts",
+      "sourceSha256": "6450457eee21d06fb60660432ca981811513aa970161f62f90f5b151698e1312",
+      "destination": "apps/web/src/pages/agent/open-ai-canvas/agent-canvas-undo.ts"
+    },
+    {
+      "source": "lib/canvas/agent-error-presentation.ts",
+      "sourceSha256": "005c72d05067c1b4013b0275b3868d78b1d549736cb8632f4a66b77048b7c261",
+      "destination": "apps/web/src/pages/agent/open-ai-canvas/agent-error-presentation.ts"
+    },
+    {
+      "source": "lib/canvas/agent-tool-presentation.ts",
+      "sourceSha256": "841a0276694cee3aa7c8f5dc1fc4bbc20302e1bf2ab29b4764feecfa67a0b95c",
+      "destination": "apps/web/src/pages/agent/open-ai-canvas/agent-tool-presentation.ts"
+    },
+    {
+      "source": "lib/canvas/agent-tool-retry.ts",
+      "sourceSha256": "12185cf3e876c160f76e758845b24136babc868db3bd707a119e4a94ece7af09",
+      "destination": "apps/web/src/pages/agent/open-ai-canvas/agent-tool-retry.ts"
+    },
+    {
+      "source": "lib/canvas/agent-operation-feed.ts",
+      "sourceSha256": "b9b16307312ba334cd4a99fa241c5f02e121407d1b71d11fda0e6eb6174ddad4",
+      "destination": "apps/web/src/pages/agent/open-ai-canvas/agent-operation-feed.ts"
+    },
+    {
+      "source": "components/canvas/canvas-cloud-agent-chat-ui.tsx",
+      "sourceSha256": "12c315e499fa6012522d2167c1d4dba9d3801452db985b2f5f0e22324f7c34fb",
+      "destination": "apps/web/src/pages/agent/components/conversation/chat-ui.tsx"
+    },
+    {
+      "source": "components/ai/ai-message-markdown.tsx",
+      "sourceSha256": "77a660130d5c51d2fa5c5e0ce720050715b81e2ec34c3224faa0df82eb06db4c",
+      "destination": "apps/web/src/pages/agent/components/conversation/ai-message-markdown.tsx"
+    },
+    {
+      "source": "components/canvas/canvas-cloud-agent.css",
+      "sourceSha256": "3f83400af33e5624436983820264a880cedf90c8d470f994cb542f034ec0a507",
+      "destination": "apps/web/src/pages/agent/components/conversation/chat-ui.css"
+    },
+    {
+      "source": "styles/globals.css",
+      "sourceSha256": "0b36daa510d581148c5b92a9b8a7c9bc5183679b6cedfb91588188fcdb04cde1",
+      "destination": "apps/web/src/pages/agent/components/conversation/chat-ui.css"
+    },
+    {
+      "source": "components/ai/ai-message-code-block.tsx",
+      "sourceSha256": "9d21f71f8bd1bcd1858b7979b6060604b027f38414a9150bc0525ef2024725a6",
+      "destination": "apps/web/src/pages/agent/components/conversation/ai-message-code-block.tsx"
+    },
+    {
+      "source": "backend/internal/app/cloud_agent_stream.go",
+      "sourceSha256": "cb9fed8c1f606a3596116f1c606e1c6d5d7f6feadd33e73dd13f19222f0728eb",
+      "destination": "apps/server/internal/agent/reasoning.go"
+    }
+  ]
+}

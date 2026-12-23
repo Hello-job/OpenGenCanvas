@@ -1,0 +1,174 @@
+name: openmera
+services:
+  new-api:
+    profiles: [new-api]
+    image: ${NEW_API_IMAGE:-calciumion/new-api:v1.0.0-rc.52@sha256:3015ce453f9a0cc1b4f332e145b5006a813f0b9a03e7c7573fde9a6ae528f015}
+    ports:
+      - 127.0.0.1:${NEW_API_PORT:-3033}:3000
+    environment:
+      SESSION_SECRET: ${NEW_API_SESSION_SECRET:-}
+      SQLITE_PATH: /data/new-api.db
+      TZ: Asia/Shanghai
+    volumes:
+      - new-api-data:/data
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:3000/api/status']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped
+  postgres:
+    build:
+      context: .
+      dockerfile: deploy/postgres/Dockerfile
+    image: openmera-postgres:17-pgvector-0.8.7
+    environment:
+      POSTGRES_USER: openmera
+      POSTGRES_DB: openmera
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make env first}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U openmera -d openmera']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    command: [migrate]
+    environment:
+      DATABASE_URL: postgres://openmera:${POSTGRES_PASSWORD}@postgres:5432/openmera?sslmode=disable
+    depends_on:
+      postgres:
+        condition: service_healthy
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    environment:
+      DATABASE_URL: postgres://openmera:${POSTGRES_PASSWORD}@postgres:5432/openmera?sslmode=disable
+      HTTP_ADDR: 0.0.0.0:8080
+      GIN_MODE: release
+      NEW_API_BASE_URL: ${NEW_API_COMPOSE_BASE_URL:-${NEW_API_TOKEN:+http://new-api:3000}}
+      NEW_API_TOKEN: ${NEW_API_TOKEN:-}
+      NEW_API_CHAT_PROFILES: ${NEW_API_CHAT_PROFILES:-}
+      NEW_API_CHAT_RESERVE_MINOR: ${NEW_API_CHAT_RESERVE_MINOR:-}
+      NEW_API_IMAGE_RESERVE_MINOR: ${NEW_API_IMAGE_RESERVE_MINOR:-}
+      LOCAL_STORAGE_PATH: /data/media
+      OUTBOUND_DNS_URL: ${OUTBOUND_DNS_URL:-}
+      MODEL_ENCRYPTION_KEY: ${MODEL_ENCRYPTION_KEY:?Run make env first}
+      AGENT_TITLE_CONNECTION_ID: ${AGENT_TITLE_CONNECTION_ID:-}
+      AGENT_TITLE_MODEL: ${AGENT_TITLE_MODEL:-qwen-flash}
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:3030}
+      ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL:-http://127.0.0.1:3031}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      FEISHU_APP_ID: ${FEISHU_APP_ID:-}
+      FEISHU_APP_SECRET: ${FEISHU_APP_SECRET:-}
+      REALTIME_INTERNAL_URL: http://realtime:8000
+      REALTIME_PROXY_KEY: ${REALTIME_PROXY_KEY:?Run make env first}
+      TRUSTED_PROXIES: 172.16.0.0/12,192.168.0.0/16,10.0.0.0/8
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_MODE: ${SMTP_MODE:-starttls}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - media-data:/data/media
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/api/v1/system/status']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    stop_grace_period: 30s
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:3030}
+        ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL:-http://127.0.0.1:3031}
+    environment:
+      API_INTERNAL_URL: http://server:8080
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:3030}
+      ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL:-http://127.0.0.1:3031}
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          'fetch("http://127.0.0.1:3000").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+      args:
+        NEW_API_CONSOLE_URL: ${NEW_API_CONSOLE_URL:-}
+        PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:3030}
+        ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL:-http://127.0.0.1:3031}
+    environment:
+      API_INTERNAL_URL: http://server:8080
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:3030}
+      ADMIN_PUBLIC_URL: ${ADMIN_PUBLIC_URL:-http://127.0.0.1:3031}
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          'fetch("http://127.0.0.1:3000/admin/favicon.svg").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  realtime:
+    image: centrifugo/centrifugo:v6.8.3@sha256:723aac6035075d62f5aba0e36a60be05d62019df86fe7a59f34857a6a099a10e
+    command: [centrifugo, -c, /centrifugo/config.json]
+    environment:
+      CENTRIFUGO_CLIENT_ALLOWED_ORIGINS: ${PUBLIC_URL:-http://127.0.0.1:3030}
+      CENTRIFUGO_CLIENT_PROXY_CONNECT_HTTP_STATIC_HEADERS: '{"X-OpenMera-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
+      CENTRIFUGO_CLIENT_PROXY_REFRESH_HTTP_STATIC_HEADERS: '{"X-OpenMera-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
+      CENTRIFUGO_CHANNEL_PROXY_PUBLISH_HTTP_STATIC_HEADERS: '{"X-OpenMera-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
+      CENTRIFUGO_CONSUMERS_CANVAS_POSTGRESQL_DSN: postgres://openmera:${POSTGRES_PASSWORD}@postgres:5432/openmera?sslmode=disable
+    volumes:
+      - ./deploy/realtime/config.json:/centrifugo/config.json:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  gateway:
+    image: caddy:2-alpine
+    environment:
+      OPENMERA_STATIC_OSS_ORIGIN: ${OPENMERA_STATIC_OSS_ORIGIN:-}
+      OPENMERA_STATIC_OSS_PREFIX: ${OPENMERA_STATIC_OSS_PREFIX:-}
+    ports:
+      - 127.0.0.1:${WEB_PORT:-3030}:80
+      - 127.0.0.1:${ADMIN_PORT:-3031}:81
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      server:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+      admin:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  new-api-data:
+  postgres-data:
+  media-data:

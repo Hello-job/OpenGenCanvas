@@ -1,0 +1,51 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "vitest"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "eslint/no-debugger": "error",
+    "eslint/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_"
+      }
+    ],
+    "typescript/consistent-type-imports": "error",
+    "import/no-duplicates": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/set-state-in-effect": "off",
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "settings": {
+    "jsx-a11y": {
+      "components": {
+        "AdminNumber": "input",
+        "Input": "input",
+        "Textarea": "textarea",
+        "FormSelect": "select",
+        "Select": "select",
+        "PrimaryButton": "button",
+        "AdminField": "label"
+      }
+    }
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/.output/**",
+    "**/.tanstack/**",
+    "**/dist/**",
+    "**/coverage/**",
+    ".runtime/**",
+    "prototypes/**",
+    "docs/research/**",
+    "apps/web/src/routeTree.gen.ts",
+    "packages/contracts/src/schema.d.ts",
+    "apps/web/public/studio/draco/**",
+    "apps/admin/src/routeTree.gen.ts"
+  ]
+}

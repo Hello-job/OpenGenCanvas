@@ -1,0 +1,12 @@
+@import 'streamdown/styles.css' (prefers-reduced-motion: no-preference);
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Streamdown keeps a minimum stagger even when a large batch exceeds its soft limit. */
+  .ai-message-markdown [data-sd-animate] {
+    animation-delay: min(100ms, var(--sd-delay, 0ms));
+  }
+
+  .ai-message-markdown [data-sd-animate-marker]::marker {
+    animation-delay: min(100ms, var(--sd-marker-delay, 0ms));
+  }
+}

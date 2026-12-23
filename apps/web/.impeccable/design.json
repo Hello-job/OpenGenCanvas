@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-10T11:53:19+08:00",
+  "title": "Design System: OpenGenCanvas",
+  "extensions": {
+    "colorMeta": {
+      "light-primary": {
+        "role": "neutral",
+        "displayName": "浅色模式中性主操作",
+        "tonalRamp": ["#171717", "#525252", "#737373", "#a3a3a3", "#d4d4d4", "#fafafa"]
+      },
+      "dark-primary": {
+        "role": "neutral",
+        "displayName": "深色模式中性主操作",
+        "tonalRamp": ["#171717", "#525252", "#737373", "#a3a3a3", "#d4d4d4", "#fafafa"]
+      },
+      "light-background": {
+        "role": "neutral",
+        "displayName": "浅色页面背景",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#181818",
+          "#1f1f1f",
+          "#303030",
+          "#737373",
+          "#f0f0f0",
+          "#fafafa",
+          "#fff"
+        ]
+      },
+      "dark-background": {
+        "role": "neutral",
+        "displayName": "深色页面背景",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#161616",
+          "#181818",
+          "#1f1f1f",
+          "#303030",
+          "#737373",
+          "#f0f0f0",
+          "#fafafa",
+          "#fff"
+        ]
+      },
+      "light-brand": {
+        "role": "primary",
+        "displayName": "浅色模式创作提交",
+        "tonalRamp": ["#17132e", "#625fe8", "#8b8aff"]
+      },
+      "dark-brand": {
+        "role": "primary",
+        "displayName": "深色模式创作提交",
+        "tonalRamp": ["#17132e", "#625fe8", "#8b8aff"]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "正文",
+        "purpose": "页面正文、字段和操作保持同一字号。"
+      },
+      "label": {
+        "displayName": "中等字重标签",
+        "purpose": "现有标题与必要标签的层级。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "现有外观分段等小控件选中指示器。"
+      },
+      {
+        "name": "shadow-panel-dark",
+        "value": "0 8px 32px #00000026, 0 2px 8px #0000001a",
+        "purpose": "深色画布工具面板与大型浮层；边界负责主要层级。"
+      },
+      {
+        "name": "shadow-panel-light",
+        "value": "0 8px 32px #00000014, 0 2px 8px #0000000a",
+        "purpose": "浅色画布工具面板与大型浮层。"
+      },
+      {
+        "name": "shadow-control-dark",
+        "value": "0 1px 2px rgb(0 0 0 / 0.08)",
+        "purpose": "深色提示词输入区。"
+      },
+      {
+        "name": "shadow-control-light",
+        "value": "0 1px 2px rgb(0 0 0 / 0.04)",
+        "purpose": "浅色提示词输入区。"
+      },
+      {
+        "name": "shadow-dropdown-dark",
+        "value": "0 4px 10px #00000040, 0 2px 4px #0000004d",
+        "purpose": "深色 Select 和 Tooltip 浮层。"
+      },
+      {
+        "name": "shadow-dropdown-light",
+        "value": "0 4px 10px #0000001f, 0 2px 4px #0000000f",
+        "purpose": "浅色 Select 和 Tooltip 浮层。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-duration",
+        "value": "150ms",
+        "purpose": "既有侧栏颜色与 Input 边界反馈；减少动画时关闭。"
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "公共控件缓动；不新增整页主题过渡。"
+      },
+      {
+        "name": "spring-press",
+        "value": "spring(stiffness: 500, damping: 36, mass: 0.6)",
+        "purpose": "无回弹按压反馈；减少动画时不缩放。"
+      },
+      {
+        "name": "spring-layout",
+        "value": "spring(stiffness: 360, damping: 32, mass: 0.6)",
+        "purpose": "现有 Beui Tabs 指示器；减少动画分支沿用公共控件。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "platform-mobile-max",
+        "value": "767px"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "admin-mobile-max",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button / primary",
+      "kind": "button",
+      "refersTo": "light-button-primary",
+      "description": "既有 Beui primary 变体的外观样例；颜色继承当前页面语义变量，深色对应 dark-button-primary。",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">保存</button>",
+      "css": ".ds-button-primary{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:8px;cursor:pointer;transition:background-color 150ms,color 150ms;background:var(--color-primary);color:var(--color-primary-foreground);}.ds-button-primary:hover{background:color-mix(in srgb,var(--color-primary) 90%,transparent);}.ds-button-primary:focus-visible{outline:1px solid var(--color-ring);outline-offset:2px;}.ds-button-primary:active{transform:scale(.97)}.ds-button-primary:disabled{opacity:.5;pointer-events:none}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}.ds-button-primary:active{transform:none}}"
+    },
+    {
+      "name": "Button / secondary",
+      "kind": "button",
+      "refersTo": "light-button-secondary",
+      "description": "既有 Beui secondary 变体的外观样例；颜色继承当前页面语义变量，深色对应 dark-button-secondary。",
+      "html": "<button type=\"button\" class=\"ds-button-secondary\">取消</button>",
+      "css": ".ds-button-secondary{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:8px;cursor:pointer;transition:background-color 150ms,color 150ms;background:var(--color-secondary);color:var(--color-foreground);border:1px solid transparent;}.ds-button-secondary:hover{background:var(--color-surface-hover);}.ds-button-secondary:focus-visible{outline:1px solid var(--color-ring);outline-offset:2px;}.ds-button-secondary:active{transform:scale(.97)}.ds-button-secondary:disabled{opacity:.5;pointer-events:none}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}.ds-button-secondary:active{transform:none}}"
+    },
+    {
+      "name": "Button / ghost",
+      "kind": "button",
+      "refersTo": "light-button-ghost",
+      "description": "既有 Beui ghost 变体的外观样例；颜色继承当前页面语义变量，深色对应 dark-button-ghost。",
+      "html": "<button type=\"button\" class=\"ds-button-ghost\">外观</button>",
+      "css": ".ds-button-ghost{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:8px;cursor:pointer;transition:background-color 150ms,color 150ms;background:transparent;color:var(--color-muted-foreground);}.ds-button-ghost:hover{background:var(--color-accent);color:var(--color-foreground);}.ds-button-ghost:focus-visible{outline:1px solid var(--color-ring);outline-offset:2px;}.ds-button-ghost:active{transform:scale(.97)}.ds-button-ghost:disabled{opacity:.5;pointer-events:none}@media(prefers-reduced-motion:reduce){.ds-button-ghost{transition:none}.ds-button-ghost:active{transform:none}}"
+    },
+    {
+      "name": "Button / outline",
+      "kind": "button",
+      "refersTo": "light-button-outline",
+      "description": "既有 Beui outline 变体的外观样例；颜色继承当前页面语义变量，深色对应 dark-button-outline。",
+      "html": "<button type=\"button\" class=\"ds-button-outline\">返回</button>",
+      "css": ".ds-button-outline{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border:0;border-radius:8px;cursor:pointer;transition:background-color 150ms,color 150ms;background:transparent;color:var(--color-foreground);border:1px solid var(--color-border);}.ds-button-outline:hover{background:var(--color-accent);}.ds-button-outline:focus-visible{outline:1px solid var(--color-ring);outline-offset:2px;}.ds-button-outline:active{transform:scale(.97)}.ds-button-outline:disabled{opacity:.5;pointer-events:none}@media(prefers-reduced-motion:reduce){.ds-button-outline{transition:none}.ds-button-outline:active{transform:none}}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "light-input",
+      "description": "既有字段背景、40px 高度与容器焦点边界；正式事件和验证由本地 Input 提供。",
+      "html": "<label class=\"ds-field-label\" for=\"ds-name\">名称</label><span class=\"ds-field\"><input id=\"ds-name\" class=\"ds-input\" placeholder=\"名称\" /></span>",
+      "css": ".ds-field-label{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;display:block;color:var(--color-foreground);margin-bottom:8px}.ds-field{display:inline-flex;width:100%;border:1px solid var(--color-input);border-radius:8px;background:var(--color-field);transition:border-color 150ms}.ds-field:focus-within{border-color:var(--color-border-strong)}.ds-input{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;width:100%;min-width:0;height:40px;padding:0 12px;border:0;outline:none;background:transparent;color:var(--color-foreground)}.ds-input::placeholder{color:var(--color-placeholder)}.ds-input:disabled{cursor:not-allowed;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-field{transition:none}}"
+    },
+    {
+      "name": "Platform Navigation",
+      "kind": "nav",
+      "refersTo": "light-nav-active",
+      "description": "32px 导航行，当前页面使用独立配对前景；不是业务路由实现。",
+      "html": "<nav class=\"ds-nav\" aria-label=\"平台导航\"><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z\"/></svg>工作台</a></nav>",
+      "css": ".ds-nav{padding:8px;background:var(--color-sidebar)}.ds-nav-link{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;display:flex;align-items:center;gap:12px;height:32px;padding:0 8px;border-radius:8px;color:var(--color-soft);text-decoration:none;transition:background-color 150ms,color 150ms}.ds-nav-link[aria-current]{background:var(--color-nav-active);color:var(--color-nav-active-foreground)}.ds-nav-link:hover{background:var(--color-surface-hover);color:var(--color-foreground)}.ds-nav-link[aria-current]:hover{background:var(--color-nav-active);color:var(--color-nav-active-foreground)}.ds-nav-link:focus-visible{outline:1px solid var(--color-ring);outline-offset:2px;}@media(prefers-reduced-motion:reduce){.ds-nav-link{transition:none}}"
+    },
+    {
+      "name": "Popover Surface",
+      "kind": "card",
+      "description": "现有个人菜单的240px弹层表面；静态样例不替代焦点与关闭合同。",
+      "html": "<section class=\"ds-popover\" aria-label=\"外观\"><span>外观</span></section>",
+      "css": ".ds-popover{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;width:240px;max-width:100%;padding:8px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-popover);color:var(--color-popover-foreground);box-shadow:var(--shadow-dropdown)}"
+    },
+    {
+      "name": "Appearance Segments",
+      "kind": "custom",
+      "refersTo": "light-appearance-selected",
+      "description": "个人菜单主题行中的三个14px图标；静态预览不执行切换，正式交互复用Beui Tabs和Tooltip。",
+      "html": "<div class=\"ds-appearance\" role=\"tablist\" aria-label=\"主题\"><button type=\"button\" class=\"ds-theme-option\" role=\"tab\" aria-label=\"深色\" aria-selected=\"false\" tabindex=\"-1\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-moon\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"></path></svg></button><button type=\"button\" class=\"ds-theme-option\" role=\"tab\" aria-label=\"浅色\" aria-selected=\"false\" tabindex=\"-1\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sun\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2\"></path><path d=\"M12 20v2\"></path><path d=\"m4.93 4.93 1.41 1.41\"></path><path d=\"m17.66 17.66 1.41 1.41\"></path><path d=\"M2 12h2\"></path><path d=\"M20 12h2\"></path><path d=\"m6.34 17.66-1.41 1.41\"></path><path d=\"m19.07 4.93-1.41 1.41\"></path></svg></button><button type=\"button\" class=\"ds-theme-option\" role=\"tab\" aria-label=\"跟随系统\" aria-selected=\"true\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-monitor\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"></rect><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"></line><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"></line></svg></button></div>",
+      "css": ".ds-appearance{display:flex;gap:0;padding:2px;border-radius:8px;background:color-mix(in srgb,var(--color-contrast) 5%,transparent)}.ds-theme-option{font-family:var(--font-sans);font-size:14px;font-weight:400;line-height:20px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--color-muted-foreground);cursor:pointer}.ds-theme-option[aria-selected=true]{background:var(--color-surface-hover);color:var(--color-foreground);box-shadow:0 1px 3px 0 rgb(0 0 0 / .1),0 1px 2px -1px rgb(0 0 0 / .1)}.ds-theme-option:not([aria-selected=true]):hover{color:var(--color-foreground)}.ds-theme-option:focus-visible{outline:1px solid var(--color-ring);outline-offset:2px;}[data-theme=light] .ds-theme-option[aria-selected=true]{background:var(--color-surface)}"
+    }
+  ],
+  "narrative": {
+    "overview": "2026-11-10 按用户确认，将基础控件、媒体卡片及浅深色主题统一为参考 MiniMax Design 4.0.9 的中性视觉系统。低干扰的工作区承托素材，普通边界轻、选中边界清晰，主操作与明确选择使用紫色强调，弹层通过表面与分层阴影表达位置。布局、业务文案、权限、保存、生成和现有交互规则继续沿用。",
+    "keyCharacteristics": [
+      "共享语义颜色覆盖平台、认证、后台和独立画布。",
+      "文字与常规操作图标统一尺寸，通过字重、颜色和间距组织层级。",
+      "内容优先，次级操作通过选择、悬停、键盘焦点或按需弹层出现。",
+      "媒体像素与黑底预览保留自身颜色，主题控制周围界面。"
+    ],
+    "rules": [
+      {
+        "name": "The Media Invariance Rule",
+        "body": "素材白色/黑色像素、绘制颜色和全屏黑底媒体预览保持不变；其上的状态、裁剪和关闭操作显式保留浅色文字，不能继承浅色主题的深色前景。",
+        "section": "colors"
+      },
+      {
+        "name": "The Shared Size Rule",
+        "body": "页面文字和常规动作图标均为 (14px)；图标按钮至少保留 (32px) 点击区。画布空内容图标为 (48px)，可点击入口为 (64px)，画布内容继续随视口缩放。不要使用全局 SVG 选择器统一放大图标。",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Theme Layout Rule",
+        "body": "浅色和深色共享布局、尺寸、间距、圆角、内容顺序及显隐；主题仅控制配色。独立新会话共用欢迎区、提示词面板与下方技能入口，响应式及浮动/紧凑差异仅由视口或业务状态决定。",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "**Do** 复用语义 token 和已有 Beui 控件，让浅色、深色与系统保持同一业务行为。",
+      "**Do** 保留必要字段名、真实错误、保存状态和可访问名称，额外说明放入按需 Tooltip 或帮助。",
+      "**Do** 同时检查主题周围界面与不随主题变化的媒体叠层，保持各自正确的前景配对。",
+      "**Do** 保留节点内容、草稿、权限和未保存保护，主题仅影响外观。"
+    ],
+    "donts": [
+      "**Don't** 新增副标题、重复类型标签、常驻操作说明或空状态解释。",
+      "**Don't** 把白色素材像素、黑底媒体预览或绘制颜色改成可反转的界面 token。",
+      "**Don't** 以缩小命中区、全局 SVG 覆盖或额外粗白色输入 outline 表达层级。",
+      "**Don't** 为主题引入新的业务持久化接口、自动重试配置写入或计费生成请求。"
+    ]
+  }
+}

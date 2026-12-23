@@ -1,0 +1,9 @@
+packages:
+  - apps/web
+  - apps/admin
+  - apps/agent-runtime
+  - apps/scene-runtime
+  - packages/*
+onlyBuiltDependencies:
+  - esbuild
+  - '@tailwindcss/oxide'

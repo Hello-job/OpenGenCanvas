@@ -1,0 +1,422 @@
+{
+  "modelName": "GPT Image 2.5 Sunburst",
+  "prompt": "一只白色陶瓷花瓶，插着三枝黄色花朵，放在木桌上，窗边自然光，背景简洁。",
+  "previews": [
+    {
+      "id": "natural-photo",
+      "taskId": "7c9196b1-f292-4375-b0a0-09aa71d97254",
+      "assetId": "7c9196b1-f292-4375-b0a0-09aa71d97254",
+      "sha256": "7184b9be4b22e5b370c8ff7b0db456c9b1979026713e135e5509f6bead96049a",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "8b3746d95fe8786f4c0b72895edf801da874dafda8c581ea230c66356bf12e00",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "cinematic",
+      "taskId": "985a2208-a19d-4ce7-9c7d-98c18046f389",
+      "assetId": "985a2208-a19d-4ce7-9c7d-98c18046f389",
+      "sha256": "790afcb8a2be901084dbf90449bbf175b98c4bbe8e7f42e55bb97f45da40ecd2",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "cc9c84a534b2821cd7314b46cd6360510dde5ea47f550f48f56137ed6d57f50f",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "film-grain",
+      "taskId": "2b2b71ca-5e3b-43ce-a713-21cb07a6c430",
+      "assetId": "2b2b71ca-5e3b-43ce-a713-21cb07a6c430",
+      "sha256": "44ab847d444d464223dba408b77105547b775ed5199f9b593b10fbedfb7f9be0",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "bad430850dea5b43aec4bf24736af16b5061ab80ed9d27bde0cce11edc558806",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "monochrome",
+      "taskId": "f51f7af9-586f-4a75-bef6-876c0538a8e9",
+      "assetId": "f51f7af9-586f-4a75-bef6-876c0538a8e9",
+      "sha256": "9c7d4904f8a58fc165f79700d2ef033e5bc29e10d5065905cdbffa0088a338ec",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "a59c49eb552b6ce7e2c268e5b8084f6f1b924fe3952a2a08fabb72dc49ea37ca",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "studio-product",
+      "taskId": "e4cccb81-6a9c-4ccc-8790-9b05f697ec54",
+      "assetId": "e4cccb81-6a9c-4ccc-8790-9b05f697ec54",
+      "sha256": "050be8884c08d364b4e7d2df1225281a8ad2ed99e77a7cd2de1a6a37cfd9d8fa",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "8c9492f0516769971735081b2c87c72701cd5e7cc98767bbbfa5dc5d2c04c7d8",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "vintage-pictorial",
+      "taskId": "9ce70201-306c-48cb-92a2-01ffdc029ff8",
+      "assetId": "9ce70201-306c-48cb-92a2-01ffdc029ff8",
+      "sha256": "4899a4c62bd450ce04adda6f26e5b0d9371a788cb479ffc5a99dd7651e1a38a4",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "622e8fefca7d5abdf9fa624353b8a93c22a4b0ca665f143cca4ed9a05339fe45",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "watercolor",
+      "taskId": "1f588583-74df-4c23-9500-5f3f869764c6",
+      "assetId": "1f588583-74df-4c23-9500-5f3f869764c6",
+      "sha256": "adbacaf3d622ed7a2a2463faf291ff3bfb4a31bd6ac4d825ac14328a8142b7c7",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "4349addee3726b3d1463ca475c56283e86bd88a4034e7e8f52ff9cb3d8f05d15",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "flat-vector",
+      "taskId": "2df7c5ce-902c-4834-bd32-00cabe6761d1",
+      "assetId": "2df7c5ce-902c-4834-bd32-00cabe6761d1",
+      "sha256": "b74c93e379b04e203019174640523f6e5eed3e0a93badd20ba3d7be23d727c37",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "e4cb99fc00e91eeed91da34dedab50b159c7e2983716e16e828b66eb9f2ba5f1",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "colored-pencil",
+      "taskId": "0eb472a7-e8ab-4672-91ad-bd312028a942",
+      "assetId": "0eb472a7-e8ab-4672-91ad-bd312028a942",
+      "sha256": "6c85c5197d3284c134bba2f23f61a02c45873bb47d8d99c34ec7111ea5e354b0",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "d9bd37df7a9abfc37040f72a73ba6a1a10e2723a2ff6fa5617353d284a61dd91",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "line-art",
+      "taskId": "b83621e8-3b35-4981-837d-eeb6e4f019e6",
+      "assetId": "b83621e8-3b35-4981-837d-eeb6e4f019e6",
+      "sha256": "a6a2d2cf9c2718ae3c9503c7fe4ef86ec242cfde4a5ca767de82b4164467b95c",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "83bf81e00dbe4c97f2d9436c39abf555067954e4e037a7f4c51f79c7f92a608e",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "storybook",
+      "taskId": "79a70785-1529-46d4-afa7-05db23863e6d",
+      "assetId": "79a70785-1529-46d4-afa7-05db23863e6d",
+      "sha256": "f53c9e97387d074ac35b14b252598cda80cf69457b90180347b664322b7e3097",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "6d4ee70521d4e8d924a6c7f7225ed4453680349951315bccd34e6640de4fb10f",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "retro-comic",
+      "taskId": "6d4b104c-1aff-492f-ad78-500ff3dabf25",
+      "assetId": "6d4b104c-1aff-492f-ad78-500ff3dabf25",
+      "sha256": "5d5f8c94194a2f3ddcfc00966c3c7fe40724deb92d962770ba83d339c70f33ae",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "5dd95de0dda82b80c62595eb208650bdecd9966820ecf8ee17876aa92aee572f",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "pixel-art",
+      "taskId": "eafd5b79-880e-49db-95e7-2da73765d484",
+      "assetId": "eafd5b79-880e-49db-95e7-2da73765d484",
+      "sha256": "82220e67d90e065458cc93101325ca26f6a828b1a444bcfb9376ab5fe0e20c94",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "3b630aab73311cf2b35508381ae9cafed462a909398ac8d1cdffd1f4fb15de9e",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "chromolithograph",
+      "taskId": "54b15a57-27ce-47c8-86b9-5e6b8d5c86be",
+      "assetId": "54b15a57-27ce-47c8-86b9-5e6b8d5c86be",
+      "sha256": "013e319667a6bfb8ab416347836706f729b846e6b7789976a8ca3ad3797e6c6e",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "ee84629435f1add4c31b2bb42c038d5d232b664056cb3dd6da3bb8f3e4ad5364",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "oil",
+      "taskId": "d3dcc15d-3ff1-4229-b608-5639cc0033b7",
+      "assetId": "d3dcc15d-3ff1-4229-b608-5639cc0033b7",
+      "sha256": "6c17206c9f035e0d445bcfe041c955be72ffd03e4ac6309eba333408a3d82e86",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "402114a70f89c5342c274f1fa6c8f524418e263fe79565bbc2d11103544d93f9",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "gouache",
+      "taskId": "b057d13d-161c-4fb9-a5df-658cfd88f5cd",
+      "assetId": "b057d13d-161c-4fb9-a5df-658cfd88f5cd",
+      "sha256": "8ad3bbd634cf957dd0ff8d96215534758e910f7c24d3b9b7a7921618a496b3e8",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "a081d88f621a6808a47a74d6d34ee41022cad2325a0ea58607df3d22e8f8209f",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "ink-wash",
+      "taskId": "b8747d33-94bc-4ced-af5e-773fe46b0263",
+      "assetId": "b8747d33-94bc-4ced-af5e-773fe46b0263",
+      "sha256": "cdc01982a7212d2e9fa0c6ee9136b6116d5a26aa7b672701940c1126f4aa547b",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "e446ee414febb649da5ae346035a1a569ed0115fb8b4411c978510d56085b3cd",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "ukiyo-e",
+      "taskId": "7afe64da-e45d-49bb-902c-749900d69e90",
+      "assetId": "7afe64da-e45d-49bb-902c-749900d69e90",
+      "sha256": "3e1aefce64fda645eef0ec7183de58824db6246af0060fdb6c3bc778a7e7e7aa",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "ba85ecb6d40da11dc4ac4585e3157bdbb693b45788c27e1dc3a72d74e0f17ab4",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "cyanotype",
+      "taskId": "ebaef0f5-16a0-4afa-b4f5-c26321ae6991",
+      "assetId": "ebaef0f5-16a0-4afa-b4f5-c26321ae6991",
+      "sha256": "65d3d55bdb794f63e1c2b241ec1e3b365a9e59ae44bf167f24b3b57823216dfe",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "d424abfeb5c3fb2f5a6216c40689ee963c1e0f7f526fa0a8ac785ae8ab65bb3b",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "alcohol-ink",
+      "taskId": "95d1a12c-06ed-4b91-8dbb-83f15a1a1285",
+      "assetId": "95d1a12c-06ed-4b91-8dbb-83f15a1a1285",
+      "sha256": "605c1924d8c49bfb912215f12149df60c1dcb9d5e4724f96ad319155b217bf67",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "6c3a18eb4fd46f38b9dbb84553b9811b2172f6487d37f88f49f8a1d8198aa68b",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "clay",
+      "taskId": "f73ca618-42b5-4446-a3e3-fe77bb627983",
+      "assetId": "f73ca618-42b5-4446-a3e3-fe77bb627983",
+      "sha256": "fd95cc9a076cecb4217c0aed84818d576da160c6faf816c6f74be556d55f72b6",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "754eb8d404d80ec39775c2fc08ff045f67d964d969b92ccfaa439f8175e8ef22",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "felt",
+      "taskId": "917c8768-a5af-4770-8789-f42383b9ec61",
+      "assetId": "917c8768-a5af-4770-8789-f42383b9ec61",
+      "sha256": "f02241f13f2fbf492d416e1377f76a341cb3f492ec3f066f3a53acb06297a859",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "8282e0f3982c5976b4bd5560307ee54ac9565a7c7b6979e5229448a0cce7859f",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "paper",
+      "taskId": "ce334e70-4a7c-4f38-8691-6b5d24d56fc3",
+      "assetId": "ce334e70-4a7c-4f38-8691-6b5d24d56fc3",
+      "sha256": "e740322b38db7dcbac7847bf70bf532fd0881642e77356e61f2fe9d745ad4bcd",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "412db543444097d03cb0b8407ee0fef813b553b942de95d5ab4288bed6d41d10",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "isometric",
+      "taskId": "6c072538-b4ea-4466-b051-aa4bb9af2008",
+      "assetId": "6c072538-b4ea-4466-b051-aa4bb9af2008",
+      "sha256": "8671039a999fb8bb0de18afcfb5ae2faede342a82e103ab2f4d17b01b49a1d38",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "41615ce8818b1e228ce1abc8af12638eca7c01a30984b8d28482e9b3e47d9dc9",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "frosted-glass",
+      "taskId": "7814c978-749f-4323-85b7-f09d299a8cdc",
+      "assetId": "7814c978-749f-4323-85b7-f09d299a8cdc",
+      "sha256": "40171ff93bf4261c4cc2a232b184ab726395f8ef5c84b1fda0f97b0f31661297",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "7bee0546281648e0aff0484c0b45d2944bd28f5f7e83ceeaee533783cca61490",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "carved-stone",
+      "taskId": "3f183bc9-de17-4e1e-818c-4ef3fb6d8c93",
+      "assetId": "3f183bc9-de17-4e1e-818c-4ef3fb6d8c93",
+      "sha256": "edc5f5589121a500e9a782834a47926adba173edb5ff37fd8b5febc376adb553",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "95c34587bc4ada1b01892f4a6c90e5af7ba2e28c551de035f39350168a889165",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "bauhaus",
+      "taskId": "c5997967-4b64-4d11-8318-3cb4ce766a83",
+      "assetId": "c5997967-4b64-4d11-8318-3cb4ce766a83",
+      "sha256": "690b5daa45ab0ff0ea06db4d8a14b702d7a1596fcd094b9ed27430885f91b6ba",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "d8685524dec97987dd74f96b346710d565f510d4f1740f71811f2c09932eef61",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "punk-collage",
+      "taskId": "fd3fd72a-c19f-4708-832f-7a79513c30bd",
+      "assetId": "fd3fd72a-c19f-4708-832f-7a79513c30bd",
+      "sha256": "40324613ff53e1ba13e97b5727af1d7235501e923d5594362ad72927cbd05ecc",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "684ac35c6839dfb9d3540ef560356dc105977a7f9dc6c7cd81e15e550c2f767a",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "vintage-travel",
+      "taskId": "7ebb8fbf-68be-4cb6-95cc-a8732435f428",
+      "assetId": "7ebb8fbf-68be-4cb6-95cc-a8732435f428",
+      "sha256": "6474f37cdb72806506e907bc11b1eeb7cee4d4fc7354dcc0307c4f6faf01595f",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "e6797524849b5f9631aa15df6011180fab1fd8548f2fcbc6b0f6e01dd3a57d37",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "halftone",
+      "taskId": "8885c53a-7b3e-4895-a50f-52121ade91e4",
+      "assetId": "8885c53a-7b3e-4895-a50f-52121ade91e4",
+      "sha256": "f474182fef07119b0ea9e14d67ca11ecb02f03e56b078b01e2c9fa364ebb3fa8",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "d045273982c6a21901fa91e3c9d6732a4696e1ad0426030479285799187b01c6",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "risograph",
+      "taskId": "5edf213a-c6e3-47ae-bdea-d2594ba0bbe5",
+      "assetId": "5edf213a-c6e3-47ae-bdea-d2594ba0bbe5",
+      "sha256": "363b5272512c2e0c8d326d9bac169d389dbfa15f3fb748f0d10d2b75a45fbb5c",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "3950f9374937972ce4880699245c48be9cf3747d504944ab8afcd33275d879bc",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    },
+    {
+      "id": "minimalist",
+      "taskId": "6ed363b7-7bf8-4ea4-979f-43a2c83e118f",
+      "assetId": "6ed363b7-7bf8-4ea4-979f-43a2c83e118f",
+      "sha256": "78ad23da99a3430b74bbec66035c5b5aeddbe856e6d2f4b4b24108829be0cff4",
+      "modelId": "e9a9999f-49db-41de-a4f7-d1a684ada42d",
+      "templateRevision": "apimart-2026-10-26-v2",
+      "styleRevision": "a80e5c9d66a0fb068c3c904e29681b094e71bf8dc9ed0f2762bb434fef7d0b49",
+      "parameters": {
+        "ratio": "1:1",
+        "resolution": "1k"
+      }
+    }
+  ]
+}

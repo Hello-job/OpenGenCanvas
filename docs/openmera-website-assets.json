@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-12",
+  "assets": [
+    {
+      "name": "hero",
+      "file": "/marketing/mera/hero-v1.webp",
+      "source": "Generated for OpenGenCanvas",
+      "generator": "built-in image_gen",
+      "size": [
+        1774,
+        887
+      ],
+      "bytes": 102546,
+      "sha256": "60c04d0ba270183525b56c8347a5cbfb2e16435bf197ffa3ec24b97bc28ec551",
+      "processing": "WebP format conversion only; no compositional edit"
+    },
+    {
+      "name": "product",
+      "file": "/marketing/mera/product-v1.webp",
+      "source": "Generated for OpenGenCanvas",
+      "generator": "built-in image_gen",
+      "size": [
+        1122,
+        1402
+      ],
+      "bytes": 147322,
+      "sha256": "86b33878dea45638960c572ab4844ab5d93219843a8ea608543fc74632ecdba1",
+      "processing": "WebP format conversion only; no compositional edit"
+    },
+    {
+      "name": "scene",
+      "file": "/marketing/mera/scene-v1.webp",
+      "source": "Generated for OpenGenCanvas",
+      "generator": "built-in image_gen",
+      "size": [
+        1672,
+        941
+      ],
+      "bytes": 86808,
+      "sha256": "f14dda9c4fa372ce0ba2064d4fa822de5f232430ba73271bab209f0c193aaf57",
+      "processing": "WebP format conversion only; no compositional edit"
+    },
+    {
+      "name": "campaign",
+      "file": "/marketing/mera/campaign-v1.webp",
+      "source": "Generated for OpenGenCanvas",
+      "generator": "built-in image_gen",
+      "size": [
+        1672,
+        941
+      ],
+      "bytes": 202700,
+      "sha256": "07e8580d2e90ece3942f47427779219045d25f9c3a32f4434712dea1409a4998",
+      "processing": "WebP format conversion only; no compositional edit"
+    }
+  ]
+}

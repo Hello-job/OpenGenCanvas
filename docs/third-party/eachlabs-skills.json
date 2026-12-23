@@ -1,0 +1,756 @@
+{
+  "repository": "https://github.com/eachlabs/skills",
+  "revision": "7f1f4ff847078e6eb4dc8de9ee8252302571b953",
+  "downloadedAt": "2026-11-11",
+  "declaredLicense": "MIT",
+  "upstreamLicenseNote": "README.md与package.json声明MIT；该修订没有独立LICENSE文件，未补造版权声明。",
+  "downloadDirectory": "docs/research/eachlabs-skills/skills",
+  "downloaded": 102,
+  "adapted": 65,
+  "deferred": 37,
+  "skills": [
+    {
+      "sourceSkill": "3d-model-generation",
+      "sourceSha256": "6a561c2f2aac023656296e7ef03631860e1b7e6ef66cf543de457c2a891050cc",
+      "status": "deferred",
+      "reason": "通用技能入口不提供三维资产生成；导演台与3D-BOX使用独立运行协议。"
+    },
+    {
+      "sourceSkill": "age-transformation",
+      "sourceSha256": "98fd5e6080029807e335c51b7b9ae4f7ac78f469aaef81626801aa9f91c099c2",
+      "status": "adapted",
+      "skillId": "eachlabs-age-transformation",
+      "directory": "年龄变化人像",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "ai-avatar-generation",
+      "sourceSha256": "32d9b8f8ac81afa9ded8ef9c417c5ee1926ae986c0527025ac4f7d8e680e8c8c",
+      "status": "adapted",
+      "skillId": "eachlabs-ai-avatar-generation",
+      "directory": "AI头像设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "ai-headshot-generation",
+      "sourceSha256": "a9407ac4067b094ff23aef8c4370f688b5cf9beb448da358122bd7fbd33fc321",
+      "status": "adapted",
+      "skillId": "eachlabs-ai-headshot-generation",
+      "directory": "职业形象照",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "ai-influencer-generation",
+      "sourceSha256": "9774aad6fc5622b7ac69751523da0c9185275932b770d7e03c90181ea15cb4da",
+      "status": "adapted",
+      "skillId": "eachlabs-ai-influencer-generation",
+      "directory": "虚拟人物视觉",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "album-cover-generation",
+      "sourceSha256": "9a4da7273812e24d19eb5e6cd4c02bc1b26dbc55a99c06d39596ee476005e64b",
+      "status": "adapted",
+      "skillId": "eachlabs-album-cover-generation",
+      "directory": "专辑封面设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "anime-avatar-generation",
+      "sourceSha256": "92f86279c9822897a5e72e72dde8b6bc411b336d130d65580da80301bb333ac5",
+      "status": "adapted",
+      "skillId": "eachlabs-anime-avatar-generation",
+      "directory": "动漫头像设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "app-store-screenshot-generation",
+      "sourceSha256": "bf40c7d305c291ee11d6a6e46fedf14211790bf7c81bcc1dca70ac32c529250b",
+      "status": "adapted",
+      "skillId": "eachlabs-app-store-screenshot-generation",
+      "directory": "应用商店宣传图",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "ar-filter-generation",
+      "sourceSha256": "ccc8a200e113039962940962416ca3cb7cee9a5665005a66094cbc165aac73d6",
+      "status": "deferred",
+      "reason": "缺少AR滤镜工程、跟踪与平台导出工具。"
+    },
+    {
+      "sourceSkill": "architecture-rendering",
+      "sourceSha256": "5d32471bf473b57933f1dd8102a94edfd8dadcf901af9dcab3831a9945097e43",
+      "status": "adapted",
+      "skillId": "eachlabs-architecture-rendering",
+      "directory": "建筑效果图",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "audio-visualization",
+      "sourceSha256": "616325e23cc6c935a65a708e2190ba128788d2d12f147d5bcc1777502c9e9cda",
+      "status": "deferred",
+      "reason": "缺少音频分析、节拍同步与合成工具。"
+    },
+    {
+      "sourceSkill": "background-removal",
+      "sourceSha256": "8e7e2a7cc6f143258dc23d73dc3d3d8fdaa9f6a3519c4bdc29b18b7d802a4a19",
+      "status": "deferred",
+      "reason": "通用Agent没有透明抠图或alpha通道工具；参考图重生成不能冒充精确抠图。"
+    },
+    {
+      "sourceSkill": "book-cover-generation",
+      "sourceSha256": "cf19153f6a9c9a46bf7951759950c7973000d40562fb33c2d90feb84acee6514",
+      "status": "adapted",
+      "skillId": "eachlabs-book-cover-generation",
+      "directory": "书籍封面设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "brochure-design-generation",
+      "sourceSha256": "ad377ee584a8eeef82a1f54fdb9b31797f666194067eae98e1cd814481f7d135",
+      "status": "adapted",
+      "skillId": "eachlabs-brochure-design-generation",
+      "directory": "宣传册视觉设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "business-card-generation",
+      "sourceSha256": "65e460a996e3598e0f96a9c598698763b5d78e29d752c4e7f1e7098a41547f68",
+      "status": "adapted",
+      "skillId": "eachlabs-business-card-generation",
+      "directory": "名片设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "bytedance-seedance-2-0",
+      "sourceSha256": "faf805263c78fd32cdb0e354645a691c3659a5a426ae807b65fef04d0523e35a",
+      "status": "deferred",
+      "reason": "供应商专用协议；视频创作改由通用视频技能与实际启用目录提供。"
+    },
+    {
+      "sourceSkill": "certificate-generation",
+      "sourceSha256": "8916072ac8586f69c10edafc334ed6fa6870a4622cd12a80e4541cb5b09237ac",
+      "status": "adapted",
+      "skillId": "eachlabs-certificate-generation",
+      "directory": "证书版式设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "comic-panel-generation",
+      "sourceSha256": "34508c29c38b54a6c869a674cbef0a54bf7f1e323f19b050468e7910b8a0c037",
+      "status": "adapted",
+      "skillId": "eachlabs-comic-panel-generation",
+      "directory": "漫画画格设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "depth-map-generation",
+      "sourceSha256": "1794fb11f8c9b09fa2a31d7a6831542cf451d4558ef2f8d64c3c9fa53d5b6587",
+      "status": "deferred",
+      "reason": "缺少可校验的深度估计与深度图资产合同。"
+    },
+    {
+      "sourceSkill": "digital-twin-generation",
+      "sourceSha256": "408d2ad7f50295379e46fdd22336948f08f3ca6a431b73024baa8817c1c463b5",
+      "status": "deferred",
+      "reason": "缺少数字人克隆、驱动、实时通话与身份模型持久化。"
+    },
+    {
+      "sourceSkill": "discord-graphics-generation",
+      "sourceSha256": "d717aac21c16289c57d070f1edb498d0472ea07c560a5ee458a9bc37ff886d9f",
+      "status": "adapted",
+      "skillId": "eachlabs-discord-graphics-generation",
+      "directory": "Discord视觉素材",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "each-sense",
+      "sourceSha256": "1e660d247179c013530f9b5fba8e80012be998d9b419c892abeb63b458c82dcd",
+      "status": "deferred",
+      "reason": "原平台网关路由说明；已由OpenGenCanvas现有工具与后台配置替代。"
+    },
+    {
+      "sourceSkill": "eachlabs-face-swap",
+      "sourceSha256": "7b1f03ab86081c56e574fc806ef0fb51a9d003a877c8268a7d3ce785079c3d3c",
+      "status": "deferred",
+      "reason": "缺少专用身份替换工具；普通参考图生成不保证精确换脸。"
+    },
+    {
+      "sourceSkill": "eachlabs-fashion-ai",
+      "sourceSha256": "bcb87f1e99b3264bc15e5940abc66d816de21170e3291c98ace2cc1f144d822e",
+      "status": "adapted",
+      "skillId": "eachlabs-fashion-ai",
+      "directory": "时尚商拍创作",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "eachlabs-image-edit",
+      "sourceSha256": "65338db8d33c19dd70f8d3bc9909c1ed2351992dffcf41a6317c899474197fae",
+      "status": "adapted",
+      "skillId": "eachlabs-image-edit",
+      "directory": "通用图片编辑",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "eachlabs-image-generation",
+      "sourceSha256": "ca84995959064577824fb177bb357547c8add96c9cc1dd6cebef6675d5bf6a5b",
+      "status": "adapted",
+      "skillId": "eachlabs-image-generation",
+      "directory": "通用图片创作",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "eachlabs-music",
+      "sourceSha256": "004c82ceebabcc81dd46f53ecb0c2578a3c2e0d02b9e0c1038a7ae3a4512325c",
+      "status": "deferred",
+      "reason": "项目音频节点与接口尚未开放给通用Agent；没有音乐生成、分轨或歌曲识别工具。"
+    },
+    {
+      "sourceSkill": "eachlabs-product-visuals",
+      "sourceSha256": "836d357f15bb048d52d931a31ebac9d7a650d4e9dda67e0123b725dba0e4e41b",
+      "status": "adapted",
+      "skillId": "eachlabs-product-visuals",
+      "directory": "商品视觉创作",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "eachlabs-video-edit",
+      "sourceSha256": "242c6fa4e07193c9ba595fe9d9f9a9043ce1c3c3231b30c056140f2a0256c962",
+      "status": "deferred",
+      "reason": "通用Agent无原视频编辑、拼接、配音、字幕或转码工具。"
+    },
+    {
+      "sourceSkill": "eachlabs-video-generation",
+      "sourceSha256": "8dad344444587e741f5a12e11a7f3dff7e403291e841929a2d3e44ac1de58330",
+      "status": "adapted",
+      "skillId": "eachlabs-video-generation",
+      "directory": "通用视频创作",
+      "mode": "video"
+    },
+    {
+      "sourceSkill": "eachlabs-voice-audio",
+      "sourceSha256": "50e0251929aa01c493a8ffa541cc30d94bf1ddd86913d2e06c7ca5b8a073260a",
+      "status": "deferred",
+      "reason": "项目音频节点与接口尚未开放给通用Agent。"
+    },
+    {
+      "sourceSkill": "eachlabs-workflows",
+      "sourceSha256": "63517ef5b8f04d0bd3ed8174ef3f6e29fd56966a104b0e6e4bf072f7b9d9824a",
+      "status": "deferred",
+      "reason": "上游工作流创建与执行API不适用；多步生成沿用现有Agent工具与任务机制。"
+    },
+    {
+      "sourceSkill": "email-banner-generation",
+      "sourceSha256": "de85293f684c92c20449b887d33964d6a553baf8ffc2d2408cbefa881859cd6c",
+      "status": "adapted",
+      "skillId": "eachlabs-email-banner-generation",
+      "directory": "邮件横幅设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "emoji-sticker-generation",
+      "sourceSha256": "934afb65b7dac00a47a34cb38c8553c196859869db3b278e7a6f7d1ece4d8476",
+      "status": "adapted",
+      "skillId": "eachlabs-emoji-sticker-generation",
+      "directory": "表情图组设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "eye-color-changer",
+      "sourceSha256": "e9a9b02e7f1e8fc93e7a36872f2dd36adce56d2523ae96c00c68de537c79ca58",
+      "status": "adapted",
+      "skillId": "eachlabs-eye-color-changer",
+      "directory": "眼睛换色",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "face-morphing",
+      "sourceSha256": "35768945146f9c665c45455d734588d765afce89b911be031e964451da4b2045",
+      "status": "deferred",
+      "reason": "缺少人脸插值与连续变形专用工具。"
+    },
+    {
+      "sourceSkill": "floor-plan-generation",
+      "sourceSha256": "dd70ec266491a4a7db9ae4a7962148ca7866630107f358ede7d6ed07faa3be1d",
+      "status": "adapted",
+      "skillId": "eachlabs-floor-plan-generation",
+      "directory": "户型概念图",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "flyer-design-generation",
+      "sourceSha256": "61cdf3990f80e133fee86c899577a5f35cdbeda492110546e8d062a85a62dd9c",
+      "status": "adapted",
+      "skillId": "eachlabs-flyer-design-generation",
+      "directory": "宣传单设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "food-photography-generation",
+      "sourceSha256": "67306585068ceb68b7092fc70c48a9ce2b15ed2819ba843b6c1492aa0d0514a1",
+      "status": "adapted",
+      "skillId": "eachlabs-food-photography-generation",
+      "directory": "美食摄影",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "game-asset-generation",
+      "sourceSha256": "7ac04bc65a2c19d54761a0ecedf155ebdc17fa12678f70f5b5b0da54a7865550",
+      "status": "adapted",
+      "skillId": "eachlabs-game-asset-generation",
+      "directory": "游戏美术概念",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "google-ad-creative-generation",
+      "sourceSha256": "4ef88f07b707452d10575b83721b1d6540b3e7310bc6821c63be8680ee5360ea",
+      "status": "adapted",
+      "skillId": "eachlabs-google-ad-creative-generation",
+      "directory": "Google广告素材",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "gpt-image-v2",
+      "sourceSha256": "5d6bb19ef6c333d24a546fd356622d3e61dea1aa61d1ee8a370ad68528e7318a",
+      "status": "deferred",
+      "reason": "供应商专用模型协议；图片创作改由通用图片技能与实际启用目录提供。"
+    },
+    {
+      "sourceSkill": "hair-color-changer",
+      "sourceSha256": "54b6cb31b64a5ec26fcae18bb26ff9d4dbd3f05d9b052a996018897c4b8dab96",
+      "status": "adapted",
+      "skillId": "eachlabs-hair-color-changer",
+      "directory": "头发换色",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "hologram-content-generation",
+      "sourceSha256": "2107e23b9d3e546311f1b9a436cb56f5cb09fa5c72bd71dc4beda6cf1710bb3f",
+      "status": "deferred",
+      "reason": "缺少全息设备输出与校准合同。"
+    },
+    {
+      "sourceSkill": "image-outpainting",
+      "sourceSha256": "9fdd2944e593c944e2b5e12fcd78d78616d3c4e3220043a5c205a67e2a774a9f",
+      "status": "adapted",
+      "skillId": "eachlabs-image-outpainting",
+      "directory": "扩展构图",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "image-relighting",
+      "sourceSha256": "a2a96b41cc36da9cfa07229b8162b7dc8c2b9d356b165b7ec3b0b715f2f54877",
+      "status": "adapted",
+      "skillId": "eachlabs-image-relighting",
+      "directory": "图片重新打光",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "image-to-video",
+      "sourceSha256": "111a79ec89c8208864dba125bbb4db7580626871b04eb80faefb3ff01d1b1060",
+      "status": "adapted",
+      "skillId": "eachlabs-image-to-video",
+      "directory": "图片动态化",
+      "mode": "video-reference"
+    },
+    {
+      "sourceSkill": "image-upscaling",
+      "sourceSha256": "0e7fd07ab17d4470755fcae1aa4fb75fe35056a30fbf6cfdfd36a5679cebb839",
+      "status": "deferred",
+      "reason": "现有画布图片操作未暴露给通用Agent；参考图重生成不等于精确超分。"
+    },
+    {
+      "sourceSkill": "infographic-generation",
+      "sourceSha256": "742d4ff87dd1bed573e3d8aa2528847c302374eb157d9a2bf21806ec3e429ff6",
+      "status": "adapted",
+      "skillId": "eachlabs-infographic-generation",
+      "directory": "信息图设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "instagram-content-generation",
+      "sourceSha256": "c1958ee10753638bee396fd8a4d2856d8c186f79843f328895144f6d1c01a84b",
+      "status": "adapted",
+      "skillId": "eachlabs-instagram-content-generation",
+      "directory": "Instagram视觉",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "interior-design-visualization",
+      "sourceSha256": "747909bfc2a8d4d59ce02d9352259c05ae735bbcedb2520679b539e6cb4d82ee",
+      "status": "adapted",
+      "skillId": "eachlabs-interior-design-visualization",
+      "directory": "室内改造效果图",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "invoice-generation",
+      "sourceSha256": "89352fe183af5a975929242ced6fdb7a84775706a5e7dc795089f108464bba08",
+      "status": "deferred",
+      "reason": "缺少可校验的发票计算和结构化文档输出工具。"
+    },
+    {
+      "sourceSkill": "linkedin-content-generation",
+      "sourceSha256": "3a82b8c5b2cf9933f28a77b5ddc1295641ceacc7db40714f1e25bb90846d25fe",
+      "status": "adapted",
+      "skillId": "eachlabs-linkedin-content-generation",
+      "directory": "LinkedIn视觉",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "logo-generation",
+      "sourceSha256": "168a57effa1e9b5532bd595733dc7c10b9d59d5ad6828738ccb6e51d3ac12eac",
+      "status": "adapted",
+      "skillId": "eachlabs-logo-generation",
+      "directory": "标志设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "meme-generation",
+      "sourceSha256": "4a70e44126ea816df53f28c54468938bc6c3311d04b10f6d605bc10c04daaed6",
+      "status": "adapted",
+      "skillId": "eachlabs-meme-generation",
+      "directory": "梗图设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "menu-design-generation",
+      "sourceSha256": "809c2b15f9f85c2d27dcbb90c48b77c7b10a440567e9c19f5dcc85a8ff2218f9",
+      "status": "adapted",
+      "skillId": "eachlabs-menu-design-generation",
+      "directory": "菜单视觉设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "meta-ad-creative-generation",
+      "sourceSha256": "d7aaa409a41824dbc76d5b2c01ef20667c746c90799ff4c5dc1ca7703e313354",
+      "status": "adapted",
+      "skillId": "eachlabs-meta-ad-creative-generation",
+      "directory": "Meta广告素材",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "music-video-generation",
+      "sourceSha256": "cf804947e04cd8361531482bc6b854b2fdc7d0a14ddda2887c14e749a93ac0b4",
+      "status": "deferred",
+      "reason": "缺少原音频分析、节拍同步与成片合成工具。"
+    },
+    {
+      "sourceSkill": "nft-art-generation",
+      "sourceSha256": "24751360c7801b3d7b4e4768868429d5cd1f7567773ab08a83b5f1cce3c48458",
+      "status": "adapted",
+      "skillId": "eachlabs-nft-art-generation",
+      "directory": "数字藏品美术",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "nsfw-content-generation",
+      "sourceSha256": "89d295702cd1fe69af49987acbfc64c0ea68146731b3ab5795bc96c30bbc8447",
+      "status": "deferred",
+      "reason": "上游要求禁用安全检查的专用路由不适用于项目当前公开生成合同。"
+    },
+    {
+      "sourceSkill": "nsfw-image-generation",
+      "sourceSha256": "df70ae7139d0a109190cfd6585b014a5594b9a4a3df0c587bd6aac32321b6d68",
+      "status": "deferred",
+      "reason": "上游要求禁用安全检查的专用路由不适用于项目当前公开生成合同。"
+    },
+    {
+      "sourceSkill": "nsfw-video-generation",
+      "sourceSha256": "360c27c4383edf3fcb3c1886e8b89a8f918fb8de2987c304ff2c558cd8c8234a",
+      "status": "deferred",
+      "reason": "上游要求禁用安全检查的专用路由不适用于项目当前公开生成合同。"
+    },
+    {
+      "sourceSkill": "object-removal",
+      "sourceSha256": "b043979351b20e730d4546c60185ea3c4318183dbe41b7d8d063bf0fed368870",
+      "status": "adapted",
+      "skillId": "eachlabs-object-removal",
+      "directory": "图片物体清理",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "packaging-design-generation",
+      "sourceSha256": "0d32d5afb3633e1e79d013f24a1d8b779af22d71e7c95d34b79e027551464925",
+      "status": "adapted",
+      "skillId": "eachlabs-packaging-design-generation",
+      "directory": "包装设计",
+      "mode": "image",
+      "adaptationNotes": "2026-11-11: enhanced with packaging-product-visuals and brand-packaging; see packaging-skills.json"
+    },
+    {
+      "sourceSkill": "pet-portrait-generation",
+      "sourceSha256": "8ccf249bb2fe467c2573dd79c3b0ac156165ca721dfc3a6e2890225a6abfb2dd",
+      "status": "adapted",
+      "skillId": "eachlabs-pet-portrait-generation",
+      "directory": "宠物肖像",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "photo-colorization",
+      "sourceSha256": "60fe14d9e86f62428c66cea779918e98da5ea74f2b30c92773423971ebce9bbd",
+      "status": "adapted",
+      "skillId": "eachlabs-photo-colorization",
+      "directory": "黑白照片上色",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "photo-restoration",
+      "sourceSha256": "39f833d54fdf83ad847a9c4f0c42628ef6905abd3de4f1fa7b7ee321232899f9",
+      "status": "adapted",
+      "skillId": "eachlabs-photo-restoration",
+      "directory": "旧照片修复",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "pinterest-pin-generation",
+      "sourceSha256": "b41b1781f28468e735eef9eacd1d838a510e43b948f430bbbdd56c688c9fb898",
+      "status": "adapted",
+      "skillId": "eachlabs-pinterest-pin-generation",
+      "directory": "Pinterest视觉",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "portrait-enhancement",
+      "sourceSha256": "a9a2f92edb24ccab238ffe3e0b9f343981c39a4aeab8def1f71ff471ab0f3ead",
+      "status": "adapted",
+      "skillId": "eachlabs-portrait-enhancement",
+      "directory": "人像精修",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "poster-design-generation",
+      "sourceSha256": "6e03f59ce139a373557cce22020cabc7e357e8b6f77b055c4ec57866ba5e3534",
+      "status": "adapted",
+      "skillId": "eachlabs-poster-design-generation",
+      "directory": "海报创意设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "presentation-generation",
+      "sourceSha256": "8c97ca7be8b978f32494957f4991ebe7b6e10cf4d777e5e27fe528e6ed4acc33",
+      "status": "deferred",
+      "reason": "缺少可编辑幻灯片文件生成与归档工具。"
+    },
+    {
+      "sourceSkill": "product-photo-generation",
+      "sourceSha256": "0a7aa980a8a9439f491296ea979dc81a03d4d4527cc0bb3027ee92f6909747fe",
+      "status": "adapted",
+      "skillId": "eachlabs-product-photo-generation",
+      "directory": "商品摄影",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "qr-code-generation",
+      "sourceSha256": "b4d49603e5bc495568053c16e7252722effd4702893730285447fec7618aa85a",
+      "status": "deferred",
+      "reason": "缺少确定性二维码编码和扫码验证工具。"
+    },
+    {
+      "sourceSkill": "real-estate-photo-generation",
+      "sourceSha256": "951d9f982588d6236f89d232fae94e8aa529498c13822eaa8168243421f917c4",
+      "status": "adapted",
+      "skillId": "eachlabs-real-estate-photo-generation",
+      "directory": "房产视觉摄影",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "resume-design-generation",
+      "sourceSha256": "d9485e90be3abbf591dbdaf784b2fc27f22d2ea583dcdca65868f529301aed2c",
+      "status": "deferred",
+      "reason": "缺少可编辑、可检索与ATS验证的简历文件输出工具。"
+    },
+    {
+      "sourceSkill": "seamless-pattern-generation",
+      "sourceSha256": "c5dd6f277552c21bc76885ccd9f20e230040baa0f193749aeabde16bb14857c0",
+      "status": "adapted",
+      "skillId": "eachlabs-seamless-pattern-generation",
+      "directory": "重复纹样设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "social-carousel-generation",
+      "sourceSha256": "047204265431f6969d70f227b9b44b9439908746245e8d34ae311a831eab8f26",
+      "status": "adapted",
+      "skillId": "eachlabs-social-carousel-generation",
+      "directory": "社交轮播图",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "sticker-design-generation",
+      "sourceSha256": "72cf607a6f2e99201fc9533b9c9a3052215e4a6b888be6ca2d6dd9aafd324282",
+      "status": "adapted",
+      "skillId": "eachlabs-sticker-design-generation",
+      "directory": "贴纸设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "style-transfer",
+      "sourceSha256": "89a7921d2a623f3f2beb78277a334092c3999d40d6a2faa05619197266d44850",
+      "status": "adapted",
+      "skillId": "eachlabs-style-transfer",
+      "directory": "图片风格迁移",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "subtitle-generation",
+      "sourceSha256": "3cff9464d5d331e2761ca0a192a6869a6722b07e0e6852a467245de06062a633",
+      "status": "deferred",
+      "reason": "缺少音轨转写、时间轴与SRT/VTT或烧录工具。"
+    },
+    {
+      "sourceSkill": "talking-head-video",
+      "sourceSha256": "685e57df6f99a5c1eaa128ac88a96773ccd44572f60fa6f503a5103c134f98c0",
+      "status": "deferred",
+      "reason": "缺少音轨输入、数字人驱动与可核验口型同步工具。"
+    },
+    {
+      "sourceSkill": "tattoo-design-generation",
+      "sourceSha256": "df74fb6fbda09a4f15341af580d7760bbb70477fc438dd44d570cec51d79b3a0",
+      "status": "adapted",
+      "skillId": "eachlabs-tattoo-design-generation",
+      "directory": "纹身图案设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "tiktok-ad-creative-generation",
+      "sourceSha256": "efc5d6d7d53fbc4e076069c48c671a21227497fdae99165078eae93761802dbb",
+      "status": "adapted",
+      "skillId": "eachlabs-tiktok-ad-creative-generation",
+      "directory": "TikTok广告片段",
+      "mode": "video"
+    },
+    {
+      "sourceSkill": "tshirt-design-generation",
+      "sourceSha256": "f16416f1fe3180f149dc480fdcb7b20a0eba8ff86a1766a579dc10dcc682ae34",
+      "status": "adapted",
+      "skillId": "eachlabs-tshirt-design-generation",
+      "directory": "T恤图案设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "twitch-overlay-generation",
+      "sourceSha256": "b89f60ede147787ef1220c13ded10882b13c701c0395e19018a5cbce7279ccc6",
+      "status": "adapted",
+      "skillId": "eachlabs-twitch-overlay-generation",
+      "directory": "直播间视觉设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "ugc-video-generation",
+      "sourceSha256": "26ec1ffbccd5c314397b161125cf7a9c57cc50aaa738ef975ac3cbe01eb52bbe",
+      "status": "adapted",
+      "skillId": "eachlabs-ugc-video-generation",
+      "directory": "UGC风格视频",
+      "mode": "video"
+    },
+    {
+      "sourceSkill": "video-background-removal",
+      "sourceSha256": "1cf724c9b858d5f1c299f2b06884241a74595dd6eba904057132078e0ac04574",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-color-grading",
+      "sourceSha256": "26f68c8e9d0ddbc2441d3aa3554441c11f3464caa40c9001ac21614ff299c98b",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-format-conversion",
+      "sourceSha256": "c4cf32444c96d5571f1d87ee19b9bef8643f3b001c55d99fc483e17e70f53c21",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-highlight-extraction",
+      "sourceSha256": "8509681d2cad46a94c21f2401f5da88a3b9f8955a2c159a7370ff0a8046fddb8",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-localization",
+      "sourceSha256": "009d22952123fa1a702aed930bfa96bc80f854bd98e6350a33c84bc3dd945f98",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-noise-reduction",
+      "sourceSha256": "2923973566c83ed1c660ec29f239a0db9af1e53e77edd234817b93a0a9e20638",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-speed-adjustment",
+      "sourceSha256": "49adaa61970a9df60e33e10752fa4b506b5a48b2bdd50c3a0f5610887bd8d956",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-stabilization",
+      "sourceSha256": "c1e90d73aedc8480803d7df425f6e1a92e9903c095094ef7f57e0fbaf66c3eb4",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-trimming",
+      "sourceSha256": "d883fbb51067bbb96c45e1871f5f545d35f29d05b29ef3b2c47c15f90993c66d",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "video-watermark",
+      "sourceSha256": "1b90402bf5f47a272bbc2031669770f8425f2ef3ab2be47dd40734f5b5da2146",
+      "status": "deferred",
+      "reason": "通用Agent缺少原视频输入与对应的精确后期工具，不用重新生成替代原片处理。"
+    },
+    {
+      "sourceSkill": "virtual-staging",
+      "sourceSha256": "ba8b04f761eb2e87df4c5e0b5d8d065837f9388803c040d9bfa42e2203113ed2",
+      "status": "adapted",
+      "skillId": "eachlabs-virtual-staging",
+      "directory": "空间虚拟软装",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "virtual-try-on",
+      "sourceSha256": "4375532fa2e2f61e9685f772ace8023f41c1d86bcf9832ce24cdcda10c3f6e88",
+      "status": "adapted",
+      "skillId": "eachlabs-virtual-try-on",
+      "directory": "穿搭试穿概念",
+      "mode": "edit"
+    },
+    {
+      "sourceSkill": "vtuber-avatar-generation",
+      "sourceSha256": "852e318d3a2c9e69daad212c619ce4ea2f05d8f8bd3cdd81104b663bf3790968",
+      "status": "adapted",
+      "skillId": "eachlabs-vtuber-avatar-generation",
+      "directory": "虚拟主播形象",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "wedding-invitation-generation",
+      "sourceSha256": "be0162f9f1d7d8ac4d8868d1cadec02a14846ee2e4c5493f0c2163e655ce1996",
+      "status": "adapted",
+      "skillId": "eachlabs-wedding-invitation-generation",
+      "directory": "婚礼请柬设计",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "youtube-thumbnail-generation",
+      "sourceSha256": "96667dfdead02f900698ff98d881e21dcfbc9131b08bb7c403e59247225cec9e",
+      "status": "adapted",
+      "skillId": "eachlabs-youtube-thumbnail-generation",
+      "directory": "YouTube缩略图",
+      "mode": "image"
+    },
+    {
+      "sourceSkill": "youtube-video-generation",
+      "sourceSha256": "05812dcb1404dca9b3ff87235948270f5bb93754697453c57ecdbb252b1f2a95",
+      "status": "adapted",
+      "skillId": "eachlabs-youtube-video-generation",
+      "directory": "YouTube短视频片段",
+      "mode": "video"
+    }
+  ]
+}

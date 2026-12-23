@@ -1,0 +1,143 @@
+{
+  "image": {
+    "Nano Banana": [
+      "apimart:gemini-nano-banana-2.1",
+      "apimart:gemini-3.1-flash-image-preview-official"
+    ],
+    "GPT Image": [
+      "apimart:gpt-image-2.5-sunburst",
+      "apimart:gpt-image-2-official"
+    ],
+    "FLUX": [
+      "apimart:flux-3-image",
+      "apimart:flux-2-max"
+    ],
+    "Seedream": [
+      "apimart:seedream-5-0-pro",
+      "apimart:seedream-4.5"
+    ],
+    "Qwen Image": [
+      "apimart:qwen-image-3.0-pro",
+      "apimart:qwen-image-2.0-pro"
+    ],
+    "Grok Image": [
+      "apimart:grok-imagine-image-2.0",
+      "apimart:grok-imagine-1.5-apimart"
+    ],
+    "Wan Image": [
+      "apimart:wan2.7-image-pro"
+    ],
+    "Imagen": [
+      "apimart:imagen-4.0-apimart"
+    ],
+    "MAI Image": [
+      "apimart:mai-image-2.6"
+    ],
+    "HY Image": [
+      "apimart:hy-image-v3.5-preview"
+    ],
+    "Z Image": [
+      "apimart:z-image-turbo"
+    ],
+    "Midjourney": [
+      "apimart:midjourney"
+    ]
+  },
+  "video": {
+    "Seedance": [
+      "apimart:seedance-2-5-flash",
+      "apimart:seedance-2.5"
+    ],
+    "Kling": [
+      "apimart:kling-v4",
+      "apimart:kling-3.0"
+    ],
+    "Wan Video": [
+      "apimart:wan3.0-video-prime",
+      "apimart:wan3.0-video"
+    ],
+    "Veo": [
+      "apimart:veo3.1-quality-official",
+      "apimart:veo3.1-fast-official"
+    ],
+    "Hailuo": [
+      "apimart:MiniMax-H3-Max",
+      "apimart:MiniMax-Hailuo-2.3"
+    ],
+    "Vidu": [
+      "apimart:viduq4-preview",
+      "apimart:viduq3-pro"
+    ],
+    "Grok Video": [
+      "apimart:grok-imagine-video-1.5",
+      "apimart:grok-imagine-video"
+    ],
+    "PixVerse": [
+      "apimart:pixverse-v6-max"
+    ],
+    "HappyHorse": [
+      "apimart:happyhorse-1.1",
+      "apimart:happyhorse-1.0"
+    ],
+    "SkyReels": [
+      "apimart:skyreels-v4-std"
+    ],
+    "FLUX Video": [
+      "apimart:flux-3-video"
+    ],
+    "Gemini Omni": [
+      "apimart:gemini-omni-1.1-flash",
+      "apimart:gemini-omni-flash-preview"
+    ]
+  },
+  "chat": {
+    "GPT": [
+      "gpt-6.1-sol"
+    ],
+    "Claude": [
+      "claude-opus-5-5"
+    ],
+    "Gemini": [
+      "gemini-4-argon"
+    ],
+    "DeepSeek": [
+      "deepseek-v4.1-flash"
+    ],
+    "Qwen": [
+      "qwen3.8-max"
+    ],
+    "GLM": [
+      "glm-5.3"
+    ],
+    "Grok": [
+      "grok-4.7"
+    ],
+    "Kimi": [
+      "kimi-k3"
+    ],
+    "MiniMax": [
+      "minimax-m3"
+    ],
+    "Codex": [
+      "gpt-5.3-codex"
+    ],
+    "OpenAI o": [
+      "o4-mini"
+    ],
+    "MiMo": [
+      "mimo-v2.5-pro"
+    ],
+    "Step": [
+      "step-3.7-flash"
+    ]
+  },
+  "audio": {
+    "Speech": [
+      "apimart:gpt-4o-mini-tts"
+    ],
+    "Suno": [
+      "apimart:suno-v6",
+      "apimart:suno-sounds"
+    ]
+  }
+}

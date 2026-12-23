@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import '@openmera/ui/styles/theme.css';
+@import '@xyflow/react/dist/style.css' layer(components);
+@import './react-flow.css';
+
+@source '../../node_modules/streamdown/dist/*.js';
+@source '../../../../packages/ui/src';

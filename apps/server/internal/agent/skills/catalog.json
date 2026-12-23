@@ -1,0 +1,1935 @@
+[
+  {
+    "id": "mm-3d-animation-short-generator",
+    "name": "3D动画短片",
+    "description": "根据故事创意，完成人物与场景设定、镜头规划、分镜生成和视频合成，输出风格统一的3D动画短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "3d-animation-short-generator",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-3d-animation-short-generator.webp"
+  },
+  {
+    "id": "mm-h3-prompt-expert",
+    "name": "视频提示词专家",
+    "description": "判断视频需求与参考素材，将零散输入整理成可控的多模态视频生成指令。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "h3-prompt-expert",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-h3-prompt-expert.webp"
+  },
+  {
+    "id": "mm-minimalist-product-ad-generator",
+    "name": "极简产品广告生成器",
+    "description": "基于产品图片和广告需求，完成卖点提炼、英文文案与节拍分镜设计，输出极简产品广告短片，适用于电商推广与新品发布。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "minimalist-product-ad-generator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-minimalist-product-ad-generator.webp"
+  },
+  {
+    "id": "mm-brand-promo-video-generator",
+    "name": "品牌宣传短片生成器",
+    "description": "基于品牌素材与推广目标，完成事实核验、创意方向、分镜和音画合成，输出可展示的品牌宣传短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "brand-promo-video-generator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-brand-promo-video-generator.webp"
+  },
+  {
+    "id": "mm-micro-expression-video-generator",
+    "name": "人物微表情视频生成",
+    "description": "根据角色图、剧本或情绪短语设计分时微表情提示词，用于塑造自然可信的角色表演。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "micro-expression-video-generator",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-micro-expression-video-generator.webp"
+  },
+  {
+    "id": "mm-paper-collage-explainer-generator",
+    "name": "纸拼贴讲解动画",
+    "description": "将文案、故事节点或抽象概念转成可确认的纸拼贴讲解动画，并保留触感音效。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "paper-collage-explainer-generator",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-paper-collage-explainer-generator.webp"
+  },
+  {
+    "id": "mm-pov-short-film-generator",
+    "name": "第一视角短片生成",
+    "description": "将创意、剧本或参考素材规划为严格主角眼睛视角的沉浸式短片制作方案。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "pov-short-film-generator",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-pov-short-film-generator.webp"
+  },
+  {
+    "id": "mm-fpv-tour-video-generator",
+    "name": "第一人称 FPV Tour",
+    "description": "先确认时长和画幅，再按场景决定路线几何，生成第一人称 FPV 一镜到底。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "fpv-tour-video-generator",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-fpv-tour-video-generator.webp"
+  },
+  {
+    "id": "mm-papercraft-stop-motion-explainer",
+    "name": "纸艺定格科普视频生成器",
+    "description": "根据知识主题设计纸偶、分层布景、分镜与提示词，输出制作包，仅经用户明确许可生成媒体。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "papercraft-stop-motion-explainer",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-papercraft-stop-motion-explainer.webp"
+  },
+  {
+    "id": "mm-handdrawn-live-video-generator",
+    "name": "手绘实拍融合视频生成器",
+    "description": "基于场景创意，生成手绘动画与实拍接触变形的15秒视频，适用于创意短片制作。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "handdrawn-live-video-generator",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-handdrawn-live-video-generator.webp"
+  },
+  {
+    "id": "mm-transcript-broll-planner",
+    "name": "口播视频B-roll规划器",
+    "description": "把口播逐字稿转成可审片的 B-roll 方案，并在确认后生成镜头。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "transcript-broll-planner",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-transcript-broll-planner.webp"
+  },
+  {
+    "id": "mm-vox-style-video-generator",
+    "name": "Vox 风格解释视频",
+    "description": "将主题或资料制作成经过审核的 Vox 风格解释视频，默认使用 Paper Collage，用户可选 Cutout Character，并先确认逐帧物品入场动效方案。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "vox-style-video-generator",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-vox-style-video-generator.webp"
+  },
+  {
+    "id": "mm-short-drama-multilingual-dubbing",
+    "name": "短剧多语言出海配音",
+    "description": "分离人声与背景音并逐句复刻音色和节奏，输出目标语言配音视频与字幕文件。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "short-drama-multilingual-dubbing",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-short-drama-multilingual-dubbing.webp"
+  },
+  {
+    "id": "mm-suspense-title-sequence-generator",
+    "name": "悬疑电影片头生成",
+    "description": "根据电影设定与参考素材锚定关键帧和英文署名，生成十五秒复古悬疑美学片头成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "suspense-title-sequence-generator",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-suspense-title-sequence-generator.webp"
+  },
+  {
+    "id": "mm-line-doodle-explainer-generator",
+    "name": "线条图解科普视频生成",
+    "description": "根据知识主题或教材内容，生成线条小人图解科普视频方案与成片素材，适用于知识讲解短视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "line-doodle-explainer-generator",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-line-doodle-explainer-generator.webp"
+  },
+  {
+    "id": "mm-reference-video-recreation-workflow",
+    "name": "参考视频复刻",
+    "description": "以参考视频为依据锁定运动节奏和变更脚本，通过受控生成与音画验收减少反复，稳定交付复刻成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "reference-video-recreation-workflow",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-reference-video-recreation-workflow.webp"
+  },
+  {
+    "id": "mm-co-op-game-intro-generator",
+    "name": "双人游戏开场视频生成器",
+    "description": "根据玩家名称、视觉风格和角色参考图，经首图确认后生成双人游戏菜单开场视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "co-op-game-intro-generator",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-co-op-game-intro-generator.webp"
+  },
+  {
+    "id": "mm-digital-product-promo-generator",
+    "name": "数字产品宣传片生成",
+    "description": "基于已验证的产品素材制作可审阅的电影感宣传片，准确呈现界面、运镜、节奏与声音。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "digital-product-promo-generator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-digital-product-promo-generator.webp"
+  },
+  {
+    "id": "mm-half-narrated-3d-short-drama",
+    "name": "3D漫剧半解说",
+    "description": "把故事或剧本整理成含对白视频和独立旁白音频的可剪辑3D漫剧短剧制作包。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "half-narrated-3d-short-drama",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-half-narrated-3d-short-drama.webp"
+  },
+  {
+    "id": "mm-lip-product-ad-generator",
+    "name": "唇部彩妆广告生成",
+    "description": "按固定顺序生成横屏30秒唇部彩妆TVC，先完成模特图、3×3静物图和脚本文件再生成视频，并强化自然的人物与产品、道具互动。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "lip-product-ad-generator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-lip-product-ad-generator.webp"
+  },
+  {
+    "id": "mm-half-narrated-live-action-short-drama",
+    "name": "半解说真人短剧",
+    "description": "将故事或剧本制作成旁白推进的真人短剧，区分片段内切镜，并默认每个视频输出三格时间分镜。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "half-narrated-live-action-short-drama",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-half-narrated-live-action-short-drama.webp"
+  },
+  {
+    "id": "mm-silkscreen-decorative-illustration-short",
+    "name": "丝印装饰插画风格短片",
+    "description": "将丝印装饰插画主题转成跟随用户语言的同步音效短片，并可追加同等时长的器乐BGM版。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "silkscreen-decorative-illustration-short",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-silkscreen-decorative-illustration-short.webp"
+  },
+  {
+    "id": "mm-half-narrated-2d-short-drama",
+    "name": "2D动画半解说短剧",
+    "description": "在分镜阶段锁定旁白与对白窗口，生成统一旁白和原声对白素材，交付用户自行剪辑。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "half-narrated-2d-short-drama",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-half-narrated-2d-short-drama.webp"
+  },
+  {
+    "id": "mm-character-identity-asset-studio",
+    "name": "角色身份与资产工作室",
+    "description": "根据角色简报与参考素材建立鲜明身份和完整造型，并交付可在后续影像制作中复用的三栏角色资产表。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "character-identity-asset-studio",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-character-identity-asset-studio.webp"
+  },
+  {
+    "id": "mm-brand-stream-mg",
+    "name": "品牌流线 MG 动效",
+    "description": "基于Logo与主题生成IP领航的品牌流线MG动效视频，适合新品发布预热与社媒传播。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "brand-stream-mg",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-brand-stream-mg.webp"
+  },
+  {
+    "id": "mm-astra-prompt-optimizer",
+    "name": "Astra 提示词优化",
+    "description": "从零编写、改写、诊断和精简 Astra 提示词，修复逻辑冲突、反复确认和无谓重复，保留关键约束。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "astra-prompt-optimizer",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-astra-prompt-optimizer.webp"
+  },
+  {
+    "id": "mm-chinese-traditional-animation-shortfilm",
+    "name": "中式传统动画短片",
+    "description": "将文化题材故事转化为中式传统动画短片，通过风格、角色、场景、分镜、声音、合成与复核保持统一表达。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "chinese-traditional-animation-shortfilm",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-chinese-traditional-animation-shortfilm.webp"
+  },
+  {
+    "id": "mm-fashion-scene-video-planner",
+    "name": "时装场景展示视频",
+    "description": "把服装参考分阶段编排成时装展示视频，锁定规格、确认资产并输出30秒成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "fashion-scene-video-planner",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-fashion-scene-video-planner.webp"
+  },
+  {
+    "id": "mm-dot-matrix-brand-wordmark-motion",
+    "name": "点阵品牌字形动效",
+    "description": "根据用户提供的品牌 Logo、品牌名与标语生成点阵品牌字形动效，输出横版品牌图、改写后的动效提示词与点阵品牌字形动效视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "dot-matrix-brand-wordmark-motion",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-dot-matrix-brand-wordmark-motion.webp"
+  },
+  {
+    "id": "mm-future-sci-fi-cinematic-generator",
+    "name": "未来科幻质感影视生成器",
+    "description": "将确认的未来科幻故事转为连续的人物场景资产、分镜、分段视频和写实短片成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "future-sci-fi-cinematic-generator",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-future-sci-fi-cinematic-generator.webp"
+  },
+  {
+    "id": "mm-chinese-celestial-palace-video",
+    "name": "奢华中式场景视频",
+    "description": "根据主题与参考设计中式仙宫世界，确认角色、道具和场景锚点后生成影视片、游戏宣传片或概念设计板，并交付质量报告。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "chinese-celestial-palace-video",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-chinese-celestial-palace-video.webp"
+  },
+  {
+    "id": "mm-video-element-replacement",
+    "name": "视频元素替换",
+    "description": "根据源视频和参考素材替换指定人物、背景、产品或道具，同时保持动作、镜头、节奏、连续性与声音策略。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-element-replacement",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-video-element-replacement.webp"
+  },
+  {
+    "id": "mm-video-multicam-reshoot",
+    "name": "多机位重拍",
+    "description": "将固定机位视频改编成有明确时间和空间关系的多机位重拍，并生成确认后的片段或重剪成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-multicam-reshoot",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-video-multicam-reshoot.webp"
+  },
+  {
+    "id": "mm-poster-motion-generator",
+    "name": "海报动态生成器",
+    "description": "将上传海报转为一镜到底动态视频，保留文字清晰、主体关系与最终版式，适合社媒传播。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "poster-motion-generator",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-poster-motion-generator.webp"
+  },
+  {
+    "id": "mm-wool-felt-story-short",
+    "name": "羊毛毡故事短片",
+    "description": "将故事文案转为分阶段确认的羊毛毡短片，锁定画幅、图片与视频清晰度、旁白音色和非重叠音频时间轴，并交付独立成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "wool-felt-story-short",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-wool-felt-story-short.webp"
+  },
+  {
+    "id": "mm-typography-product-tvc",
+    "name": "产品贴字动画TVC",
+    "description": "以品牌参考图完成产品多视角、3×3分镜、分段视频与配乐成片，严格分步确认。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "typography-product-tvc",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-typography-product-tvc.webp"
+  },
+  {
+    "id": "mm-wes-anderson-style-short-film-generator",
+    "name": "韦斯·安德森美学短片生成器",
+    "description": "将确认的故事与参考素材转成原创对称叙事短片，完成分镜、视频段、音频与合成。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "wes-anderson-style-short-film-generator",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-wes-anderson-style-short-film-generator.webp"
+  },
+  {
+    "id": "mm-deepwhite-blender-previs",
+    "name": "Deepwhite Blender 建模与镜头预演",
+    "description": "将创意或现有预演转为已审核无声白模、同步分镜Prompt及白模与参考图联合生成的风格化成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "deepwhite-blender-previs",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-deepwhite-blender-previs.webp"
+  },
+  {
+    "id": "mm-talking-head-to-animation",
+    "name": "口播转动画讲解",
+    "description": "将口播视频或文案制作成清晰的线稿讲解动画，可选保留原声、字幕、真人画中画或背景音乐。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "talking-head-to-animation",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-talking-head-to-animation.webp"
+  },
+  {
+    "id": "mm-interior-modeling-render",
+    "name": "室内空间建模与实景渲染",
+    "description": "根据平面图、实景照片、文字简报或 Blender 场景建立可编辑室内空间，并交付连贯的一镜到底写实漫游视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "interior-modeling-render",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-interior-modeling-render.webp"
+  },
+  {
+    "id": "mm-live-sketch-motion",
+    "name": "实景动态手绘显影",
+    "description": "让真实照片先自然动起来，再由笔尖把运动主体显影成手绘短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "live-sketch-motion",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-live-sketch-motion.webp"
+  },
+  {
+    "id": "mm-vibe-knowledge-film",
+    "name": "Vibe 知识短片",
+    "description": "让抽象知识变成看得见的实验与动态图表，从一句主题到带音乐的成片和可编辑源码。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "vibe-knowledge-film",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-vibe-knowledge-film.webp"
+  },
+  {
+    "id": "mm-sitcom-story-video",
+    "name": "情景喜剧故事视频",
+    "description": "把情景喜剧素材整理成含喜剧节拍、镜头提示词、连续性检查和成片后纯器乐 BGM 设计的短片制作包。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "sitcom-story-video",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-sitcom-story-video.webp"
+  },
+  {
+    "id": "mm-3d-product-commercial",
+    "name": "三维质感商品广告",
+    "description": "先确认商品主导的时间码脚本，再按材质匹配运镜、声音和画面布局，一次生成并验收三维质感广告。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "3d-product-commercial",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-3d-product-commercial.webp"
+  },
+  {
+    "id": "mm-ip-toy-grid-motion",
+    "name": "IP潮玩六宫格动态海报",
+    "description": "基于用户上传的角色形象，生成3D潮玩六宫格竖版动态视频，适合IP提案与社媒展示。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "ip-toy-grid-motion",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-ip-toy-grid-motion.webp"
+  },
+  {
+    "id": "mm-video-highlight-edit",
+    "name": "视频高光剪辑",
+    "description": "从教程、访谈或产品演示原片提炼完整主题与证据链，重组为节奏明快且可独立理解的精华成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-highlight-edit",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-video-highlight-edit.webp"
+  },
+  {
+    "id": "mm-miyazaki-inspired-animation",
+    "name": "宫崎骏风格原创动画短片",
+    "description": "从故事或参考素材出发，建立原创视觉资产和镜头计划，完成分镜生成、合成与质量复核，交付温暖手绘动画短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "miyazaki-inspired-animation",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-miyazaki-inspired-animation.webp"
+  },
+  {
+    "id": "mm-stylized-director-shots",
+    "name": "风格化导演镜头",
+    "description": "从剧本或一句故事出发，按所选导演的运镜、剪辑与声音规则拆镜，并用专属色卡锁定影调，产出镜头表、提示词与短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "stylized-director-shots",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-stylized-director-shots.webp"
+  },
+  {
+    "id": "mm-handdrawn-explainer-video",
+    "name": "逐笔手绘讲解视频",
+    "description": "基于主题、文章或口播稿锁定整篇旁白，用 Python 与 FFmpeg 代码按平缓笔触逐笔渲染手绘讲解视频，交付成片、封面、字幕和口播稿。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "handdrawn-explainer-video",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-handdrawn-explainer-video.webp"
+  },
+  {
+    "id": "mm-architecture-flythrough-video",
+    "name": "建筑三维飞行视频",
+    "description": "从建筑与城市需求出发，研究参考资料并制作可编辑三维场景、FPV预演、统一风格关键帧和电影级飞行视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "architecture-flythrough-video",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-architecture-flythrough-video.webp"
+  },
+  {
+    "id": "mm-shape-morph-motion-film",
+    "name": "形变动画短片",
+    "description": "根据你的描述或上传素材，把一组图标串成丝滑的形变链，配合色场转场和卡点音效，按所选画幅与时长输出 5–20 秒动效短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "shape-morph-motion-film",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-shape-morph-motion-film.webp"
+  },
+  {
+    "id": "mm-synthwave-neon-motion",
+    "name": "复古霓虹动态影像",
+    "description": "把主题、文案、故事或素材拆成节拍与镜头表，做成透视网格、条纹落日与铬金属构成的复古霓虹画面、动态和运镜。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "synthwave-neon-motion",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-synthwave-neon-motion.webp"
+  },
+  {
+    "id": "mm-aurora-glassmorphism-motion",
+    "name": "玻璃拟态动效",
+    "description": "基于品牌、产品、网站或 App，用代码渲染极光玻璃拟态短片，透镜真实折射界面文字并配乐，适用于科技发布与品牌开场。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "aurora-glassmorphism-motion",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-aurora-glassmorphism-motion.webp"
+  },
+  {
+    "id": "mm-collage-performance-mv",
+    "name": "拼贴表演音乐 MV",
+    "description": "将创意提示、音乐与角色参考制作成主唱演唱表演与平面拼贴、节拍动态歌词相结合的音乐 MV。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "collage-performance-mv",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-collage-performance-mv.webp"
+  },
+  {
+    "id": "mm-miniature-person-scene-compositor",
+    "name": "微缩人物场景合成",
+    "description": "将真人与场景照片融合为写实微缩互动，保留人物特征并匹配透视光影，可进一步制作动作自然、尺度连贯的互动短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "miniature-person-scene-compositor",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-miniature-person-scene-compositor.webp"
+  },
+  {
+    "id": "mm-novel-to-drama-production",
+    "name": "小说改编与短剧制作",
+    "description": "先将小说或剧本改编为大纲、角色、美术、剧本、站位与分镜，再制作逐镜视频、配音、剪辑混音和字幕，交付经验收的可播放短剧成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "novel-to-drama-production",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-novel-to-drama-production.webp"
+  },
+  {
+    "id": "mm-news-explainer-video",
+    "name": "资讯解说视频制作",
+    "description": "从链接、文档或视频中提取核验事实，优先剪用原始画面并配合图解与真实配音，交付可编辑的资讯解说成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "news-explainer-video",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-news-explainer-video.webp"
+  },
+  {
+    "id": "mm-multilingual-hand-drawn-story-video",
+    "name": "多语言手绘故事视频制作",
+    "description": "将多语言故事或有序图片整理为风格统一的手绘视频制作包，并按需完成成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "multilingual-hand-drawn-story-video",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-multilingual-hand-drawn-story-video.webp"
+  },
+  {
+    "id": "mm-map-to-3d-scene",
+    "name": "地图转3D场景",
+    "description": "根据上传的二维地图，保留主要地貌与空间关系，生成带简洁方位小地图的写实3D游戏场景图。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "map-to-3d-scene",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-map-to-3d-scene.webp"
+  },
+  {
+    "id": "mm-iwai-shunji-cinematic-aesthetics",
+    "name": "岩井俊二电影美学",
+    "description": "把故事与参考素材转化为带有自然光、情绪观察和留白的原创电影画面与短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "iwai-shunji-cinematic-aesthetics",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-iwai-shunji-cinematic-aesthetics.webp"
+  },
+  {
+    "id": "mm-watercolor-ink-animation",
+    "name": "水彩水墨动画",
+    "description": "根据故事构想或歌曲编写分镜，用代码逐帧绘制水彩水墨画面并对拍审查，先出样片再渲染完整的水彩水墨动画成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "watercolor-ink-animation",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-watercolor-ink-animation.webp"
+  },
+  {
+    "id": "mm-90s-cel-animation-city-pop-short",
+    "name": "复古都市赛璐璐短片",
+    "description": "将剧情与视觉参考转化为统一风格、连续资产、分段分镜、音乐拟音和剪辑完整的复古都市赛璐璐动画短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "90s-cel-animation-city-pop-short",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-90s-cel-animation-city-pop-short.webp"
+  },
+  {
+    "id": "mm-ecommerce-visual-creator",
+    "name": "电商视觉设计",
+    "description": "基于商品事实完成主图与详情图，用户定稿后交付分层源文件，并可按需制作宣传视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "ecommerce-visual-creator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-ecommerce-visual-creator.webp"
+  },
+  {
+    "id": "mm-wedding-couple-video-maker",
+    "name": "婚礼故事视频定制",
+    "description": "基于新人故事与照片，逐步完成文案、旁白、外部配图、视频及配乐字幕，交付经确认的婚礼纪念影片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "wedding-couple-video-maker",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-wedding-couple-video-maker.webp"
+  },
+  {
+    "id": "mm-architecture-flythrough",
+    "name": "建筑空间飞行",
+    "description": "主动搜集建筑与城市图片参考，制作可编辑三维场景、高清预演和一致风格飞行视频，支持地标展示与空间漫游。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "architecture-flythrough",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-architecture-flythrough.webp"
+  },
+  {
+    "id": "mm-shot-by-shot-study",
+    "name": "镜头拉片",
+    "description": "把已有视频整理为逐镜数据与同步学习视频，完成后由用户选择是否追加交互报告。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "shot-by-shot-study",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-shot-by-shot-study.webp"
+  },
+  {
+    "id": "mm-app-ui-flow-motion",
+    "name": "APP 界面流程动效",
+    "description": "适合 APP 与网站的产品发布和功能介绍，基于截图、网址或参考视频核验真实流程，制作可循环的极简动效。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "app-ui-flow-motion",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-app-ui-flow-motion.webp"
+  },
+  {
+    "id": "mm-famous-painting-revival",
+    "name": "名画复活剧情短片",
+    "description": "从画名或参考图出发，通过沉浸式运镜或多镜头故事演绎，制作由行动自然汇聚为画作构图、最终定格成画的短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "famous-painting-revival",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-famous-painting-revival.webp"
+  },
+  {
+    "id": "mm-shaw-brothers-film-look",
+    "name": "邵氏电影画面质感",
+    "description": "把创意或剧本转为六十年代片厂风格图片或短片，经资产、分镜与视频完成必要后期，声音与可选配乐遵循确认方案。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "shaw-brothers-film-look",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-shaw-brothers-film-look.webp"
+  },
+  {
+    "id": "mm-interactive-explainer-animations",
+    "name": "原理交互演示动画",
+    "description": "将机器、产品和系统原理转化为可操作的图解与动画，支持三维拆解、剖切和参数联动，交付离线页面与演示视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "interactive-explainer-animations",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-interactive-explainer-animations.webp"
+  },
+  {
+    "id": "mm-blender-product-film",
+    "name": "Blender 产品广告",
+    "description": "从产品图片、文字、图纸或三维文件建立可编辑母模型，并完成 Blender 广告底片、关键帧与最终视频成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "blender-product-film",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-blender-product-film.webp"
+  },
+  {
+    "id": "mm-bullet-time-slow-motion-video",
+    "name": "子弹时间慢速视频",
+    "description": "从剧本或灵感出发制作连续统一的子弹时间短片，完成环绕冻结镜头、独立音频与审阅后的成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "bullet-time-slow-motion-video",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-bullet-time-slow-motion-video.webp"
+  },
+  {
+    "id": "mm-silent-film-1920s",
+    "name": "1920年代默片风格短片",
+    "description": "从题材、剧本、产品或实拍出发，规划一条清楚的因果链、插字卡和钢琴 cue sheet，制作带片门与 iris 转场的版画银灰放映感短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "silent-film-1920s",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-silent-film-1920s.webp"
+  },
+  {
+    "id": "mm-scifi-comedy-animation-maker",
+    "name": "科幻喜剧动画制作",
+    "description": "将创意或剧本制作成代码绘制的科幻喜剧动画短片，含声音驱动口型、配乐字幕与可编辑源码。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "scifi-comedy-animation-maker",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-scifi-comedy-animation-maker.webp"
+  },
+  {
+    "id": "mm-image-multiref",
+    "name": "多图参考合成",
+    "description": "从用户目标出发，将多张图片中的指定内容组合成新画面，没想法时按素材推荐玩法，交付后由用户审阅。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "image-multiref",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-image-multiref.webp"
+  },
+  {
+    "id": "mm-crayon-picture-book-animation",
+    "name": "蜡笔儿童绘本动画",
+    "description": "根据故事构想或主题，用代码渲染蜡笔儿童绘本风动画短片，交付方案、角色设定、配音配乐、字幕、MP4与源码。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "crayon-picture-book-animation",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-crayon-picture-book-animation.webp"
+  },
+  {
+    "id": "mm-script-development-editor",
+    "name": "剧本创作与改写",
+    "description": "从故事点子或已有稿件出发，按媒介选择编剧方法，产出故事方案、人物结构、大纲、对白与剧本修订稿。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "script-development-editor",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-script-development-editor.webp"
+  },
+  {
+    "id": "mm-retro-collage-motion-film",
+    "name": "复古拼贴动效短片",
+    "description": "输入主题或素材，先对齐规格与色彩，再确认物件动效方向、详细方案和素材字体，产出带卡点配乐的复古拼贴短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "retro-collage-motion-film",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-retro-collage-motion-film.webp"
+  },
+  {
+    "id": "mm-rpg-game-cinematic",
+    "name": "RPG 游戏剧情短片",
+    "description": "根据创意或参考制作带完整游戏界面的三十秒剧情短片，按内容切镜并核验人物与空间衔接。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "rpg-game-cinematic",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-rpg-game-cinematic.webp"
+  },
+  {
+    "id": "mm-prehistoric-animation-generator",
+    "name": "史前动画生成",
+    "description": "将主题、段子或脚本转化为角色连贯、动作驱动的史前手绘幽默短片，交付故事、分镜和成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "prehistoric-animation-generator",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-prehistoric-animation-generator.webp"
+  },
+  {
+    "id": "mm-plot-twist-ad-generator",
+    "name": "剧情反转广告",
+    "description": "根据商品图片或描述与一个已确认卖点，创作由商品卖点直接推动剧情反转的广告。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "plot-twist-ad-generator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-plot-twist-ad-generator.webp"
+  },
+  {
+    "id": "mm-variety-show-kinetic-caption-video",
+    "name": "综艺花字视频制作",
+    "description": "根据用户素材或描述，经过节拍规划、花字设计、动效与音效卡点，产出可选画幅的 10 秒综艺花字短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "variety-show-kinetic-caption-video",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-variety-show-kinetic-caption-video.webp"
+  },
+  {
+    "id": "mm-image-style-remix",
+    "name": "图片画风转换",
+    "description": "把一张图片再创作为九种画风，人物与环境一同重设计并保留叙事关系，支持自定义混合与定向修正。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "image-style-remix",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-image-style-remix.webp"
+  },
+  {
+    "id": "mm-character-ui-interaction-animation",
+    "name": "角色与界面互动动画",
+    "description": "根据角色形象与界面截图，制作角色跨面板跳跃、按压拖拽控件并触发界面反馈的三维动画，同步声音并交付可编辑 Blender 工程。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "character-ui-interaction-animation",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-character-ui-interaction-animation.webp"
+  },
+  {
+    "id": "mm-swiss-motion-graphics-film",
+    "name": "瑞士动态排版短片",
+    "description": "把主题或品牌文案转化为一套网格系统与一个打破规则的例外，代码逐帧渲染出卡拍吸附的 10–60 秒短片，配合成配乐、印刷拟音与版式内字幕。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "swiss-motion-graphics-film",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-swiss-motion-graphics-film.webp"
+  },
+  {
+    "id": "mm-match-cut-product-ads",
+    "name": "匹配转场产品广告",
+    "description": "从产品信息和核心卖点出发，设计跨场景的形状与动作接力，完成定帧、视频、卡点剪辑和混音，在画布交付分版本的成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "match-cut-product-ads",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-match-cut-product-ads.webp"
+  },
+  {
+    "id": "mm-ascii-ocean-studio",
+    "name": "ASCII海洋工作室",
+    "description": "将海洋生物名称或照片转为 ASCII 字符角色，生成可投喂、可交互的黑白海洋网页。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "ascii-ocean-studio",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-ascii-ocean-studio.webp"
+  },
+  {
+    "id": "mm-liquid-logo-motion",
+    "name": "液态字标动效",
+    "description": "输入品牌名或主标题，经液滴融合、拉丝断裂与浸没转场，让液体一滴一字聚成字标，配合运镜与音效输出十秒液态片头。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "liquid-logo-motion",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-liquid-logo-motion.webp"
+  },
+  {
+    "id": "mm-pet-keynote-video",
+    "name": "苹果发布会风格宠物短片",
+    "description": "根据宠物照片生成五款造型和两段无音轨短片，统一无缝背景与横向渐变文字，画面验收后合成指定配乐。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "pet-keynote-video",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-pet-keynote-video.webp"
+  },
+  {
+    "id": "mm-asian-director-aesthetics",
+    "name": "亚洲导演风格美学",
+    "description": "基于原创人物、场景与创意，制作亚洲导演风格的图像与视频成片，覆盖28位导演的色彩、光影、构图与镜头语言，提供视觉方案、分镜及提示词设计。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "asian-director-aesthetics",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-asian-director-aesthetics.webp"
+  },
+  {
+    "id": "mm-sticker-science-explainer-mg",
+    "name": "贴纸风科普 MG 短片",
+    "description": "基于科普主题改写风格提示词，用代码渲染粗白描边贴纸、精确图表和地图，可选固定视角或运镜的贴纸风格短片并合成配乐，适用于知识区短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "sticker-science-explainer-mg",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-sticker-science-explainer-mg.webp"
+  },
+  {
+    "id": "mm-editable-product-motion-films",
+    "name": "可编辑产品动效宣传片",
+    "description": "根据产品资料先出三个方向关键帧与节奏分镜，再用代码动画和配乐制作成片，交付视频、独立可播预览与可编辑源码。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "editable-product-motion-films",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-editable-product-motion-films.webp"
+  },
+  {
+    "id": "packaging-workflow",
+    "name": "包装全流程设计",
+    "description": "按商品确定包装层级和视觉方向，用图片展示各层关键面、装配与取用，以及适用的销售场景。",
+    "placeholder": "描述商品或上传参考图，可补充品牌、包装类型和尺寸",
+    "output": "text-draft",
+    "directory": "packaging-workflow",
+    "category": "packaging",
+    "coverUrl": "/skill-covers/packaging-workflow.webp"
+  },
+  {
+    "id": "brand-system-builder",
+    "name": "完整品牌识别系统构建器",
+    "description": "从简报或参考建立品牌视觉系统，生成统一的品牌规范、营销素材与包装概念图。",
+    "placeholder": "输入品牌名称、产品、目标风格和所需素材，可附上 Logo 或参考图",
+    "output": "text-draft",
+    "directory": "brand-system-builder",
+    "category": "packaging",
+    "coverUrl": "/skill-covers/brand-system-builder.webp"
+  },
+  {
+    "id": "mm-brand-visual-system-designer",
+    "name": "品牌视觉系统设计",
+    "description": "从文字、现有资产与参考出发，建立统一视觉系统、应用设计及品牌手册，交付可编辑母版。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "brand-visual-system-designer",
+    "category": "packaging",
+    "coverUrl": "/skill-covers/mm-brand-visual-system-designer.webp"
+  },
+  {
+    "id": "mm-isometric-miniature-world-animation",
+    "name": "等轴微缩世界动画",
+    "description": "将创意或素材制作成 30° 等轴微缩世界动画，编排因果动作、标题与同步音效，交付成片与可编辑源码。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "isometric-miniature-world-animation",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-isometric-miniature-world-animation.webp"
+  },
+  {
+    "id": "mm-european-comic-animation",
+    "name": "欧式漫画风动画",
+    "description": "从剧本或灵感出发，以探形线、复笔和疏松水粉塑造角色，通过简洁动作与表情演绎故事，完成动画短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "european-comic-animation",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-european-comic-animation.webp"
+  },
+  {
+    "id": "mm-brand-kinetic-typography-promo",
+    "name": "品牌动态字体宣传片",
+    "description": "基于品牌、主题、卖点或产品信息规划文案与场景，可选配色和动效风格，用 Python 与 FFmpeg 代码渲染以动态字体为主、转场卡点的品牌宣传片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "brand-kinetic-typography-promo",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-brand-kinetic-typography-promo.webp"
+  },
+  {
+    "id": "mm-grotesque-handdrawn-animation",
+    "name": "怪诞手绘风动画短片",
+    "description": "将故事转化为蓝橙撞色、夸张人物与排线纸感的二维怪诞动画，完成剧本、资产、文字分镜与成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "grotesque-handdrawn-animation",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-grotesque-handdrawn-animation.webp"
+  },
+  {
+    "id": "mm-costume-comedy-ad-generator",
+    "name": "古装幽默剧情广告",
+    "description": "根据商品照片、卖点与可选剧情编写脚本和分镜，按每段十秒分别生成视频，再剪辑为古装喜剧广告。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "costume-comedy-ad-generator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-costume-comedy-ad-generator.webp"
+  },
+  {
+    "id": "mm-depth-guided-animation-generator",
+    "name": "深度引导动画生成",
+    "description": "从创意或已有视频出发，以真人预演确定表演和运镜，再用完整深度视频与确认首帧生成动画短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "depth-guided-animation-generator",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-depth-guided-animation-generator.webp"
+  },
+  {
+    "id": "mm-image-relight-editor",
+    "name": "照片光影设计",
+    "description": "分析上传照片的光线，提供风格与灯位方案，用户选定后生成新的光影效果，生成重新打光的成图。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "image-relight-editor",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-image-relight-editor.webp"
+  },
+  {
+    "id": "mm-vintage-archive-newsreel",
+    "name": "复古档案新闻片",
+    "description": "用核验许可的真实档案影片、报刊和唱片，制作1920年代风格有声新闻短片：导演方案、实测播报、原创热爵士、银灰胶片渲染，并检查字幕、声画同步与响度。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "vintage-archive-newsreel",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-vintage-archive-newsreel.webp"
+  },
+  {
+    "id": "mm-cinematic-environment-design",
+    "name": "电影级场景设计",
+    "description": "从文字设定或参考图出发，结合空间动线、材质与光线设计，产出原创电影场景、游戏环境概念图或绘图提示词。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "cinematic-environment-design",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-cinematic-environment-design.webp"
+  },
+  {
+    "id": "mm-mg-voiceover-animation-generator",
+    "name": "MG 口播动画生成器",
+    "description": "基于口播、产品素材或主题需求，编写视频提示词并产出 MG 动画，适用于讲解与演示场景。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "mg-voiceover-animation-generator",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-mg-voiceover-animation-generator.webp"
+  },
+  {
+    "id": "mm-koc-video",
+    "name": "达人种草视频",
+    "description": "生成 KOC 与 UGC 达人种草和带货视频，覆盖出海、测评、口播、POV 与数字人栏目",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "koc-video",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-koc-video.webp"
+  },
+  {
+    "id": "mm-education-studio",
+    "name": "教育内容工作室",
+    "description": "把主题、题目或课程素材转化为教学设计、练习题组与完整教学视频的一体化工作室",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "education-studio",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-education-studio.webp"
+  },
+  {
+    "id": "mm-windows-xp-dialog-story",
+    "name": "Windows XP 弹窗视觉短剧",
+    "description": "将复古 Windows XP 弹窗状态与角色动作编排成可读、递进且有结算的视觉叙事短剧。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "windows-xp-dialog-story",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-windows-xp-dialog-story.webp"
+  },
+  {
+    "id": "mm-anime-game-pv",
+    "name": "二次元游戏PV",
+    "description": "为二次元游戏与漫画角色制作十五秒内的完整宣传PV，从画风锁定到成片一站完成",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "anime-game-pv",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-anime-game-pv.webp"
+  },
+  {
+    "id": "mm-video-deconstruct",
+    "name": "视频拆解复刻",
+    "description": "逐镜拆解参考视频、关键帧或详细描述，编译为可复刻的最终视频提示词与编辑计划",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-deconstruct",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-video-deconstruct.webp"
+  },
+  {
+    "id": "mm-h3-visual-design",
+    "name": "动态视觉设计",
+    "description": "面向单点动态视觉设计，覆盖动态字体包装、主体追踪图形与手绘实拍融合三类技法",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "h3-visual-design",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-h3-visual-design.webp"
+  },
+  {
+    "id": "mm-ui-motion",
+    "name": "界面动效演示",
+    "description": "基于真实品牌视觉制作界面动效、应用界面动画与产品演示视频的端到端入口",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "ui-motion",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-ui-motion.webp"
+  },
+  {
+    "id": "mm-retro-pixel-video",
+    "name": "复古像素风视频",
+    "description": "把文案、歌词或旁白拆成语义节拍并逐拍设计场景变化，参照画风先出样片对照，再做高细节像素叙事视频、游戏过场或素材。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "retro-pixel-video",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-retro-pixel-video.webp"
+  },
+  {
+    "id": "mm-film-reference-prompt-writer",
+    "name": "电影质感提示词大师",
+    "description": "从电影名称、剧照或截图提炼可复用的视觉与镜头规则，生成可直接执行的图像或视频提示词。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "film-reference-prompt-writer",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-film-reference-prompt-writer.webp"
+  },
+  {
+    "id": "mm-short-drama-screenwriter",
+    "name": "短剧编剧助手",
+    "description": "按选题撰写完整短剧剧本",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "short-drama-screenwriter",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-short-drama-screenwriter.webp"
+  },
+  {
+    "id": "mm-video-deconstruct-analyzer",
+    "name": "视频拆解分析师",
+    "description": "高密度拆解AI视频",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-deconstruct-analyzer",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-video-deconstruct-analyzer.webp"
+  },
+  {
+    "id": "mm-ad-creative",
+    "name": "广告创意",
+    "description": "跨 Google/Meta/LinkedIn/TikTok/X 大规模生成、迭代广告文案，按角度组织并校验字符上限。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "ad-creative",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-ad-creative.webp"
+  },
+  {
+    "id": "mm-anime-pv-maker",
+    "name": "二次元PV",
+    "description": "将短音频与视觉参考转化为节奏同步的二次元PV创作方案并输出完整成片",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "anime-pv-maker",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-anime-pv-maker.webp"
+  },
+  {
+    "id": "mm-backrooms-dreamcore",
+    "name": "后室梦核",
+    "description": "生成专属后室空间",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "backrooms-dreamcore",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-backrooms-dreamcore.webp"
+  },
+  {
+    "id": "mm-video-recreation",
+    "name": "复刻视频",
+    "description": "在国内客户端按实际可用能力重制视频，保留动作关系并自然适配指定替换元素。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-recreation",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-video-recreation.webp"
+  },
+  {
+    "id": "mm-niulai-movie-style",
+    "name": "牛来电影风格",
+    "description": "引导用户上传照片，生成故意失败的原始低模图像，并可继续延展成笨拙运镜短视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "niulai-movie-style",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-niulai-movie-style.webp"
+  },
+  {
+    "id": "mm-brand-ad",
+    "name": "品牌广告",
+    "description": "从短需求和已有素材制作品牌与产品展示片，复用已完成创作，只补缺失视觉输入，保留详细音画设计。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "brand-ad",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-brand-ad.webp"
+  },
+  {
+    "id": "mm-blender-workflow",
+    "name": "Blender 建模与创作",
+    "description": "根据需求、参考或已有工程制作可编辑作品，静态回传一张渲染图，动态回传渲染完成的视频到画布。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "blender-workflow",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "该工作流以读取/续改用户桌面 Blender 活场景和安装客户端连接器为入口"
+  },
+  {
+    "id": "mm-digital-drawing-timelapse",
+    "name": "数字绘画延时摄影生成器",
+    "description": "根据一张成品图和提示词，生成15秒连续数字绘画过程视频，适合插画展示。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "digital-drawing-timelapse",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-digital-drawing-timelapse.webp"
+  },
+  {
+    "id": "mm-phone-ui-demo-video",
+    "name": "手机界面演示视频",
+    "description": "将产品功能、文案或界面截图制作成手机界面演示视频，交付同步音效成片、可编辑源码、动画预览与分镜。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "phone-ui-demo-video",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-phone-ui-demo-video.webp"
+  },
+  {
+    "id": "mm-short-drama-series-writer",
+    "name": "微短剧剧集编剧",
+    "description": "一键短剧全流程剧本",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "short-drama-series-writer",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-short-drama-series-writer.webp"
+  },
+  {
+    "id": "mm-chinese-style-short-drama-generator",
+    "name": "国风短剧成片生成器",
+    "description": "国风短剧全流程成片",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "chinese-style-short-drama-generator",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-chinese-style-short-drama-generator.webp"
+  },
+  {
+    "id": "mm-coordinate-camera-control-designer",
+    "name": "坐标运镜分镜设计师",
+    "description": "坐标化运镜与分镜规划",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "coordinate-camera-control-designer",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-coordinate-camera-control-designer.webp"
+  },
+  {
+    "id": "mm-brand-font-effect-editor",
+    "name": "品牌字效迁移编辑器",
+    "description": "识别并迁移品牌字效",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "brand-font-effect-editor",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-brand-font-effect-editor.webp"
+  },
+  {
+    "id": "mm-design-photoshop",
+    "name": "PS 可编辑设计",
+    "description": "将简报、照片、画布素材和已有文档制作成可编辑分层设计，支持精修合成、预览交接与后续修改。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "design-photoshop",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖用户桌面 Photoshop 连接器与可编辑文档操作"
+  },
+  {
+    "id": "mm-cinematic-title-sequence",
+    "name": "影视片头序列",
+    "description": "制作电影或剧集片头标题序列与十五秒影视概念预告，以片名或卡司落板收束",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "cinematic-title-sequence",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-cinematic-title-sequence.webp"
+  },
+  {
+    "id": "mm-stickman-animation-shorts",
+    "name": "火柴人动画短片",
+    "description": "将文案或话题制作成人物一致的火柴人短片，先确认提案与关键帧，以及旁白语言、字幕和配乐，再生成视频并合成。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "stickman-animation-shorts",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-stickman-animation-shorts.webp"
+  },
+  {
+    "id": "mm-audiobook",
+    "name": "有声书",
+    "description": "把书籍转化为多角色有声书",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "audiobook",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-audiobook.webp"
+  },
+  {
+    "id": "mm-knowledge-diagram-generator",
+    "name": "知识图解生成器",
+    "description": "从论文、教学主题或参考图出发，核实事实并套用版式模板，生成标签准确的教学示意图、机制图与信息图，适用于课堂与科普。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "knowledge-diagram-generator",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-knowledge-diagram-generator.webp"
+  },
+  {
+    "id": "mm-skill-reviewer",
+    "name": "技能审查",
+    "description": "审查Skill的质量与结构",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "skill-reviewer",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-skill-reviewer.webp"
+  },
+  {
+    "id": "mm-skill-creator",
+    "name": "技能创建",
+    "description": "创建双语可复用Skill",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "skill-creator",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖原客户端本地技能目录、安装与市场管理流程"
+  },
+  {
+    "id": "mm-voiceover-direction",
+    "name": "配音导演",
+    "description": "配音导演全流程：brief、脚本、选角、现场、补录反馈——讲意图不讲抑扬。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "voiceover-direction",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-voiceover-direction.webp"
+  },
+  {
+    "id": "mm-voice-design",
+    "name": "声音设计",
+    "description": "用文字描述设计并试听自定义音色",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "voice-design",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-voice-design.webp"
+  },
+  {
+    "id": "mm-dreamina-cli",
+    "name": "外部账号媒体创作",
+    "description": "通过外部客户端的账号生成图片或视频，并将结果交付到画布。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "dreamina-cli",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖外部命令行工具和账号授权，网页端未接入"
+  },
+  {
+    "id": "mm-content-strategy",
+    "name": "内容策略",
+    "description": "内容策略师帮你选题：搜索传播分类、购买阶段、四维打分。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "content-strategy",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-content-strategy.webp"
+  },
+  {
+    "id": "mm-podcast-to-content-suite",
+    "name": "播客套件",
+    "description": "把播客转录稿转成完整内容营销套件——博客、社交、newsletter、show notes 等。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "podcast-to-content-suite",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-podcast-to-content-suite.webp"
+  },
+  {
+    "id": "mm-director-stage",
+    "name": "导演台",
+    "description": "将场景简报与参考素材转为可编辑的三维摆位、机位排练与经过视觉检查的镜头参考，用于前期预演。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "director-stage",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-director-stage.webp"
+  },
+  {
+    "id": "mm-subtitle-correction",
+    "name": "字幕修正",
+    "description": "修正 SRT 字幕语音识别错误，严格保留时间轴和编号。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "subtitle-correction",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-subtitle-correction.webp"
+  },
+  {
+    "id": "mm-native-ad-mockup",
+    "name": "原生广告样机",
+    "description": "为产品生成手机原生软广样机。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "native-ad-mockup",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-native-ad-mockup.webp"
+  },
+  {
+    "id": "mm-voice-clone",
+    "name": "音色克隆",
+    "description": "根据已获授权的参考录音创建可复用音色，并完成合规和质量检查。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "voice-clone",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-voice-clone.webp"
+  },
+  {
+    "id": "mm-video-transcript",
+    "name": "视频转录",
+    "description": "将音视频转为带时间戳逐字稿。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-transcript",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-video-transcript.webp"
+  },
+  {
+    "id": "mm-writing-fragments",
+    "name": "写作碎片",
+    "description": "拷问式访谈挖出写作碎片,追加到 markdown 文件作为成文原料。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "writing-fragments",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-writing-fragments.webp"
+  },
+  {
+    "id": "mm-social-caption",
+    "name": "社媒文案",
+    "description": "为 FB、IG、TikTok、Pinterest、YouTube 写原生文案，hook + payoff + CTA 按各平台规则。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "social-caption",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-social-caption.webp"
+  },
+  {
+    "id": "mm-frontend-slides",
+    "name": "前端幻灯",
+    "description": "从零、笔记或 PPT 生成带动效 HTML 幻灯片，含风格预览与 PDF 导出。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "frontend-slides",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-frontend-slides.webp"
+  },
+  {
+    "id": "mm-design-libtv",
+    "name": "外部影像项目",
+    "description": "将简报、剧本和选中参考制作成图片与视频，支持项目续作并将验证后的结果回传画布。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "design-libtv",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖外部平台的账号连接器和项目操作，网页端未接入"
+  },
+  {
+    "id": "mm-podcast-marketing",
+    "name": "播客营销",
+    "description": "播客全流程：策略、嘉宾外联、SEO shownote、增长与变现。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "podcast-marketing",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-podcast-marketing.webp"
+  },
+  {
+    "id": "mm-sports-podcast-outline",
+    "name": "体育播客大纲",
+    "description": "起草体育播客大纲，含时间轴、辩论点、观点、广告位、嘉宾问题。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "sports-podcast-outline",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-sports-podcast-outline.webp"
+  },
+  {
+    "id": "mm-podcast-studio",
+    "name": "播客工作室",
+    "description": "把书面内容改写成播客脚本，附带朗读时长、音乐 cue 和音效指令。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "podcast-studio",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-podcast-studio.webp"
+  },
+  {
+    "id": "mm-brand-ip-asset-package-design",
+    "name": "品牌IP资产包设计",
+    "description": "从IP草稿或简报分步扩展角色、表情、服装、海报与文创周边，形成完整可复用资产包。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "brand-ip-asset-package-design",
+    "category": "packaging",
+    "coverUrl": "/skill-covers/mm-brand-ip-asset-package-design.webp"
+  },
+  {
+    "id": "mm-control-in-app-browser",
+    "name": "控制内置浏览器",
+    "description": "用内置浏览器打开、读取和操作真实网页，覆盖登录接管、外部副作用确认与结果验证的完整操作规范",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "control-in-app-browser",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖桌面客户端的持久登录态内置浏览器"
+  },
+  {
+    "id": "mm-logo-creative-material-motion-lab",
+    "name": "Logo创意材质动效实验室",
+    "description": "以Logo和参考图生成3D基底、三种材质方向及横竖版品牌动效视频，适合TVC与社媒切条。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "logo-creative-material-motion-lab",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-logo-creative-material-motion-lab.webp"
+  },
+  {
+    "id": "mm-mime-object-video",
+    "name": "珠宝佩戴视频生成",
+    "description": "把参考物品自然加入无实物表演视频，同时保持人物、场景、镜头与动作不变。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "mime-object-video",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-mime-object-video.webp"
+  },
+  {
+    "id": "mm-handdrawn-product-poster-motion",
+    "name": "小物产品手绘海报动画",
+    "description": "把小物产品图制作成手绘POP海报与7秒制作动画，分步确认标题、贴纸和底部文案。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "handdrawn-product-poster-motion",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-handdrawn-product-poster-motion.webp"
+  },
+  {
+    "id": "mm-product-dynamic-poster-video",
+    "name": "产品动态海报视频",
+    "description": "未指定风格时先基于参考内容提供三个方向，再按用户选择的画幅制作海报、四张光位图和10–15秒广告；未指定时长时先询问确认。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "product-dynamic-poster-video",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-product-dynamic-poster-video.webp"
+  },
+  {
+    "id": "mm-browser-game-demo-maker",
+    "name": "浏览器游戏 Demo 制作",
+    "description": "面向本地浏览器游戏演示，先产出真实截图锚点，再生成保持同框的动作视频。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "browser-game-demo-maker",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-browser-game-demo-maker.webp"
+  },
+  {
+    "id": "mm-trendy-3d-ins-card",
+    "name": "潮流3D卡片",
+    "description": "把照片变成极简社交框3D手办卡，确认后可延展为固定镜头互动动画短片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "trendy-3d-ins-card",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-trendy-3d-ins-card.webp"
+  },
+  {
+    "id": "mm-material-propagation-poster",
+    "name": "材质蔓延动态海报",
+    "description": "从主体视觉确认关键画面，制作保护版式的材质蔓延动态海报并输出社媒变体。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "material-propagation-poster",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-material-propagation-poster.webp"
+  },
+  {
+    "id": "mm-cultural-pattern-visual-system-generator",
+    "name": "文化纹样视觉系统生成器",
+    "description": "从文化装饰提取纹样，分步生成母版、连续纹样、配色、样机、包装、壁纸与动效。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "cultural-pattern-visual-system-generator",
+    "category": "ecommerce",
+    "coverUrl": "/skill-covers/mm-cultural-pattern-visual-system-generator.webp"
+  },
+  {
+    "id": "mm-oriental-diffusion-aesthetic",
+    "name": "东方弥散美学",
+    "description": "先将上传图转成东方弥散静图，确认后再延展为克制的循环短视频，保持主体色域与轮廓。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "oriental-diffusion-aesthetic",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-oriental-diffusion-aesthetic.webp"
+  },
+  {
+    "id": "mm-stamp-photo-motion",
+    "name": "邮票照片动效",
+    "description": "把照片重绘并合成邮票双风格画面，再以固定镜头生成保持边界的动画。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "stamp-photo-motion",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-stamp-photo-motion.webp"
+  },
+  {
+    "id": "mm-design-after-effects",
+    "name": "AE 可编辑动效",
+    "description": "将设计素材、视频参考或已有工程制作成可编辑动效，交付预览与工程并支持画布交接和持续修改。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "design-after-effects",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖用户桌面 After Effects 连接器与合成操作"
+  },
+  {
+    "id": "mm-touchdesigner-workflow",
+    "name": "TouchDesigner 实时视觉与交互",
+    "description": "将需求、参考或已有工程制作成可编辑的实时视觉与交互网络，分阶段检查效果并交付工程和所需媒体。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "touchdesigner-workflow",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖桌面 TouchDesigner 实时工程连接器"
+  },
+  {
+    "id": "mm-houdini-workflow",
+    "name": "Houdini 程序化创作与工程分析",
+    "description": "将需求、参考与已有场景转为可编辑程序化资产，结合工程分析与分阶段检查，交付关联源工程的预览以便继续修改。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "houdini-workflow",
+    "category": "general",
+    "disabled": true,
+    "disabledReason": "依赖桌面 Houdini 工程连接器"
+  },
+  {
+    "id": "mm-original-character-sheet",
+    "name": "原创角色设定图",
+    "description": "把一句创意或风格参考展开为原创角色设定与提示词，生成单人、搭档、群像或动作设定图，并由确认的单人母版派生保真三视图。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "original-character-sheet",
+    "category": "animation",
+    "coverUrl": "/skill-covers/mm-original-character-sheet.webp"
+  },
+  {
+    "id": "mm-character-reference",
+    "name": "角色参考图",
+    "description": "根据角色设定与已有图片生成可复用的定妆图和多视角参考，统一人物外观并补齐后续镜头所需视角。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "character-reference",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-character-reference.webp"
+  },
+  {
+    "id": "mm-music-video-production",
+    "name": "完整MV制作",
+    "description": "把歌曲、歌词与参考做成以同一主音乐为时间轴的完整多段MV，从创意方向一路做到终剪成片",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "music-video-production",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-music-video-production.webp"
+  },
+  {
+    "id": "mm-creator-pov",
+    "name": "真人记录创作",
+    "description": "根据内容简述或参考素材，设计有镜头动机、人物连续的真实手机记录拍摄方案与视频提示词。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "creator-pov",
+    "category": "general",
+    "coverUrl": "/skill-covers/mm-creator-pov.webp"
+  },
+  {
+    "id": "mm-storyboard-keyframes",
+    "name": "分镜可视化",
+    "description": "把已确认的分镜脚本可视化，按用户选择出呈现整片全貌的多宫格故事板，或细看关键镜头的单帧画面。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "storyboard-keyframes",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-storyboard-keyframes.webp"
+  },
+  {
+    "id": "mm-short-drama-production",
+    "name": "短剧全流程制作",
+    "description": "从短剧题材或已有剧本出发，经题材钩子、分集剧本、角色场景道具参考、分镜与片段提示词，制作出完整的单集成片。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "short-drama-production",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-short-drama-production.webp"
+  },
+  {
+    "id": "mm-narrative-script",
+    "name": "叙事剧本",
+    "description": "根据故事设定梳理大纲与人物关系，在确认创作范围后撰写含可见动作与逐字对白的场景级剧本。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "narrative-script",
+    "category": "drama",
+    "coverUrl": "/skill-covers/mm-narrative-script.webp"
+  },
+  {
+    "id": "mm-scene-reference",
+    "name": "场景参考图",
+    "description": "根据场景设定与拍摄方向建立可复用的空间参考，统一地标陈设和光源关系，支持后续镜头保持场景一致。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "scene-reference",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-scene-reference.webp"
+  },
+  {
+    "id": "mm-video-segments",
+    "name": "视频分镜",
+    "description": "根据已确认的剧本、故事或创意规划视频分镜大纲，按生成单元组织分镜表并处理段落之间的衔接。",
+    "placeholder": "描述你想创作的内容、目标效果和已有素材",
+    "output": "text-draft",
+    "directory": "video-segments",
+    "category": "film",
+    "coverUrl": "/skill-covers/mm-video-segments.webp"
+  },
+  {
+    "id": "packaging-product-visuals",
+    "name": "包装产品视觉",
+    "description": "Packaging Product Visuals：从产品与包装定义、结构规格和字体方向比较，到包装精修与电商组图，保持产品身份、文案和系列一致。",
+    "placeholder": "描述产品、受众、包装要求和需要的图片，可附上已有产品图或品牌资料",
+    "output": "text-draft",
+    "directory": "packaging-product-visuals",
+    "category": "packaging",
+    "coverUrl": "/skill-covers/packaging-product-visuals.webp"
+  },
+  {
+    "id": "brand-ip-suite",
+    "name": "品牌 IP 全套设计",
+    "description": "默认完成角色设定、品牌视觉、应用物料和手册等 12 项。可指定只做部分内容或沿用已有作品补齐。",
+    "placeholder": "描述一个 IP 或上传角色图，默认制作全套。只做部分内容时请注明",
+    "output": "text-draft",
+    "directory": "brand-ip-suite",
+    "category": "ip",
+    "coverUrl": "/skill-covers/brand-ip-suite.webp",
+    "guides": [
+      "ip-character-sheet",
+      "ip-consistency-lock",
+      "brand-color-type-system",
+      "logo-lockup",
+      "vi-mockup",
+      "packaging-design",
+      "sticker-pack",
+      "social-avatar-cover",
+      "ip-scene-poster",
+      "merch-design",
+      "holiday-campaign",
+      "brand-guidelines"
+    ]
+  },
+  {
+    "id": "ip-character-sheet",
+    "name": "IP 角色设定",
+    "description": "从想法或参考图制作角色三视图、比例、表情、色板和身份卡。",
+    "placeholder": "描述角色原型、性格和品牌，或上传参考图",
+    "output": "text-draft",
+    "directory": "ip-character-sheet",
+    "category": "ip",
+    "coverUrl": "/skill-covers/ip-character-sheet.webp"
+  },
+  {
+    "id": "ip-consistency-lock",
+    "name": "IP 形象一致性",
+    "description": "提取角色固定特征和可复用提示词，用不同动作或场景对照检查。",
+    "placeholder": "上传角色图，描述想对比的动作或场景",
+    "output": "text-draft",
+    "directory": "ip-consistency-lock",
+    "category": "ip",
+    "coverUrl": "/skill-covers/ip-consistency-lock.webp"
+  },
+  {
+    "id": "brand-color-type-system",
+    "name": "品牌配色与字体",
+    "description": "从角色和品牌素材提取主辅色，搭配中英文字体、字号层级和使用示例。",
+    "placeholder": "提供品牌素材、气质和主要使用场景",
+    "output": "text-draft",
+    "directory": "brand-color-type-system",
+    "category": "ip",
+    "coverUrl": "/skill-covers/brand-color-type-system.webp"
+  },
+  {
+    "id": "logo-lockup",
+    "name": "品牌 Logo 组合",
+    "description": "组合角色图标和品牌字标，设计横版、竖版、单色与反白版本。",
+    "placeholder": "提供品牌名称、角色或已有标志",
+    "output": "text-draft",
+    "directory": "logo-lockup",
+    "category": "ip",
+    "coverUrl": "/skill-covers/logo-lockup.webp"
+  },
+  {
+    "id": "vi-mockup",
+    "name": "品牌 VI 样机",
+    "description": "将角色、标志和配色应用到名片、工牌、手提袋等品牌物料。",
+    "placeholder": "上传品牌素材，列出需要展示的物料",
+    "output": "text-draft",
+    "directory": "vi-mockup",
+    "category": "ip",
+    "coverUrl": "/skill-covers/vi-mockup.webp"
+  },
+  {
+    "id": "packaging-design",
+    "name": "IP 系列包装设计",
+    "description": "将品牌角色应用到商品包装，统一系列版式并区分口味或款式。",
+    "placeholder": "提供角色、商品、包装类型和系列款式",
+    "output": "text-draft",
+    "directory": "packaging-design",
+    "category": "ip",
+    "coverUrl": "/skill-covers/packaging-design.webp"
+  },
+  {
+    "id": "sticker-pack",
+    "name": "IP 表情包与贴纸",
+    "description": "围绕同一角色设计聊天表情、短句和贴纸，按需拆分单枚文件。",
+    "placeholder": "提供角色参考、表情数量和想用的短句",
+    "output": "text-draft",
+    "directory": "sticker-pack",
+    "category": "ip",
+    "coverUrl": "/skill-covers/sticker-pack.webp"
+  },
+  {
+    "id": "social-avatar-cover",
+    "name": "IP 社媒头像与封面",
+    "description": "为指定平台制作统一的账号头像、横幅和图文封面。",
+    "placeholder": "提供角色、平台和封面主题",
+    "output": "text-draft",
+    "directory": "social-avatar-cover",
+    "category": "ip",
+    "coverUrl": "/skill-covers/social-avatar-cover.webp"
+  },
+  {
+    "id": "ip-scene-poster",
+    "name": "IP 场景海报",
+    "description": "保留角色特征，结合主题、场景、动作和文案设计主视觉海报。",
+    "placeholder": "提供角色、海报主题、文案和画幅",
+    "output": "text-draft",
+    "directory": "ip-scene-poster",
+    "category": "ip",
+    "coverUrl": "/skill-covers/ip-scene-poster.webp"
+  },
+  {
+    "id": "merch-design",
+    "name": "IP 文创周边",
+    "description": "把角色延展到徽章、布袋等周边，按材质与工艺设计图案和样机。",
+    "placeholder": "提供角色和想制作的周边品类",
+    "output": "text-draft",
+    "directory": "merch-design",
+    "category": "ip",
+    "coverUrl": "/skill-covers/merch-design.webp"
+  },
+  {
+    "id": "holiday-campaign",
+    "name": "IP 节日企划",
+    "description": "围绕节日设计角色造型、活动主视觉和限定物料。",
+    "placeholder": "提供品牌角色、节日和活动需求",
+    "output": "text-draft",
+    "directory": "holiday-campaign",
+    "category": "ip",
+    "coverUrl": "/skill-covers/holiday-campaign.webp"
+  },
+  {
+    "id": "brand-guidelines",
+    "name": "IP 品牌手册",
+    "description": "整理已有角色、标志、色彩、字体和应用成品，编排品牌手册与资产索引。",
+    "placeholder": "提供已定稿的品牌素材和手册用途",
+    "output": "text-draft",
+    "directory": "brand-guidelines",
+    "category": "ip",
+    "coverUrl": "/skill-covers/brand-guidelines.webp"
+  }
+]

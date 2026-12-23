@@ -1,0 +1,5 @@
+{
+  "id": "two-images-one-size-mismatch",
+  "requirement": { "count": 2, "width": 1024, "height": 1024 },
+  "mismatchedWidth": 960
+}

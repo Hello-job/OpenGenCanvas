@@ -1,0 +1,52 @@
+{
+  "name": "@openmera/client",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./i18n/messages/creative-skills": "./src/i18n/messages/creative-skills.ts",
+    "./constants/avatars": "./src/constants/avatars.ts",
+    "./hooks/use-credit-transfer": "./src/hooks/use-credit-transfer.ts",
+    "./lib/creative-studios": "./src/lib/creative-studios.ts",
+    "./lib/tool-catalog": "./src/lib/tool-catalog.ts",
+    "./lib/tool-media": "./src/lib/tool-media.ts",
+    "./lib/tool-media-catalog": "./src/lib/tool-media-catalog.ts",
+    "./lib/video-examples": "./src/lib/video-examples.ts",
+    "./lib/image-presets": "./src/lib/image-presets.ts",
+    "./lib/auth/avatar": "./src/lib/auth/avatar.ts",
+    "./lib/auth/google-identity": "./src/lib/auth/google-identity.ts",
+    "./lib/models/parameters": "./src/lib/models/parameters.ts",
+    "./lib/credits/wallet": "./src/lib/credits/wallet.ts",
+    "./lib/credits/amount": "./src/lib/credits/amount.ts",
+    "./lib/credits/execution": "./src/lib/credits/execution.ts",
+    "./lib/image-creations/templates": "./src/lib/image-creations/templates.ts",
+    "./lib/models/icons": "./src/lib/models/icons.ts",
+    "./lib/product-set/configuration": "./src/lib/product-set/configuration.ts",
+    "./lib/product-set/examples": "./src/lib/product-set/examples.ts",
+    "./lib/product-set/options": "./src/lib/product-set/options.ts",
+    "./lib/product-set/tools": "./src/lib/product-set/tools.ts",
+    "./services/api/auth": "./src/services/api/auth.ts",
+    "./services/api/commerce": "./src/services/api/commerce.ts",
+    "./services/api/credits": "./src/services/api/credits.ts",
+    "./services/api/ecommerce": "./src/services/api/ecommerce.ts",
+    "./services/api/session-fetch": "./src/services/api/session-fetch.ts",
+    "./services/api/teams": "./src/services/api/teams.ts",
+    "./types/agent": "./src/types/agent.ts",
+    "./types/announcement": "./src/types/announcement.ts",
+    "./types/auth": "./src/types/auth.ts",
+    "./types/credits": "./src/types/credits.ts",
+    "./types/ecommerce": "./src/types/ecommerce.ts",
+    "./types/google-identity": "./src/types/google-identity.ts",
+    "./types/image-creations": "./src/types/image-creations.ts",
+    "./types/image-generation": "./src/types/image-generation.ts",
+    "./types/image-tool": "./src/types/image-tool.ts",
+    "./types/teams": "./src/types/teams.ts",
+    "./lib/auth/login-redirect": "./src/lib/auth/login-redirect.ts"
+  },
+  "dependencies": {
+    "@openmera/contracts": "workspace:*",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0"
+  }
+}

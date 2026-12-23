@@ -1,0 +1,10 @@
+@keyframes mera-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Match the public site without changing application scrollbars. */
+html:has([data-marketing-page]) {
+  scrollbar-width: none;
+}

@@ -1,0 +1,1307 @@
+{
+  "date": "2026-11-19",
+  "width": 640,
+  "height": 360,
+  "format": "webp",
+  "tool": "built-in imagegen",
+  "promptSets": {
+    "initial": "Create one original OpenGenCanvas skill-cover image. A single representative still of the result described below. Use a full-bleed horizontal 16:9 composition that reads at 320 pixels wide. Clear focal point, beautifully resolved tactile materials and expressive lighting, natural tonal contrast. Keep main subjects comfortably inside the frame. No third-party logos, brand names, recognizable proprietary interface, recognizable IP, watermark, captions, title, or decorative border. Any technical marks must be abstract and unlettered. Output only the artwork.",
+    "batch": "Create one original OpenGenCanvas skill-cover image. A single representative still of the specific result described below. Full-bleed horizontal 16:9 composition readable at 320 pixels wide. Clear focal point, beautifully resolved materials, expressive lighting and natural tonal contrast. Keep main subjects comfortably inside the frame. No third-party logos, brand names, recognizable proprietary interfaces or IP, watermark, captions, title, or decorative border. Technical marks must be abstract and unlettered. Output only the artwork.",
+    "chineseShortDrama": "Create one original OpenGenCanvas Skill cover for a mainland Chinese short-drama workflow. Full-bleed landscape 16:9, readable at 320 pixels wide, with a clear emotional beat, credible mainland Chinese casting, clothes and setting, and room around important faces for a centered crop. Use fictional characters and an original scene. No existing show, celebrity likeness, third-party logos, brand names, watermarks, captions, signatures or legible words."
+  },
+  "covers": [
+    {
+      "skillId": "mm-3d-animation-short-generator",
+      "coverUrl": "/skill-covers/mm-3d-animation-short-generator.webp",
+      "source": "imagegen",
+      "scene": "Beautiful cinematic still from an original stylized 3D animation short. A small red-copper repair robot with a round helmet hangs from a pale yellow paper kite at the edge of a rooftop, looking down at a lush misty city of plants. Readable rounded 3D character, gentle morning sun, filmic framing.",
+      "promptSet": "batch",
+      "sha256": "69d3e62ff9df7a6a77e3ff5e74c2cc352f516a71d3029db09fdba1c74f1d7e07"
+    },
+    {
+      "skillId": "mm-h3-prompt-expert",
+      "coverUrl": "/skill-covers/mm-h3-prompt-expert.webp",
+      "source": "imagegen",
+      "scene": "A cinematic preproduction visualization that turns a verbal direction into a video shot: a small astronaut explorer crossing a dark salt flat beneath a huge eclipse. In the lower right, a neat fan of 3 tiny contact-sheet frames shows the same shot widening, approaching and passing the figure. Main image still, deep slate and a soft coral rim of light.",
+      "promptSet": "initial",
+      "sha256": "49e905f634d59fd7b617868adc97dcb8afa8473ff5dbfefeb8ab4ccf08638e6d"
+    },
+    {
+      "skillId": "mm-minimalist-product-ad-generator",
+      "coverUrl": "/skill-covers/mm-minimalist-product-ad-generator.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 图片模板 · 商品场景 product-scene-v2",
+      "sha256": "3f384a0f921f897b17bab1e93e3829a5dfa71fcccebded0870feee8eeb42d05f"
+    },
+    {
+      "skillId": "mm-brand-promo-video-generator",
+      "coverUrl": "/skill-covers/mm-brand-promo-video-generator.webp",
+      "source": "imagegen",
+      "scene": "Finished original brand launch film still, an unmarked warm-orange canvas travel bag in a vivid black-and-white tiled studio, with a patterned cloth ribbon arcing into the shot and subtle stage lighting. Distinctive original visual identity through materials and palette without any identifiable emblem.",
+      "promptSet": "batch",
+      "sha256": "6d1a82a297ddf75d794db34afff488f00187c043dd8d04f1996b2854ec3daec8"
+    },
+    {
+      "skillId": "mm-micro-expression-video-generator",
+      "coverUrl": "/skill-covers/mm-micro-expression-video-generator.webp",
+      "source": "imagegen",
+      "scene": "Live-action 85mm close-up of an adult actress, trying to hold back a smile upon receiving unexpected news, eyes catching soft window light. Compress the background into blue-gray blur, emphasize honest human microexpression and understated warmth.",
+      "promptSet": "initial",
+      "sha256": "2219b3bc24da0347b76dc1d70c36501bdf95167e082413de1d9916c4d0f2ac43"
+    },
+    {
+      "skillId": "mm-paper-collage-explainer-generator",
+      "coverUrl": "/skill-covers/mm-paper-collage-explainer-generator.webp",
+      "source": "imagegen",
+      "scene": "Tactile stop-motion-style cut-paper collage frame explaining the water cycle, with cutaway clouds, one bright paper sun, a winding river and paper rain strokes linking them. Ripples in cut paper, cardstock shadows, sea teal, butter yellow and cobalt.",
+      "promptSet": "initial",
+      "sha256": "cad10e215d27d2fdd9f4ccec36343d9ef72a452f3214b318e0c58babafd47bfc"
+    },
+    {
+      "skillId": "mm-pov-short-film-generator",
+      "coverUrl": "/skill-covers/mm-pov-short-film-generator.webp",
+      "source": "imagegen",
+      "scene": "Real first-person view from a bicycle rider looking down a forest path after rain. Both gloved hands and the handlebar edge in the foreground, sunlight cutting through pines, a narrow wooden bridge straight ahead, cinematic momentum.",
+      "promptSet": "initial",
+      "sha256": "b591a6022c3a182e5978ea2ebdec675af63dc3e2c86e970a3b3ef3b921aa5d90"
+    },
+    {
+      "skillId": "mm-fpv-tour-video-generator",
+      "coverUrl": "/skill-covers/mm-fpv-tour-video-generator.webp",
+      "source": "imagegen",
+      "scene": "Immersive FPV camera swooping low through two open doors of a greenhouse toward its far tropical courtyard. Aisle symmetry creates a clear travel line, glistening floor and suspended mist, saturated green leaves and muted sky.",
+      "promptSet": "initial",
+      "sha256": "dfecc5aab7a4d6bc53cf5352478040f20322d13f995ef0a71f931a6a7a83d077"
+    },
+    {
+      "skillId": "mm-papercraft-stop-motion-explainer",
+      "coverUrl": "/skill-covers/mm-papercraft-stop-motion-explainer.webp",
+      "source": "imagegen",
+      "scene": "A handmade papercraft stop-motion science set about seed germination, featuring a highly legible layered cardstock cutaway of a bean seed with rounded soil strata, tiny curled root and two emerging leaves. Handmade cut edges and studio shadows, purple and moss green.",
+      "promptSet": "initial",
+      "sha256": "fdab6426fc7011e76673012848faff800b88c84f4c33ad4bcaf5727e47cf4647"
+    },
+    {
+      "skillId": "mm-handdrawn-live-video-generator",
+      "coverUrl": "/skill-covers/mm-handdrawn-live-video-generator.webp",
+      "source": "imagegen",
+      "scene": "Real shoreline cafe table, a pencil-drawn seagull on a napkin climbing into real space and hopping across a ceramic saucer. Elegant interplay of graphite edges and natural daylight photography, hand and mug anchor the scale.",
+      "promptSet": "initial",
+      "sha256": "56921f56377286c05b2340253dab35c3c381f883ae10c50a6ede19c62bdf93ed"
+    },
+    {
+      "skillId": "mm-transcript-broll-planner",
+      "coverUrl": "/skill-covers/mm-transcript-broll-planner.webp",
+      "source": "imagegen",
+      "scene": "A formal B-roll plan represented by a large cinematic shot of an open watchmaker's bench and a slim strip of three differently framed inserts: macro gears, fingers working and the glowing window at dusk. High contrast editorial cinematography, clear temporal reading, abstract image strip with no captions.",
+      "promptSet": "initial",
+      "sha256": "7e84796cf059c200e1a30c16bccd6526a423868ff06ba7bb469d304fbd9acd7a"
+    },
+    {
+      "skillId": "mm-vox-style-video-generator",
+      "coverUrl": "/skill-covers/mm-vox-style-video-generator.webp",
+      "source": "imagegen",
+      "scene": "Journalistic editorial explainer collage about how a city cools down. Architectural aerial photo cutout with tree canopy, one orange heat-map layer and two simple arrow shapes, clean offset-print textures and bold composition. Original visual identity.",
+      "promptSet": "initial",
+      "sha256": "04115579c3afeb40dbbbaf0b02bff8b2d97777afe1c2406c63b64bd73f136a79"
+    },
+    {
+      "skillId": "mm-short-drama-multilingual-dubbing",
+      "coverUrl": "/skill-covers/mm-short-drama-multilingual-dubbing.webp",
+      "source": "imagegen",
+      "scene": "Use case: photorealistic-natural. Mainland Chinese dubbing production still. A Chinese woman in her thirties mid-line at a broadcast microphone in a small professional booth, facing a monitor showing a recognizable contemporary Chinese mother and adult daughter in a tense doorstep argument under warm apartment lights. Keep the voice actor and two protagonists readable at cover scale. Headphones, soundproof fabric, colored acoustic lines as abstract accents, close three-quarter view, deep burgundy and amber drama lighting.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "86d3be8a23bdf94c65bc5d846d7730e87df98cc423076b877f5e16c55d8e719f"
+    },
+    {
+      "skillId": "mm-suspense-title-sequence-generator",
+      "coverUrl": "/skill-covers/mm-suspense-title-sequence-generator.webp",
+      "source": "imagegen",
+      "scene": "A 1970s psychological suspense title-sequence keyframe, showing a dark empty stairwell and a single hard circle of light bisected by a long shadow. Layered photographic film grain and subtle red acetate, strong black negative space, no typography.",
+      "promptSet": "initial",
+      "sha256": "9ee8a0c8da49fa7da797b54f79522baf4fcd253aafef00c43930caa842c5370d"
+    },
+    {
+      "skillId": "mm-line-doodle-explainer-generator",
+      "coverUrl": "/skill-covers/mm-line-doodle-explainer-generator.webp",
+      "source": "imagegen",
+      "scene": "One elegant black-ink line-doodle illustration on warm paper, with an expressive stick figure moving a large stone using a lever, triangular fulcrum visibly centered, simple curved motion marks and an ochre accent. Clean classroom explanation.",
+      "promptSet": "initial",
+      "sha256": "fb78a3d25e74edb5f041046238fcf8f72658a800c8c40db377fd502598daa5ca"
+    },
+    {
+      "skillId": "mm-reference-video-recreation-workflow",
+      "coverUrl": "/skill-covers/mm-reference-video-recreation-workflow.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 图片模板 · 构图复刻双色香水 hot-seller-replicate-v2",
+      "sha256": "2b001457bb779cde7b4fcf61086cd9b452128258a8036ebe8ce95db1fb8ba3b6"
+    },
+    {
+      "skillId": "mm-co-op-game-intro-generator",
+      "coverUrl": "/skill-covers/mm-co-op-game-intro-generator.webp",
+      "source": "imagegen",
+      "scene": "An original stylized 3D co-op game's cinematic menu still with two distinctive adventurers, one stubby amber miner and one cyan-suited botanist, about to cross a flooded crystal cavern together. Both large and readable, two glowing picks of color, no interface components or existing game references.",
+      "promptSet": "initial",
+      "sha256": "0a21410014252c06d8b8eb4161a3e4a9c48e1e87a94c3eab5ed116da0a81de91"
+    },
+    {
+      "skillId": "mm-digital-product-promo-generator",
+      "coverUrl": "/skill-covers/mm-digital-product-promo-generator.webp",
+      "source": "imagegen",
+      "scene": "An original digital-product campaign still: sleek unbranded laptop and tablet float in a graphite studio, displaying a made-up minimal personal planning interface as blank geometric blocks, a ribbon of warm highlight, crisp black glass, no symbols or readable UI text.",
+      "promptSet": "initial",
+      "sha256": "1995e5ccca819d4486ad2010bbbaa7a4c6fa79fdcc2753ca2dc4133859211d96"
+    },
+    {
+      "skillId": "mm-half-narrated-3d-short-drama",
+      "coverUrl": "/skill-covers/mm-half-narrated-3d-short-drama.webp",
+      "source": "imagegen",
+      "scene": "Use case: stylized-concept. A finished frame from a contemporary Chinese 3D animated serialized micro-drama. At a family reunion dinner in a Chinese city apartment, a stylized young adult Chinese woman in a pale lilac cardigan places a folded cream letter beside a bowl on a round table. Her older Chinese brother in a deep green sweater lifts his head, visibly stunned. Keep the expressive faces and letter near center in a medium two-shot. Hand-crafted 3D cel shading, a metal hot-water flask and a warm rice-paper pendant light, plum and jade palette, recognizable domestic setting.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "ff13f2a29d4fa218c941629dec1c7605fb9c3bbd0601b76f388b83044ba0a62c"
+    },
+    {
+      "skillId": "mm-lip-product-ad-generator",
+      "coverUrl": "/skill-covers/mm-lip-product-ad-generator.webp",
+      "source": "imagegen",
+      "scene": "Premium lipstick commercial still: an upright unbranded brushed-metal lipstick with rich muted berry pigment, near a tasteful soft-focus close-up of a glamorous adult woman's lips. Gradient warm plum studio backdrop, elegant macro lighting, prominent unmarked case.",
+      "promptSet": "initial",
+      "sha256": "03551184f683d9e56c4c25a20bad3c5bb823c9e3ed73e88cfce4bfb119a2151e"
+    },
+    {
+      "skillId": "mm-half-narrated-live-action-short-drama",
+      "coverUrl": "/skill-covers/mm-half-narrated-live-action-short-drama.webp",
+      "source": "imagegen",
+      "scene": "Use case: photorealistic-natural. A contemporary mainland Chinese micro-drama still. In the elevator lobby of a Chinese residential high-rise, a young adult Chinese woman in a gray trench coat holds the house key she has been asked to return. She looks directly at a Chinese man in a charcoal suit as the lift opens behind him and he recognizes it. Tight two-shot, both faces large, key as a small central cue, naturally lit pearl-gray tiles, warm elevator glow, lived-in mainland urban detail.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "29288a70da55d3c4b9f03eb5907dd4b92581bc010fd004928611ba1c3b957bb3"
+    },
+    {
+      "skillId": "mm-silkscreen-decorative-illustration-short",
+      "coverUrl": "/skill-covers/mm-silkscreen-decorative-illustration-short.webp",
+      "source": "imagegen",
+      "scene": "One silkscreen illustration of moonlit cranes crossing graphic indigo waves and an orange moon, layered ink colors with intentional slight offset registration and paper fibers. Flattened decoration and strong rhythmic composition.",
+      "promptSet": "initial",
+      "sha256": "50c20f154dfdf83fbe56409c63e039cf0f2b30d2c7995cb4a20b7f2357c33310"
+    },
+    {
+      "skillId": "mm-half-narrated-2d-short-drama",
+      "coverUrl": "/skill-covers/mm-half-narrated-2d-short-drama.webp",
+      "source": "imagegen",
+      "scene": "Use case: illustration-story. A 2D Chinese manhua micro-drama frame. Contemporary Chinese family banquet in a small red-and-gold restaurant private room. A young adult Chinese woman in a dark red cardigan stands calmly beside a round table and slides forward a cream envelope. Her stylish Chinese aunt sitting opposite stops mid-toast, suddenly caught out. Both expressive faces in a close three-quarter view, clean manhua ink and warm lantern highlights, one full-width shot, no sound-effect letters or speech balloons.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "5ee2519b78bd75e514f0f1c74001966b720c9b7dd6d6c158b9c0b800873cd6e7"
+    },
+    {
+      "skillId": "mm-character-identity-asset-studio",
+      "coverUrl": "/skill-covers/mm-character-identity-asset-studio.webp",
+      "source": "imagegen",
+      "scene": "A finished character identity asset sheet using three side-by-side full-height drawings of one original botanical courier with a blunt green rain hat, oversized navy coat and terracotta boots. Front, side and back clearly consistent, warm neutral paper, polished silhouette design, no labels.",
+      "promptSet": "initial",
+      "sha256": "49c5b98941ca14e7c46416a144a4614fa0383d722ba711309d0dc0f7d6343a6c"
+    },
+    {
+      "skillId": "mm-brand-stream-mg",
+      "coverUrl": "/skill-covers/mm-brand-stream-mg.webp",
+      "source": "imagegen",
+      "scene": "Motion-graphics still, an original round lilac bird mascot leading three slick bright ribbons of color across a deep violet stage. Sharp silhouettes and sweeping forms.",
+      "promptSet": "batch",
+      "sha256": "d85a4b4ef31426f53700b83e639f87690373820cf9b3a74a35cecda5959043a4"
+    },
+    {
+      "skillId": "mm-astra-prompt-optimizer",
+      "coverUrl": "/skill-covers/mm-astra-prompt-optimizer.webp",
+      "source": "imagegen",
+      "scene": "Prompt refinement concept, tangled thin orange wires entering a clear optical prism and emerging as one well-aligned set of colored light beams onto slate. Editorial tangible 3D forms, clear transformation.",
+      "promptSet": "batch",
+      "sha256": "41b7d15d23d8220aa1490d9c37a7b50403d4f932989ad15c4c9042c6fb60b370"
+    },
+    {
+      "skillId": "mm-chinese-traditional-animation-shortfilm",
+      "coverUrl": "/skill-covers/mm-chinese-traditional-animation-shortfilm.webp",
+      "source": "imagegen",
+      "scene": "Handpainted traditional Chinese animation cel, a fisherman on a reed boat passes between ink-wash mountains and a pale mineral-green river, a single sweeping egret overhead.",
+      "promptSet": "batch",
+      "sha256": "5686d1c7b34527b0a2cb21ea0a6854436ba573c22f090783751ea75eafb1a65b"
+    },
+    {
+      "skillId": "mm-fashion-scene-video-planner",
+      "coverUrl": "/skill-covers/mm-fashion-scene-video-planner.webp",
+      "source": "imagegen",
+      "scene": "Fashion film still of a model in a sculptural mustard coat turning on a burgundy staircase. Sharp fabric silhouette, motion in the hem.",
+      "promptSet": "batch",
+      "sha256": "74985708680f99efd1cb50b364b77be1a6c11435055582190f47855ba01f11c5"
+    },
+    {
+      "skillId": "mm-dot-matrix-brand-wordmark-motion",
+      "coverUrl": "/skill-covers/mm-dot-matrix-brand-wordmark-motion.webp",
+      "source": "imagegen",
+      "scene": "One large elliptical abstract shape forming from luminous warm-white square dots on dark graphite; outer dots drifting inward. Beautiful pixel texture, no lettering.",
+      "promptSet": "batch",
+      "sha256": "c7dfb5a17410ec1601f7ec6d0f5d991987315ec131d7b0b2377898844303ce3a"
+    },
+    {
+      "skillId": "mm-future-sci-fi-cinematic-generator",
+      "coverUrl": "/skill-covers/mm-future-sci-fi-cinematic-generator.webp",
+      "source": "imagegen",
+      "scene": "Photoreal sci-fi still, immense ring-shaped observatory in mist above black rock and two small explorer silhouettes. Midnight blue, copper sunrise and tactile geology.",
+      "promptSet": "batch",
+      "sha256": "0867b4a616607d19ab2172eac833848caad556fe997291642eb5aacf626e1031"
+    },
+    {
+      "skillId": "mm-chinese-celestial-palace-video",
+      "coverUrl": "/skill-covers/mm-chinese-celestial-palace-video.webp",
+      "source": "imagegen",
+      "scene": "Original opulent Chinese fantasy palace above clouds; great red timber halls with blue-tiled roofs framing wide stone stairs and one figure. Gold morning light, cinematic high vantage.",
+      "promptSet": "batch",
+      "sha256": "a9c2cefa896274aa5229d3f643c1c765e1be53ef8e4a4158ebd8119b3efe380b"
+    },
+    {
+      "skillId": "mm-video-element-replacement",
+      "coverUrl": "/skill-covers/mm-video-element-replacement.webp",
+      "source": "imagegen",
+      "scene": "Two matched live-action frames with thin seam: a round burnt-orange ceramic lamp on a dark sideboard becomes a green glass lamp, while the shadows and staging stay aligned.",
+      "promptSet": "batch",
+      "sha256": "ac202cc1941063158d359241a2f7b1778fdf1f5f206edeb7de0850894369a264"
+    },
+    {
+      "skillId": "mm-video-multicam-reshoot",
+      "coverUrl": "/skill-covers/mm-video-multicam-reshoot.webp",
+      "source": "imagegen",
+      "scene": "Three photography panels from three synchronized cameras of the same moment, a cobalt-clad dancer jumps on a rain-slick plaza. Wide front, low side and overhead silhouette. Thin seams.",
+      "promptSet": "batch",
+      "sha256": "3661e3492d6e2b3675b2e30ec24e1ec0ba086c40e8eb6bcc6b4efc2c3e28f725"
+    },
+    {
+      "skillId": "mm-poster-motion-generator",
+      "coverUrl": "/skill-covers/mm-poster-motion-generator.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 图片模板 · FORM 视觉海报 poster-v2",
+      "sha256": "8d9bc8ce8e85fc38dc345141bbc91af420e68ac182839af395a81a77326f5f9b"
+    },
+    {
+      "skillId": "mm-typography-product-tvc",
+      "coverUrl": "/skill-covers/mm-typography-product-tvc.webp",
+      "source": "imagegen",
+      "scene": "Unbranded translucent yellow product bottle sweeps through suspended embossed block-like shapes on cobalt studio set. Graphic composition and dynamic motion trail, abstract sculptural type without letters.",
+      "promptSet": "batch",
+      "sha256": "93996730bbe46f5e9f3a94602eaa2bbed99de0f3c2ed7169bef7058624d2ca3c"
+    },
+    {
+      "skillId": "mm-wes-anderson-style-short-film-generator",
+      "coverUrl": "/skill-covers/mm-wes-anderson-style-short-film-generator.webp",
+      "source": "imagegen",
+      "scene": "Precisely symmetrical travel-comedy film still in a pink funicular car. Two mismatched adult passengers framed by mustard curtains, one holding a turquoise suitcase. Beautiful vintage color and practical light.",
+      "promptSet": "batch",
+      "sha256": "1390ead70b50e12a3eb864b8480cd1e35a73e0e39951d733c43e8ab0a9fa4481"
+    },
+    {
+      "skillId": "mm-deepwhite-blender-previs",
+      "coverUrl": "/skill-covers/mm-deepwhite-blender-previs.webp",
+      "source": "case-frame",
+      "case": "Deepwhite Blender 本机案例 v01 · 实际预演原片 2.0 s",
+      "sha256": "cadf597b134aa4d96f03f17984dd61c7b9922fcd2568310932e857f1ee239c7f"
+    },
+    {
+      "skillId": "mm-talking-head-to-animation",
+      "coverUrl": "/skill-covers/mm-talking-head-to-animation.webp",
+      "source": "imagegen",
+      "scene": "Animated black-line character demonstrates a tabletop experiment on ivory paper, its small adult narrator in a tasteful warm-lit inset. Strong graphic simplicity.",
+      "promptSet": "batch",
+      "sha256": "ba3d5a22953887861cb44b5cd3210829d7a2f9535c581625b70cbdbe7a883d6b"
+    },
+    {
+      "skillId": "mm-interior-modeling-render",
+      "coverUrl": "/skill-covers/mm-interior-modeling-render.webp",
+      "source": "imagegen",
+      "scene": "Matched split-view of one reading room, ivory 3D wireframe cutaway becomes a photoreal interior with teal sofa, warm wood slats and soft side light.",
+      "promptSet": "batch",
+      "sha256": "06f092ac636cc56b6e52a2eef19a4c9003414ac92d272ec65c63cb779d158836"
+    },
+    {
+      "skillId": "mm-live-sketch-motion",
+      "coverUrl": "/skill-covers/mm-live-sketch-motion.webp",
+      "source": "imagegen",
+      "scene": "Rainy pedestrian lane shifts from realistic photography to exquisitely gestural pen and ink. A cyclist bridges both halves, beautiful reflections and authentic paper texture.",
+      "promptSet": "batch",
+      "sha256": "4d1d528c1dfbcd49baeb99d7ab0deffa71da4cafa6cec64f6ccae05fb9f3d68b"
+    },
+    {
+      "skillId": "mm-vibe-knowledge-film",
+      "coverUrl": "/skill-covers/mm-vibe-knowledge-film.webp",
+      "source": "imagegen",
+      "scene": "Knowledge short about pendulum motion, one brass ball suspended above a tray of ivory sand traces five precise arcs, a real elegant tabletop experiment. Royal blue studio bounce.",
+      "promptSet": "batch",
+      "sha256": "f39bfdd1bac631544c897c26e1e1176002d125564d4f72182ff843ea69a47c46"
+    },
+    {
+      "skillId": "mm-sitcom-story-video",
+      "coverUrl": "/skill-covers/mm-sitcom-story-video.webp",
+      "source": "imagegen",
+      "scene": "Live-action sitcom still, two adults in a sunny apartment kitchen try to catch an avalanche of oranges spilling from a grocery bag. Warm 35mm comedy through expressions.",
+      "promptSet": "batch",
+      "sha256": "4ac85b798ce8ddcbc8a28bbae0a07d269cd5bfdbcb75cceb2f4fe3f7c9da9397"
+    },
+    {
+      "skillId": "mm-3d-product-commercial",
+      "coverUrl": "/skill-covers/mm-3d-product-commercial.webp",
+      "source": "imagegen",
+      "scene": "3D commercial frame of unbranded machined cobalt portable speaker hovering above stepped black stone. Mesh, aluminum and rubber are tangible under subtle rain and crisp edge lighting.",
+      "promptSet": "batch",
+      "sha256": "088df12e2546e44a606c9a08d1ed70e3d8cd66552bfb75bb2ac1793907c23e98"
+    },
+    {
+      "skillId": "mm-ip-toy-grid-motion",
+      "coverUrl": "/skill-covers/mm-ip-toy-grid-motion.webp",
+      "source": "imagegen",
+      "scene": "Tightly framed 2-by-3 grid of the same original vinyl cloud courier collectible toy in six poses with different props. Warm gray studio, tangerine and blue accents.",
+      "promptSet": "batch",
+      "sha256": "10c71a438e011882169bd3e67ff010031686ad6cfbfdb1f6f2a236304e227d4e"
+    },
+    {
+      "skillId": "mm-video-highlight-edit",
+      "coverUrl": "/skill-covers/mm-video-highlight-edit.webp",
+      "source": "imagegen",
+      "scene": "Three highlights from a winter bouldering scene. Hands finding a hold, a clearly focused face and a sunlit final ledge. Larger center frame, believable sports documentary.",
+      "promptSet": "batch",
+      "sha256": "3dbba226428bfbf56f55bbf5b2517f2cb2995b956b23a318acec4d3b2f74ba2f"
+    },
+    {
+      "skillId": "mm-miyazaki-inspired-animation",
+      "coverUrl": "/skill-covers/mm-miyazaki-inspired-animation.webp",
+      "source": "imagegen",
+      "scene": "Original hand-painted animation still, a red-scarfed child shepherds tiny wind-propelled brass pinwheels across a windswept meadow. Ink edges and soft clouds, wholly original scene.",
+      "promptSet": "batch",
+      "sha256": "f74e0353f4a96f35c5ad052bf73559f9423493af38720c6cd0f36bedf4623d1d"
+    },
+    {
+      "skillId": "mm-stylized-director-shots",
+      "coverUrl": "/skill-covers/mm-stylized-director-shots.webp",
+      "source": "imagegen",
+      "scene": "Three coordinated director's shots in a late-night laundromat. Doorway silhouette, over-shoulder and radial close-up in reflections. Original story and bold magenta-green cinematic palette.",
+      "promptSet": "batch",
+      "sha256": "bb487785a8111a113a556eb43fc40d33a41a6334f74f697abf1b7ed45433f574"
+    },
+    {
+      "skillId": "mm-handdrawn-explainer-video",
+      "coverUrl": "/skill-covers/mm-handdrawn-explainer-video.webp",
+      "source": "imagegen",
+      "scene": "Artist hand and pencil completing a crisp hand-drawn diagram of an umbrella opening through three positions. Warm textured paper and muted red pencil.",
+      "promptSet": "batch",
+      "sha256": "e49db252b18692f8210b51aa3841d908c0f294a100d1c0d7375b745e1879c57e"
+    },
+    {
+      "skillId": "mm-shape-morph-motion-film",
+      "coverUrl": "/skill-covers/mm-shape-morph-motion-film.webp",
+      "source": "imagegen",
+      "scene": "Motion still of a cream triangle stretching from a burgundy block then melting into a cobalt circle, one smooth shape transition on a black stage.",
+      "promptSet": "batch",
+      "sha256": "751edd4a0f28c870173556ca5f75b207aac467a3d374e706802a1a83791c5834"
+    },
+    {
+      "skillId": "mm-synthwave-neon-motion",
+      "coverUrl": "/skill-covers/mm-synthwave-neon-motion.webp",
+      "source": "imagegen",
+      "scene": "Retro synthwave motion-film still, chrome coupe seen from behind receding toward a striped sunset over a violet perspective grid. A clean strong silhouette, fuchsia reflections, gentle VHS grain, completely unmarked vehicle.",
+      "promptSet": "batch",
+      "sha256": "d38aa7f278ba43b1d611dfcb5770eebfaeccc156d29c830fcf336494eb549f0b"
+    },
+    {
+      "skillId": "mm-aurora-glassmorphism-motion",
+      "coverUrl": "/skill-covers/mm-aurora-glassmorphism-motion.webp",
+      "source": "imagegen",
+      "scene": "Two thick frosted glass loops and a transparent graded panel overlap over slow-moving teal aurora bands in a black studio. Physically convincing caustics, subtly distorted luminous shapes, modern optical title sequence.",
+      "promptSet": "batch",
+      "sha256": "8908fb5d1aa49018c14762bf4fe39c3560a32a24da68c89d781254c128c2a5e1"
+    },
+    {
+      "skillId": "mm-collage-performance-mv",
+      "coverUrl": "/skill-covers/mm-collage-performance-mv.webp",
+      "source": "imagegen",
+      "scene": "Contemporary music video frame, an expressive singer in a bright red jacket performing into a handheld mic, cutout paper stars and collage textures in electric ultramarine and pale pink, visible xerox grain.",
+      "promptSet": "batch",
+      "sha256": "b959ee2ce2893e193d4d613adfac8eeec15694d12ecb40474eafb0af331cbc6c"
+    },
+    {
+      "skillId": "mm-miniature-person-scene-compositor",
+      "coverUrl": "/skill-covers/mm-miniature-person-scene-compositor.webp",
+      "source": "imagegen",
+      "scene": "Photoreal miniaturization: a tiny adult climber in yellow hiking clothes braces against the ridges of an enormous blue ceramic coffee mug on a real wooden table. Careful realistic scale, macro depth and warm sunlight.",
+      "promptSet": "batch",
+      "sha256": "bb20d8d67c972b46439fa75850b90a4b9eb68388a39e8cd14b1fc9e32b085073"
+    },
+    {
+      "skillId": "mm-novel-to-drama-production",
+      "coverUrl": "/skill-covers/mm-novel-to-drama-production.webp",
+      "source": "imagegen",
+      "scene": "Use case: photorealistic-natural. A novel-to-Chinese-short-drama cover. A softly focused open paperback is low in the foreground, its page turning leads toward the larger live-action scene in a rainy Chengdu residential courtyard. A Chinese adult daughter carrying a muted red umbrella recognizes her mother in the doorway after a long absence. Both faces in focus, warm light on the old unit entrance and metal security gate, damp tile, emotionally charged reunion, teal rainy exterior and warm amber interior.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "a46dc6815d408198af8c30c0c1bb15c2eb0e3dabf44157f2384239bc6957dca9"
+    },
+    {
+      "skillId": "mm-news-explainer-video",
+      "coverUrl": "/skill-covers/mm-news-explainer-video.webp",
+      "source": "imagegen",
+      "scene": "Contemporary factual explainer frame about coastal flooding, with a clean photographic coastal town shape blending into a subtle sand-colored cutaway and precise blue water overlays. Credible news editorial art, no outlet banners or characters.",
+      "promptSet": "batch",
+      "sha256": "8f550efa63133631d6dced990fcc3367f40f96f1456652d7f4918eaf88ed6c9f"
+    },
+    {
+      "skillId": "mm-multilingual-hand-drawn-story-video",
+      "coverUrl": "/skill-covers/mm-multilingual-hand-drawn-story-video.webp",
+      "source": "imagegen",
+      "scene": "Hand-drawn story film still, a child and an older sibling light a folded paper lantern by a river at dusk; three subtly transparent drawing layers give a sense of animated movement. Pastel blue graphite and gold, universally legible action.",
+      "promptSet": "batch",
+      "sha256": "7e9b9506bfbaab1b566b050ad03bb9a7a507c8d6973b91879630c55c6e96cf24"
+    },
+    {
+      "skillId": "mm-map-to-3d-scene",
+      "coverUrl": "/skill-covers/mm-map-to-3d-scene.webp",
+      "source": "imagegen",
+      "scene": "Bird's-eye landscape rendered as a detailed 3D model of an alpine valley, gray contour-map layers morph seamlessly into a sunlit miniature terrain with rivers and pine trees. Glass blue lakes, cream contour lines, physically credible shape.",
+      "promptSet": "batch",
+      "sha256": "1c9be1bf505bccc989664bd64f091d61fdccf9e3ba49b759e26cb0a1bc853eab"
+    },
+    {
+      "skillId": "mm-iwai-shunji-cinematic-aesthetics",
+      "coverUrl": "/skill-covers/mm-iwai-shunji-cinematic-aesthetics.webp",
+      "source": "imagegen",
+      "scene": "Original quiet coming-of-age cinema still with an adult student reading a letter beside a light-filled rural train window, cherry tree reflections, luminous natural highlights and delicate pastel color, subtle emotion and negative space.",
+      "promptSet": "batch",
+      "sha256": "1b5d9a92ad08232d5f98366a457af3f28873c6caabe22df0df9029086009045a"
+    },
+    {
+      "skillId": "mm-watercolor-ink-animation",
+      "coverUrl": "/skill-covers/mm-watercolor-ink-animation.webp",
+      "source": "imagegen",
+      "scene": "Frame from a watercolor and Chinese ink-wash animation, two indigo fish move beneath a crescent of pink lotus petals and their translucent marks disperse into cream paper. Deep blue ink blooms and fluid negative space.",
+      "promptSet": "batch",
+      "sha256": "7c6be8021afa10a28a6658c304cd661b30ce9d3ea4a6e1492f81fdc28adabeaa"
+    },
+    {
+      "skillId": "mm-90s-cel-animation-city-pop-short",
+      "coverUrl": "/skill-covers/mm-90s-cel-animation-city-pop-short.webp",
+      "source": "imagegen",
+      "scene": "Original early-1990s cel-animation city-pop music still, commuter standing by a late train window, lavender neon high-rises and peach sunset visible as reflections. Precise ink drawings and dimensional painted backgrounds, no branded signs.",
+      "promptSet": "batch",
+      "sha256": "587781728cbf2f3e45dde332201a041177d495799c0ac2a609942462ce6cef99"
+    },
+    {
+      "skillId": "mm-wedding-couple-video-maker",
+      "coverUrl": "/skill-covers/mm-wedding-couple-video-maker.webp",
+      "source": "imagegen",
+      "scene": "Intimate documentary wedding-film still, an adult couple in an understated dress and charcoal suit walking along a cliff with the wedding veil arcing in the wind, wild grasses aglow in soft overcast daylight. Candid natural expressions.",
+      "promptSet": "batch",
+      "sha256": "0be60719b97a6a79bf8ce69028317524a83958d3dbbee9e45d5fe34d5b60668e"
+    },
+    {
+      "skillId": "mm-architecture-flythrough",
+      "coverUrl": "/skill-covers/mm-architecture-flythrough.webp",
+      "source": "imagegen",
+      "scene": "Architectural flight keyframe from a light-filled ferry terminal on a northern fjord. Camera glides along a long timber pedestrian deck, clear terrain and sweeping curved roof lead to an open dock. Soft pine green, cloudy morning.",
+      "promptSet": "batch",
+      "sha256": "b519d25cb78462af52d579250b12461bb9f23442cd0c6d660e310def186ca596"
+    },
+    {
+      "skillId": "mm-shot-by-shot-study",
+      "coverUrl": "/skill-covers/mm-shot-by-shot-study.webp",
+      "source": "imagegen",
+      "scene": "A wide film contact sheet with four meaningfully different shots that analyze one dive from a high board into a cobalt pool, with subtle hairline borders and intentionally absent annotations. One central frame larger to read at thumbnail scale.",
+      "promptSet": "batch",
+      "sha256": "bc460fd82907c8cb488d747c6c9bfef3739c9f87f8f4ec16eea2400fb3cb40e1"
+    },
+    {
+      "skillId": "mm-app-ui-flow-motion",
+      "coverUrl": "/skill-covers/mm-app-ui-flow-motion.webp",
+      "source": "imagegen",
+      "scene": "Close-up of three cascading frosted acrylic rectangles each carrying an original fabricated mobile settings flow as large colored shapes, playing in depth on a warm ivory stage. Soft shadow and tangerine highlights, abstract form layout without labels.",
+      "promptSet": "batch",
+      "sha256": "690727899e6fd0100b964829157da8636a0688e56a33f68942dcf7aadfdb31d7"
+    },
+    {
+      "skillId": "mm-famous-painting-revival",
+      "coverUrl": "/skill-covers/mm-famous-painting-revival.webp",
+      "source": "imagegen",
+      "scene": "An original Dutch Golden Age-inspired painterly dinner scene coming alive as a painted figure rises from beside a candle and steps into realistic warm light. No recognizable painting, composition with three pieces of fruit and pale linen rendered richly.",
+      "promptSet": "batch",
+      "sha256": "48a25e9dbc0103f90fec32a5829dec432cd9901cff3e2c9e0d1d63827288df71"
+    },
+    {
+      "skillId": "mm-shaw-brothers-film-look",
+      "coverUrl": "/skill-covers/mm-shaw-brothers-film-look.webp",
+      "source": "imagegen",
+      "scene": "Original 1960s Hong Kong period studio film still, two performers in muted peach and teal robes exchange a guarded look in an antique tavern. Painted stage-light backdrop, warm analog chromatic contrast, no actors or scene copied.",
+      "promptSet": "batch",
+      "sha256": "e37d53dd1321e8b0e6f58b5c7275f182165d9f6507b66550147f90af91a21e80"
+    },
+    {
+      "skillId": "mm-interactive-explainer-animations",
+      "coverUrl": "/skill-covers/mm-interactive-explainer-animations.webp",
+      "source": "imagegen",
+      "scene": "Clear 3D educational cutaway of a transparent mechanical water pump, gold impeller and cobalt flowing water visibly winding through its chambers, one central object on calm graphite. Good depth and readable engineering.",
+      "promptSet": "batch",
+      "sha256": "dbcaa9d481de0b37da9164e163d91bc7471da8d58d31d5f42b62f582555ee6d4"
+    },
+    {
+      "skillId": "mm-blender-product-film",
+      "coverUrl": "/skill-covers/mm-blender-product-film.webp",
+      "source": "imagegen",
+      "scene": "Blender-style high-quality product rendering of an entirely unmarked sculptural chrome bicycle component on a dark workbench. A very clean lavender wireframe mesh on a small attached inset shows the same distinctive design, combined with crisply lit real material surfaces.",
+      "promptSet": "batch",
+      "sha256": "76296fd3018e0f87fbe8f40a0aff0881572ecbaa035b5d1a84f7e76fd5e9a9b1"
+    },
+    {
+      "skillId": "mm-bullet-time-slow-motion-video",
+      "coverUrl": "/skill-covers/mm-bullet-time-slow-motion-video.webp",
+      "source": "imagegen",
+      "scene": "Frozen-time action still, a breakdancer in midair above a mirrored rehearsal floor, scarves and droplets suspended in a dramatic arc, far side of body seen in subtle motion echoes. Perfused midnight blue, no weapons.",
+      "promptSet": "batch",
+      "sha256": "dcd8f5ae78f1b5e00ccf797c6389310224a140f2a884521c9ed216873267605e"
+    },
+    {
+      "skillId": "mm-silent-film-1920s",
+      "coverUrl": "/skill-covers/mm-silent-film-1920s.webp",
+      "source": "imagegen",
+      "scene": "1920s-style black-and-white original silent comedy film still, an adult bicycle messenger in a period cap strikes an exaggerated pose trying to catch an umbrella in the wind, arched street lamps. Ornate iris vignette and film grain, no captions.",
+      "promptSet": "batch",
+      "sha256": "b134772ceb6780423ebd9751a91243c739772cbb93096b63e50445c3a352d8b3"
+    },
+    {
+      "skillId": "mm-scifi-comedy-animation-maker",
+      "coverUrl": "/skill-covers/mm-scifi-comedy-animation-maker.webp",
+      "source": "imagegen",
+      "scene": "Code-animation-inspired cartoon image of a tiny indignant space repair robot and a very curious round alien staring at one bent solar panel above a moonbase. Humorous staging, hand-built 2D cel style, dusty coral and blue-gray.",
+      "promptSet": "batch",
+      "sha256": "7e16ef3badf8289c80734e0d75e06e169dc684ac221dc74a3e6088f2c0657eb8"
+    },
+    {
+      "skillId": "mm-image-multiref",
+      "coverUrl": "/skill-covers/mm-image-multiref.webp",
+      "source": "imagegen",
+      "scene": "Photoreal result of coherent multi-reference compositing, origami-like teal canoe with one yellow dog sitting inside floating under a canopy of bright mushroom shapes in a quiet flooded forest. Shared dramatic reflected light, one composition with well-blended scale.",
+      "promptSet": "batch",
+      "sha256": "51d12f3306144068db4c702e6862de96b322385bfd8a2167dacf0993ede1da3f"
+    },
+    {
+      "skillId": "mm-crayon-picture-book-animation",
+      "coverUrl": "/skill-covers/mm-crayon-picture-book-animation.webp",
+      "source": "imagegen",
+      "scene": "Children's crayon picture-book animation frame, a tiny elephant in red rain boots walking beside scattered puddles under scribbled leaves, vivid intact paper grain and candid colors. Large endearing silhouette and simple background.",
+      "promptSet": "batch",
+      "sha256": "dcd6bfad50144d50700988ad09eba742006ea2e091ce375371ce8a1c78f6fb90"
+    },
+    {
+      "skillId": "mm-script-development-editor",
+      "coverUrl": "/skill-covers/mm-script-development-editor.webp",
+      "source": "imagegen",
+      "scene": "Cinematic script-development editorial still of marked-up papers across a blue writer's table, one page with hand-drawn scene circles, an open laptop edge obscured by warm light and gently slanted large sheets. Angled view, no legible words.",
+      "promptSet": "batch",
+      "sha256": "e2dc653a06b0878673015d851b791274c69f90d632101815b808f006c9d36a01"
+    },
+    {
+      "skillId": "mm-retro-collage-motion-film",
+      "coverUrl": "/skill-covers/mm-retro-collage-motion-film.webp",
+      "source": "imagegen",
+      "scene": "Retro collage motion keyframe of a turquoise vintage radio blasting magenta and custard paper waves across a rough ochre background. Halftone dots, torn edges and hand-screenprinted depth, no labels.",
+      "promptSet": "batch",
+      "sha256": "d9d281177992c49c273fdcfbff55eeab8a2d85730959933df546b2bc8996496b"
+    },
+    {
+      "skillId": "mm-rpg-game-cinematic",
+      "coverUrl": "/skill-covers/mm-rpg-game-cinematic.webp",
+      "source": "imagegen",
+      "scene": "Original cinematic fantasy RPG opening scene, a copper-armored traveler looks down from a windy ridge upon pale mossy ruins and a glowing autumn valley, one plain satchel and a soft distant settlement. No recognizable game visual or HUD, elegant weird fantasy.",
+      "promptSet": "batch",
+      "sha256": "2c95cb769e1b6f83986de7c1e11a9061698fc467af2c4089cc64d7f9b3791050"
+    },
+    {
+      "skillId": "mm-prehistoric-animation-generator",
+      "coverUrl": "/skill-covers/mm-prehistoric-animation-generator.webp",
+      "source": "imagegen",
+      "scene": "Original humorous hand-drawn prehistoric cartoon frame, two wide-eyed cave-dwelling children try to squeeze an enormous round gourd through a tiny stone arch. Ochre grind textures and playful silhouettes, no recognizable characters.",
+      "promptSet": "batch",
+      "sha256": "8e3f1d5a2ff435f45454c1f49c0be339fa5861af51510f8c0b46529818e8a27d"
+    },
+    {
+      "skillId": "mm-plot-twist-ad-generator",
+      "coverUrl": "/skill-covers/mm-plot-twist-ad-generator.webp",
+      "source": "imagegen",
+      "scene": "Advertising story twist frozen in a scene: a neat adult commuter opens what looks like an ordinary gray carry case and a spring rainbow umbrella bursts out just as rain hits a platform. Unmarked objects and real playful reactions, one strong focal point.",
+      "promptSet": "batch",
+      "sha256": "db52dc1e323879d4431f702d6ecfb6e3cbf53a753275a999b8ab3ade3e23416f"
+    },
+    {
+      "skillId": "mm-variety-show-kinetic-caption-video",
+      "coverUrl": "/skill-covers/mm-variety-show-kinetic-caption-video.webp",
+      "source": "imagegen",
+      "scene": "Variety-show motion overlay example, a smiling contestant reacting on a teal game studio set, three oversized coral and lemon abstract typographic blocks jump around their face. Bold entertainment graphic style, no readable text or channel identity.",
+      "promptSet": "batch",
+      "sha256": "25b124b3de48d30299a3ff7b8d49a7627e10e095bcfb96ef3f7e4d35c6782218"
+    },
+    {
+      "skillId": "mm-image-style-remix",
+      "coverUrl": "/skill-covers/mm-image-style-remix.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 正式生成的同主题水彩、黏土、孔版印刷风格样本组合",
+      "sha256": "7be02ff6a038694abf590769d025e4f4c794258900b00c9d9a1b9c990012e9aa"
+    },
+    {
+      "skillId": "mm-character-ui-interaction-animation",
+      "coverUrl": "/skill-covers/mm-character-ui-interaction-animation.webp",
+      "source": "imagegen",
+      "scene": "Original toy-like lime astronaut jumps between two enormous floating translucent interface panels, pressing a round coral button as it ripples. Dreamy 3D studio in dark periwinkle, abstract UI and no text.",
+      "promptSet": "batch",
+      "sha256": "e8f8f5f9889e62e31b8e9699e5ed572e731938b63d3ac21432d2000db96b8707"
+    },
+    {
+      "skillId": "mm-swiss-motion-graphics-film",
+      "coverUrl": "/skill-covers/mm-swiss-motion-graphics-film.webp",
+      "source": "imagegen",
+      "scene": "Swiss grid motion-design still, hefty dark navy rectangles, one vibrant magenta disc and crisp geometric forms carefully aligned to a cream modernist grid with a single disruptive angled block. Sharp contemporary print craft; purely abstract.",
+      "promptSet": "batch",
+      "sha256": "620ef34ca4f19029e6b309605eb111244bdd9a43737f41c58a6fa1b42973d9fb"
+    },
+    {
+      "skillId": "mm-match-cut-product-ads",
+      "coverUrl": "/skill-covers/mm-match-cut-product-ads.webp",
+      "source": "imagegen",
+      "scene": "Match-cut advertisement storyboard in two equal stills. One round unbranded amber watch face aligns precisely across the seam with a circular orange canyon arch seen from above. Shared scale, stylish visual rhyme, subtle warm evening colors.",
+      "promptSet": "batch",
+      "sha256": "743e561d21923831c7038298600006a6ae44a08456082b54edd4272ba974db61"
+    },
+    {
+      "skillId": "mm-ascii-ocean-studio",
+      "coverUrl": "/skill-covers/mm-ascii-ocean-studio.webp",
+      "source": "imagegen",
+      "scene": "Large playful anglerfish silhouette and a few tiny fish built exclusively from black and white ASCII punctuation strokes and broken point patterns, on a pure black ocean field. Crisp typographic texture, characters never form words.",
+      "promptSet": "batch",
+      "sha256": "d89fea2088c36de732f93fb5a44af00ca2ceedd8c2dd9afccbfbb6be133df1af"
+    },
+    {
+      "skillId": "mm-liquid-logo-motion",
+      "coverUrl": "/skill-covers/mm-liquid-logo-motion.webp",
+      "source": "imagegen",
+      "scene": "Abstract silver liquid droplets stretched between two folds as they fuse into one sculptural loop on a dark ultramarine background. High-speed macro caustics, organic fluid surface, no recognizable emblem or alpha letter.",
+      "promptSet": "batch",
+      "sha256": "6e16d6c10a5f84e144cc3c94c062e88df58bfa63106499b22940e69ccaf453f7"
+    },
+    {
+      "skillId": "mm-pet-keynote-video",
+      "coverUrl": "/skill-covers/mm-pet-keynote-video.webp",
+      "source": "imagegen",
+      "scene": "High-end studio pet launch-style still of a fluffy cream corgi on a seamless midnight violet background, impressive clean white rim light and soft reflected lilac platform. The attention stays on the dog's expression and clean silhouette, no accessories or brand cues.",
+      "promptSet": "batch",
+      "sha256": "2d9eb00061595fe0b14c0489788458c05e3e87382afacf64f81208dbd78b38ea"
+    },
+    {
+      "skillId": "mm-asian-director-aesthetics",
+      "coverUrl": "/skill-covers/mm-asian-director-aesthetics.webp",
+      "source": "imagegen",
+      "scene": "An original quiet auteur cinema frame with a solo woman in a blue coat on a rain-dark urban rooftop looking out to concrete rooftops and green neon. Long-lens layered observation, warm amber window and slate blue rainy air.",
+      "promptSet": "batch",
+      "sha256": "f225c7db53195d5295fbbed02186fca772ab53167b86ad585590ae73d7e0d5c4"
+    },
+    {
+      "skillId": "mm-sticker-science-explainer-mg",
+      "coverUrl": "/skill-covers/mm-sticker-science-explainer-mg.webp",
+      "source": "imagegen",
+      "scene": "Playful science explainer sticker composition about the moon's phases: a large paper-cut moon with bold white silhouette and three tiny linked moon phases, a small cutout rocket border accent, saturated cobalt with ochre highlights. No labels and no cartoon brand imagery.",
+      "promptSet": "batch",
+      "sha256": "dd0aad4d73b63e7a7a894896de19d047522861f28ed49efd6400624121189112"
+    },
+    {
+      "skillId": "mm-editable-product-motion-films",
+      "coverUrl": "/skill-covers/mm-editable-product-motion-films.webp",
+      "source": "imagegen",
+      "scene": "An unmarked foldable desk lamp at the center of a polished product-motion frame. Deliberate nested arc shapes and two subtle ghosted poses show how the arm pivots, on warm cobalt-and-sand stage. Rendered geometry and readable movement.",
+      "promptSet": "batch",
+      "sha256": "a9cc3b5184bebde2b1e7271832c28ca69a8a5dfbb6edd5a13d8630a31a44c476"
+    },
+    {
+      "skillId": "brand-system-builder",
+      "coverUrl": "/skill-covers/brand-system-builder.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 品牌包装画布 · 书包包装-白底组合提案",
+      "sha256": "a7f0824b5dc8da1df6c4401e2e9272beaebd7474bcede61f5b2232daaba3773f"
+    },
+    {
+      "skillId": "mm-brand-visual-system-designer",
+      "coverUrl": "/skill-covers/mm-brand-visual-system-designer.webp",
+      "source": "imagegen",
+      "scene": "A fictional brand visual system sample as elegant three-dimensional stationery and an unmarked carton, laid out on dusty cobalt paper. All objects repeat the same simple tiling motif of sandstone arcs and warm lacquered terracotta, cohesive precise typography-free art direction. No invented mark that resembles an existing logo.",
+      "promptSet": "batch",
+      "sha256": "2203febec1b402a907888daff5f44086318818c6aa7bd7bf19bb440825a027c4"
+    },
+    {
+      "skillId": "mm-isometric-miniature-world-animation",
+      "coverUrl": "/skill-covers/mm-isometric-miniature-world-animation.webp",
+      "source": "imagegen",
+      "scene": "Isometric miniature architectural world with a small post office built into a grassy island. A yellow delivery cart at one end and a bridge leading toward the village, subtle cause-and-effect motion cues, crisp soft 3D materials.",
+      "promptSet": "batch",
+      "sha256": "b92e90a7ac4bc07819f0046c68dc3bac2532a348c7302588b46b199c31de1470"
+    },
+    {
+      "skillId": "mm-european-comic-animation",
+      "coverUrl": "/skill-covers/mm-european-comic-animation.webp",
+      "source": "imagegen",
+      "scene": "Original Franco-European comic animation still, a curly-haired bicycle courier has just narrowly missed an umbrella in a narrow gray-green street. Loose ink linework and transparent gouache shadows, lively expression and single burnt orange accent.",
+      "promptSet": "batch",
+      "sha256": "977241fb7447595ab8ee3712e73e0f115166ca5ef5594328538ae43ec26af680"
+    },
+    {
+      "skillId": "mm-brand-kinetic-typography-promo",
+      "coverUrl": "/skill-covers/mm-brand-kinetic-typography-promo.webp",
+      "source": "imagegen",
+      "scene": "Large unlettered coral and black graphic blocks appear to strike a precise beat around a sphere across an ivory paper plane. Contemporary kinetic type poster logic through pure geometry, with one sharp hard shadow and no glyphs.",
+      "promptSet": "batch",
+      "sha256": "ac748bc2c4cc82cd37d73f6b514b545a16b41db2c5ba965ede192fb9d4d67f8c"
+    },
+    {
+      "skillId": "mm-grotesque-handdrawn-animation",
+      "coverUrl": "/skill-covers/mm-grotesque-handdrawn-animation.webp",
+      "source": "imagegen",
+      "scene": "Original grotesque hand-drawn short still, a lanky umbrella repairman makes a surprised face as an enormous angular blue umbrella flips inside out. Burnt orange hatching and indigo ink over textured paper, visually striking, whimsical rather than graphic.",
+      "promptSet": "batch",
+      "sha256": "738f7540fceeee67e874b6bb44023f0084ee0681ed56a95fdb9c26e50395232a"
+    },
+    {
+      "skillId": "mm-costume-comedy-ad-generator",
+      "coverUrl": "/skill-covers/mm-costume-comedy-ad-generator.webp",
+      "source": "imagegen",
+      "scene": "Original historical Chinese comedy-ad still, a dignified robe-clad merchant pauses while a small cleverly folded travel fan opens into a huge canvas shade beside them. Traditional market aisle, amused faces, unmarked product, comic staging.",
+      "promptSet": "batch",
+      "sha256": "e712c41b64485ff14b18a833c4cba777fffbd9bd4793b02e84bc8e9023f90a16"
+    },
+    {
+      "skillId": "mm-depth-guided-animation-generator",
+      "coverUrl": "/skill-covers/mm-depth-guided-animation-generator.webp",
+      "source": "imagegen",
+      "scene": "One image in two clearly aligned halves: a monochrome layered depth map of a runner leaping over stones turns into an elegant stylized color animation still of the same silhouette and camera view. Teal forest background, subtle graphic seam.",
+      "promptSet": "batch",
+      "sha256": "ee1a96e45f9157b8c6f4b51738fd08deec4c51e5a53d943eed4061561edad84a"
+    },
+    {
+      "skillId": "mm-image-relight-editor",
+      "coverUrl": "/skill-covers/mm-image-relight-editor.webp",
+      "source": "imagegen",
+      "scene": "Cinematic before-and-after relighting image of the same original porcelain bust and single rose in the same matched composition. Left cool and flat softbox, right warm slanted key light and strong but gentle Rembrandt-style shadows, no type or divider text.",
+      "promptSet": "batch",
+      "sha256": "ac0021ff00882077f05e8101af8b2b013d073a68de8df5c07c9c19348ffce072"
+    },
+    {
+      "skillId": "mm-vintage-archive-newsreel",
+      "coverUrl": "/skill-covers/mm-vintage-archive-newsreel.webp",
+      "source": "imagegen",
+      "scene": "Vintage newsreel-inspired silver gelatin 1920s frame of dock workers loading unlabeled crates beside a huge ocean liner. Realistic period camera compression, soft scratches, medium contrast, own composition, no poster or text.",
+      "promptSet": "batch",
+      "sha256": "c439247e189688dd416c55de6764d843486a77d8966d9f425a09b2488b6173ca"
+    },
+    {
+      "skillId": "mm-cinematic-environment-design",
+      "coverUrl": "/skill-covers/mm-cinematic-environment-design.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 画布原型原创场景 · 海岸悬崖 coast.png",
+      "sha256": "e0f8f236e510a1cbaeb4448153deeaeccc02e715e3f158ce9ca6a0a6858471fb"
+    },
+    {
+      "skillId": "mm-mg-voiceover-animation-generator",
+      "coverUrl": "/skill-covers/mm-mg-voiceover-animation-generator.webp",
+      "source": "imagegen",
+      "scene": "Motion-graphics teaching still with a paper speaker cone and animated cobalt sound lines transforming into warm lemon diagram shapes. Calm ivory backdrop, crisp cast shadows and strong simple forms seen at overview size.",
+      "promptSet": "batch",
+      "sha256": "9994f6b8429e2f1763c994e776c252929524fea0e292e02239d2a821b205b9e5"
+    },
+    {
+      "skillId": "mm-koc-video",
+      "coverUrl": "/skill-covers/mm-koc-video.webp",
+      "source": "imagegen",
+      "scene": "Authentic creator-style commercial video still of a smiling adult in a sunny kitchen showing a small unbranded sage-green portable blender to camera. Candid wide-lens framing, window light, clean informal backdrop, generic product.",
+      "promptSet": "batch",
+      "sha256": "6ad235223376aa521796a82a05df46091ba53f7c5ae658b70209a3ed81fe5d6a"
+    },
+    {
+      "skillId": "mm-education-studio",
+      "coverUrl": "/skill-covers/mm-education-studio.webp",
+      "source": "imagegen",
+      "scene": "Educational workspace with a physical tabletop science model of Earth orbiting a small illuminated ball, simple blank foldout exercise paper and a pencil in a calm overhead arrangement. Bright ultramarine teacher's studio with warm accent.",
+      "promptSet": "batch",
+      "sha256": "c887bf458a742d8b63faf78a4d8850cdf116bc4c2e8216551ac462346a927345"
+    },
+    {
+      "skillId": "mm-windows-xp-dialog-story",
+      "coverUrl": "/skill-covers/mm-windows-xp-dialog-story.webp",
+      "source": "imagegen",
+      "scene": "Use case: illustration-story. Early-2000s Chinese internet-café short-drama scene in expressive original pixel animation. Two Chinese young adult coworkers see the same unexpected snapshot on a chunky CRT. One covers an incredulous smile while the other freezes. Warm CRT glow and deep blue night, readable near-profile faces, two invented pastel floating dialog silhouettes with plain rounded blocks and dots. Generic retro-computing visual language. No Windows branding, corporate symbols, replica operating-system chrome or readable UI text.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "dd33eae4706481de0abf3e6294734ab20fa2cb2e2a7c250e162e147e259d342a"
+    },
+    {
+      "skillId": "mm-anime-game-pv",
+      "coverUrl": "/skill-covers/mm-anime-game-pv.webp",
+      "source": "imagegen",
+      "scene": "Original anime game PV still, teen adventurer with shoulder-length silver hair vaults across floating rectangular basalt slabs above a brilliant blue cloud sea, cobalt clothing and a bright amber scarf. Cinematic linework and dynamic perspective, entirely original visual.",
+      "promptSet": "batch",
+      "sha256": "372e7f7702399c5f1d4841b2450d2c04a1dc3caf9d53fdd15e59bf8d4c65df0d"
+    },
+    {
+      "skillId": "mm-video-deconstruct",
+      "coverUrl": "/skill-covers/mm-video-deconstruct.webp",
+      "source": "imagegen",
+      "scene": "Film reconstruction contact sheet of a red vintage tram entering a rain-dark junction, three neatly stacked unlettered shot diagrams alongside a large finished live-action still from the same shot. Cool cyan reflections and warm lit windows.",
+      "promptSet": "batch",
+      "sha256": "73259b00002eeea2d544fd421066b5b269526fc74e11719b1a960bb6c40df801"
+    },
+    {
+      "skillId": "mm-h3-visual-design",
+      "coverUrl": "/skill-covers/mm-h3-visual-design.webp",
+      "source": "imagegen",
+      "scene": "Motion-design frame, swirling red and cyan hand-drawn graphic strokes follow the trajectory of a real roller skater sliding through an empty concrete studio. Studio photography with integrated clean tracking graphics, youthful sharp silhouette.",
+      "promptSet": "batch",
+      "sha256": "75009047fdcf491bb3fdeac3b220f576fa82d6bf3da400d886351a8c3e925c75"
+    },
+    {
+      "skillId": "mm-ui-motion",
+      "coverUrl": "/skill-covers/mm-ui-motion.webp",
+      "source": "imagegen",
+      "scene": "Original fictional software motion demo as three oversized glass interface surfaces moving on a gentle arc, geometric charts and circular controls made of abstract chunky forms, teal and burnt amber accents. Delicate pastel stone environment, no legible UI.",
+      "promptSet": "batch",
+      "sha256": "0c256bc920438e22c46cd0b2deb39e7be16057e4d54adea55ac281aff3811ddc"
+    },
+    {
+      "skillId": "mm-retro-pixel-video",
+      "coverUrl": "/skill-covers/mm-retro-pixel-video.webp",
+      "source": "imagegen",
+      "scene": "Beautiful retro hand-crafted pixel game cutscene, small mail carrier with a bright orange satchel walks across a rain-wet violet city balcony overlooking a turquoise canal. Deliberate pixel edges, large scene shapes, small clusters of lamplight and no text.",
+      "promptSet": "batch",
+      "sha256": "cc8f16e96c5328ae022da11ba2833a11ec218c3c944366a1f9542723868da16c"
+    },
+    {
+      "skillId": "mm-film-reference-prompt-writer",
+      "coverUrl": "/skill-covers/mm-film-reference-prompt-writer.webp",
+      "source": "imagegen",
+      "scene": "Cinematic language study made visual through a single stereoscopic strip of three original frames of a sunlit Venetian-style stone bridge, using three very distinct lenses and tonality. The middle frame fills half the width, no text, classic photo-contact contrast.",
+      "promptSet": "batch",
+      "sha256": "e3b5a4acbd0465e92206847e4938904c2258dae4a14be59fb77f4fbd50e9d7c5"
+    },
+    {
+      "skillId": "mm-short-drama-screenwriter",
+      "coverUrl": "/skill-covers/mm-short-drama-screenwriter.webp",
+      "source": "imagegen",
+      "scene": "Use case: photorealistic-natural. A Chinese short-drama screenwriting cover. A cream manuscript page with indistinct lines and a capped pen sit in the lower corner of a round dining table. At home in a contemporary mainland city, a Chinese woman in her thirties pushes back a family gift envelope at dinner and her mother-in-law pauses mid-sentence. Faces occupy most of the image, clear eyeline confrontation, ordinary tiled apartment, tea glasses, muted green and warm wood, natural light.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "077ac5c2ae67c3eda7381483aba930a10451737d1f0f5fa9330dd3204d98d5e7"
+    },
+    {
+      "skillId": "mm-video-deconstruct-analyzer",
+      "coverUrl": "/skill-covers/mm-video-deconstruct-analyzer.webp",
+      "source": "imagegen",
+      "scene": "Forensic film-analysis still: a large close-up of a dancer in motion with three smaller continuous frames from the same movement, dotted analysis marks enlarge one tracked point. Quiet graphite, electric amber, no words or proprietary UI.",
+      "promptSet": "batch",
+      "sha256": "4b64969048a678bfb20e2f7183d9fba37910d91051411c31202790217669aa11"
+    },
+    {
+      "skillId": "mm-ad-creative",
+      "coverUrl": "/skill-covers/mm-ad-creative.webp",
+      "source": "imagegen",
+      "scene": "Creative ad concepts presented as three bold unbranded small campaign photographs of the same lemon-yellow water bottle on different stage materials, contrasting blue shadow, environmental greenery and warm coral. One center hero. No words or advertising platform labels.",
+      "promptSet": "batch",
+      "sha256": "5bdb3ac0ca397f12848ea5813c4c2108fa9fa52acb018aa9c5ba1912ddc3cbea"
+    },
+    {
+      "skillId": "mm-anime-pv-maker",
+      "coverUrl": "/skill-covers/mm-anime-pv-maker.webp",
+      "source": "imagegen",
+      "scene": "Dynamic anime music PV still of an original violinist on a rooftop at blue hour, diagonal cyan sound waves and white falling paper glowing in the wind. Layered Japandi hand-painted city, sharp kinetic linework, original character.",
+      "promptSet": "batch",
+      "sha256": "52d6f1a34f76831f9c7d7fb5e195cba007bec73c9984cb449526013f6d4598db"
+    },
+    {
+      "skillId": "mm-backrooms-dreamcore",
+      "coverUrl": "/skill-covers/mm-backrooms-dreamcore.webp",
+      "source": "imagegen",
+      "scene": "Dreamlike liminal architecture shot, an empty faded-yellow interior corridor opens onto an indoor swimming pool with a lone daylight beam and impossible soft horizon. Tactile worn carpet and old fluorescent light, eerie calm, no graphics.",
+      "promptSet": "batch",
+      "sha256": "dba1cc3b8539dd935c741079bb50990c2ef9011f9e3cb9b21820f4418cb025bb"
+    },
+    {
+      "skillId": "mm-video-recreation",
+      "coverUrl": "/skill-covers/mm-video-recreation.webp",
+      "source": "imagegen",
+      "scene": "Matching camera side-by-side video result in one cover: original urban dancer with an umbrella repeats the identical pose in a muted concrete underpass and in a warm sunlit tiled colonnade. Precisely aligned body and viewpoint, different scene design, thin clean seam.",
+      "promptSet": "batch",
+      "sha256": "2f7d8c6ba4352636cad09fc26b097ea118d5389110ddfe32dc9e6b76ccc92eea"
+    },
+    {
+      "skillId": "mm-niulai-movie-style",
+      "coverUrl": "/skill-covers/mm-niulai-movie-style.webp",
+      "source": "imagegen",
+      "scene": "Deliberate amateur early-web low-poly movie frame: a clumsy polygonal fox with mismatched cardboard-shaded textures glances awkwardly at a square doorway in a rough magenta-green world. Charming intentionally crude lighting and chunky silhouettes, an original creation.",
+      "promptSet": "batch",
+      "sha256": "de81a5fe20eb2721658929adc65edeb14556f2db3b5c26c4587de9b7b700c830"
+    },
+    {
+      "skillId": "mm-brand-ad",
+      "coverUrl": "/skill-covers/mm-brand-ad.webp",
+      "source": "imagegen",
+      "scene": "Original unbranded minimalist outdoor-advertising still. A sharply lit vermilion hiking bottle rests on the diagonal edge of pale sandstone at a rocky desert overlook. Bold grading and one continuous line in the landscape, genuine campaign art, no lettering on bottle.",
+      "promptSet": "batch",
+      "sha256": "e5bda300c5fc6bee3b327d573e00b0bc566818a4de3eb0795800bec899217b9e"
+    },
+    {
+      "skillId": "mm-digital-drawing-timelapse",
+      "coverUrl": "/skill-covers/mm-digital-drawing-timelapse.webp",
+      "source": "imagegen",
+      "scene": "Digital illustration time-lapse keyframe, a drawing tablet displays one original cobalt kingfisher transforming from visible sketch patches into full textured painted plumage, a stylus resting on the unbranded matte edge. Dramatic midnight studio and clear subject.",
+      "promptSet": "batch",
+      "sha256": "dd768336749921f09d1fb939ef67976ef0e74c3caa9fd7f103037dc60d05ed68"
+    },
+    {
+      "skillId": "mm-phone-ui-demo-video",
+      "coverUrl": "/skill-covers/mm-phone-ui-demo-video.webp",
+      "source": "imagegen",
+      "scene": "Close three-quarter product-demo still of a floating unbranded phone. On its screen, purely visual geometric steps lead from a warm orange photo tile into an elegant teal card gallery. A second dimmed glass silhouette behind subtly shows motion. No letters.",
+      "promptSet": "batch",
+      "sha256": "17a8941113cfee34b6a3b4aafc1b5bc74c5fde4181dbec3fe083d309ec19fe0a"
+    },
+    {
+      "skillId": "mm-short-drama-series-writer",
+      "coverUrl": "/skill-covers/mm-short-drama-series-writer.webp",
+      "source": "imagegen",
+      "scene": "Use case: photorealistic-natural. A 3-shot contact sheet for one original contemporary Chinese serialized micro-drama, three equally tall panels with thin dark seams. The same Chinese heroine in a cobalt knit jacket anchors all three shots. Left she notices a second key in a small shop tenancy office; middle she confronts a male relative at a street-front Chinese noodle shop at night; right she reacts when an older woman enters the same storefront holding the original envelope. Consistent features, wardrobe and lighting, amber overhead tubes, teal storefront light, no panel labels or readable street signs.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "06941fab430d84d041a3935b1eaf9c0dae7dbf04315c97f8df4eb29479909d6a"
+    },
+    {
+      "skillId": "mm-coordinate-camera-control-designer",
+      "coverUrl": "/skill-covers/mm-coordinate-camera-control-designer.webp",
+      "source": "imagegen",
+      "scene": "Director's coordinate-based shot diagram as a realistic isometric 3D image of an original railway-platform scene with actors represented by clear colored simple clay figures. Two semi-transparent cyan camera path arcs and three tiny camera position cubes, precision drafting grid subtly under scene. No labels or real UI.",
+      "promptSet": "batch",
+      "sha256": "a55ece2729acd2a0dda308dd211c14caf029585c8ae75f1e1c0a403211a33eb9"
+    },
+    {
+      "skillId": "mm-brand-font-effect-editor",
+      "coverUrl": "/skill-covers/mm-brand-font-effect-editor.webp",
+      "source": "imagegen",
+      "scene": "Close shot of the same abstract unlettered geometric letterform-like sculpture shown as two materials, soft clay matte on left and spectacular crystalline jade bevel on right, on matching ivory paper. Carefully placed centers convey faithful visual effect transfer.",
+      "promptSet": "batch",
+      "sha256": "2f1f175e76082768071bec506107b0038b73ff86d1bea405bb69809421164dd5"
+    },
+    {
+      "skillId": "mm-cinematic-title-sequence",
+      "coverUrl": "/skill-covers/mm-cinematic-title-sequence.webp",
+      "source": "imagegen",
+      "scene": "Original film opening-sequence keyframe, a pale blue train light sweeps across a fluted black studio tunnel and reveals a single floating brass frame like a cinema iris. Strong black negative space, 35mm grain, abstract form and no lettering.",
+      "promptSet": "batch",
+      "sha256": "865d6f9deb01634fc2077bf3799663b654bc2eb8dd3ab7fa0b2236dd4d4e1e22"
+    },
+    {
+      "skillId": "mm-stickman-animation-shorts",
+      "coverUrl": "/skill-covers/mm-stickman-animation-shorts.webp",
+      "source": "imagegen",
+      "scene": "Minimalist humorous stick-figure short frame, two lively black-line figures cooperate to roll an absurdly huge red ball up one small slope. Bold graphic gesture, clean warm paper, simple decisive composition without speech bubbles.",
+      "promptSet": "batch",
+      "sha256": "61cb5fc4578cf15a248f947668f5c7fcae3b0ac9f75f524f903fd0964cffa9be"
+    },
+    {
+      "skillId": "mm-audiobook",
+      "coverUrl": "/skill-covers/mm-audiobook.webp",
+      "source": "imagegen",
+      "scene": "Quiet audiobook cover scene, an open navy clothbound book on a bureau while soft radio-like sound arcs rise and suggest two different silhouettes in warm gold. Velvet midnight backdrop, evocative, no writing.",
+      "promptSet": "batch",
+      "sha256": "16fb56f010993291c8423c8bb3bf9f563795e4d3c106b17d3dccb6b287205799"
+    },
+    {
+      "skillId": "mm-knowledge-diagram-generator",
+      "coverUrl": "/skill-covers/mm-knowledge-diagram-generator.webp",
+      "source": "imagegen",
+      "scene": "Precise visual explainer of how a honeybee nest is built, original cutaway of three ivory honeycomb layers with one ochre cell under a circular magnification insert. Sculptural dimensional educational illustration, pale blue and rust guide arrows, no labels or letters.",
+      "promptSet": "batch",
+      "sha256": "573ec02da1a7818e4aed6cab395ad3a3cdc862df27caf54ddc7862f9b999d880"
+    },
+    {
+      "skillId": "mm-skill-reviewer",
+      "coverUrl": "/skill-covers/mm-skill-reviewer.webp",
+      "source": "imagegen",
+      "scene": "Tactile abstract quality review with one brass loupe centered over a stack of thick midnight-blue workflow cards; a crisp grid of cream debossed boxes and a clearly aligned amber token are visible. Graphic desk photograph, no lettering or text.",
+      "promptSet": "batch",
+      "sha256": "22baf46bf8c78e2b2095290be896a0c7517593bf4572819e111cc947de997c7c"
+    },
+    {
+      "skillId": "mm-voiceover-direction",
+      "coverUrl": "/skill-covers/mm-voiceover-direction.webp",
+      "source": "imagegen",
+      "scene": "Voiceover direction studio with a human director in the foreground raising a small intentional cue from behind the glass, adult actor mid-line at a broadcast mic in the booth. Rich blue acoustics and amber focused light, no wave overlays and no brands.",
+      "promptSet": "batch",
+      "sha256": "518346b476353e7cca69ab72fa2137d38c2968a282b7868cb5cba7bd536f142d"
+    },
+    {
+      "skillId": "mm-voice-design",
+      "coverUrl": "/skill-covers/mm-voice-design.webp",
+      "source": "imagegen",
+      "scene": "Sculptural sound design still of a suspended iridescent blue glass bell sending sharply defined fine gold arcs through a near-black listening room. Macro polished material and clear center, one long echo line with soft depth.",
+      "promptSet": "batch",
+      "sha256": "1de0f47f0485666026c4e728f4ae77382a63226a5008a7eb3953c368a9faa59a"
+    },
+    {
+      "skillId": "mm-content-strategy",
+      "coverUrl": "/skill-covers/mm-content-strategy.webp",
+      "source": "imagegen",
+      "scene": "An overhead editorial strategy board made of unlettered cards with a three-color topic map and a strong line of selected round tokens leading to a small product silhouette. Pale graphite, dark teal and warm rust, crisp lighting. Process made physically tangible.",
+      "promptSet": "batch",
+      "sha256": "0afd630ade76f01309bf4a2f80cb3e0b0e59737274142401fc04cde40367d0e9"
+    },
+    {
+      "skillId": "mm-podcast-to-content-suite",
+      "coverUrl": "/skill-covers/mm-podcast-to-content-suite.webp",
+      "source": "imagegen",
+      "scene": "An original OpenGenCanvas podcast-to-content cover, art-directed editorial photo. One cool-gray podcast mic at the center of an art studio table, with a fanned set of cream print pages carrying a mix of abstract indigo waves, watercolor circles, and one orange landscape image. Clear read of one voice becoming multiple tangible editorial formats. Warm window light and tactile paper. Full-bleed 16:9. Use purely invented abstract printed marks. No play icons, app buttons, trademark-like marks, wordmarks, real brands, lettering or watermarks. Keep the composition safely in the middle for a 320px thumbnail.",
+      "sha256": "b8772b06f7edd72fdaf501859cc9dd68f6c59e0ec81daba790e97fc2641799c7"
+    },
+    {
+      "skillId": "mm-director-stage",
+      "coverUrl": "/skill-covers/mm-director-stage.webp",
+      "source": "imagegen",
+      "scene": "Cinematic 3D director previsualization of a small stage with a doorway, a seated ochre figure and a standing teal figure. Strong editorial overhead angle, one ivory camera marker and a clean dotted movement path across a charcoal floor. Tactile miniature geometry, tasteful rim light, full authored scene, no UI controls.",
+      "promptSet": "batch",
+      "sha256": "7da77f10627cca04bb2b0b4ea56d7fee42fc0f498f4301f402fcb9e620cfa3a3"
+    },
+    {
+      "skillId": "mm-subtitle-correction",
+      "coverUrl": "/skill-covers/mm-subtitle-correction.webp",
+      "source": "imagegen",
+      "scene": "Caption correction editing concept from a fictional dark dramatic still of a person at a window. Three subtle aligned rows of abstract cream caption strokes below, a single precise orange highlight tile changes without displacing the timeline tick marks. No actual lettering.",
+      "promptSet": "batch",
+      "sha256": "d5597ed6a7ab272f68bd6b8bfae87b711e3671463181e0207930bd3897dd560a"
+    },
+    {
+      "skillId": "mm-native-ad-mockup",
+      "coverUrl": "/skill-covers/mm-native-ad-mockup.webp",
+      "source": "imagegen",
+      "scene": "Native mobile-ad mockup of an upright completely unmarked phone, displaying an original photo forward card of an unbranded rose-red satchel on cream. A few subtle blank geometric interface regions, gentle angle, cobalt and sand studio, proprietary layout cues absent.",
+      "promptSet": "batch",
+      "sha256": "582d64b0877d65150bf99fcca40ecb62d6007f54dd31de9622d30e474440ad91"
+    },
+    {
+      "skillId": "mm-voice-clone",
+      "coverUrl": "/skill-covers/mm-voice-clone.webp",
+      "source": "imagegen",
+      "scene": "Two delicately textured acoustic wave ribbons, one turquoise and one warm orange, run in exact parallel behind a beautifully lit unmarked studio microphone. Original abstract visualization of a reusable voice profile, dark sound booth, no letters.",
+      "promptSet": "batch",
+      "sha256": "365d66430e232e52f64355420e496eb12688f2ca1a7c52cd5b100a1cd9299c31"
+    },
+    {
+      "skillId": "mm-video-transcript",
+      "coverUrl": "/skill-covers/mm-video-transcript.webp",
+      "source": "imagegen",
+      "scene": "One cinematic frame of a woman speaking in an interview projected above a slim row of timestamp-like blank ticks and cream transcription rhythm strokes aligned to a violet audio wave. Original presenter, understated studio, no readable language.",
+      "promptSet": "batch",
+      "sha256": "2498da33627b180fd79cfe6de8aaa9115f0c85a8c42589a3a6d253999d918411"
+    },
+    {
+      "skillId": "mm-writing-fragments",
+      "coverUrl": "/skill-covers/mm-writing-fragments.webp",
+      "source": "imagegen",
+      "scene": "A lightly scattered group of warm paper fragments pinned near a dark olive linen notebook, a sharpened pencil and a few evocative blue ink sketches of a window and a leaf on the scraps. Quiet sidelight, no written words; fragments compose a visual narrative.",
+      "promptSet": "batch",
+      "sha256": "04bc0ac10d9d7d06b122d22f4ff51d60f3c88531436f19db77beb8326b3ee981"
+    },
+    {
+      "skillId": "mm-social-caption",
+      "coverUrl": "/skill-covers/mm-social-caption.webp",
+      "source": "imagegen",
+      "scene": "A fictional short-video social caption creative with a full-bleed portrait of a skateboarder in mid-jump, surrounded by three punchy oversized unlettered graphic shapes that suggest hook, payoff and closing beat. Coral, cobalt and cream; no channel or app branding.",
+      "promptSet": "batch",
+      "sha256": "65d692c2d524bd7a22c46332daba32a5ee79c6ac7c209286016a5d8049ff5780"
+    },
+    {
+      "skillId": "mm-frontend-slides",
+      "coverUrl": "/skill-covers/mm-frontend-slides.webp",
+      "source": "imagegen",
+      "scene": "A dynamic presentation slide sequence as three landscape paper panels with architectural photos and abstract charts, staggered in perspective over a burnt-coral editorial backdrop. Crisp polished graphic hierarchy and visible motion, no deck title or readable words.",
+      "promptSet": "batch",
+      "sha256": "967f13d6b0d6925e494e6510a38dee786c988a199765f19863db0c3bdf6f4071"
+    },
+    {
+      "skillId": "mm-podcast-marketing",
+      "coverUrl": "/skill-covers/mm-podcast-marketing.webp",
+      "source": "imagegen",
+      "scene": "Thoughtfully lit studio campaign for an original podcast: one indigo podcast mic centered on a tabletop with a set of three matching physical card-sized visual promos, all bare print graphics and cyan-violet sound textures. Dramatic and organized, no platform logos.",
+      "promptSet": "batch",
+      "sha256": "1adf4ad35ba00af7cbb05195e49d797eba0425f623d0f3a841a741e5f424fdab"
+    },
+    {
+      "skillId": "mm-sports-podcast-outline",
+      "coverUrl": "/skill-covers/mm-sports-podcast-outline.webp",
+      "source": "imagegen",
+      "scene": "Sports podcast planning still with a clean unmarked orange basketball and graphite broadcast mic beside a little stack of cream rundown cards. Whole set staged on a navy bench with a sharply cast gym window shadow. Abstract marks only.",
+      "promptSet": "batch",
+      "sha256": "622c23d24593c9b0c5f20379d6ab5fa7c0ffb05ba1b32130017a9b32afb8d0ab"
+    },
+    {
+      "skillId": "mm-podcast-studio",
+      "coverUrl": "/skill-covers/mm-podcast-studio.webp",
+      "source": "imagegen",
+      "scene": "An intimate unbranded desk radio podcast studio with a paired black microphone and vintage portable recorder, a blank script sheet with subtle indigo pencil timing bands and golden headphones. Soft purple dusk, distinctive diagonal composition.",
+      "promptSet": "batch",
+      "sha256": "e5afd50f0ee4abfab84acb930032689dc3d1b890564850775a423b09684c8b66"
+    },
+    {
+      "skillId": "mm-brand-ip-asset-package-design",
+      "coverUrl": "/skill-covers/mm-brand-ip-asset-package-design.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 品牌包装画布 · IP文创周边-儿童系列",
+      "sha256": "5d166f49ecba93cf0339f84b24b1c5245678891def5aa030be5fbf9cf13fc923"
+    },
+    {
+      "skillId": "mm-logo-creative-material-motion-lab",
+      "coverUrl": "/skill-covers/mm-logo-creative-material-motion-lab.webp",
+      "source": "imagegen",
+      "scene": "Three variants of the same original rounded abstract ring sculpture, satin pewter, translucent amber resin and textured sandstone, grouped against one charcoal stage with their strong shadows. Clear distinct material treatments, no recognizable emblem or marks.",
+      "promptSet": "batch",
+      "sha256": "d6055b56df1e1d4ded6dc9beac05f708895c4c3da44c5eb547aae83de12e6cd7"
+    },
+    {
+      "skillId": "mm-mime-object-video",
+      "coverUrl": "/skill-covers/mm-mime-object-video.webp",
+      "source": "imagegen",
+      "scene": "Cinematic jewelry-wearing commercial still, an elegant adult model's hand near their neck holds the edge of a smooth plain chain with a small sculptural teal stone pendant. Cropped editorial portrait, realistic contact shadows and metal, soft black velvet and large focal pendant.",
+      "promptSet": "batch",
+      "sha256": "d029e526e59af8e29fa7d4b66b135e2c0f6d4fc5e99e4ad7bc91ec215422b94c"
+    },
+    {
+      "skillId": "mm-handdrawn-product-poster-motion",
+      "coverUrl": "/skill-covers/mm-handdrawn-product-poster-motion.webp",
+      "source": "imagegen",
+      "scene": "Hand-painted playful pop product poster artwork of an unbranded yellow pocket flashlight, with visible cream sumi brush lines tracing its shape and peach sticker-like accents on blue-gray craft paper. One large read at thumbnail size, no headings or letters.",
+      "promptSet": "batch",
+      "sha256": "454047b26132480183a6106a23ce03054d86d41f3174a95cda59396f0237d559"
+    },
+    {
+      "skillId": "mm-product-dynamic-poster-video",
+      "coverUrl": "/skill-covers/mm-product-dynamic-poster-video.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 品牌包装画布 · 茶包装横版海报",
+      "sha256": "a93869cc5d37ef479ae5f4c0cc36fea5cce0586095b2204e105decac046faf95"
+    },
+    {
+      "skillId": "mm-browser-game-demo-maker",
+      "coverUrl": "/skill-covers/mm-browser-game-demo-maker.webp",
+      "source": "imagegen",
+      "scene": "Original browser-sized indie game demo frame as an invented high-quality top-down puzzle cavern. A tiny orange explorer pushes a big turquoise stone onto a glowing platform, square stepping geometry and a clear causal scene. Gentle retro pixel texture, entirely original design, no brand symbols, HUD, or interface text.",
+      "promptSet": "batch",
+      "sha256": "5fa0cf5111b902c7e0044755c8714c9131e45521276fd5f5770be3bca6a3b936"
+    },
+    {
+      "skillId": "mm-trendy-3d-ins-card",
+      "coverUrl": "/skill-covers/mm-trendy-3d-ins-card.webp",
+      "source": "imagegen",
+      "scene": "A little original vinyl astronaut figurine bursts halfway out of a generic upright white photo card. Dark plum tabletop and small orange reflection, layered shadows and whimsical toy finish. The card is pure blank framing with no interface or logos.",
+      "promptSet": "batch",
+      "sha256": "8129a7f7518578e8db11fecb3eff2a128d50ec803966d89a21d798b67b15cfed"
+    },
+    {
+      "skillId": "mm-material-propagation-poster",
+      "coverUrl": "/skill-covers/mm-material-propagation-poster.webp",
+      "source": "imagegen",
+      "scene": "A poster-like still of a deep cobalt ceramic sphere being engulfed by molten golden stone texture, the visible propagation front traces a precise scalloped arc. Tactile macro lighting, one strong clean subject, rich black stone backdrop. No typography.",
+      "promptSet": "batch",
+      "sha256": "08c0ff852e3b0889a7130fb5671dd2d365512c1758bc8eeb3a1a1df63ee7c1c8"
+    },
+    {
+      "skillId": "mm-cultural-pattern-visual-system-generator",
+      "coverUrl": "/skill-covers/mm-cultural-pattern-visual-system-generator.webp",
+      "source": "imagegen",
+      "scene": "An original cultural pattern visual system for packaging. Center a loom-like repeat of stylized indigo pomegranate blossoms, alternating carved ivory tiles and the same pattern wrapped on a cream carton in one coherent three-quarter studio shot. Tangible woven, paper and porcelain texture, no words or marks.",
+      "promptSet": "batch",
+      "sha256": "de8386e58be3aa38ab0c65bfb2b507b451374f4ae7c2f850a74c66c0fe032ed9"
+    },
+    {
+      "skillId": "mm-oriental-diffusion-aesthetic",
+      "coverUrl": "/skill-covers/mm-oriental-diffusion-aesthetic.webp",
+      "source": "imagegen",
+      "scene": "Oriental diffusion aesthetic, a single deer silhouette standing beside a waterside willow dissolves gently into indigo and saffron ink-layers across velvety gray mulberry paper. Dreamy soft bloom while keeping the subject clear and elegant negative space.",
+      "promptSet": "batch",
+      "sha256": "c9ec0481da5aebd661c89877bc43af35e08eabc73a8ce7d1267ff723d1190353"
+    },
+    {
+      "skillId": "mm-stamp-photo-motion",
+      "coverUrl": "/skill-covers/mm-stamp-photo-motion.webp",
+      "source": "imagegen",
+      "scene": "An original vintage stamp motif showing a calico cat at a sunlit window, one central wide-view photograph gently blends into sculpted engraved orange ink detail near a subtle perforated envelope edge. No denominations, letters, flags or recognizable postage marks.",
+      "promptSet": "batch",
+      "sha256": "68b22fef2c10ea8e6292eb8083c532789120ac528e2501e841a0a3c459986003"
+    },
+    {
+      "skillId": "mm-original-character-sheet",
+      "coverUrl": "/skill-covers/mm-original-character-sheet.webp",
+      "source": "case-image",
+      "case": "OpenGenCanvas 品牌包装画布 · IP服装主体-8款茶主题身份",
+      "sha256": "85156ea803233b019b225adf5ad61893031fdb78c57f7686f9dcef25203b8938"
+    },
+    {
+      "skillId": "mm-character-reference",
+      "coverUrl": "/skill-covers/mm-character-reference.webp",
+      "source": "imagegen",
+      "scene": "A set of three coherent photo-real reference views of one original adult costume character: short curly hair, oversized copper flight jacket, gray scarf, distinctive round glasses. Front, profile and rear shown against blue-gray neutral ground, equal framing and no labels.",
+      "promptSet": "batch",
+      "sha256": "f64370ebef3148b9a52aa7baff568cbd31cba8ddc44c9fa1d1c6b0943ac4d45a"
+    },
+    {
+      "skillId": "mm-music-video-production",
+      "coverUrl": "/skill-covers/mm-music-video-production.webp",
+      "source": "imagegen",
+      "scene": "Finished alternative music-video still of an adult singer in a dark reflective rehearsal space lit by a single cobalt-white halo. Shallow depth, natural silhouette and one warm streak crossing the figure, cinematic decisive moment.",
+      "promptSet": "batch",
+      "sha256": "e6900e6a2dcd0bf52923abd04ae6f0a591c9b9b55666a5cff265344c4ab5c282"
+    },
+    {
+      "skillId": "mm-creator-pov",
+      "coverUrl": "/skill-covers/mm-creator-pov.webp",
+      "source": "imagegen",
+      "scene": "Authentic creator POV documentation still, handheld phone-camera view of two ungloved hands setting a small clear ceramic glaze test on a busy afternoon maker bench, warm sun and honest workshop clutter defocused beyond central detail. No interface or branding.",
+      "promptSet": "batch",
+      "sha256": "f14275f227fda0674bb57003d68ee91edbdabcf0f8a4fbdda24182e941dc873b"
+    },
+    {
+      "skillId": "mm-short-drama-production",
+      "coverUrl": "/skill-covers/mm-short-drama-production.webp",
+      "source": "imagegen",
+      "scene": "Use case: photorealistic-natural. Finished original contemporary mainland Chinese short-drama climax in a modern Chinese hospital corridor. A Chinese young adult woman in an ochre knit jacket holds two plain report envelopes and turns to face the Chinese man in a dark navy coat who has just arrived. Family revelation conveyed through eye contact and tense body language. Tight 50mm two-shot, modest hospital with pale green wainscot and waiting chairs, natural skin, afternoon sidelight and natural handheld urgency. Blank envelopes and signage without text.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "35325d39babb6b2275e7cdcde9fcfb00b240e51a2422ab3b2cb8df0302d02fe3"
+    },
+    {
+      "skillId": "mm-narrative-script",
+      "coverUrl": "/skill-covers/mm-narrative-script.webp",
+      "source": "imagegen",
+      "scene": "Quiet visual metaphor for narrative screenwriting, two unmarked character photo thumbnails and a single amber-thread connection pointing into a wide original cinematic still of a boat approaching a lighthouse at dusk. Slate-toned tabletop, rich tactile paper, no captions.",
+      "promptSet": "batch",
+      "sha256": "e4ca3daf05e9cac5045abebd40f03e916320ff95eb7ebe1a60a00cd77974bf02"
+    },
+    {
+      "skillId": "mm-scene-reference",
+      "coverUrl": "/skill-covers/mm-scene-reference.webp",
+      "source": "imagegen",
+      "scene": "Production scene reference for a warm radio repair workshop, one richly detailed original wide-angle photograph showing consistent clear geography and a thin inset reverse-angle of the same workbench and luminous window. Practical tungsten lamp, deep teal accents, no brands.",
+      "promptSet": "batch",
+      "sha256": "76c1e048ba15aead8aacc15f1f87cc2adf3ad69f6b1bf48f0c204f9a13070c2b"
+    },
+    {
+      "skillId": "mm-video-segments",
+      "coverUrl": "/skill-covers/mm-video-segments.webp",
+      "source": "imagegen",
+      "scene": "Horizontal visual sequence of four original shots from a cyclist crossing a broad misty river dike, first wide topography, then approach, then hand and wheel detail, then low-angle departure. Strong unambiguous passage of time, visual continuity and thin separators.",
+      "promptSet": "batch",
+      "sha256": "381401f7a58f678636a639600478cb329fcdb101707bac62cbac18ea25112ffd"
+    },
+    {
+      "skillId": "mm-chinese-style-short-drama-generator",
+      "coverUrl": "/skill-covers/mm-chinese-style-short-drama-generator.webp",
+      "source": "imagegen",
+      "scene": "Use case: historical-scene. Original live-action fictional ancient Chinese costume micro-drama, a marriage contract challenged. In a Ming-inspired courtyard outside a wedding hall, a Chinese bride in layered deep-red wedding hanfu with carved brass hairpins holds a sealed cream document and fixes an unyielding stare on the older Chinese woman at the threshold. Tight eye-level two-shot of both faces and the document, timber lattice, red silk drape and clean soft daylight, vivid vermilion against gray roof tiles. Real garment folds and grounded domestic tension, no fantasy symbols or visible calligraphy.",
+      "promptSet": "chineseShortDrama",
+      "sha256": "70c382431caba0fc0d0e345c2ad5c5a0888eeb9c728ecefd33d1aaa92f6f5994"
+    }
+  ]
+}

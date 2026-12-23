@@ -1,0 +1,128 @@
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-icon-trigger:not(:disabled):focus-visible {
+    --sidebar-icon-motion: sidebar-icon-gesture;
+  }
+
+  @media (hover: hover) {
+    .sidebar-icon-trigger:not(:disabled):hover {
+      --sidebar-icon-motion: sidebar-icon-gesture;
+    }
+  }
+
+  /* Animate only the moving parts where the outline should stay anchored. */
+  :where(
+    [data-sidebar-icon='create'],
+    [data-sidebar-icon='assets'],
+    [data-sidebar-icon='stage'],
+    [data-sidebar-icon='shopping-bag'],
+    [data-sidebar-icon='plus'],
+    [data-sidebar-icon='message'],
+    [data-sidebar-icon] [data-sidebar-part],
+    [data-sidebar-icon='clapperboard'] > path:not(:nth-child(3)),
+    [data-sidebar-icon='panel-open'] > path:last-child,
+    [data-sidebar-icon='panel-close'] > path:last-child,
+    [data-sidebar-icon='compose'] > path:last-child
+  ) {
+    transform: translate(0);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: var(--sidebar-icon-motion, none) 380ms cubic-bezier(0.25, 0.75, 0.35, 1)
+      var(--sidebar-icon-delay, 0ms);
+  }
+
+  [data-sidebar-icon='create'] {
+    --sidebar-icon-pose: rotate(52deg) scale(1.16);
+  }
+
+  [data-sidebar-part='needle'] {
+    --sidebar-icon-pose: rotate(46deg);
+    --sidebar-icon-return: rotate(-9deg);
+  }
+
+  [data-sidebar-part='canvas-grid'] {
+    --sidebar-icon-pose: scale(0.83);
+  }
+
+  [data-sidebar-part='canvas-sparkle'] {
+    --sidebar-icon-pose: rotate(38deg) scale(1.26);
+    --sidebar-icon-delay: 35ms;
+  }
+
+  [data-sidebar-part='tool-dot'] {
+    --sidebar-icon-pose: translateY(-1.5px) scale(0.78);
+
+    &:nth-child(2) {
+      --sidebar-icon-delay: 35ms;
+    }
+
+    &:nth-child(3) {
+      --sidebar-icon-delay: 70ms;
+    }
+  }
+
+  [data-sidebar-part='tool-sparkle'] {
+    --sidebar-icon-pose: rotate(48deg) scale(1.2);
+    --sidebar-icon-delay: 95ms;
+  }
+
+  [data-sidebar-icon='assets'] {
+    --sidebar-icon-pose: translateY(-1.4px) rotate(-10deg);
+    --sidebar-icon-return: rotate(3deg);
+  }
+
+  /* The third path in Lucide's Clapperboard is the stationary slate. */
+  [data-sidebar-icon='clapperboard'] > path:not(:nth-child(3)) {
+    --sidebar-icon-pose: rotate(-13deg);
+    --sidebar-icon-return: rotate(8deg);
+    transform-box: view-box;
+    transform-origin: 3px 11px;
+  }
+
+  [data-sidebar-icon='shopping-bag'] {
+    --sidebar-icon-pose: rotate(-15deg) translateY(-1px);
+    --sidebar-icon-return: rotate(7deg);
+    transform-origin: center top;
+  }
+
+  [data-sidebar-icon='stage'] {
+    --sidebar-icon-pose: rotate(-12deg) scale(0.94);
+    --sidebar-icon-return: rotate(4deg);
+  }
+
+  [data-sidebar-part='stage-face'] {
+    --sidebar-icon-pose: translateY(-2.4px);
+    --sidebar-icon-return: translate(0);
+    --sidebar-icon-delay: 45ms;
+  }
+
+  [data-sidebar-icon='panel-open'] > path:last-child {
+    --sidebar-icon-pose: translateX(2.5px);
+  }
+
+  [data-sidebar-icon='panel-close'] > path:last-child {
+    --sidebar-icon-pose: translateX(-2.5px);
+  }
+
+  [data-sidebar-icon='compose'] > path:last-child {
+    --sidebar-icon-pose: translate(1px, -2px) rotate(-13deg);
+    --sidebar-icon-return: rotate(6deg);
+  }
+
+  [data-sidebar-icon='plus'] {
+    --sidebar-icon-pose: rotate(45deg) scale(1.17);
+  }
+
+  [data-sidebar-icon='message'] {
+    --sidebar-icon-pose: translateY(-1.5px) scale(1.1);
+  }
+
+  @keyframes sidebar-icon-gesture {
+    44% {
+      transform: var(--sidebar-icon-pose);
+    }
+
+    76% {
+      transform: var(--sidebar-icon-return, translate(0));
+    }
+  }
+}

@@ -1,0 +1,23 @@
+export const attachmentMessages = {
+  title: '对话附件',
+  images: '图片输入上限',
+  count: '文档数量上限',
+  single: '单个文档大小',
+  total: '文档总大小',
+  imageUnit: '张',
+  fileUnit: '个',
+  sizeUnit: 'MB',
+  help: '对话附件说明',
+  imageHint: '仅适用于支持图片理解的模型。生成图片时的参考图数量由生成模型决定。',
+  singleHint: '适用于本地上传、飞书导入和已上传文档。渠道可进一步降低单个文档上限。',
+  totalHint: '同一文档只计算一次，按原文件大小合计，不含图片。',
+  inherit: '继承平台',
+  reset: '恢复平台设置',
+  description:
+    '按每条消息计算。留空继承「资源与运行策略」中的对话附件设置。文档数量填 0 可关闭文档引用。单个文档大小受平台上传上限约束。',
+  formats: '文档提取文字 · TXT、MD、DOCX、PDF',
+  countHint: '每条消息按文档去重计数。平台从 TXT、MD、DOCX 和 PDF 中提取文字后发送。',
+  unavailable: '暂时无法读取平台默认值，留空仍会继承平台设置。',
+  disabled: '此渠道已关闭文档引用',
+  effectiveSingle: (mb: number) => '受平台上传或文档总大小限制，单个文档实际最多 ' + mb + ' MB。',
+}

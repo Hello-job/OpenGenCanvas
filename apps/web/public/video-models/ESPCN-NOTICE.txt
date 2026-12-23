@@ -1,0 +1,11 @@
+TF-ESPCN x2, by the TF-ESPCN contributors (OpenCV Google Summer of Code 2019).
+This distribution includes the pretrained luminance network from
+https://github.com/fannymonori/TF-ESPCN/tree/5c628eca82028161a53e1265cc3a5b571ab8625f/export
+under the Apache License 2.0. See LICENSE-ESPCN.txt.
+
+OpenGenCanvas converted ESPCN_x2.pb into a FFmpeg 5.1 native inference graph.
+The three convolution weights and biases are unchanged; the output tanh is
+applied immediately before depth-to-space, an equivalent elementwise operation.
+The TensorFlow export's alternate NCHW output is omitted.
+Input ESPCN_x2.pb SHA-256: 59f77351e1d7c0057bf6fe088b4a8a07e42c468c8c8aebb674a6b4ea1823221d
+Converted model SHA-256: 1ae5547892e6afa20e5763ba1ed7880bac105fb633c6da24be89ff9ebae9c84f

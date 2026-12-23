@@ -1,0 +1,190 @@
+{
+  "package": "@lobehub/icons-static-svg",
+  "version": "1.102.0",
+  "gitCommit": "989535d6c13da2dec5a2937fe2789d4af4fdd8e0",
+  "license": "MIT for Lobe Icons artwork; other artwork as recorded per file.",
+  "files": {
+    "alibaba.svg": {
+      "sha256": "48ee796c5b1da5f5f11dbd70c5c64a3f7efcb9eeb9022ae687d81fc813e942ee",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/alibaba-color.svg"
+    },
+    "bytedance.svg": {
+      "sha256": "3d37647be262c79b044e293bb1a4993202537e9f9ffdbd2bbe7e9fc5378d1005",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/bytedance-color.svg"
+    },
+    "claude.svg": {
+      "sha256": "a3101f3047a119aa11825ad9369510f0c472428c8c52d420e31bc62db44a8364",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/claude-color.svg"
+    },
+    "deepseek.svg": {
+      "sha256": "90d7e400ca261d28dfb7982bfade335912b3a27a620faee9a787f8a52164fd43",
+      "source": "https://fe-static.deepseek.com/chat/favicon.svg",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "doubao.png": {
+      "sha256": "967f66980a35f2187841193d625693d233d7c451774ecffaebfa19e8884c3257",
+      "source": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/favicon/new-doubao/64x64.png",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "elevenlabs.svg": {
+      "sha256": "a8ccade64d9d38696c6f47a17ad1eb6d941d687bea0adc7af9b2ccce0e26c29a",
+      "source": "https://elevenlabs.io/icon.svg?c23f5371fdd26632",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "flux.svg": {
+      "sha256": "59b1a6bce60aabbe5d2d6ee8db1828d312c13c623671b4ddd3539032116f5991",
+      "source": "https://bfl.ai/icon0.svg?7e050ff634b43f18",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "gemini.png": {
+      "sha256": "5e7cfecaa53f4f65a313fe89b0f389548126544a78fad8489510c70ae641a4a1",
+      "source": "https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "google.svg": {
+      "sha256": "4e6aa8892ef15a6b431f40f2c9045979bf7e2357524e7bbb89b353cf4f32a5ac",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/google-color.svg"
+    },
+    "grok.png": {
+      "sha256": "a3487e9bfbe49df853c51c5bdbf980bfb3bec782bfdd398a9bf333bb648b832f",
+      "source": "https://grok.com/images/apple-touch-icon.png",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "hailuo.png": {
+      "sha256": "457a9656ca95bd4b35278b0dbd82210bc6ad2548698e542a6138fca8a7deec8f",
+      "source": "https://cdn.hailuoai.video/open-hailuo-video-web/public_assets/favicon.png",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "happyhorse.png": {
+      "sha256": "eea32dcbeb033184d544fc26bd8ee49e5dc4feb81ff16eaa805249501382dd9c",
+      "source": "https://img.alicdn.com/imgextra/i1/O1CN01HtmeRD1ubFJYSMwQf_!!6000000006055-2-tps-160-160.png",
+      "license": "Official brand asset; respective brand rights retained.",
+      "brandPage": "https://www.happyhorse.com/"
+    },
+    "hunyuan.svg": {
+      "sha256": "564d1900032b018e8ffb4760608aa913a30d5a1717a6c1e72472395dfdd47e71",
+      "source": "https://hunyuan-blog-web-prod-1258344703.cos.ap-guangzhou.myqcloud.com/logo.svg",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "jimeng.png": {
+      "sha256": "3cc90ef3547beaf4ff5381df1489fe44135dc96e97abb0b3fa9ec527ddd5830c",
+      "source": "https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/common/images/dreamina-v5.ico",
+      "license": "Official brand asset; respective brand rights retained.",
+      "format": "PNG extracted from the published ICO with original pixels.",
+      "sourceSha256": "53c9f78c4f9281558c0768cad2638856689fe782198409688b1e0a25c695385c"
+    },
+    "kimi.png": {
+      "sha256": "6c14f9c3062e953b3ed57ae3e19db931c1c1bba38d4d8d55550544f31d55e469",
+      "source": "https://www.kimi.com/pwa-192.png",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "kling.png": {
+      "sha256": "d0e65cfd5cc2cb22f1bbcaa540df6caa28cd5142eb00eec22f4fe3b72dcf7343",
+      "source": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/kling-homepage-aio/favicon.ico",
+      "license": "Official brand asset; respective brand rights retained.",
+      "format": "PNG extracted from the published ICO with original pixels.",
+      "sourceSha256": "86a4261e984bcdf1cddbffe6cbc660b64023b421fdb2f9933db0b84a5a062377"
+    },
+    "krea.png": {
+      "sha256": "a05be0b70c5221e70ac9bcea53453f7c8bfd22d2989449e79f79366630287361",
+      "source": "https://www.krea.ai/favicon/favicon-64.png",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "microsoft.svg": {
+      "sha256": "5cfb0ffa3231313c2968b5e3fedfcce8e2e96c61bde4572384c3889a77a80350",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/microsoft-color.svg"
+    },
+    "midjourney.png": {
+      "sha256": "4b38f35cb2bfc8879f04ff2d4f44c656cbfa1157e61121a06e7ada66b87571c7",
+      "source": "https://cdn.discordapp.com/icons/662267976984297473/39128f6c9fc33f4c95a27d4c601ad7db.png?size=128",
+      "license": "Official brand asset; respective brand rights retained.",
+      "brandPage": "https://discord.com/invite/midjourney"
+    },
+    "minimax.png": {
+      "sha256": "94944f81c6ec4d3323d9d5fd460c14e83880c7bd9b9b4d5f90f4b30ddc023f55",
+      "source": "https://www.minimax.cn/favicon.ico",
+      "license": "Official brand asset; respective brand rights retained.",
+      "format": "PNG extracted from the published ICO with original pixels.",
+      "sourceSha256": "43ce4c9b9e627b391a116cd5da09e4c062d9c4e3d585509c65a4a3d16f386256"
+    },
+    "nanobanana.svg": {
+      "sha256": "e717415500e23f4119d53ea72b9df6434cfd126a0078d3da7d8a670dc360fea2",
+      "source": "https://raw.githubusercontent.com/googlefonts/noto-emoji/v2.051/svg/emoji_u1f34c.svg",
+      "license": "Apache-2.0, Google Noto Emoji",
+      "licenseFile": "noto-emoji-Apache-2.0.txt",
+      "brandPage": "https://blog.google/products-and-platforms/products/gemini/how-nano-banana-got-its-name/"
+    },
+    "openai.svg": {
+      "sha256": "2021463df9935dda89cef407aa564bced9d83b4f9b6ae8945d649e56676624f0",
+      "source": "https://chatgpt.com/cdn/assets/favicon.6a33781f61.svg",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "pixverse.svg": {
+      "sha256": "48f2fdfa9b77845257cde932ea4c04895088e145bb61d94b309d5ef3b2751bdc",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/pixverse-color.svg"
+    },
+    "qwen.png": {
+      "sha256": "cd9390bc4209c319121d111f3a1f535b3c7dd909b8f860d41acc9744138d58df",
+      "source": "https://assets.alicdn.com/g/qwenweb/qwen-chat-fe/0.3.46/favicon.png",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "runway.png": {
+      "sha256": "611dd4355242ab7a8868da5834a8576a37fd5349b098317d1db51bf756e74aff",
+      "source": "https://docs.dev.runwayml.com/favicon.ico",
+      "license": "Official brand asset; respective brand rights retained.",
+      "format": "PNG extracted from the published ICO with original pixels.",
+      "sourceSha256": "e5f502ae96d36233cb7794f26e6b6716f72226b4b78620f038673193c3ad6123"
+    },
+    "seed.png": {
+      "sha256": "486e851fd2ba114033b7622d03c5642ffb5f651bf4af783b2e2ae2bba30ec12e",
+      "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/lapzild-tss/ljhwZthlaukjlkulzlp/favicon_1/favicon.ico",
+      "license": "Official brand asset; respective brand rights retained.",
+      "format": "PNG extracted from the published ICO with original pixels.",
+      "sourceSha256": "734fbc134328bc3a82165d7bc0b53aef8fd32f26446f7209a388c3a0869f0d2b",
+      "productPages": [
+        "https://seed.bytedance.com/en/seedream5_5",
+        "https://seed.bytedance.com/en/seedance2_5"
+      ]
+    },
+    "skywork.png": {
+      "sha256": "928f41d2198a7e88075b7ea7205db0237702a07abe3abc84052910ed35eb7277",
+      "source": "https://static-s3.skyworkcdn.com/prod-skywork-web-homepage-bundle/favicon.ico",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "sora.svg": {
+      "sha256": "edf77877e8abbb7d80ae07858d2905c21b390fed16fb73c133a891b2f5347bb1",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/sora-color.svg"
+    },
+    "stepfun.svg": {
+      "sha256": "f55afc0e6004c8854f76bd5bbcc0fce9fc0ed9316691d54fb02d088c24fab40d",
+      "source": "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/stepfun-color.svg"
+    },
+    "suno.png": {
+      "sha256": "19460509f185b94a3bea2cd102cde0de40ee8638a4527e649467741c526cdc5b",
+      "source": "https://cdn-o.suno.com/favicon-192x192.png",
+      "license": "Official website asset; respective brand rights retained."
+    },
+    "vidu.svg": {
+      "sha256": "52def4be8d299cca673b28025b43afc75d362e64f0e6056a857f6ab46b7ace92",
+      "source": "https://www.vidu.cn/logo.svg",
+      "license": "Official brand asset; respective brand rights retained."
+    },
+    "wan.png": {
+      "sha256": "9dda78d28bed40ccabb3d44e283d101b25d7b1bbe4817547f23b35fb2139ef90",
+      "source": "https://g.alicdn.com/sail-web/wan-static-resources/0.0.30/images/favicon.ico",
+      "license": "Official website asset; respective brand rights retained."
+    },
+    "xiaomimimo.png": {
+      "sha256": "0505d73a0ba82ae58a019389b6644590af96c7da238cce6049fd7ccce2574198",
+      "source": "https://cdn.cnbj1.fds.api.mi-img.com/aife/mimo-blog-fe/doc_build/mimo.ico",
+      "license": "Official brand asset; respective brand rights retained.",
+      "format": "PNG extracted from the published ICO with original pixels.",
+      "sourceSha256": "fc3c0ff6c811da899f3a2f42f36944b7fcc0cb0a57e4ceba32770e5e9a88a2e5"
+    },
+    "zai.svg": {
+      "sha256": "07a45e8e35b0b631ed2c68cd1cb041f9721b1ceeb0bd0e34f1459b0304a741c7",
+      "source": "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+      "license": "Official brand asset; respective brand rights retained."
+    }
+  }
+}

@@ -1,0 +1,235 @@
+[
+  {
+    "id": "apimart:gpt-4o-mini-tts",
+    "revision": "apimart-audio-2026-10-30-v1",
+    "name": "GPT-4o Mini TTS",
+    "icon": "openai",
+    "kind": "audio",
+    "audioMode": "tts",
+    "fields": [
+      {
+        "key": "voice",
+        "label": "音色",
+        "kind": "choices",
+        "default": "alloy",
+        "options": [
+          {
+            "value": "alloy",
+            "label": "alloy"
+          },
+          {
+            "value": "echo",
+            "label": "echo"
+          },
+          {
+            "value": "fable",
+            "label": "fable"
+          },
+          {
+            "value": "onyx",
+            "label": "onyx"
+          },
+          {
+            "value": "nova",
+            "label": "nova"
+          },
+          {
+            "value": "shimmer",
+            "label": "shimmer"
+          }
+        ]
+      },
+      {
+        "key": "speed",
+        "label": "语速",
+        "kind": "range",
+        "default": 1,
+        "min": 0.25,
+        "max": 4,
+        "step": 0.05,
+        "unit": "×"
+      }
+    ],
+    "provider": "apimart",
+    "upstreamModel": "gpt-4o-mini-tts",
+    "adapter": "apimart-audio",
+    "source": "https://docs.apimart.ai/en/api-reference/audios/tts",
+    "execution": {
+      "audioMode": "tts",
+      "path": "/audio/speech",
+      "promptLimit": 4096,
+      "parameters": {
+        "voice": "voice",
+        "speed": "speed"
+      },
+      "defaults": {
+        "response_format": "wav"
+      },
+      "voiceLibrary": true
+    },
+    "supportsVoiceLibrary": true
+  },
+  {
+    "id": "apimart:suno-v6",
+    "revision": "apimart-audio-2026-10-30-v1",
+    "name": "Suno V6",
+    "icon": "suno",
+    "kind": "audio",
+    "audioMode": "music",
+    "fields": [
+      {
+        "key": "version",
+        "label": "版本",
+        "kind": "choices",
+        "default": "v6",
+        "options": [
+          {
+            "value": "v6",
+            "label": "v6"
+          },
+          {
+            "value": "v6-wild",
+            "label": "v6-wild"
+          },
+          {
+            "value": "v6-mini",
+            "label": "v6-mini"
+          }
+        ]
+      },
+      {
+        "key": "instrumental",
+        "label": "纯音乐",
+        "kind": "choices",
+        "default": false,
+        "options": [
+          {
+            "value": false,
+            "label": "否"
+          },
+          {
+            "value": true,
+            "label": "是"
+          }
+        ]
+      }
+    ],
+    "provider": "apimart",
+    "upstreamModel": "suno",
+    "adapter": "apimart-audio",
+    "source": "https://docs.apimart.ai/en/api-reference/audios/suno/generation",
+    "execution": {
+      "audioMode": "music",
+      "path": "/music/generations",
+      "promptLimit": 3000,
+      "parameters": {
+        "version": "version",
+        "instrumental": "instrumental"
+      },
+      "defaults": {
+        "custom": false,
+        "audio_format": "mp3"
+      }
+    }
+  },
+  {
+    "id": "apimart:suno-sounds",
+    "revision": "apimart-audio-2026-10-30-v1",
+    "name": "Suno 音效",
+    "icon": "suno",
+    "kind": "audio",
+    "audioMode": "soundEffect",
+    "fields": [
+      {
+        "key": "version",
+        "label": "版本",
+        "kind": "choices",
+        "default": "v6",
+        "options": [
+          {
+            "value": "v6",
+            "label": "v6"
+          },
+          {
+            "value": "v6-wild",
+            "label": "v6-wild"
+          },
+          {
+            "value": "v6-mini",
+            "label": "v6-mini"
+          }
+        ]
+      },
+      {
+        "key": "type",
+        "label": "类型",
+        "kind": "choices",
+        "default": "one-shot",
+        "options": [
+          {
+            "value": "one-shot",
+            "label": "单次"
+          },
+          {
+            "value": "loop",
+            "label": "循环"
+          }
+        ]
+      }
+    ],
+    "provider": "apimart",
+    "upstreamModel": "suno",
+    "adapter": "apimart-audio",
+    "source": "https://docs.apimart.ai/en/api-reference/audios/suno/sounds",
+    "execution": {
+      "audioMode": "soundEffect",
+      "path": "/music/generations/sounds",
+      "promptLimit": 3000,
+      "parameters": {
+        "version": "version",
+        "type": "type"
+      },
+      "defaults": {
+        "audio_format": "mp3"
+      }
+    }
+  },
+  {
+    "id": "minimax:speech-2.8-hd",
+    "revision": "minimax-voice-2026-10-30-v1",
+    "name": "MiniMax Speech 2.8 HD",
+    "icon": "minimax",
+    "kind": "audio",
+    "audioMode": "tts",
+    "supportsVoiceLibrary": true,
+    "supportsVoiceCloning": true,
+    "fields": [
+      {
+        "key": "speed",
+        "label": "语速",
+        "kind": "range",
+        "default": 1,
+        "min": 0.5,
+        "max": 2,
+        "step": 0.05,
+        "unit": "×"
+      }
+    ],
+    "provider": "minimax",
+    "upstreamModel": "speech-2.8-hd",
+    "adapter": "minimax-speech",
+    "source": "https://platform.minimax.io/docs/api-reference/speech-t2a-http",
+    "execution": {
+      "audioMode": "tts",
+      "path": "/t2a_v2",
+      "promptLimit": 3000,
+      "voiceLibrary": true,
+      "voiceCloning": true,
+      "defaultVoice": "Chinese (Mandarin)_Reliable_Executive",
+      "parameters": {
+        "speed": "speed"
+      },
+      "defaults": {}
+    }
+  }
+]

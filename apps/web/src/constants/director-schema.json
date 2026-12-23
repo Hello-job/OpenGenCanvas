@@ -1,0 +1,691 @@
+{
+  "DirectorVector3": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "prefixItems": [
+      {
+        "type": "number"
+      },
+      {
+        "type": "number"
+      },
+      {
+        "type": "number"
+      }
+    ],
+    "items": false
+  },
+  "DirectorObjectKind": {
+    "type": "string",
+    "enum": ["camera", "character", "cube", "model"]
+  },
+  "DirectorPropModelId": {
+    "type": "string",
+    "enum": ["cube", "sphere", "cylinder", "chair", "table", "sofa", "crate", "floor-lamp"]
+  },
+  "DirectorCharacterModelId": {
+    "type": "string",
+    "enum": ["procedural", "ue4-mannequin", "xbot", "robot-expressive"]
+  },
+  "DirectorCharacterBodyType": {
+    "type": "string",
+    "enum": ["mannequin", "female", "broad", "muscular", "slim", "teen", "child", "chibi"]
+  },
+  "DirectorCharacterPoseId": {
+    "type": "string",
+    "enum": [
+      "default",
+      "standing",
+      "t-pose",
+      "walk",
+      "run",
+      "sit",
+      "crouch",
+      "kneel-one",
+      "kneel-two",
+      "hands-on-hips",
+      "lean",
+      "bow",
+      "think",
+      "fight",
+      "kick",
+      "throw",
+      "push",
+      "wave",
+      "reach",
+      "cross-arms",
+      "phone"
+    ]
+  },
+  "DirectorCharacterActionId": {
+    "type": "string",
+    "enum": [
+      "none",
+      "walk-cycle",
+      "run-cycle",
+      "crouch-cycle",
+      "side-step-left",
+      "jump-cycle",
+      "wave-cycle"
+    ]
+  },
+  "DirectorRouteInterpolation": {
+    "type": "string",
+    "enum": ["linear", "smooth"]
+  },
+  "DirectorRouteSpeedMode": {
+    "type": "string",
+    "enum": ["uniform", "soft", "custom"]
+  },
+  "DirectorRoutePointBehavior": {
+    "type": "string",
+    "enum": ["pass", "hold"]
+  },
+  "DirectorRouteFacingMode": {
+    "type": "string",
+    "enum": ["path", "manual"]
+  },
+  "DirectorRouteHoldAction": {
+    "type": "string",
+    "enum": ["stand", "current", "custom"]
+  },
+  "DirectorCharacterRoutePoint": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "time": {
+        "type": "number"
+      },
+      "position": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "rotation": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "actionId": {
+        "$ref": "#/components/schemas/DirectorCharacterActionId"
+      },
+      "facingMode": {
+        "$ref": "#/components/schemas/DirectorRouteFacingMode"
+      },
+      "pointBehavior": {
+        "$ref": "#/components/schemas/DirectorRoutePointBehavior"
+      },
+      "holdSeconds": {
+        "type": "number"
+      },
+      "holdAction": {
+        "$ref": "#/components/schemas/DirectorRouteHoldAction"
+      },
+      "holdActionId": {
+        "$ref": "#/components/schemas/DirectorCharacterActionId"
+      }
+    },
+    "required": [
+      "id",
+      "time",
+      "position",
+      "rotation",
+      "facingMode",
+      "pointBehavior",
+      "holdSeconds",
+      "holdAction"
+    ]
+  },
+  "DirectorCharacterMotionPath": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "interpolation": {
+        "$ref": "#/components/schemas/DirectorRouteInterpolation"
+      },
+      "speedMode": {
+        "$ref": "#/components/schemas/DirectorRouteSpeedMode"
+      },
+      "start": {
+        "type": "number"
+      },
+      "duration": {
+        "type": "number"
+      },
+      "keyframes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DirectorCharacterRoutePoint"
+        }
+      }
+    },
+    "required": ["interpolation", "speedMode", "keyframes"]
+  },
+  "DirectorCameraPathEasing": {
+    "type": "string",
+    "enum": ["linear", "ease-in", "ease-out", "ease-in-out"]
+  },
+  "DirectorCameraPathTangentMode": {
+    "type": "string",
+    "enum": ["smooth", "corner"]
+  },
+  "DirectorCameraPathPoint": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "position": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "inTangent": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "outTangent": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "tangentMode": {
+        "$ref": "#/components/schemas/DirectorCameraPathTangentMode"
+      },
+      "speed": {
+        "type": "number"
+      },
+      "roll": {
+        "type": "number"
+      },
+      "fov": {
+        "type": "number"
+      },
+      "timeK": {
+        "type": "number"
+      }
+    },
+    "required": ["id", "position", "inTangent", "outTangent", "tangentMode", "speed", "roll", "fov"]
+  },
+  "DirectorCameraPath": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "points": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DirectorCameraPathPoint"
+        }
+      },
+      "closed": {
+        "type": "boolean"
+      },
+      "easing": {
+        "$ref": "#/components/schemas/DirectorCameraPathEasing"
+      },
+      "lookAtTargetId": {
+        "type": "string"
+      },
+      "lookAtPosition": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "createdAt": {
+        "type": "string"
+      }
+    },
+    "required": ["id", "name", "points", "closed", "easing", "createdAt"]
+  },
+  "DirectorCameraTimelineClip": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "pathId": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "start": {
+        "type": "number"
+      },
+      "duration": {
+        "type": "number"
+      }
+    },
+    "required": ["id", "pathId", "name", "start", "duration"]
+  },
+  "DirectorCameraTimelineTrack": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "kind": {
+        "type": "string",
+        "enum": ["camera"]
+      },
+      "clips": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DirectorCameraTimelineClip"
+        }
+      }
+    },
+    "required": ["id", "name", "kind", "clips"]
+  },
+  "DirectorCameraTimeline": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "tracks": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DirectorCameraTimelineTrack"
+        }
+      }
+    },
+    "required": ["tracks"]
+  },
+  "DirectorSceneObject": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/components/schemas/DirectorObjectKind"
+      },
+      "name": {
+        "type": "string"
+      },
+      "crowdId": {
+        "type": "string"
+      },
+      "visible": {
+        "type": "boolean"
+      },
+      "position": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "rotation": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "scale": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "color": {
+        "type": "string"
+      },
+      "fov": {
+        "type": "number"
+      },
+      "lookAtTargetId": {
+        "type": "string"
+      },
+      "lookAtPosition": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "characterModelId": {
+        "$ref": "#/components/schemas/DirectorCharacterModelId"
+      },
+      "characterBodyType": {
+        "$ref": "#/components/schemas/DirectorCharacterBodyType"
+      },
+      "characterPoseId": {
+        "$ref": "#/components/schemas/DirectorCharacterPoseId"
+      },
+      "characterPoseControls": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        }
+      },
+      "characterActionId": {
+        "$ref": "#/components/schemas/DirectorCharacterActionId"
+      },
+      "motionPath": {
+        "$ref": "#/components/schemas/DirectorCharacterMotionPath"
+      },
+      "propModelId": {
+        "$ref": "#/components/schemas/DirectorPropModelId"
+      },
+      "modelAssetId": {
+        "type": "string"
+      },
+      "modelProjectId": {
+        "type": "string"
+      },
+      "animation": {
+        "$ref": "#/components/schemas/DirectorPropertyAnimation"
+      }
+    },
+    "required": ["id", "kind", "name", "position", "rotation", "scale"]
+  },
+  "DirectorSceneSettings": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "scale": {
+        "type": "number"
+      },
+      "position": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "rotation": {
+        "$ref": "#/components/schemas/DirectorVector3"
+      },
+      "backgroundColor": {
+        "type": "string"
+      },
+      "panoramaRotation": {
+        "type": "number"
+      },
+      "panoramaRadius": {
+        "type": "number"
+      },
+      "labelsVisible": {
+        "type": "boolean"
+      },
+      "gridVisible": {
+        "type": "boolean"
+      },
+      "groundVisible": {
+        "type": "boolean"
+      },
+      "panoramaAssetId": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    "required": [
+      "scale",
+      "position",
+      "rotation",
+      "backgroundColor",
+      "panoramaRotation",
+      "panoramaRadius",
+      "labelsVisible",
+      "gridVisible",
+      "groundVisible"
+    ]
+  },
+  "DirectorCameraShot": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "cameraId": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "assetId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "createdAt": {
+        "type": "string"
+      }
+    },
+    "required": ["id", "cameraId", "name", "createdAt", "assetId"]
+  },
+  "DirectorAspectRatio": {
+    "type": "string",
+    "enum": ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]
+  },
+  "DirectorDeskProject": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "scene": {
+        "$ref": "#/components/schemas/DirectorSceneSettings"
+      },
+      "objects": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DirectorSceneObject"
+        }
+      },
+      "activeCameraId": {
+        "type": "string"
+      },
+      "aspectRatio": {
+        "$ref": "#/components/schemas/DirectorAspectRatio"
+      },
+      "cameraShots": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DirectorCameraShot"
+        }
+      },
+      "timelineDuration": {
+        "type": "number"
+      },
+      "cameraPaths": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DirectorCameraPath"
+        }
+      },
+      "cameraTimeline": {
+        "$ref": "#/components/schemas/DirectorCameraTimeline"
+      },
+      "timelineFps": {
+        "type": "integer",
+        "enum": [24, 25, 30, 60, 120]
+      }
+    },
+    "required": ["scene", "objects", "activeCameraId"]
+  },
+  "DirectorDeskNodeDocument": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "generation": {
+        "$ref": "#/components/schemas/DirectorGeneration"
+      },
+      "schemaVersion": {
+        "type": "number",
+        "enum": [1]
+      },
+      "project": {
+        "$ref": "#/components/schemas/DirectorDeskProject"
+      },
+      "preview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["assetId"],
+        "properties": {
+          "assetId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "updatedAt": {
+        "type": "string"
+      }
+    },
+    "required": ["schemaVersion", "project", "updatedAt"]
+  },
+  "DirectorViewMode": {
+    "type": "string",
+    "enum": ["director", "camera"]
+  },
+  "DirectorTransformMode": {
+    "type": "string",
+    "enum": ["translate", "rotate", "scale"]
+  },
+  "PilotInput": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "moveX": {
+        "type": "number"
+      },
+      "moveY": {
+        "type": "number"
+      },
+      "lookX": {
+        "type": "number"
+      },
+      "lookY": {
+        "type": "number"
+      },
+      "vertical": {
+        "type": "number"
+      },
+      "zoom": {
+        "type": "number"
+      }
+    },
+    "required": ["moveX", "moveY", "lookX", "lookY", "vertical", "zoom"]
+  },
+  "DirectorGeneration": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "outputs": {
+        "type": "array",
+        "maxItems": 8,
+        "description": "Local render plans requested by the user and prepared by the director Agent. Stable IDs identify output nodes; completion is saved in the same canvas batch as insertion. Never authorizes paid generation.",
+        "items": {
+          "$ref": "#/components/schemas/DirectorOutput"
+        }
+      },
+      "conversationId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Shared director session identity for multi-turn scene chat; omitted on legacy requests."
+      },
+      "requestId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "modelId": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "modelRevision": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "documentUpdatedAt": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "prompt": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8000
+      },
+      "status": {
+        "type": "string",
+        "enum": ["pending", "applied", "dismissed"]
+      }
+    },
+    "required": ["requestId", "modelId", "modelRevision", "documentUpdatedAt", "prompt", "status"]
+  },
+  "DirectorOutput": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "documentUpdatedAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Prepared scene identity. Output receipts and captures preserve this identity; manual scene edits invalidate pending outputs."
+      },
+      "id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "kind": {
+        "type": "string",
+        "enum": ["image", "video"]
+      },
+      "cameraId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "status": {
+        "type": "string",
+        "enum": ["pending", "applied", "dismissed"]
+      }
+    },
+    "required": ["id", "kind", "cameraId", "status", "documentUpdatedAt"]
+  },
+  "DirectorPropertyKey": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["time", "value"],
+    "properties": {
+      "time": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 600
+      },
+      "value": {
+        "type": "number"
+      }
+    }
+  },
+  "DirectorPropertyTrack": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 128,
+    "items": {
+      "$ref": "#/components/schemas/DirectorPropertyKey"
+    }
+  },
+  "DirectorPropertyAnimation": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "positionX": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "positionY": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "positionZ": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "rotationX": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "rotationY": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "rotationZ": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "scaleX": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "scaleY": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "scaleZ": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      },
+      "fov": {
+        "$ref": "#/components/schemas/DirectorPropertyTrack"
+      }
+    }
+  }
+}

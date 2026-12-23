@@ -1,0 +1,61 @@
+version: '2'
+
+run:
+  timeout: 5m
+  relative-path-mode: gomod
+  tests: true
+
+linters:
+  default: none
+  enable:
+    - forbidigo
+    - lll
+    - funlen
+    - gocognit
+    - revive
+    - nolintlint
+  settings:
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: '^gorm\.(DB\.|Migrator\.)?AutoMigrate$'
+          pkg: '^gorm\.io/gorm$'
+          msg: Define schema changes in a Goose migration.
+    lll:
+      line-length: 120
+      tab-width: 4
+    funlen:
+      lines: 100
+      statements: 60
+      ignore-comments: true
+    gocognit:
+      min-complexity: 25
+    revive:
+      enable-default-rules: false
+      rules:
+        - name: early-return
+        - name: indent-error-flow
+        - name: superfluous-else
+        - name: unnecessary-stmt
+        - name: var-declaration
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    generated: strict
+    presets: []
+    rules:
+      # Scenario tests deliberately keep setup and assertions together.
+      - path: _test\.go$
+        linters:
+          - funlen
+          - gocognit
+      # Go struct tags are indivisible syntax, including generated JSON schemas.
+      - source: '^\s*\w+\s+[^`]+`(?:json|gorm|jsonschema):'
+        linters:
+          - lll
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  uniq-by-line: false
