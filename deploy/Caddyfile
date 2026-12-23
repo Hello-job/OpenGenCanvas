@@ -1,0 +1,59 @@
+{
+    auto_https off
+    admin off
+}
+:80 {
+    handle /api/* {
+        reverse_proxy server:8080
+    }
+    handle /.well-known/* {
+        reverse_proxy server:8080
+    }
+
+    @static_oss {
+        method GET HEAD
+        path_regexp ^/(marketing/openmera|tool-covers|tool-examples|image-templates)/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(webp|png|mp4)$
+        expression `{env.OPENMERA_STATIC_OSS_ORIGIN}.startsWith("https://")`
+    }
+    handle @static_oss {
+        reverse_proxy {$OPENMERA_STATIC_OSS_ORIGIN:web:3000} {
+            rewrite {env.OPENMERA_STATIC_OSS_PREFIX}{uri}
+            header_up Host {upstream_hostport}
+            header_up -Authorization
+            header_up -Cookie
+            header_up -Forwarded
+            header_up -X-Forwarded-*
+            header_down -Set-Cookie
+            transport http {
+                dial_timeout 2s
+                response_header_timeout 3s
+            }
+
+            @available status 200 206 304
+            handle_response @available {
+                copy_response
+            }
+            handle_response {
+                reverse_proxy web:3000
+            }
+        }
+    }
+    handle {
+        reverse_proxy web:3000
+    }
+
+    handle_errors {
+        reverse_proxy @static_oss web:3000
+    }
+}
+
+:81 {
+    encode zstd gzip
+    handle /api/* {
+        reverse_proxy server:8080
+    }
+    redir / /admin/ 302
+    handle {
+        reverse_proxy admin:3000
+    }
+}

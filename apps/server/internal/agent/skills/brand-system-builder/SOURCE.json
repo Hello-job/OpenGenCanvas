@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/amirmushichge/brand-system-skill",
+  "revision": "30f6084ddf6adf4173cf882fce266015f8872c17",
+  "version": "0.2.0-alpha",
+  "author": "Amir Mushich",
+  "license": "CC-BY-4.0",
+  "adaptedAt": "2026-11-13",
+  "skillId": "brand-system-builder",
+  "files": {
+    "references/upstream/SKILL.md": {
+      "upstreamPath": "SKILL.md",
+      "sha256": "afd8ee4b8cc807eb2a3218e082abacadb7d4f268e39a984f4dcff2a09bcc2de2"
+    },
+    "references/upstream/BENCHMARK.md": {
+      "upstreamPath": "BENCHMARK.md",
+      "sha256": "9ae1fbffb3098772492970687e250b0a88e3830907bab04c35a490bb795044a6"
+    },
+    "LICENSE.txt": {
+      "upstreamPath": "LICENSE",
+      "sha256": "f5b745ef98087f531e719ee8ca6a96809444573ecc7173c6fa68eaad39b3cc3f"
+    }
+  },
+  "changes": "Chinese OpenGenCanvas entrypoint; existing media, session persistence and canvas tools; original upstream references preserved without changes."
+}

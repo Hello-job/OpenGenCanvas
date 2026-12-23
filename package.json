@@ -1,0 +1,43 @@
+{
+  "name": "opengencanvas",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=22.19.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @openmera/web --filter @openmera/admin dev",
+    "desktop:pack": "node -e \"require('node:fs').mkdirSync('dist/desktop', { recursive: true })\" && cd dist/desktop && pnpm dlx pake-cli@3.22.0 --config ../../deploy/desktop.json",
+    "build": "pnpm --filter @openmera/web build && pnpm --filter @openmera/admin build && pnpm --filter @openmera/agent-runtime build && pnpm --filter @openmera/scene-runtime build",
+    "typecheck": "pnpm --filter @openmera/web typecheck && pnpm --filter @openmera/admin typecheck && pnpm --filter @openmera/agent-runtime typecheck",
+    "contracts": "pnpm --filter @openmera/contracts generate",
+    "feishu:permissions:update": "node scripts/update-feishu-permissions.mjs",
+    "test": "pnpm --filter @openmera/web test && pnpm --filter @openmera/admin test && pnpm --filter @openmera/agent-runtime test && pnpm --filter @openmera/scene-runtime test && pnpm test:tooling",
+    "test:tooling": "node --test tests/scripts/*.test.mjs",
+    "lint": "pnpm lint:web && pnpm go:lint",
+    "lint:web": "node scripts/repository-policy.mjs && oxlint --deny-warnings --report-unused-disable-directives apps/web apps/admin apps/agent-runtime apps/scene-runtime packages scripts tests/scripts",
+    "lint:fix": "pnpm lint:web --fix && pnpm go:lint",
+    "format": "pnpm format:web && pnpm go:format",
+    "format:web": "oxfmt --write apps/web apps/admin apps/agent-runtime apps/scene-runtime packages scripts tests/scripts package.json pnpm-workspace.yaml .oxlintrc.json .oxfmtrc.json .vscode",
+    "format:check": "pnpm format:web:check && pnpm go:format:check",
+    "format:web:check": "oxfmt --check apps/web apps/admin apps/agent-runtime apps/scene-runtime packages scripts tests/scripts package.json pnpm-workspace.yaml .oxlintrc.json .oxfmtrc.json .vscode",
+    "go:setup": "node scripts/go-quality.mjs setup",
+    "go:format": "node scripts/go-quality.mjs format",
+    "go:format:check": "node scripts/go-quality.mjs format-check",
+    "go:lint": "node scripts/go-quality.mjs lint",
+    "go:lint:all": "node scripts/go-quality.mjs audit",
+    "go:lint:baseline:prune": "node scripts/go-quality.mjs prune",
+    "go:check": "node scripts/go-quality.mjs check",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "dev:web": "pnpm --filter @openmera/web dev",
+    "dev:admin": "pnpm --filter @openmera/admin dev",
+    "build:web": "pnpm --filter @openmera/web build",
+    "build:admin": "pnpm --filter @openmera/admin build"
+  },
+  "devDependencies": {
+    "@tanstack/router-generator": "1.167.45",
+    "oxfmt": "0.74.0",
+    "oxlint": "1.89.0"
+  }
+}

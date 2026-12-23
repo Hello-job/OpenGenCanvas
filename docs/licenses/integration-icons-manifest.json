@@ -1,0 +1,10 @@
+{
+  "files": {
+    "feishu.svg": {
+      "source": "https://lf-package-cn.feishucdn.com/obj/feishu-static/lark/open/website/favicon-logo.svg",
+      "discoveredFrom": "https://open.feishu.cn/",
+      "sha256": "247c4e35716c3263d04b697ad19ff1868cb8ed321a12454e27224d34ee11f1eb",
+      "license": "Official Feishu brand asset; brand rights retained. Used only to identify the Feishu integration; no open-source license claimed."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+export const adminMessages = {
+  cancel: '取消',
+  discardTitle: '放弃未保存的修改？',
+  continueEditing: '继续编辑',
+  discard: '放弃修改',
+  closeEditor: '关闭编辑',
+  setting: '配置',
+  currentValue: '当前值',
+  refresh: '重新载入',
+  loadingRecords: '正在载入记录',
+  noRecords: '无记录',
+  retry: '重新加载',
+  previousPage: '上一页',
+  nextPage: '下一页',
+  pageNumber: (page: number) => `第 ${page} 页`,
+  totalItems: (total: number) => `${total} 项`,
+}

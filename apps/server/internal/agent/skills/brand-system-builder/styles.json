@@ -1,0 +1,212 @@
+[
+  {
+    "id": "natural-skincare",
+    "name": "自然植物护肤",
+    "rulesPath": "references/styles/natural-skincare.md",
+    "referenceImageIds": [
+      "A01",
+      "A05"
+    ],
+    "images": [
+      {
+        "id": "A01",
+        "path": "assets/styles/natural-skincare/A01.webp",
+        "role": "品牌氛围",
+        "sha256": "b7693af2d7f2c45de8c0845c985c7d3869de1649954dd0d5c85ec5e1ede6a098"
+      },
+      {
+        "id": "A02",
+        "path": "assets/styles/natural-skincare/A02.webp",
+        "role": "包装与品牌组合",
+        "sha256": "79c0c54ed84da14e6fabd899d71f93f856694309d616def8b5c1026a2809600b"
+      },
+      {
+        "id": "A03",
+        "path": "assets/styles/natural-skincare/A03.webp",
+        "role": "旅行套装延展",
+        "sha256": "ab5494f45331495b2630c1c4039acded1a869401c6739bc91d93d242c6ac4fc1"
+      },
+      {
+        "id": "A04",
+        "path": "assets/styles/natural-skincare/A04.webp",
+        "role": "礼盒与内衬",
+        "sha256": "530d0d16a7acd91cc1a11b4f2375074491ae5c53335d7bbca3a9f878af01f03b"
+      },
+      {
+        "id": "A05",
+        "path": "assets/styles/natural-skincare/A05.webp",
+        "role": "系列包装",
+        "sha256": "45219cf2bd368f591287efa11d3825cdb55c0b56d075371b73b0c60d1d34c031"
+      }
+    ]
+  },
+  {
+    "id": "matcha-minimal",
+    "name": "日式茶感极简",
+    "rulesPath": "references/styles/matcha-minimal.md",
+    "referenceImageIds": [
+      "B01",
+      "B02"
+    ],
+    "images": [
+      {
+        "id": "B01",
+        "path": "assets/styles/matcha-minimal/B01.webp",
+        "role": "生活场景与光线",
+        "sha256": "46f18b4dcbe95f0d70f775532ca5e4c63de48fec40a87d387dba69d03f7b0197"
+      },
+      {
+        "id": "B02",
+        "path": "assets/styles/matcha-minimal/B02.webp",
+        "role": "礼盒与器物",
+        "sha256": "54f72a1b7a37c6981351cce9c480249c42beb449033a32b8282e3fc1956366a2"
+      },
+      {
+        "id": "B03",
+        "path": "assets/styles/matcha-minimal/B03.webp",
+        "role": "植物与产品构图",
+        "sha256": "2117501da499f4e8b6611e3a4d7953ec967f31aaeae45e2e458c444f64a0c21c"
+      },
+      {
+        "id": "B04",
+        "path": "assets/styles/matcha-minimal/B04.webp",
+        "role": "海报版式",
+        "sha256": "ab4bf0398e76e1514eaaa26af6ae1d1b785cff1fd123553d5a20a979f5792b1b"
+      },
+      {
+        "id": "B05",
+        "path": "assets/styles/matcha-minimal/B05.webp",
+        "role": "产品主视觉",
+        "sha256": "ea563a9c399ac524c04c51ea01f011181a28a6c6ffdbdd81bea24271296b4ddf"
+      }
+    ]
+  },
+  {
+    "id": "oriental-craft",
+    "name": "东方纸感工艺",
+    "rulesPath": "references/styles/oriental-craft.md",
+    "referenceImageIds": [
+      "C01",
+      "C02"
+    ],
+    "images": [
+      {
+        "id": "C01",
+        "path": "assets/styles/oriental-craft/C01.webp",
+        "role": "纸张与金色图形",
+        "sha256": "b16ef99f3140b1494d87f05bf031c813065e49d575eb0da3fb5f030d5e03c741"
+      },
+      {
+        "id": "C02",
+        "path": "assets/styles/oriental-craft/C02.webp",
+        "role": "包装与织物搭配",
+        "sha256": "6686048525045bd4c3d5020509f0ef47253c7da4e3020f0faa544b3c7f50204d"
+      }
+    ]
+  },
+  {
+    "id": "cinematic-dark",
+    "name": "黑金电影质感",
+    "rulesPath": "references/styles/cinematic-dark.md",
+    "referenceImageIds": [
+      "D01",
+      "D03"
+    ],
+    "images": [
+      {
+        "id": "D01",
+        "path": "assets/styles/cinematic-dark/D01.webp",
+        "role": "精华瓶主视觉",
+        "sha256": "e8bb92f1e67d4cb80eb8d0227fa3f537930ffc806e55909189c1f12ba4aa9339"
+      },
+      {
+        "id": "D02",
+        "path": "assets/styles/cinematic-dark/D02.webp",
+        "role": "袋装产品的材质表现",
+        "sha256": "65269c0c2694ab06460af3fa5ecb5e7197da033da039e35c7d57b319fe9f34bf"
+      },
+      {
+        "id": "D03",
+        "path": "assets/styles/cinematic-dark/D03.webp",
+        "role": "玻璃瓶与侧光",
+        "sha256": "bd828e42891e11cbcf8f6f540a36c410de72449dd5c26692914745c1c6c8bd89"
+      },
+      {
+        "id": "D04",
+        "path": "assets/styles/cinematic-dark/D04.webp",
+        "role": "硬表面产品的轮廓光",
+        "sha256": "7cd33df8fe0a8b56e1ff8dae8007ebdee5e56462be043585d7b8a5d5042e502f"
+      }
+    ]
+  },
+  {
+    "id": "retro-print",
+    "name": "高彩复古印刷",
+    "rulesPath": "references/styles/retro-print.md",
+    "referenceImageIds": [
+      "E01",
+      "E05"
+    ],
+    "images": [
+      {
+        "id": "E01",
+        "path": "assets/styles/retro-print/E01.webp",
+        "role": "瓶身标签与大字标",
+        "sha256": "e650b638f528f154b07c2ef1e0ef7878028dd7951c705461bc35529af4c48cc2"
+      },
+      {
+        "id": "E02",
+        "path": "assets/styles/retro-print/E02.webp",
+        "role": "多物料视觉组合",
+        "sha256": "9a02bc4c5fd7e73fd5cd0de02c199f559ea2f2c58b1f308b0a566be8a9ff8712"
+      },
+      {
+        "id": "E03",
+        "path": "assets/styles/retro-print/E03.webp",
+        "role": "竖版营销画面",
+        "sha256": "574f5bab2437704a85746ad5141cdaf62cd27cd5302a085078b883cd6b589420"
+      },
+      {
+        "id": "E04",
+        "path": "assets/styles/retro-print/E04.webp",
+        "role": "拼贴与产品组合",
+        "sha256": "2798ff5d09df583bd8615310ce27a99310d4e123f32f6497cb623a8126bbbb58"
+      },
+      {
+        "id": "E05",
+        "path": "assets/styles/retro-print/E05.webp",
+        "role": "外盒与随箱物料",
+        "sha256": "a6057ae504489ea0e9bed146ec1cda79b578cebd5a0300ca14879816b5f75f71"
+      }
+    ]
+  },
+  {
+    "id": "modern-system",
+    "name": "冷静现代品牌",
+    "rulesPath": "references/styles/modern-system.md",
+    "referenceImageIds": [
+      "F01",
+      "F03"
+    ],
+    "images": [
+      {
+        "id": "F01",
+        "path": "assets/styles/modern-system/F01.webp",
+        "role": "品牌规范与应用",
+        "sha256": "df17c3fb70cda968b06785366532a87880c6155eb14093d726c239b69af0de70"
+      },
+      {
+        "id": "F02",
+        "path": "assets/styles/modern-system/F02.webp",
+        "role": "多载体标志延展",
+        "sha256": "2fe50defc527b66b38b2a43445bc1a2fbe851c3793ee84f60ce002704015ed60"
+      },
+      {
+        "id": "F03",
+        "path": "assets/styles/modern-system/F03.webp",
+        "role": "标志与信息层级",
+        "sha256": "bf4f97485b0eebe70ca3ed61275df3c8b28f8cd0e923ba86e219d9da414ab13d"
+      }
+    ]
+  }
+]

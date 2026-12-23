@@ -1,0 +1,203 @@
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+@theme {
+  --radius-control: 8px;
+  --radius-navigation: 12px;
+  --radius-content: 16px;
+  --radius-composer: 20px;
+  --radius-dialog: 24px;
+  --radius-action: 24px;
+  --shadow-panel: 0 8px 32px #00000026, 0 2px 8px #0000001a;
+  --shadow-dropdown: 0 4px 10px #00000040, 0 2px 4px #0000004d;
+  --shadow-control: 0 1px 2px rgb(0 0 0 / 0.08);
+  --font-sans: 'Helvetica Neue', 'PingFang SC', system-ui, sans-serif;
+  --color-background: #121212;
+  --color-foreground: #fcfcfc;
+  --color-surface: #1a1a1a;
+  --color-surface-raised: #242424;
+  --color-field: #232323;
+  --color-tool-fill: #ffffff0a;
+  --color-tool-disabled: #ffffff33;
+  --color-line: #ffffff14;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #a6a6a6;
+  --color-card: #1a1a1a;
+  --color-card-foreground: #fcfcfc;
+  --color-popover: #242424;
+  --color-popover-foreground: #fcfcfc;
+  --color-primary: #fafafa;
+  --color-primary-hover: #d9d9d9;
+  --color-primary-active: #b2b2b2;
+  --color-brand: #009efa;
+  --color-brand-hover: #0099f2;
+  --color-brand-active: #0091e5;
+  --color-brand-foreground: #101010;
+  --color-primary-foreground: #1a1a1a;
+  --color-secondary: #ffffff1f;
+  --color-secondary-foreground: #fcfcfc;
+  --color-accent: #ffffff14;
+  --color-accent-foreground: #fcfcfc;
+  --color-border: #ffffff1f;
+  --color-border-strong: #ffffff3d;
+  --color-input: #ffffff1f;
+  --color-ring: #009efa;
+  --color-destructive: #ff6565;
+  --color-soft: #c7c7c7;
+  --color-warning: #dfb3a1;
+  --color-error: #ff6565;
+  --color-scrollbar: #737373;
+  --color-admin-bg: #1a1a1a;
+  --color-admin-surface: #1a1a1a;
+  --color-admin-line: #ffffff14;
+  --color-shell: #171717;
+  --color-workspace: #121212;
+  --color-sidebar: #171717;
+  --color-canvas: #000;
+  --color-panel: #1a1a1a;
+  --color-inset: #161616;
+  --color-surface-dim: #1a1a1a;
+  --color-surface-hover: #ffffff2e;
+  --color-nav-active: #ffffff14;
+  --color-nav-active-foreground: #fcfcfc;
+  --color-contrast: #fff;
+  --color-selection: #ffffff7a;
+  --color-placeholder: #808080;
+  --color-canvas-dot: #222;
+}
+
+@layer base {
+  @media (forced-colors: none) {
+    @supports selector(::-webkit-scrollbar) {
+      ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-track,
+      ::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: var(--color-scrollbar);
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-muted-foreground);
+      }
+
+      ::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+    }
+
+    @supports not selector(::-webkit-scrollbar) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-scrollbar) transparent;
+      }
+    }
+  }
+
+  :root {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    color: var(--color-foreground);
+    background: var(--color-background);
+    font-synthesis: none;
+  }
+
+  :root[data-theme='light'] {
+    --shadow-panel: 0 8px 32px #00000014, 0 2px 8px #0000000a;
+    --shadow-dropdown: 0 4px 10px #0000001f, 0 2px 4px #0000000f;
+    --shadow-control: 0 1px 2px rgb(0 0 0 / 0.04);
+    color-scheme: light;
+    --color-background: #fafafa;
+    --color-foreground: #000;
+    --color-surface: #fff;
+    --color-surface-raised: #fff;
+    --color-field: #f5f5f5;
+    --color-tool-fill: #00000009;
+    --color-tool-disabled: #00000050;
+    --color-line: #0000000d;
+    --color-muted: #f5f5f5;
+    --color-muted-foreground: #737373;
+    --color-card: #fff;
+    --color-card-foreground: #000;
+    --color-popover: #fff;
+    --color-popover-foreground: #000;
+    --color-primary: #1a1a1a;
+    --color-primary-hover: #303030;
+    --color-primary-active: #101010;
+    --color-brand: #009efa;
+    --color-brand-hover: #0099f2;
+    --color-brand-active: #0091e5;
+    --color-brand-foreground: #101010;
+    --color-primary-foreground: #fff;
+    --color-secondary: #f0f0f0;
+    --color-secondary-foreground: #000;
+    --color-accent: #00000008;
+    --color-accent-foreground: #000;
+    --color-border: #00000014;
+    --color-border-strong: #00000033;
+    --color-input: #00000014;
+    --color-ring: #066b84;
+    --color-destructive: #b33d3d;
+    --color-soft: #626262;
+    --color-warning: #9a553b;
+    --color-error: #b33d3d;
+    --color-scrollbar: #c7c7c7;
+    --color-admin-bg: #fafafa;
+    --color-admin-surface: #fff;
+    --color-admin-line: #0000000d;
+    --color-shell: #efeff3;
+    --color-workspace: #fafafa;
+    --color-sidebar: #efeff3;
+    --color-canvas: #fafafa;
+    --color-panel: #fff;
+    --color-inset: #f5f5f5;
+    --color-surface-dim: #f5f5f5;
+    --color-surface-hover: #e8e8e8;
+    --color-nav-active: #00000008;
+    --color-nav-active-foreground: #000;
+    --color-contrast: #000;
+    --color-selection: #525252;
+    --color-placeholder: #737373;
+    --color-canvas-dot: #dedede;
+  }
+
+  ::selection {
+    color: var(--color-primary-foreground);
+    background: var(--color-primary);
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    color: var(--color-muted-foreground);
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 1px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}

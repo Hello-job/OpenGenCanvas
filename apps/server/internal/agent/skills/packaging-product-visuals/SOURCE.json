@@ -1,0 +1,68 @@
+{
+  "repository": "https://github.com/feariangod/packaging-product-visuals",
+  "revision": "cfded275a6f6b33c6c47b84eb90226acc07c1ee6",
+  "version": "0.2.0",
+  "author": "feariangod",
+  "license": "Apache-2.0",
+  "adaptedAt": "2026-11-13",
+  "skillId": "packaging-product-visuals",
+  "files": {
+    "LICENSE.txt": {
+      "upstreamPath": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "upstream/SKILL.md": {
+      "upstreamPath": "skills/packaging-product-visuals/SKILL.md",
+      "sha256": "cd848c58efe059c1a9e33f4c22cda35654a30de340738ec0e9d03bd0232c77e9"
+    },
+    "upstream/agents/openai.yaml": {
+      "upstreamPath": "skills/packaging-product-visuals/agents/openai.yaml",
+      "sha256": "1abcd14058d85842b682319f3db8c81c763b44e6d0f0b39724d7c4d278702824"
+    },
+    "upstream/references/contracts.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/contracts.md",
+      "sha256": "ef65abee778792a7d684ce9bd8c9f07f0f2e672294218e7ac932428269aa576c"
+    },
+    "upstream/references/ecommerce-assets.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/ecommerce-assets.md",
+      "sha256": "e6c321c1514da6bd31b489cc77e3d893c0404091da2fbad61dc26694ab41853f"
+    },
+    "upstream/references/package-master.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/package-master.md",
+      "sha256": "2a761a5d8ceb4d538c16ec163f4dfa0efaf1d395e49c762481a744669bb9137d"
+    },
+    "upstream/references/packaging-directions.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/packaging-directions.md",
+      "sha256": "8337cbbd7f3d52deee812fdd71201006c98071822b1311708e401bd007ed9e9c"
+    },
+    "upstream/references/packaging-qa.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/packaging-qa.md",
+      "sha256": "1948879b4b60a53c8f804f31130193b2d527580c672cf3471594188ffe7c10dc"
+    },
+    "upstream/references/product-and-research.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/product-and-research.md",
+      "sha256": "0622bb335f7378314733b6b5ffe17ae615b4909b438b301607d738ee1e1502af"
+    },
+    "upstream/references/rights-and-privacy.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/rights-and-privacy.md",
+      "sha256": "46cd77d786e4c06d9e858535374f2fe57cb61ad80b5acea0e6517d88fad7f808"
+    },
+    "upstream/references/typography-system.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/typography-system.md",
+      "sha256": "701c7658a51643e797c1c0374978ddab367550ac666a8e9311c58f1345c6018a"
+    },
+    "upstream/references/workflow.md": {
+      "upstreamPath": "skills/packaging-product-visuals/references/workflow.md",
+      "sha256": "1fcc79ac5a0d402f0f9461d12f0ffccf1fb153328772a58fdbb7487b79d810ae"
+    },
+    "upstream/scripts/prepare_package_master.py": {
+      "upstreamPath": "skills/packaging-product-visuals/scripts/prepare_package_master.py",
+      "sha256": "5c1c35bbb9036a1a4bfd9eb6ffd8d2afa95f22f4aac426eb2a5a5c5e6287c335"
+    },
+    "upstream/scripts/prepare_review_pack.py": {
+      "upstreamPath": "skills/packaging-product-visuals/scripts/prepare_review_pack.py",
+      "sha256": "8b40e040d34f76d39cdd11ac063a8258731083ef0d991cdd5c892a14fd3a87ac"
+    }
+  },
+  "changes": "Original installable skill and license preserved byte-for-byte under upstream/ and LICENSE.txt. Added Chinese OpenGenCanvas entrypoint mapping media, saved session outputs, frozen resources and offline execution; existing authorization and call budgets take precedence."
+}

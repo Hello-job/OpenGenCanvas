@@ -1,0 +1,110 @@
+{
+  "personSceneFusion": {
+    "light": "轻度对齐人物与场景，仅修正明显边缘和空间关系",
+    "natural": "自然融合人物与场景，统一边缘、色调和空间关系",
+    "deep": "深度融合人物与场景，细致统一边缘、环境色和空间层次"
+  },
+  "lightingFusion": {
+    "soft": "使用柔和补光，减弱生硬阴影并保留自然明暗",
+    "natural": "让人物光向、色温与场景光线自然匹配",
+    "atmosphere": "强化环境光与氛围光，保持光影方向合理"
+  },
+  "skin": {
+    "clear": "清透修饰皮肤，适度均匀肤色且不过度磨皮",
+    "natural": "保留自然肤质、毛孔和真实肤色过渡",
+    "real": "强化真实皮肤肌理和细微质感，避免塑料感"
+  },
+  "texture": {
+    "soft": "使用柔和细腻的整体纹理，减少粗糙噪点",
+    "natural": "保持服装、头发、皮肤和场景材质的自然纹理",
+    "grain": "增加克制的颗粒质感和材质层次"
+  },
+  "sharpness": {
+    "soft": "使用轻柔焦效果，保持主体轮廓可辨",
+    "standard": "保持标准清晰度，细节自然且不过度锐化",
+    "high": "提升关键细节清晰度，避免锐化光晕和噪点"
+  },
+  "gaze": {
+    "up-left": "双眼协调看向画面左上方，头部不转动，眼睑保持自然",
+    "up": "双眼协调看向画面上方，头部不抬起，不夸张翻白眼",
+    "up-right": "双眼协调看向画面右上方，头部不转动，眼睑保持自然",
+    "left": "双眼协调看向画面左侧，头部朝向不变，不斜视或对眼",
+    "straight": "双眼自然看向镜头，头部朝向不变",
+    "right": "双眼协调看向画面右侧，头部朝向不变，不斜视或对眼",
+    "down-left": "双眼协调看向画面左下方，头部不低下，眼睛保持自然睁开",
+    "down": "双眼协调看向画面下方，头部不低下，不将眼睛完全闭合",
+    "down-right": "双眼协调看向画面右下方，头部不低下，眼睛保持自然睁开"
+  },
+  "mouth": {
+    "smirk": "一侧嘴角明显上挑，另一侧保持平直，嘴唇闭合，形成清楚不对称的单侧嗤笑；动作自然但幅度可辨，不联动改变眉眼",
+    "laugh": "两侧嘴角明显上扬，上下唇清楚分开并露出自然牙齿和口腔，形成明确张口的大笑，而非仅露齿微笑；允许下颌随张口自然轻降，保持牙齿形态真实、眉眼不变，不夸张拉宽嘴巴或露出大片牙龈",
+    "pucker": "双唇明显向前突出并向中央聚拢，唇部形成清楚的小圆形，呈现可辨识的嘟嘴；不鼓起脸颊，不改变眉眼",
+    "sideways": "整条嘴裂及上下唇明显向画面左侧偏移，左右唇部张力不对称，形成清楚的歪嘴，而非仅抬高一侧嘴角；不旋转头部，不改变下颌骨形态",
+    "smile": "双侧嘴角清楚、对称地向上提起，嘴唇自然闭合、不露齿，形成与中性嘴型明显可区分的闭口微笑，眉眼保持原样",
+    "pressed": "做抿嘴动作：上下唇向口腔内侧卷收，再轻轻压合，使大部分唇红隐藏，呈现平直、细窄的闭合唇线。嘴角保持自然位置，嘴部宽度基本不变。双唇不要前突，不要向中央聚成小圆嘴，不鼓腮、不鼓气、不露齿；保持眉眼和脸部轮廓不变",
+    "bite": "上门齿明确咬住并压住下唇中央，下唇中央向内收、两侧唇红仍可见，表现清楚的咬唇动作；不要以普通露齿笑替代，不露舌，不改变眉眼或人物骨相",
+    "open": "上下唇自然分开，露出清楚可见的深色口腔开口，张口幅度中等且明显区别于微微启唇；允许下颌自然轻降，眉眼保持原样，不形成惊讶、喊叫或夸张大嘴",
+    "downturned": "两侧嘴角清楚向下牵拉，形成可辨识的倒弧形嘴裂，嘴唇保持自然；不添加哭泣、皱眉或其他情绪变化"
+  },
+  "emotion": {
+    "emotion-2-2": "自然、明亮的露齿笑，嘴角对称上扬，脸颊自然抬起，眼角有轻微笑纹",
+    "emotion-1-2": "明显喜悦，笑意饱满",
+    "emotion-0-2": "意外惊喜，眼睛睁大并自然张嘴",
+    "emotion--1-2": "明显震惊，眉毛抬起，嘴部微张",
+    "emotion--2-2": "强烈惊恐，双眼睁大，面部紧绷",
+    "emotion-2-1": "自然开怀，眼角带笑",
+    "emotion-1-1": "期待而兴奋，表情明亮",
+    "emotion-0-1": "高度专注，目光坚定",
+    "emotion--1-1": "保持警觉，眉眼略微收紧",
+    "emotion--2-1": "紧张不安，嘴唇轻抿",
+    "emotion-2-0": "温柔亲近，轻微微笑",
+    "emotion-1-0": "克制而自然的浅笑",
+    "emotion-0-0": "完全中性、克制、放松",
+    "emotion--1-0": "表情严肃，眉眼略微收紧，嘴唇自然闭合",
+    "emotion--2-0": "冷漠疏远，眉眼平淡，嘴角不带笑意",
+    "emotion-2--1": "安心放松，柔和闭合嘴角",
+    "emotion-1--1": "如释重负，眉眼放松",
+    "emotion-0--1": "明显疲惫，眼睑下垂",
+    "emotion--1--1": "情绪低落，嘴角轻微下垂",
+    "emotion--2--1": "悲伤，内眉抬起，嘴角下垂",
+    "emotion-2--2": "安静满足，轻微闭口笑",
+    "emotion-1--2": "平静松弛，呼吸感自然",
+    "emotion-0--2": "冷淡克制，目光平直",
+    "emotion--1--2": "委屈难过，内眉轻抬，嘴唇抿紧，克制情绪",
+    "emotion--2--2": "深度绝望，眉眼下沉，面部失去张力"
+  },
+  "body": {
+    "auto": "automatic",
+    "modern_digital": "现代数字",
+    "cinema_film": "电影胶片",
+    "bw_documentary": "黑白纪实",
+    "y2k_compact": "Y2K卡片机",
+    "sony_venice": "Sony Venice",
+    "arri_alexa_35": "Arri Alexa 35",
+    "arri_alexa_65": "Arri Alexa 65",
+    "red_v_raptor": "RED V-Raptor",
+    "panavision_dxl2": "Panavision DXL2",
+    "arri_alexa_mini_lf": "Arri Alexa Mini LF",
+    "arricam_lt": "Arricam LT",
+    "arriflex_435": "ArriFlex 435",
+    "imax_keighley": "IMAX Keighley",
+    "imax_film_camera": "IMAX Film Camera"
+  },
+  "lens": {
+    "auto": "automatic",
+    "clean_sharp": "干净锐利镜头",
+    "cinema_anamorphic": "银幕电影镜头",
+    "fisheye": "鱼眼广角镜头",
+    "light_leak": "漏光镜头",
+    "zeiss_ultra_prime": "Zeiss Ultra Prime",
+    "arri_signature_prime": "Arri Signature Prime",
+    "canon_k35": "Canon K-35",
+    "cooke_s4": "Cooke S4",
+    "cooke_speed_panchro": "Cooke Panchro",
+    "cooke_sf_1_8x": "Cooke SF 1.8x",
+    "helios": "Helios",
+    "panavision_c_series": "Panavision C-series",
+    "panavision_primo": "Panavision Primo",
+    "hawk_class_x": "Hawk Class X"
+  }
+}

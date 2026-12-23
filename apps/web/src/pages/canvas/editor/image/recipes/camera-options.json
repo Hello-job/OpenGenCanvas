@@ -1,0 +1,245 @@
+{
+  "body": [
+    {
+      "value": "auto",
+      "label": "自动",
+      "image": "camera_body/sony-venice.png"
+    },
+    {
+      "value": "modern_digital",
+      "label": "现代数字",
+      "image": "camera_body/arri-alexa-35.png"
+    },
+    {
+      "value": "cinema_film",
+      "label": "电影胶片",
+      "image": "camera_body/arri-alexa-65.png"
+    },
+    {
+      "value": "bw_documentary",
+      "label": "黑白纪实",
+      "image": "camera_body/red-v-raptor.png"
+    },
+    {
+      "value": "y2k_compact",
+      "label": "Y2K卡片机",
+      "image": "camera_body/panavision-dxl2.png"
+    },
+    {
+      "value": "sony_venice",
+      "label": "Sony Venice",
+      "image": "camera_body/sony-venice.png",
+      "meta": "DIGITAL"
+    },
+    {
+      "value": "arri_alexa_35",
+      "label": "Arri Alexa 35",
+      "image": "camera_body/arri-alexa-35.png",
+      "meta": "DIGITAL"
+    },
+    {
+      "value": "arri_alexa_65",
+      "label": "Arri Alexa 65",
+      "image": "camera_body/arri-alexa-65.png",
+      "meta": "DIGITAL"
+    },
+    {
+      "value": "red_v_raptor",
+      "label": "RED V-Raptor",
+      "image": "camera_body/red-v-raptor.png",
+      "meta": "DIGITAL"
+    },
+    {
+      "value": "panavision_dxl2",
+      "label": "Panavision DXL2",
+      "image": "camera_body/panavision-dxl2.png",
+      "meta": "DIGITAL"
+    },
+    {
+      "value": "arri_alexa_mini_lf",
+      "label": "Arri Alexa Mini LF",
+      "image": "camera_body/arri-alexa-mini-lf.jpg",
+      "meta": "DIGITAL"
+    },
+    {
+      "value": "arricam_lt",
+      "label": "Arricam LT",
+      "image": "camera_body/arricam-lt.png",
+      "meta": "FILM"
+    },
+    {
+      "value": "arriflex_435",
+      "label": "ArriFlex 435",
+      "image": "camera_body/arriflex-435.png",
+      "meta": "FILM"
+    },
+    {
+      "value": "imax_keighley",
+      "label": "IMAX Keighley",
+      "image": "camera_body/imax-keighley.png",
+      "meta": "FILM"
+    },
+    {
+      "value": "imax_film_camera",
+      "label": "IMAX Film Camera",
+      "image": "camera_body/imax-film-camera.png",
+      "meta": "FILM"
+    }
+  ],
+  "lens": [
+    {
+      "value": "auto",
+      "label": "自动",
+      "image": "camera_lens/zeiss-ultra-prime.png"
+    },
+    {
+      "value": "clean_sharp",
+      "label": "干净锐利镜头",
+      "image": "camera_lens/arri-signature-prime.png"
+    },
+    {
+      "value": "cinema_anamorphic",
+      "label": "银幕电影镜头",
+      "image": "camera_lens/canon-k35.png"
+    },
+    {
+      "value": "fisheye",
+      "label": "鱼眼广角镜头",
+      "image": "camera_lens/cooke-s4.png"
+    },
+    {
+      "value": "light_leak",
+      "label": "漏光镜头",
+      "image": "camera_lens/cooke-speed-panchro.png"
+    },
+    {
+      "value": "zeiss_ultra_prime",
+      "label": "Zeiss Ultra Prime",
+      "image": "camera_lens/zeiss-ultra-prime.png"
+    },
+    {
+      "value": "arri_signature_prime",
+      "label": "Arri Signature Prime",
+      "image": "camera_lens/arri-signature-prime.png"
+    },
+    {
+      "value": "canon_k35",
+      "label": "Canon K-35",
+      "image": "camera_lens/canon-k35.png"
+    },
+    {
+      "value": "cooke_s4",
+      "label": "Cooke S4",
+      "image": "camera_lens/cooke-s4.png"
+    },
+    {
+      "value": "cooke_speed_panchro",
+      "label": "Cooke Panchro",
+      "image": "camera_lens/cooke-speed-panchro.png"
+    },
+    {
+      "value": "cooke_sf_1_8x",
+      "label": "Cooke SF 1.8x",
+      "image": "camera_lens/cooke-sf.png"
+    },
+    {
+      "value": "helios",
+      "label": "Helios",
+      "image": "camera_lens/helios.png"
+    },
+    {
+      "value": "panavision_c_series",
+      "label": "Panavision C-series",
+      "image": "camera_lens/panavision-c-series.png"
+    },
+    {
+      "value": "panavision_primo",
+      "label": "Panavision Primo",
+      "image": "camera_lens/panavision-primo.png"
+    },
+    {
+      "value": "hawk_class_x",
+      "label": "Hawk Class X",
+      "image": "camera_lens/hawk-class-x.png"
+    }
+  ],
+  "aperture": [
+    {
+      "value": "auto",
+      "label": "自动",
+      "image": "camera_aperture/f1.png"
+    },
+    {
+      "value": "f/1.4",
+      "label": "f/1.4",
+      "image": "camera_aperture/f1.png"
+    },
+    {
+      "value": "f/2",
+      "label": "f/2",
+      "image": "camera_aperture/f2.png"
+    },
+    {
+      "value": "f/4",
+      "label": "f/4",
+      "image": "camera_aperture/f4.png"
+    },
+    {
+      "value": "f/5.6",
+      "label": "f/5.6",
+      "image": "camera_aperture/f5_6.png"
+    },
+    {
+      "value": "f/8",
+      "label": "f/8",
+      "image": "camera_aperture/f8.png"
+    },
+    {
+      "value": "f/11",
+      "label": "f/11",
+      "image": "camera_aperture/f11.png"
+    }
+  ],
+  "focal": [
+    {
+      "value": "auto",
+      "label": "自动"
+    },
+    {
+      "value": "24mm",
+      "label": "24mm"
+    },
+    {
+      "value": "35mm",
+      "label": "35mm"
+    },
+    {
+      "value": "50mm",
+      "label": "50mm"
+    },
+    {
+      "value": "8mm",
+      "label": "8mm"
+    },
+    {
+      "value": "14mm",
+      "label": "14mm"
+    },
+    {
+      "value": "75mm",
+      "label": "75mm"
+    },
+    {
+      "value": "125mm",
+      "label": "125mm"
+    },
+    {
+      "value": "85mm",
+      "label": "85mm"
+    },
+    {
+      "value": "135mm",
+      "label": "135mm"
+    }
+  ]
+}

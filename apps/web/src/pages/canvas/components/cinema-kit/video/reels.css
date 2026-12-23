@@ -1,0 +1,606 @@
+.canvas-cinema-dialog[data-studio] {
+  --reel-bg: #1d1f20;
+  --reel-panel: #272829;
+  --reel-text: #fcfcfc;
+  --reel-sub: #fff8;
+  --reel-line: #0004;
+  --reel-hover: #ffffff0f;
+  width: min(800px, calc(100vw - 24px));
+  height: min(504px, calc(100dvh - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0 4px 4px;
+  gap: 0;
+  background: var(--reel-bg);
+  border: 0;
+  border-radius: 24px;
+  color: var(--reel-text);
+  box-shadow:
+    0 2px 6px #0006,
+    0 24px 80px #0004;
+}
+:root[data-theme='light'] .canvas-cinema-dialog[data-studio] {
+  --reel-bg: #e7e8eb;
+  --reel-panel: #fafafa;
+  --reel-text: #18191b;
+  --reel-sub: #0009;
+  --reel-line: #0002;
+  --reel-hover: #0001;
+}
+.canvas-cinema-dialog[data-studio] > header {
+  flex: none;
+  height: 48px;
+  padding: 0 4px 0 12px;
+}
+.canvas-cinema-dialog[data-studio] > header button {
+  background: var(--reel-hover);
+  border-radius: 30px;
+  color: inherit;
+}
+.canvas-cinema-dialog[data-studio] > header button:hover,
+.reel-tabs button:hover,
+.reel-audio button:hover {
+  background: var(--secondary);
+}
+.reel-body,
+.reel-sections {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.reel-body {
+  flex-direction: column;
+  background: var(--reel-panel);
+  border-radius: 20px;
+}
+.reel-body > footer {
+  padding: 8px 16px;
+  gap: 8px;
+}
+.reel-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+  width: 185px;
+  padding: 12px;
+  border-right: 1px solid var(--reel-line);
+}
+.reel-tabs button {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  gap: 8px;
+  border-radius: 8px;
+  height: 36px;
+  cursor: pointer;
+  color: var(--reel-sub);
+  font-weight: 500;
+}
+.reel-tabs button[aria-selected='true'] {
+  color: inherit;
+  background: var(--reel-hover);
+}
+.reel-tabs button:last-child:nth-child(4) {
+  margin-top: auto;
+}
+.reel-dot {
+  margin-left: auto;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.reel-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  outline-offset: -3px;
+  container-type: size;
+  overflow: clip;
+  color: var(--reel-text);
+  background: var(--reel-panel);
+}
+.reel-stage:active {
+  cursor: grabbing;
+}
+.reel-stage img,
+.reel-stage video,
+.reel-trigger img,
+.reel-trigger video {
+  pointer-events: none;
+  user-select: none;
+}
+.reel-intro {
+  padding: 14px 16px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.reel-intro p {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--reel-sub);
+}
+.reel-stage > .reel-intro {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.reel-audio {
+  display: flex;
+  position: absolute;
+  z-index: 4;
+  right: 10px;
+  top: 10px;
+}
+.reel-audio button {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--reel-sub);
+}
+.reel-audio button[aria-pressed='true'] {
+  color: inherit;
+}
+.reel-glass {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: linear-gradient(180deg, #fff1, #fff0 65%, #fff1), var(--reel-hover);
+  border: 1px solid #fff3;
+  box-shadow:
+    inset 0 0 5px #ffffff30,
+    0 1px 4px #0002;
+  border-radius: 40px;
+  height: 32px;
+}
+.reel-arrow {
+  width: 32px;
+  cursor: pointer;
+  position: relative;
+}
+.reel-arrow:before {
+  position: absolute;
+  inset: -4px;
+  content: '';
+}
+.reel-arrow:hover {
+  background-color: var(--secondary);
+}
+.reel-arrow:active {
+  scale: 0.94;
+}
+.reel-controls {
+  position: absolute;
+  display: flex;
+  bottom: min(6.2cqh, 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 6px;
+  align-items: center;
+  z-index: 2;
+}
+.reel-value {
+  min-width: 96px;
+  padding-inline: 12px;
+  font-weight: 500;
+}
+.reel-monitor,
+.reel-frame {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #131416;
+  box-shadow:
+    0 0 0 3px #141516,
+    0 0 0 4px #fff2,
+    0 0 8px #0004;
+  isolation: isolate;
+}
+.reel-monitor:after,
+.reel-frame:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 10px #0006,
+    inset 0 0 2px 1px #0007;
+}
+.reel-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reel-frame[data-general] :is(img, video) {
+  filter: grayscale(1);
+}
+.reel-frame {
+  cursor: inherit;
+  will-change: transform;
+}
+.reel-frame[aria-pressed='false'] {
+  cursor: pointer;
+}
+.reel-frame[aria-pressed='false']:hover {
+  filter: brightness(1.25);
+}
+.reel-genre {
+  --orbit: min(70cqw, 94cqh);
+}
+.reel-disc {
+  --disc-major: #ffffff80;
+  --disc-minor: #ffffff60;
+  --disc-rim-shadow: #0004;
+  --disc-rim-highlight: #ffffff1a;
+  --disc-rim: radial-gradient(
+    circle closest-side,
+    transparent calc(100% - 34px),
+    var(--disc-rim-shadow) calc(100% - 33px),
+    var(--disc-rim-highlight) calc(100% - 32px),
+    transparent calc(100% - 31px)
+  );
+  position: absolute;
+  top: 20%;
+  width: 175%;
+  aspect-ratio: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1px solid #fff2;
+  background:
+    var(--disc-rim), linear-gradient(#ffffff0d, #ffffff07 22%),
+    radial-gradient(circle, #0001 50%, transparent 66%);
+  box-shadow: inset 0 24px 60px #ffffff05;
+}
+.reel-disc::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  top: 6px;
+  height: 20px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-surface);
+}
+
+/* Six major marks per 45° frame. Feather both edges to avoid aliasing as the dial turns. */
+.reel-disc > span {
+  display: block;
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -0.16deg,
+    transparent,
+    var(--disc-major) 0.1deg 0.22deg,
+    transparent 0.32deg 7.5deg
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    transparent calc(100% - 16px),
+    black calc(100% - 15px)
+  );
+  pointer-events: none;
+}
+.reel-disc > span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from -0.135deg,
+    transparent,
+    var(--disc-minor) 0.135deg,
+    transparent 0.27deg 1.5deg
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    transparent calc(100% - 9px),
+    black calc(100% - 8px)
+  );
+}
+.reel-genre .reel-frame {
+  width: min(51.3cqw, 73cqh);
+  aspect-ratio: 1.84;
+  top: calc(54.5% + var(--orbit));
+  border-radius: 10% / 18%;
+}
+.reel-pace .reel-frame {
+  top: 48%;
+  width: min(48cqw, 72cqh);
+  aspect-ratio: 1.6;
+  border-radius: 7% / 11%;
+}
+.reel-progress {
+  position: absolute;
+  bottom: 12px;
+  height: 4px;
+  left: 5%;
+  right: 5%;
+  background: #ffffff42;
+  mask: linear-gradient(90deg, #000 85%, transparent 85%) repeat-x;
+
+  border-radius: 6px;
+}
+.reel-progress > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: white;
+  transition: transform 0.2s linear;
+}
+.reel-monitor {
+  top: 45%;
+  width: min(82cqw, 322px, 77cqh);
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+}
+.reel-ruler {
+  position: absolute;
+  height: 32px;
+  bottom: min(15cqh, 68px);
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 18%, black 82%, transparent);
+}
+.reel-ruler div {
+  --spacing: min(27.7cqw, 168px);
+  position: absolute;
+  left: calc(50% - var(--spacing)*3);
+  width: calc(var(--spacing)*6);
+  height: 100%;
+  background:
+    linear-gradient(90deg, var(--major-tick, #8885) 2px, transparent 2px) -1px center /
+      var(--spacing) 24px repeat-x,
+    linear-gradient(90deg, var(--minor-tick, #8884) 2px, transparent 2px) -1px center /
+      calc(var(--spacing)/10) 16px repeat-x;
+}
+.reel-ruler i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50%;
+  border-radius: 2px;
+  background: var(--color-primary);
+  height: 100%;
+  width: 4px;
+}
+.reel-years {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 8%;
+  height: 38px;
+  translate: 0 50%;
+  overflow: clip;
+  mask-image: linear-gradient(90deg, transparent, black 18%, black 82%, transparent);
+}
+.reel-years button {
+  translate: -50% -50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 24px;
+  width: min(27.7cqw, 168px);
+  font-weight: 600;
+  font-size: clamp(13px, 3cqw, 18px);
+  color: var(--color-primary);
+  cursor: pointer;
+  will-change: transform;
+}
+.reel-era[data-scrubbing] .reel-controls {
+  opacity: 0;
+}
+.reel-era[data-scrubbing] .reel-arrow {
+  pointer-events: none;
+}
+.reel-era .reel-controls {
+  transition: opacity 0.2s ease-out;
+  bottom: 8%;
+  translate: 0 50%;
+  gap: min(20cqw, 124px);
+  pointer-events: none;
+}
+.reel-era .reel-arrow {
+  width: 28px;
+  height: 28px;
+  pointer-events: auto;
+}
+
+/* Light film viewer. Keep the surround neutral so it doesn't tint the preview. */
+:root[data-theme='light'] .reel-stage {
+  --reel-sub: var(--color-soft);
+  --major-tick: #4b515b99;
+  --minor-tick: #4b515b4d;
+  background:
+    radial-gradient(ellipse at 50% 23%, var(--color-surface) 12%, transparent 72%),
+    linear-gradient(var(--reel-panel), var(--reel-bg));
+
+  .reel-disc {
+    --disc-major: #51596080;
+    --disc-minor: #51596070;
+    --disc-rim-shadow: #888e981f;
+    --disc-rim-highlight: #fff9;
+    border-color: var(--color-border);
+    background:
+      var(--disc-rim), linear-gradient(90deg, #c6c9ce, transparent 47%, transparent 53%, #c6c9ce),
+      linear-gradient(#fdfdfd, #e6e8eb 14%, #d9dce1 34%);
+    box-shadow:
+      inset 0 2px 1px var(--color-surface),
+      0 -1px 2px #2930440d,
+      0 -10px 28px #2930440f;
+  }
+
+  .reel-monitor,
+  .reel-frame {
+    background: var(--color-shell);
+    box-shadow:
+      0 0 0 1px #24283344,
+      0 0 0 4px var(--color-surface),
+      0 0 0 5px var(--color-border),
+      0 6px 10px #2428331f,
+      0 15px 26px -5px #24283333;
+  }
+  .reel-monitor::after,
+  .reel-frame::after {
+    box-shadow:
+      inset 0 0 0 1px #0003,
+      inset 0 1px 4px #0003;
+  }
+  .reel-frame[aria-pressed='false']:hover {
+    filter: contrast(1.1);
+  }
+  .reel-glass {
+    border-color: var(--color-border);
+    background: linear-gradient(var(--color-surface), #ffffff66), var(--color-secondary);
+    box-shadow:
+      inset 0 1px var(--color-surface),
+      0 2px 3px #24283314,
+      var(--shadow-control);
+  }
+  .reel-arrow:hover,
+  .reel-audio button:hover {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-dropdown);
+  }
+  .reel-arrow:active {
+    background: var(--color-surface-hover);
+    box-shadow: inset 0 1px 3px var(--color-border-strong);
+  }
+  .reel-ruler i {
+    box-shadow:
+      0 0 0 1px var(--color-surface),
+      var(--shadow-control);
+  }
+}
+
+.reel-trigger {
+  font-weight: 400;
+  background: color-mix(in srgb, var(--foreground) 7%, var(--background));
+  border-radius: 16px;
+}
+.reel-icon {
+  border-radius: 8px;
+}
+.reel-hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reel-trigger:hover .reel-hover {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-era .reel-controls {
+    transition: none;
+  }
+}
+@media (max-width: 690px) {
+  .reel-tabs {
+    width: 100%;
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid var(--reel-line);
+    padding: 6px;
+  }
+  .reel-tabs button {
+    flex: 1;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px;
+  }
+  .reel-tabs button:last-child:nth-child(4) {
+    margin-top: 0;
+  }
+  .reel-dot {
+    margin: 0;
+  }
+  .reel-sections {
+    flex-direction: column;
+  }
+}
+@media (max-width: 480px) {
+  .reel-tabs svg {
+    display: none;
+  }
+  .reel-genre .reel-frame {
+    width: 62cqw;
+  }
+  .reel-pace .reel-frame {
+    width: 58cqw;
+  }
+  .reel-genre {
+    --orbit: 76cqw;
+  }
+  .reel-years button {
+    font-size: 12px;
+  }
+  .reel-era .reel-arrow {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-height: 420px) {
+  .reel-intro {
+    padding-block: 5px;
+  }
+  .reel-stage .reel-intro p {
+    display: none;
+  }
+  .reel-ruler {
+    height: 20px;
+  }
+  .reel-controls {
+    bottom: 4px;
+  }
+}
+
+.reel-presets,
+.reel-motion {
+  scrollbar-width: none;
+  mask-image: linear-gradient(black calc(100% - 20px), transparent);
+}
+.reel-presets > button {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  gap: 8px;
+  background: none;
+}
+.reel-presets > button > span:first-child {
+  border-radius: 12px;
+  box-shadow: inset 0 0 6px #ffffff1f;
+}
+.reel-presets > button[aria-pressed='true'] > span:first-child {
+  outline: 2px solid var(--color-selection);
+}
+.reel-presets > button:not([aria-pressed='true']):hover > span:first-child {
+  outline: 2px solid var(--color-border-strong);
+}
+.reel-presets > button:has(.h-1\/5):not([aria-pressed='true']) {
+  color: var(--reel-sub);
+}

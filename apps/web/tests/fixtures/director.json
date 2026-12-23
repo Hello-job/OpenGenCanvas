@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-31T00:00:00Z",
+  "project": {
+    "scene": {
+      "scale": 1,
+      "position": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "backgroundColor": "#171717",
+      "panoramaRotation": 0,
+      "panoramaRadius": 60,
+      "labelsVisible": true,
+      "gridVisible": true,
+      "groundVisible": true
+    },
+    "objects": [
+      {
+        "id": "camera-1",
+        "kind": "camera",
+        "name": "机位1",
+        "position": [0, 2.7, 9],
+        "rotation": [-0.18, 0, 0],
+        "scale": [1, 1, 1],
+        "fov": 50,
+        "lookAtTargetId": "character-a"
+      },
+      {
+        "id": "character-a",
+        "kind": "character",
+        "name": "角色A",
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1],
+        "color": "#bbbbbb",
+        "characterModelId": "ue4-mannequin",
+        "characterBodyType": "mannequin",
+        "characterPoseId": "standing",
+        "characterActionId": "walk-cycle",
+        "motionPath": {
+          "interpolation": "smooth",
+          "speedMode": "uniform",
+          "start": 0,
+          "duration": 3,
+          "keyframes": [
+            {
+              "id": "route-0",
+              "time": 0,
+              "position": [0, 0, 0],
+              "rotation": [0, 0, 0],
+              "facingMode": "path",
+              "pointBehavior": "pass",
+              "holdSeconds": 0,
+              "holdAction": "stand"
+            },
+            {
+              "id": "route-1",
+              "time": 1,
+              "position": [2, 0, 0],
+              "rotation": [0, 0, 0],
+              "facingMode": "path",
+              "pointBehavior": "pass",
+              "holdSeconds": 0,
+              "holdAction": "stand"
+            }
+          ]
+        }
+      }
+    ],
+    "activeCameraId": "camera-1",
+    "aspectRatio": "16:9",
+    "cameraShots": [],
+    "timelineDuration": 3,
+    "cameraPaths": [
+      {
+        "id": "path-1",
+        "name": "前推",
+        "points": [
+          {
+            "id": "point-0",
+            "position": [0, 2.7, 9],
+            "inTangent": [0, 0, 0],
+            "outTangent": [0, 0, -1],
+            "tangentMode": "smooth",
+            "speed": 1,
+            "roll": 0,
+            "fov": 50,
+            "timeK": 0
+          },
+          {
+            "id": "point-1",
+            "position": [0, 2, 5],
+            "inTangent": [0, 0, 1],
+            "outTangent": [0, 0, 0],
+            "tangentMode": "smooth",
+            "speed": 1,
+            "roll": 0,
+            "fov": 50,
+            "timeK": 1
+          }
+        ],
+        "closed": false,
+        "easing": "linear",
+        "lookAtTargetId": "character-a",
+        "createdAt": "2026-10-31T00:00:00Z"
+      }
+    ],
+    "cameraTimeline": {
+      "tracks": [
+        {
+          "id": "track-1",
+          "name": "机位轨道",
+          "kind": "camera",
+          "clips": [
+            {
+              "id": "clip-1",
+              "pathId": "path-1",
+              "name": "前推",
+              "start": 0,
+              "duration": 3
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+name: Repository policy
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  placement-and-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.19.0'
+      - run: node scripts/repository-policy.mjs
+      - run: node --test tests/scripts/repository-policy.test.mjs
+      - run: npm install --global pnpm@10.28.2
+      - run: pnpm --filter @openmera/contracts install --frozen-lockfile
+      - run: pnpm --filter @openmera/contracts generate --check

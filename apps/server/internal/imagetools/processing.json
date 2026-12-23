@@ -1,0 +1,57 @@
+{
+  "brightness": {
+    "0": "Turn off the key light. Retain only the existing ambient illumination and any explicitly requested secondary rim light.",
+    "20": "Set the key-light contribution to {ev} EV (stops), approximately {ratio} times a neutral key light matched to the reference subject's exposure. Use a faint, restrained lighting contribution: gently lift only the surfaces facing the light, retain deep shadows and the reference image's dark tonal structure, and avoid flattening contrast. Apply this adjustment to the key light only, not as global exposure compensation. Keep camera exposure fixed; do not brighten the entire image, lift unrelated shadows, or compensate for a weak key light by adding unrequested lights. Preserve highlight detail without clipping. Light intensity must not change the light-source size or shadow softness.",
+    "50": "Set the key-light contribution to {ev} EV (stops), approximately {ratio} times a neutral key light matched to the reference subject's exposure. Use a moderate lighting contribution: clearly shape the illuminated surfaces with balanced midtones, natural shadow transitions, and preserved highlight texture. Apply this adjustment to the key light only, not as global exposure compensation. Keep camera exposure fixed; do not brighten the entire image, lift unrelated shadows, or compensate for a weak key light by adding unrequested lights. Preserve highlight detail without clipping. Light intensity must not change the light-source size or shadow softness.",
+    "80": "Set the key-light contribution to {ev} EV (stops), approximately {ratio} times a neutral key light matched to the reference subject's exposure. Use a strong lighting contribution: make the specified direction pronounced with brighter illuminated surfaces and stronger light-shadow separation, while retaining highlight texture and avoiding blown-out skin or materials. Apply this adjustment to the key light only, not as global exposure compensation. Keep camera exposure fixed; do not brighten the entire image, lift unrelated shadows, or compensate for a weak key light by adding unrequested lights. Preserve highlight detail without clipping. Light intensity must not change the light-source size or shadow softness."
+  },
+  "temperature": {
+    "3200": "warm tungsten lighting",
+    "4500": "warm-neutral lighting",
+    "6000": "natural neutral daylight",
+    "7500": "cool daylight",
+    "10000": "distinctly cool blue lighting"
+  },
+  "yaw": {
+    "0": "CAMERA YAW {angle}°: Frontal eye-level angle; keep direct center-facing alignment.",
+    "5": "CAMERA YAW {angle}° (required): slight right-angle view. Camera is positioned on the right side (viewer's right). The subject is angled toward the left, showing more of the right side and right profile while the left side is turned away.",
+    "16": "CAMERA YAW {angle}° (required): Right three-quarter angle view. Camera is positioned on the right side (viewer's right). The subject is angled toward the left, clearly displaying the right side and right profile while the left side is turned away.",
+    "35": "CAMERA YAW {angle}° (required): Right three-quarter angle view. Camera is positioned on the right side (viewer's right). The subject is angled toward the left, clearly displaying the right side and right profile while the left side is turned away.",
+    "55": "CAMERA YAW {angle}° (required): strong right three-quarter view. Camera is positioned on the right side (viewer's right). The subject is angled toward the left, predominantly showing the right side and right profile while the left side is turned away.",
+    "75": "CAMERA YAW {angle}° (required): steep right-side angle view. Camera is positioned on the right side (viewer's right). The subject is angled toward the left, showing the right profile and right side while the left side is turned away.",
+    "90": "CAMERA YAW {angle}° (required): full right profile view. Camera is positioned on the right side (viewer's right). The subject is angled toward the left, showing only the right profile view while the left side is turned away.",
+    "-90": "CAMERA YAW {angle}° (required): full left profile view. Camera is positioned on the left side (viewer's left). The subject is angled toward the right, showing only the left profile view while the right side is turned away.",
+    "-75": "CAMERA YAW {angle}° (required): steep left-side angle view. Camera is positioned on the left side (viewer's left). The subject is angled toward the right, showing the left profile and left side while the right side is turned away.",
+    "-55": "CAMERA YAW {angle}° (required): strong left three-quarter view. Camera is positioned on the left side (viewer's left). The subject is angled toward the right, predominantly showing the left side and left profile while the right side is turned away.",
+    "-35": "CAMERA YAW {angle}° (required): Left three-quarter angle view. Camera is positioned on the left side (viewer's left). The subject is angled toward the right, clearly displaying the left side and left profile while the right side is turned away.",
+    "-16": "CAMERA YAW {angle}° (required): Left three-quarter angle view. Camera is positioned on the left side (viewer's left). The subject is angled toward the right, clearly displaying the left side and left profile while the right side is turned away.",
+    "-5": "CAMERA YAW {angle}° (required): slight left-angle view. Camera is positioned on the left side (viewer's left). The subject is angled toward the right, showing more of the left side and left profile while the right side is turned away."
+  },
+  "pitch": {
+    "0": "CAMERA PITCH {angle}°: Eye-level camera height aligned with the subject.",
+    "1": "CAMERA PITCH {angle}° (required): Low-angle view shot from below, camera looking upward at the subject.",
+    "-1": "CAMERA PITCH {angle}° (required): High-angle view shot from above, camera looking down at the subject."
+  },
+  "forward": {
+    "zero": "FRAMING: Maintain original camera distance and image framing scale.",
+    "move": "FRAMING: Closer shot, camera advanced {steps}/10 closer toward the subject with natural perspective."
+  },
+  "lens": {
+    "true": "LENS: Wide-angle lens perspective with enhanced depth.",
+    "false": "LENS: Standard perspective; avoid wide-angle distortion."
+  },
+  "light": {
+    "header": "Relight only the reference image with realistic, natural, and physically plausible illumination.",
+    "orientation": "Treat this as the physical position of the light relative to the existing camera. Keep the camera, subject, geometry, pose, and framing completely unchanged.",
+    "frontDir": "on the camera-facing side of the subject, offset toward camera-left at approximately 45 degrees and aimed diagonally across the subject",
+    "frontal": "The key light must visibly illuminate the camera-facing surfaces and read as frontal three-quarter lighting, never as backlighting or a silhouette.",
+    "tail": "Keep the existing ambient-light baseline unchanged. Allow only local bounce light and reflections caused by the requested lights; do not introduce an additional ambient wash. Update illuminated surfaces and cast-shadow direction consistently with the specified light positions, maintaining a consistent light-source size and shadow softness across intensity changes.\nStrictly preserve the subject identity, facial features, pose, composition, materials, clothing, camera perspective, and background content.\nReturn one complete image. Do not render light fixtures, glowing spheres, latitude-longitude grids, controls, text, or any user-interface elements.",
+    "noRim": "Do not add rim lighting, backlighting, or artificial edge glow.",
+    "rim": "Add only a subtle secondary rim light {direction} to separate the subject from the background. Keep it much dimmer than the key light; reduce it along with a weak key light so that it remains barely perceptible at low key-light intensity. It must never become the dominant light or make the result read as backlit.",
+    "unlitRim": "Add only a subtle secondary rim light {direction} to separate the subject from the background. Keep it subtle relative to the existing ambient illumination."
+  },
+  "angle": {
+    "header": "NEW CAMERA PERSPECTIVE: Generate a single view of the scene from a newly repositioned camera.",
+    "tail": "CONSISTENCY: Strictly preserve the subject identity, features, clothing, textures, colors, and lighting from the reference image.\nOUTPUT: Exactly one coherent image from this specified angle; do not mirror, split, or tile."
+  }
+}

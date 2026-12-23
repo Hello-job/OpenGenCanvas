@@ -1,0 +1,7 @@
+{
+  "id": "exact-file-25-bytes",
+  "path": "result.txt",
+  "byteLength": 25,
+  "expectedText": "OpenMera orchestration OK",
+  "rejectedText": "OpenMera orchestration OK\n"
+}

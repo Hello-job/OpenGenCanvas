@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./apps/web/src/styles/globals.css",
+    "functions": ["cn"]
+  },
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/.output/**",
+    "**/.tanstack/**",
+    "**/dist/**",
+    "**/coverage/**",
+    ".runtime/**",
+    "prototypes/**",
+    "docs/research/**",
+    "pnpm-lock.yaml",
+    "apps/web/src/routeTree.gen.ts",
+    "packages/contracts/src/schema.d.ts",
+    "packages/contracts/openapi.yaml",
+    "apps/web/public/studio/draco/**",
+    "apps/admin/src/routeTree.gen.ts"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "downloadedAt": "2026-11-11",
+  "sources": [
+    {
+      "repository": "https://github.com/feariangod/packaging-product-visuals",
+      "revision": "cfded275a6f6b33c6c47b84eb90226acc07c1ee6",
+      "license": "Apache-2.0",
+      "downloadDirectory": "docs/research/packaging-skills/packaging-product-visuals",
+      "licenseFile": "docs/licenses/packaging-product-visuals.txt",
+      "files": {
+        "SKILL.md": "cd848c58efe059c1a9e33f4c22cda35654a30de340738ec0e9d03bd0232c77e9",
+        "agents/openai.yaml": "1abcd14058d85842b682319f3db8c81c763b44e6d0f0b39724d7c4d278702824",
+        "references/contracts.md": "ef65abee778792a7d684ce9bd8c9f07f0f2e672294218e7ac932428269aa576c",
+        "references/ecommerce-assets.md": "e6c321c1514da6bd31b489cc77e3d893c0404091da2fbad61dc26694ab41853f",
+        "references/package-master.md": "2a761a5d8ceb4d538c16ec163f4dfa0efaf1d395e49c762481a744669bb9137d",
+        "references/packaging-directions.md": "8337cbbd7f3d52deee812fdd71201006c98071822b1311708e401bd007ed9e9c",
+        "references/packaging-qa.md": "1948879b4b60a53c8f804f31130193b2d527580c672cf3471594188ffe7c10dc",
+        "references/product-and-research.md": "0622bb335f7378314733b6b5ffe17ae615b4909b438b301607d738ee1e1502af",
+        "references/rights-and-privacy.md": "46cd77d786e4c06d9e858535374f2fe57cb61ad80b5acea0e6517d88fad7f808",
+        "references/typography-system.md": "701c7658a51643e797c1c0374978ddab367550ac666a8e9311c58f1345c6018a",
+        "references/workflow.md": "1fcc79ac5a0d402f0f9461d12f0ffccf1fb153328772a58fdbb7487b79d810ae",
+        "scripts/prepare_package_master.py": "5c1c35bbb9036a1a4bfd9eb6ffd8d2afa95f22f4aac426eb2a5a5c5e6287c335",
+        "scripts/prepare_review_pack.py": "8b40e040d34f76d39cdd11ac063a8258731083ef0d991cdd5c892a14fd3a87ac"
+      }
+    },
+    {
+      "repository": "https://github.com/arnabbagxd/Brand-building-skills",
+      "revision": "4a0a8b5b7a0f64bf0fc551978a18a591670a5223",
+      "license": "MIT",
+      "downloadDirectory": "docs/research/packaging-skills/brand-packaging",
+      "licenseFile": "docs/licenses/brand-packaging.txt",
+      "files": {
+        "SKILL.md": "8dc9f3bf8471186b7f54d270e7cc28606841b08be9b9f5992bde7845d1a00802"
+      }
+    },
+    {
+      "repository": "https://github.com/amirmushichge/brand-system-skill",
+      "revision": "30f6084ddf6adf4173cf882fce266015f8872c17",
+      "version": "0.2.0-alpha",
+      "author": "Amir Mushich",
+      "license": "CC-BY-4.0",
+      "downloadedAt": "2026-11-12",
+      "downloadDirectory": "docs/research/packaging-skills/brand-system-skill",
+      "licenseFile": "docs/licenses/brand-system-skill.txt",
+      "files": {
+        "SKILL.md": "afd8ee4b8cc807eb2a3218e082abacadb7d4f268e39a984f4dcff2a09bcc2de2",
+        "README.md": "d8a76a6c1c26ea666ad302fd522e9e6a8637310a7418b8938210cd7c5e6de1a3",
+        "LICENSE": "f5b745ef98087f531e719ee8ca6a96809444573ecc7173c6fa68eaad39b3cc3f",
+        "BENCHMARK.md": "9ae1fbffb3098772492970687e250b0a88e3830907bab04c35a490bb795044a6",
+        "CITATION.cff": "ef2e2077d8a9c68ee8511a8e6e91deca5f8afcad7aee79d02ebd6978a54b7800"
+      }
+    }
+  ],
+  "runtimeDirectory": "apps/server/internal/agent/skills/包装设计",
+  "skillId": "eachlabs-packaging-design-generation"
+}

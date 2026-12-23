@@ -1,0 +1,43 @@
+{
+  "tool": "built-in image_gen",
+  "generatedAt": "2026-11-09",
+  "reference": "User-provided Magnific gallery screenshot used for the idea of distinct cover directions, not copied or used as an edit target.",
+  "covers": [
+    {
+      "templateId": "detail-page",
+      "file": "apps/web/public/image-templates/detail-page-v2.png",
+      "source": "Generated for OpenGenCanvas",
+      "prompt": "Use case: product-mockup. Create ONE original landscape 6:5 template library cover for a product detail page generator. A visually striking editorial overview of a complete coordinated skincare campaign: one tall ivory vertical product-story layout flanked by three small photographic modules, orange translucent glass serum bottle, sliced blood orange, wet stone, macro droplets. Warm terracotta, burnt orange and ivory, precise grid with cream gutters, photographic realism, premium studio lighting. This is a raster visual asset displayed in a dark UI, not an app screenshot. No UI chrome, no captions, no logos, no brands, no letters or watermark. The subject is the assembled detail-page composition, with visible rhythm and generous pale perimeter. Keep all essential composition inside middle 85%, no clipped products."
+    },
+    {
+      "templateId": "hot-seller-replicate",
+      "file": "apps/web/public/image-templates/hot-seller-replicate-v2.png",
+      "source": "Generated for OpenGenCanvas",
+      "prompt": "Use case: ads-marketing. Create ONE original landscape 6:5 template library cover for composition replication. Two side-by-side high-end studio advertising photographs of a sculptural perfume bottle and silk ribbon: left deep teal bottle on an arch-shaped plinth with dramatic angled light, right same carefully aligned composition and shadow but amber glass bottle and burgundy silk. Color contrast makes the matching composition immediately obvious. Thin ivory divider and subtle ivory border. Tactile stone, glass caustics, premium editorial product art, sophisticated teal / copper / burgundy palette. Photographic image only. No before/after text, no arrows, no UI, no logos, no watermark. Keep whole bottles and supports fully in frame."
+    },
+    {
+      "templateId": "product-retouch",
+      "file": "apps/web/public/image-templates/product-retouch-v2.png",
+      "source": "Generated for OpenGenCanvas",
+      "prompt": "Use case: product-mockup. Create ONE original landscape 6:5 template library cover for premium product retouching. A vivid close-up of a polished silver sculptural ring with one deep cobalt blue stone on glossy midnight-blue acrylic, with an offset small inset crop showing pristine metallic surface and sharp gemstone facets. Clean luxurious jewelry editorial photography, dramatic controlled reflections, strong blue and chrome palette, tactile surface and superb detail. One main ring, one small macro photo panel, spacious composition with pale silver margins, no interface, no text, no logos, no watermark. Keep entire main ring in the central 80% of the frame."
+    },
+    {
+      "templateId": "product-recolor",
+      "file": "apps/web/public/image-templates/product-recolor-v2.png",
+      "source": "Generated for OpenGenCanvas",
+      "prompt": "Use case: product-mockup. ONE original landscape 6:5 template cover for a product recoloring tool. Three exactly matching sculptural modern over-ear headphones in tangerine orange, lilac purple and acid lime, shown with identical three-quarter perspective as a triptych across an ivory cyclorama. Their geometry, cushions and details are identical; only material colors change. Crisp studio product photography with soft cast shadows, pop design editorial, exceptionally clear silhouettes, playful and punchy, not a UI screenshot. A quiet ivory border around the three photographs, keep full headphones visible. No labels, logos, lettering, arrows or watermark."
+    },
+    {
+      "templateId": "product-scene",
+      "file": "apps/web/public/image-templates/product-scene-v2.png",
+      "source": "Generated for OpenGenCanvas",
+      "prompt": "Use case: photorealistic-natural. ONE original landscape 6:5 template library cover for commercial scene photography. A glossy pistachio-green espresso machine and ivory ceramic cup on a sunlit cafe counter, yellow-green tiled wall, an open courtyard softly visible behind, one large palm leaf shadow, beautiful afternoon sunlight and subtle analog photo grain. Main product fully visible with authentic metallic reflections and tactile cup glaze. A single coherent photography scene, lively fresh greens and butter-yellow highlights, premium editorial composition, no collage, no interface, no text, no branding, no watermark. All essential content in middle 85%."
+    },
+    {
+      "templateId": "poster",
+      "file": "apps/web/public/image-templates/poster-v2.png",
+      "source": "Generated for OpenGenCanvas",
+      "prompt": "Use case: ads-marketing. ONE original landscape 6:5 cover for an expressive poster design template. A curated mini gallery of three offset portrait exhibition posters on warm off-white paper background, each with electric coral, bold cobalt and sunny yellow abstract geometric 3D sculptures combined with large black editorial typography. Center poster larger, other two partially behind, strong graphic hierarchy, tactile printed-paper texture and hard studio shadows. The sole exact large word is 'FORM', spelled F O R M, used once per poster, no other legible small text. Mature contemporary art direction, striking at thumbnail size, no app UI, no logos, no watermark, no Magnific branding. Frame all three posters inside the image."
+    }
+  ]
+}

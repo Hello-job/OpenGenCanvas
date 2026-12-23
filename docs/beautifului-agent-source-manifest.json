@@ -1,0 +1,54 @@
+{
+  "retrieved": "2026-10-29",
+  "license": "MIT",
+  "files": [
+    {
+      "source": "LoadingState.tsx",
+      "registry": "https://www.beautifului.dev/r/loading-state.json",
+      "sha256": "eb1bdcddcd2dbdfe1232b3bf3d7dfd0912ef9b6e0fb1a9b095cb423778e8a8d1",
+      "destination": "apps/web/src/components/ui/beautiful-ui/loading-state.tsx"
+    },
+    {
+      "source": "ThinkingState.tsx",
+      "registry": "https://www.beautifului.dev/r/thinking-state.json",
+      "sha256": "3d73617406120fad93fd15c67054a59debb9e43ccd385a21e2f48a7fb4036e24",
+      "destination": "apps/web/src/components/ui/beautiful-ui/thinking-state.tsx"
+    },
+    {
+      "source": "ApprovalCard.tsx",
+      "registry": "https://www.beautifului.dev/r/approval-card.json",
+      "sha256": "5e90ba19b79f4d385a34e9cf703b15e819c72df93d70a72c8c01aa85d500ca95",
+      "destination": "apps/web/src/components/ui/beautiful-ui/approval-card.tsx"
+    },
+    {
+      "source": "GlideMenu.tsx",
+      "registry": "https://www.beautifului.dev/r/glide-menu.json",
+      "sha256": "2b8b64092740dad23aed3367b1e7eaa3e15a8bc0a2ed559c3dec13bb4ba2e00f",
+      "destination": "apps/web/src/components/ui/beautiful-ui/glide-menu.tsx"
+    },
+    {
+      "source": "ToolChips.tsx",
+      "registry": "https://www.beautifului.dev/r/tool-chips.json",
+      "sha256": "dc06a0ec805825622bf622f0f56cc8305f79751fe7fcb55727a59869b443c9c8",
+      "destination": "apps/web/src/components/ui/beautiful-ui/tool-chips.tsx"
+    },
+    {
+      "source": "TaskRows.tsx",
+      "registry": "https://www.beautifului.dev/r/task-rows.json",
+      "sha256": "7a81c2a264528405826b8ac9db9e92d4c14ef6fa3fcdb39010022df3cf4c0920",
+      "destination": "apps/web/src/components/ui/beautiful-ui/task-rows.tsx"
+    },
+    {
+      "source": "StreamingText.tsx",
+      "registry": "https://www.beautifului.dev/r/streaming-text.json",
+      "sha256": "8b17569fbc9c75aef1f82a5310f2402209cc8ab1b13f65fdd71251cb1e1f14d3",
+      "destination": "apps/web/src/components/ui/beautiful-ui/streaming-text.tsx"
+    },
+    {
+      "source": "RecommendationCard.tsx",
+      "registry": "https://www.beautifului.dev/r/recommendation-card.json",
+      "sha256": "fe4c56f271f147bb84cdef3f2c7238bdc9eb9a5643a0e4a949e62adb9e25abba",
+      "destination": "apps/web/src/components/ui/beautiful-ui/confirmation-card.tsx"
+    }
+  ]
+}

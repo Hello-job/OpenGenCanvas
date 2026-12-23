@@ -1,0 +1,436 @@
+import { Link } from '@tanstack/react-router'
+import { modelFlow as flow } from '@/i18n/messages/model-flow'
+import { listings as t } from '@/i18n/messages/listings'
+import { offerMessages as modes } from '@/i18n/messages/channel-offers'
+import { usePlatformSetting } from '@/pages/admin/settings/hooks/use-platform-setting'
+import { ListingEditor, PurchaseSummary } from './components/listings/listing-editor'
+import {
+  sharedChatRate,
+  listingStatus,
+  canConvert,
+  currentPrice,
+  listingChange,
+} from './utils/listing'
+import { newOffer } from './utils/listing-rules'
+import { submitListings } from './services/listings'
+import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { FormSelect } from '@/components/ui/form-select'
+import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { gatewayPriceLabel } from './components/credit-prices/gateway-price-editor'
+import {
+  AdminToolbar,
+  AdminSearch,
+  AdminTablePanel,
+  AdminRefresh,
+} from '@/pages/admin/components/list-layout'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRowHeader,
+} from '@/components/ui/table'
+import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { useState } from 'react'
+import { GlobalPricingDialog } from './components/credit-prices/global-pricing-dialog'
+import { useCreditPrices, usePricingPolicy } from './hooks/use-credit-prices'
+import { ModelKindFilter } from '@/pages/admin/model-management/components/directory/model-kind-filter'
+import { PriceEditor } from './components/credit-prices/credit-price-editor'
+import { priceScopeName } from '@/pages/admin/metering/components/price-rule-scope'
+import { PriceRateSummary } from './components/supplier-pricing/supplier-rate-fields'
+import { Pencil, Wallet } from 'lucide-react'
+import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@openmera/ui/components/ui/beui/select'
+import { AdminHeading } from '@/pages/admin/components/page-heading'
+import { AdminError } from '@/pages/admin/components/request-error'
+import { Pagination } from '@/pages/admin/components/pagination'
+import type { CreditPriceModel } from '@openmera/client/types/credits'
+
+export function CreditPricesAdmin({ userId }: { userId: string }) {
+  const query = useCreditPrices(userId)
+  const policy = usePricingPolicy()
+  const [settings, setSettings] = useState(false)
+  const [editor, setEditor] = useState<CreditPriceModel[]>()
+  const [tab, setTab] = useState('all')
+  const [checked, setChecked] = useState<string[]>([])
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const confirm = useAppConfirmation()
+  const billing = usePlatformSetting('runtime-policy')
+  const mode = billing.data?.policy.creditBillingMode
+  const busy =
+    query.isFetching ||
+    query.isError ||
+    policy.isError ||
+    policy.isFetching ||
+    !policy.data ||
+    saving
+  async function refresh() {
+    setEditor(undefined)
+    setChecked([])
+    setError('')
+    await Promise.all([query.refetch(), policy.refetch()])
+  }
+  async function withdraw(item: CreditPriceModel) {
+    if (
+      busy ||
+      !(await confirm({
+        title: t.confirmWithdraw,
+        description: item.model.name + ' · ' + item.connectionName + '。' + t.withdrawHint,
+        confirmLabel: t.withdraw,
+        cancelLabel: t.cancel,
+        destructive: true,
+      }))
+    )
+      return
+    setSaving(true)
+    try {
+      await submitListings({ items: [listingChange(item, 'withdraw', 0, '', newOffer())] }, false)
+      await refresh()
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : t.fail)
+    } finally {
+      setSaving(false)
+    }
+  }
+  const [selected, setSelected] = useState<CreditPriceModel | null>(null)
+  const [kind, setKind] = useState<CreditPriceModel['model']['kind']>()
+  const [filter, setFilter] = useState('')
+  const [connection, setConnection] = useState('*')
+  const [page, setPage] = useState(0)
+  const items = query.data?.items ?? []
+  const sourceId = (item: CreditPriceModel) =>
+    item.provider === 'logical' ? 'logical' : item.connectionId
+  const connections = new Map(items.map((item) => [sourceId(item), item.connectionName]))
+  const selectedConnection = connections.has(connection) ? connection : '*'
+  const search = filter.trim().toLowerCase()
+  const batch = items.filter(
+    (item) =>
+      item.enabled &&
+      !item.listed &&
+      item.provider !== 'logical' &&
+      checked.includes(item.model.id),
+  )
+  const batchOK =
+    batch.length > 0 &&
+    batch.length <= 100 &&
+    (batch.length === 1 || batch.every(canConvert) || batch.every(currentPrice))
+  const rows = items.filter(
+    (item) =>
+      (tab === 'all' ||
+        (tab === 'live'
+          ? item.listed || item.provider === 'logical'
+          : item.enabled && !item.listed && item.provider !== 'logical')) &&
+      (!kind || item.model.kind === kind) &&
+      (selectedConnection === '*' || sourceId(item) === selectedConnection) &&
+      [item.model.name, item.upstreamModel, item.connectionName].some((value) =>
+        value.toLowerCase().includes(search),
+      ),
+  )
+  rows.sort(
+    (a, b) =>
+      a.model.name.localeCompare(b.model.name, 'zh-CN') ||
+      (a.model.gatewayModelId ?? a.model.id).localeCompare(b.model.gatewayModelId ?? b.model.id) ||
+      a.connectionName.localeCompare(b.connectionName, 'zh-CN') ||
+      a.model.id.localeCompare(b.model.id),
+  )
+  const currentPage = Math.min(page, Math.max(0, Math.ceil(rows.length / 20) - 1))
+  async function reload() {
+    const [result, currentPolicy] = await Promise.all([query.refetch(), policy.refetch()])
+    if (currentPolicy.error) throw currentPolicy.error
+    if (result.error) throw result.error
+    const item = result.data?.items.find((i) => i.model.id === selected?.model.id)
+    if (!item) throw new Error('模型不存在')
+    setSelected(item)
+  }
+  return (
+    <>
+      <AdminHeading title={flow.prices}>
+        <Link to="/settings/runtime-policy" className="text-sm hover:underline">
+          {mode ? modes[mode] : modes.unavailable}
+        </Link>
+        <Button
+          size="sm"
+          variant="secondary"
+          disabled={
+            !policy.data || policy.isError || policy.isFetching || query.isError || !query.data
+          }
+          onClick={() => setSettings(true)}
+        >
+          {t.settings}
+        </Button>
+        <AdminRefresh
+          disabled={query.isFetching}
+          onClick={() => {
+            void query.refetch()
+            void policy.refetch()
+          }}
+        />
+      </AdminHeading>
+      <ModelKindFilter
+        value={kind}
+        onChange={(next) => {
+          setChecked([])
+          setKind(next)
+          setPage(0)
+        }}
+      />
+      <AdminToolbar>
+        <FormSelect
+          aria-label={t.status}
+          value={tab}
+          onValueChange={(value) => {
+            setTab(value)
+            setPage(0)
+            setChecked([])
+          }}
+        >
+          <option value="all">{t.all}</option>
+          <option value="live">{t.live}</option>
+          <option value="pending">{t.ready}</option>
+        </FormSelect>
+        <AdminSearch
+          aria-label="筛选模型"
+          placeholder={t.filters}
+          value={filter}
+          onChange={(e) => {
+            setChecked([])
+            setFilter(e.target.value)
+            setPage(0)
+          }}
+        />
+        <Select
+          value={selectedConnection}
+          onValueChange={(value) => {
+            setChecked([])
+            setConnection(value)
+            setPage(0)
+          }}
+        >
+          <SelectTrigger
+            aria-label="筛选渠道"
+            className="h-9 w-auto max-w-full min-w-32 px-3 text-left"
+          >
+            <SelectValue className="truncate" placeholder="全部渠道" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="*">全部渠道</SelectItem>
+            {Array.from(connections, ([id, name]) => (
+              <SelectItem key={id} value={id}>
+                {name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </AdminToolbar>
+      <div className="my-3 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <Link to="/providers" className="text-muted-foreground hover:underline">
+          {t.goGateway}
+        </Link>
+        {batch.length > 0 ? (
+          <PrimaryButton disabled={busy || !batchOK} onClick={() => setEditor(batch)}>
+            {t.batch} ({batch.length})
+          </PrimaryButton>
+        ) : (
+          tab !== 'pending' && (
+            <PrimaryButton
+              onClick={() => {
+                setTab('pending')
+                setFilter('')
+                setKind(undefined)
+                setPage(0)
+                setConnection('*')
+              }}
+            >
+              {t.add}
+            </PrimaryButton>
+          )
+        )}
+      </div>
+      {batch.length > 0 && !batchOK && (
+        <p className="mb-3 text-sm text-warning">{batch.length > 100 ? t.limit : t.noCost}</p>
+      )}
+      <AdminError
+        error={error || query.error?.message || policy.error?.message || ''}
+        retry={() => {
+          void query.refetch()
+          void policy.refetch()
+        }}
+      />
+      <AdminTablePanel
+        label="模型积分售价"
+        loading={query.isPending}
+        empty={!rows.length && !query.isError}
+        icon={Wallet}
+        footer={<Pagination page={currentPage} total={rows.length} onChange={setPage} />}
+      >
+        <Table className="max-md:block max-md:whitespace-normal">
+          <TableHeader className="max-md:sr-only">
+            <tr>
+              <TableHead>{t.item}</TableHead>
+              <TableHead>渠道</TableHead>
+              <TableHead>{t.status}</TableHead>
+              <TableHead>用户售价</TableHead>
+              <TableHead>售价修订</TableHead>
+              <TableHead>{t.cost}</TableHead>
+              <TableHead className="text-right">操作</TableHead>
+            </tr>
+          </TableHeader>
+          <TableBody className="max-md:block max-md:divide-y max-md:divide-line">
+            {rows.slice(currentPage * 20, (currentPage + 1) * 20).map((item) => (
+              <tr
+                key={item.model.id}
+                className="max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:py-2 max-md:[&>*]:min-w-0 max-md:[&>*]:border-b-0 max-md:[&>*]:py-1 max-md:[&>*]:wrap-anywhere"
+              >
+                <TableRowHeader className="max-md:static max-md:bg-transparent">
+                  <span className="flex min-w-0 items-center gap-2">
+                    {item.enabled && !item.listed && item.provider !== 'logical' && (
+                      <Checkbox
+                        aria-label={t.choose + ' ' + item.model.name + ' ' + item.connectionName}
+                        disabled={busy}
+                        checked={checked.includes(item.model.id)}
+                        onCheckedChange={(on) =>
+                          setChecked((ids) =>
+                            on ? [...ids, item.model.id] : ids.filter((id) => id !== item.model.id),
+                          )
+                        }
+                      />
+                    )}
+                    <ModelIcon model={item.model} />
+                    <span className="max-w-[min(16rem,40vw)] truncate" title={item.model.name}>
+                      {item.model.name}
+                    </span>
+                  </span>
+                </TableRowHeader>
+                <TableCell className="max-md:col-span-2 max-md:row-start-2 max-md:text-sm max-md:text-muted-foreground">
+                  {item.connectionName}
+                </TableCell>
+                <TableCell className="max-md:col-start-2 max-md:row-start-1 max-md:text-right">
+                  {listingStatus(item)}
+                </TableCell>
+                <TableCell className="max-md:col-span-2 md:text-muted-foreground">
+                  <span className="mr-2 text-muted-foreground md:hidden">{t.sale}</span>
+                  {!item.price
+                    ? '未配置'
+                    : item.price.templateRevision !== item.model.revision
+                      ? '参数已变化'
+                      : (gatewayPriceLabel(item) ??
+                        (item.price.rules.length === 1 ||
+                        sharedChatRate(item.model.kind, item.price.rules) ? (
+                          <PriceRateSummary rule={item.price.rules[0]} />
+                        ) : (
+                          <details>
+                            <summary className="min-h-8 cursor-pointer">
+                              {item.price.rules.length} 个价格档位
+                            </summary>
+                            <div className="grid gap-2">
+                              {item.price.rules.map((rule, i) => (
+                                <PriceRateSummary
+                                  key={i}
+                                  rule={rule}
+                                  title={priceScopeName(
+                                    { action: rule.action ?? 'generation', when: rule.when ?? {} },
+                                    item.model,
+                                  )}
+                                />
+                              ))}
+                            </div>
+                          </details>
+                        )))}
+                </TableCell>
+                <TableCell className="tabular-nums max-md:hidden">{item.version || '—'}</TableCell>
+                <TableCell className="max-md:col-span-2 max-md:text-sm">
+                  <span className="mr-2 text-muted-foreground md:hidden">{t.cost}</span>
+                  {item.provider === 'logical' ? t.route : <PurchaseSummary item={item} />}
+                </TableCell>
+                <TableCell className="max-md:col-span-2">
+                  <div className="flex justify-end gap-1">
+                    {item.provider !== 'logical' && (
+                      <>
+                        {item.enabled && (
+                          <Button
+                            variant={item.listed ? 'ghost' : 'secondary'}
+                            size="sm"
+                            disabled={busy}
+                            onClick={() => setEditor([item])}
+                          >
+                            {item.listed ? t.change : t.publish}
+                          </Button>
+                        )}
+                        {item.listed && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            disabled={busy}
+                            onClick={() => void withdraw(item)}
+                          >
+                            {t.withdraw}
+                          </Button>
+                        )}
+                      </>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={t.advanced + ' ' + item.model.name}
+                      title={t.advanced}
+                      disabled={busy}
+                      onClick={() => setSelected(item)}
+                    >
+                      <Pencil className="size-3.5" aria-hidden />
+                    </Button>
+                  </div>
+                </TableCell>
+              </tr>
+            ))}
+          </TableBody>
+        </Table>
+      </AdminTablePanel>
+      {settings && policy.data && (
+        <GlobalPricingDialog
+          initial={policy.data}
+          models={items}
+          close={() => {
+            setSettings(false)
+            void policy.refetch()
+            void query.refetch()
+          }}
+          saved={async () => {
+            setSettings(false)
+            await Promise.all([policy.refetch(), query.refetch()])
+          }}
+        />
+      )}
+      {editor && policy.data && (
+        <ListingEditor
+          items={editor}
+          policy={policy.data}
+          close={() => setEditor(undefined)}
+          saved={refresh}
+        />
+      )}
+      {selected && policy.data && (
+        <PriceEditor
+          key={`${selected.model.id}:${selected.version}:${selected.model.revision}:${policy.data.version}`}
+          item={selected}
+          policy={policy.data}
+          readFailed={query.isError || policy.isError}
+          close={() => setSelected(null)}
+          reload={reload}
+          saved={async () => {
+            setSelected(null)
+            await query.refetch()
+          }}
+        />
+      )}
+    </>
+  )
+}

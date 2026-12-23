@@ -1,0 +1,36 @@
+{
+  "client": {
+    "allowed_origins": ["http://127.0.0.1:3030"],
+    "proxy": {
+      "connect": {
+        "enabled": true,
+        "endpoint": "http://server:8080/internal/realtime/connect",
+        "timeout": "3s",
+        "http_headers": ["Cookie"],
+        "http": {"static_headers": {"X-OpenMera-Realtime": "set-from-environment"}}
+      },
+      "refresh": {
+        "enabled": true,
+        "endpoint": "http://server:8080/internal/realtime/refresh",
+        "timeout": "3s",
+        "include_connection_meta": true,
+        "http": {"static_headers": {"X-OpenMera-Realtime": "set-from-environment"}}
+      }
+    }
+  },
+  "channel": {
+    "proxy": {"publish": {
+      "endpoint": "http://server:8080/internal/realtime/publish",
+      "timeout": "3s",
+      "include_connection_meta": true,
+      "http": {"static_headers": {"X-OpenMera-Realtime": "set-from-environment"}}
+    }},
+    "namespaces": [{"name": "canvas", "publish_proxy_enabled": true}]
+  },
+  "consumers": [{
+    "enabled": true,
+    "name": "canvas",
+    "type": "postgresql",
+    "postgresql": {"outbox_table_name": "centrifugo_outbox", "num_partitions": 1, "partition_poll_interval": "100ms"}
+  }]
+}

@@ -1,0 +1,109 @@
+diff --git a/controller/relay.go b/controller/relay.go
+index c6156ce..67d5276 100644
+--- a/controller/relay.go
++++ b/controller/relay.go
+@@ -536,6 +536,47 @@ type taskSubmissionOutcome struct {
+ 	RelayInfo *relaycommon.RelayInfo
+ }
+ 
++// QuotePluginTask is restricted to the generic task plugin submission protocol.
++func QuotePluginTask(c *gin.Context) {
++	info, err := relaycommon.GenRelayInfo(c, types.RelayFormatTask, nil, nil)
++	if err != nil {
++		c.AbortWithStatus(http.StatusBadRequest)
++		return
++	}
++	info.Action = c.GetString("task_action")
++	modelName := info.OriginModelName
++	if modelName == "" {
++		modelName = common.GetContextKeyString(c, constant.ContextKeyOriginalModel)
++	}
++	changed, steps, record, apiErr := requestplugin.SubmitIngress(c, types.RelayFormatTask, modelName)
++	info.SetRequestPluginIngress(steps, record)
++	if apiErr != nil {
++		respondTaskSubmissionError(c, requestplugin.TaskError(apiErr))
++		return
++	}
++	if changed {
++		if taskErr := middleware.RefreshTaskPluginRequest(c); taskErr != nil {
++			respondTaskSubmissionError(c, taskErr)
++			return
++		}
++	}
++	_, apiErr = getChannel(c, info, &service.RetryParam{
++		Ctx: c, TokenGroup: info.TokenGroup, ModelName: info.OriginModelName,
++		RequestPath: c.Request.URL.Path, Retry: common.GetPointer(0),
++	})
++	if apiErr != nil {
++		c.AbortWithStatus(apiErr.StatusCode)
++		return
++	}
++	result, taskErr := relay.QuoteTask(c, info)
++	if taskErr != nil {
++		respondTaskSubmissionError(c, taskErr)
++		return
++	}
++	c.Header("Cache-Control", "no-store")
++	c.JSON(http.StatusOK, gin.H{"estimated_quota": result.Quota, "quota_per_unit": common.QuotaPerUnit})
++}
++
+ func RelayTask(c *gin.Context) {
+ 	var relayInfo *relaycommon.RelayInfo
+ 	var taskErr *taskdto.TaskError
+diff --git a/relay/relay_task.go b/relay/relay_task.go
+index 513a832..0d37fae 100644
+--- a/relay/relay_task.go
++++ b/relay/relay_task.go
+@@ -201,6 +201,16 @@ func ApplyOriginTaskAffinity(c *gin.Context, info *relaycommon.RelayInfo) *dto.T
+ // 构建/发送/解析上游请求 → 提交后计费调整(AdjustBillingOnSubmit)。
+ // 共享控制器编排负责未落库退款、最终额度预留、落库和结算。
+ func RelayTaskSubmit(c *gin.Context, info *relaycommon.RelayInfo) (*TaskSubmitResult, *dto.TaskError) {
++	return taskSubmitOrQuote(c, info, false)
++}
++
++// QuoteTask uses the selected channel and the same adapter as submission. It
++// returns before billing, upstream dispatch, and task persistence.
++func QuoteTask(c *gin.Context, info *relaycommon.RelayInfo) (*TaskSubmitResult, *dto.TaskError) {
++	return taskSubmitOrQuote(c, info, true)
++}
++
++func taskSubmitOrQuote(c *gin.Context, info *relaycommon.RelayInfo, quoteOnly bool) (*TaskSubmitResult, *dto.TaskError) {
+ 	info.InitChannelMeta(c)
+ 
+ 	// The attempt's late request plugins see the client body before it is
+@@ -357,6 +367,10 @@ func RelayTaskSubmit(c *gin.Context, info *relaycommon.RelayInfo) (*TaskSubmitRe
+ 		noteTaskQuotaClamp(info, clamp)
+ 	}
+ 
++	if quoteOnly {
++		return &TaskSubmitResult{Quota: info.PriceData.Quota, Platform: platform}, nil
++	}
++
+ 	// 7. 预扣费：首次尝试创建计费会话；重试时会话已存在，换到更贵的渠道要在
+ 	//    发起上游请求前补足预扣，余额不足就不发请求。
+ 	if info.Billing != nil || !info.PriceData.FreeModel {
+diff --git a/router/task-router.go b/router/task-router.go
+index 6d63215..c2e490b 100644
+--- a/router/task-router.go
++++ b/router/task-router.go
+@@ -4,6 +4,7 @@ import (
+ 	"github.com/QuantumNous/new-api/controller"
+ 	"github.com/QuantumNous/new-api/middleware"
+ 	"github.com/gin-gonic/gin"
++	"strings"
+ )
+ 
+ // SetTaskRouter registers the generic task-plugin API surface.
+@@ -15,6 +16,12 @@ func SetTaskRouter(router *gin.Engine) {
+ 	taskSubmitRouter := router.Group("/v1/tasks")
+ 	taskSubmitRouter.Use(middleware.RouteTag("relay"), middleware.TokenAuth())
+ 	{
++		taskSubmitRouter.POST("/:key/quote", func(c *gin.Context) {
++			// Request plugin routing and the adapter must see the submission path.
++			c.Request.URL.Path = strings.TrimSuffix(c.Request.URL.Path, "/quote")
++			c.Request.RequestURI = c.Request.URL.RequestURI()
++			c.Next()
++		}, middleware.PrepareTaskPluginSubmit(), middleware.Distribute(), controller.QuotePluginTask)
+ 		taskSubmitRouter.POST("/:key", middleware.PrepareTaskPluginSubmit(), middleware.Distribute(), controller.RelayTask)
+ 	}
+ 

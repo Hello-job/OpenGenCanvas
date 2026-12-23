@@ -1,0 +1,310 @@
+[
+  {
+    "id": "natural-photo",
+    "name": "自然摄影",
+    "category": "photography",
+    "promptTemplate": "A natural editorial photograph of {prompt}. Lifelike material detail, balanced daylight, restrained colors, authentic optical depth, carefully composed, no added lettering.",
+    "previewUrl": "/image-styles/natural-photo.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "cinematic",
+    "name": "电影质感",
+    "category": "photography",
+    "promptTemplate": "A cinematic still of {prompt}. Directional lighting, deep shadows, subtle atmospheric haze, filmic color grading, expressive composition, realistic textures, no added lettering.",
+    "previewUrl": "/image-styles/cinematic.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "film-grain",
+    "name": "胶片颗粒",
+    "category": "photography",
+    "promptTemplate": "An analog 35mm color film photograph of {prompt}. Fine organic grain, soft highlight bloom, warm midtones, slightly faded shadows, candid tactile character, no added lettering.",
+    "previewUrl": "/image-styles/film-grain.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "monochrome",
+    "name": "黑白摄影",
+    "category": "photography",
+    "promptTemplate": "A fine-art black-and-white photograph of {prompt}. Rich silver-gelatin tonal range, precise local contrast, deep blacks, luminous highlights, delicate photographic grain, no added lettering.",
+    "previewUrl": "/image-styles/monochrome.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "studio-product",
+    "name": "产品摄影",
+    "category": "photography",
+    "promptTemplate": "A premium studio product photograph of {prompt}. Controlled softbox lighting, clean seamless setting, precise material reflections, crisp realistic detail, carefully arranged shadows, no added lettering.",
+    "previewUrl": "/image-styles/studio-product.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "vintage-pictorial",
+    "name": "朦胧画意",
+    "category": "photography",
+    "promptTemplate": "A pictorialist photograph of {prompt}. Soft focus, atmospheric light, muted sepia tonality, delicate photographic paper texture, evocative and quiet composition, no added lettering.",
+    "previewUrl": "/image-styles/vintage-pictorial.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK pictorialism"
+  },
+  {
+    "id": "watercolor",
+    "name": "水彩",
+    "category": "illustration",
+    "promptTemplate": "A watercolor illustration of {prompt}. Transparent pigment washes, soft bleeding edges, pools of color, visible cold-pressed paper, generous breathing room, no added lettering.",
+    "previewUrl": "/image-styles/watercolor.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "flat-vector",
+    "name": "扁平矢量",
+    "category": "illustration",
+    "promptTemplate": "A flat vector illustration of {prompt}. Bold simplified silhouettes, solid harmonious color shapes, clean contours, geometric economy, minimal shading, no added lettering.",
+    "previewUrl": "/image-styles/flat-vector.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "colored-pencil",
+    "name": "彩色铅笔",
+    "category": "illustration",
+    "promptTemplate": "A colored-pencil illustration of {prompt}. Layered pencil strokes, visible tooth of ivory paper, gently blended colors, delicate hand-drawn contours, no added lettering.",
+    "previewUrl": "/image-styles/colored-pencil.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "line-art",
+    "name": "单线插画",
+    "category": "illustration",
+    "promptTemplate": "A continuous-line drawing of {prompt}. One flowing unbroken black line, economical shapes, elegant negative space, minimal detail, clean white paper, no added lettering.",
+    "previewUrl": "/image-styles/line-art.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK One Line Art"
+  },
+  {
+    "id": "storybook",
+    "name": "绘本",
+    "category": "illustration",
+    "promptTemplate": "A children's storybook illustration of {prompt}. Gentle hand-painted shapes, warm playful colors, charming proportions, textured paper, a cozy imaginative atmosphere, no added lettering.",
+    "previewUrl": "/image-styles/storybook.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "retro-comic",
+    "name": "复古漫画",
+    "category": "illustration",
+    "promptTemplate": "A retro comic-book illustration of {prompt}. Confident black ink outlines, expressive simplified forms, limited flat colors, aged paper, dynamic graphic contrast, no speech bubbles or added lettering.",
+    "previewUrl": "/image-styles/retro-comic.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "pixel-art",
+    "name": "像素艺术",
+    "category": "illustration",
+    "promptTemplate": "Pixel art of {prompt}. Deliberate square pixel clusters, crisp stepped edges, a limited coordinated palette, selective dithering, sprite-like shading, no antialiasing or added lettering.",
+    "previewUrl": "/image-styles/pixel-art.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "chromolithograph",
+    "name": "彩色石版",
+    "category": "illustration",
+    "promptTemplate": "A chromolithograph of {prompt}. Rich saturated pigments, intricate decorative details, carefully registered layers of printed color, ornate composition, antique paper, no added lettering.",
+    "previewUrl": "/image-styles/chromolithograph.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK Chromolithography"
+  },
+  {
+    "id": "oil",
+    "name": "油画",
+    "category": "painting",
+    "promptTemplate": "An oil painting of {prompt}. Expressive visible brushwork, thick impasto highlights, rich blended pigments, textured canvas, carefully balanced light and shadow, no added lettering.",
+    "previewUrl": "/image-styles/oil.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "gouache",
+    "name": "水粉",
+    "category": "painting",
+    "promptTemplate": "A gouache painting of {prompt}. Opaque matte pigments, soft-edged color blocks, dry-brush accents, tactile paper, a harmonious muted palette, no added lettering.",
+    "previewUrl": "/image-styles/gouache.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "ink-wash",
+    "name": "水墨",
+    "category": "painting",
+    "promptTemplate": "A Chinese ink-wash painting of {prompt}. Expressive calligraphic brushstrokes, translucent ink gradients, restrained mineral pigment accents, absorbent rice paper, spacious composition, no seals or added lettering.",
+    "previewUrl": "/image-styles/ink-wash.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "ukiyo-e",
+    "name": "浮世绘",
+    "category": "painting",
+    "promptTemplate": "A Japanese ukiyo-e woodblock print of {prompt}. Confident carved outlines, flat layered pigments, elegant decorative patterns, subtle woodgrain and handmade paper, no added lettering.",
+    "previewUrl": "/image-styles/ukiyo-e.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK Ukiyo-e"
+  },
+  {
+    "id": "cyanotype",
+    "name": "蓝晒",
+    "category": "painting",
+    "promptTemplate": "A cyanotype print of {prompt}. Deep Prussian blue and white tones, delicate silhouettes, sun-exposed paper, subtle irregular handmade edges, high-contrast botanical-print character, no added lettering.",
+    "previewUrl": "/image-styles/cyanotype.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK Cyanotype Print"
+  },
+  {
+    "id": "alcohol-ink",
+    "name": "酒精墨水",
+    "category": "painting",
+    "promptTemplate": "Alcohol ink art of {prompt}. Flowing translucent color layers, organic feathered edges, fluid pigment blooms, luminous overlapping pools, dreamy wet-paper texture, no added lettering.",
+    "previewUrl": "/image-styles/alcohol-ink.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK Alcohol Ink Art"
+  },
+  {
+    "id": "clay",
+    "name": "黏土",
+    "category": "3d",
+    "promptTemplate": "A handcrafted clay miniature of {prompt}. Soft rounded forms, tiny fingerprints, matte sculpted surfaces, gentle studio lighting, tactile stop-motion character, no added lettering.",
+    "previewUrl": "/image-styles/clay.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "felt",
+    "name": "羊毛毡",
+    "category": "3d",
+    "promptTemplate": "A needle-felted wool miniature of {prompt}. Visible soft fibers, fuzzy edges, carefully sculpted rounded forms, warm gentle lighting, handmade textile detail, no added lettering.",
+    "previewUrl": "/image-styles/felt.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "paper",
+    "name": "纸艺",
+    "category": "3d",
+    "promptTemplate": "A handcrafted layered-paper sculpture of {prompt}. Precisely cut colored paper, folded edges, visible cardstock grain, stacked dimensional layers and soft cast shadows, no added lettering.",
+    "previewUrl": "/image-styles/paper.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "isometric",
+    "name": "等距微缩",
+    "category": "3d",
+    "promptTemplate": "An isometric 3D miniature of {prompt}. Orthographic three-quarter composition, precisely modeled small-scale forms, clean ambient occlusion, a restrained palette, soft studio shadows, no added lettering.",
+    "previewUrl": "/image-styles/isometric.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "frosted-glass",
+    "name": "磨砂玻璃",
+    "category": "3d",
+    "promptTemplate": "A sculptural frosted-glass rendering of {prompt}. Translucent milky surfaces, subtle colored refractions, softly diffused caustics, elegant rounded geometry, clean studio lighting, no added lettering.",
+    "previewUrl": "/image-styles/frosted-glass.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "carved-stone",
+    "name": "石雕",
+    "category": "3d",
+    "promptTemplate": "A finely carved stone sculpture of {prompt}. Pale limestone with subtle mineral flecks, visible chisel marks, sculpted material relief, dramatic raking light, neutral gallery setting, no added lettering.",
+    "previewUrl": "/image-styles/carved-stone.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "bauhaus",
+    "name": "包豪斯",
+    "category": "design",
+    "promptTemplate": "A Bauhaus-inspired graphic composition of {prompt}. Minimal geometric forms, primary colors, strong asymmetry, precise spatial balance, functional visual clarity, no added lettering.",
+    "previewUrl": "/image-styles/bauhaus.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK bauhaus-style"
+  },
+  {
+    "id": "punk-collage",
+    "name": "拼贴",
+    "category": "design",
+    "promptTemplate": "A punk paper collage of {prompt}. Torn printed-paper edges, overlapping cutouts, distressed textures, newspaper fragments, raw energetic composition, vivid accent colors, no readable lettering or logos.",
+    "previewUrl": "/image-styles/punk-collage.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK Punk Collage"
+  },
+  {
+    "id": "vintage-travel",
+    "name": "复古旅行海报",
+    "category": "design",
+    "promptTemplate": "A vintage travel-poster illustration of {prompt}. Simplified scenic shapes, muted warm colors, bold graphic silhouettes, subtly distressed print texture, nostalgic composition, no added lettering.",
+    "previewUrl": "/image-styles/vintage-travel.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK vintage-travel-poster"
+  },
+  {
+    "id": "halftone",
+    "name": "半色调",
+    "category": "design",
+    "promptTemplate": "A halftone print of {prompt}. Carefully spaced visible dot patterns, strong black-and-white contrast, vintage newspaper texture, simplified graphic shading, no smooth gradients or added lettering.",
+    "previewUrl": "/image-styles/halftone.webp",
+    "sourceName": "MK Styles (adapted)",
+    "license": "CC0-1.0",
+    "sourceUrl": "https://github.com/K3nt3L/MK-Styles/blob/ec4941afc18c93a923069ab7c4af644c41a77596/sdxl_styles_marc_k3nt3l.json",
+    "originalName": "MK Halftone print"
+  },
+  {
+    "id": "risograph",
+    "name": "孔版印刷",
+    "category": "design",
+    "promptTemplate": "A risograph print of {prompt}. Two or three vivid spot inks, slight registration offsets, grainy ink coverage, overlapping translucent color, off-white uncoated paper, no added lettering.",
+    "previewUrl": "/image-styles/risograph.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  },
+  {
+    "id": "minimalist",
+    "name": "极简设计",
+    "category": "design",
+    "promptTemplate": "A minimalist graphic interpretation of {prompt}. Essential shapes, generous negative space, a restrained neutral palette with one color accent, elegant visual balance, no unnecessary detail or added lettering.",
+    "previewUrl": "/image-styles/minimalist.webp",
+    "sourceName": "OpenMera",
+    "license": "Project"
+  }
+]
