@@ -110,7 +110,7 @@ func (s *Service) dispatchPurpose(ctx context.Context, runID string, snap snapsh
 		if err := s.resolveVision(ctx, ownedRun, snap, body); err != nil {
 			return nil, err
 		}
-		if compact || snap.ImageToolPrompt != "" || (snap.Director != nil && !directorChat(snap)) {
+		if compact || snap.ToolFreePrompt != "" || (snap.Director != nil && !directorChat(snap)) {
 			delete(body, "tools")
 		}
 	}

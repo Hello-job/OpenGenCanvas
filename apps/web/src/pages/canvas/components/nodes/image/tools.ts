@@ -1,5 +1,5 @@
 import { GridSplitTrigger } from './grid-split/trigger'
-import { FileText, Layers, Maximize } from 'lucide-react'
+import { FileText, Layers, Maximize, PenTool } from 'lucide-react'
 import {
   AnnotateIcon,
   MultiAngleIcon,
@@ -136,6 +136,12 @@ export const imageTools: readonly ToolDefinition[] = [
 ]
 
 export const imageWorkspaces: readonly ToolWorkspaceDefinition[] = [
+  {
+    id: 'image.vector',
+    label: 'SVG 矢量编辑器',
+    Icon: PenTool,
+    Component: lazy(() => import('../production/vector')),
+  },
   {
     id: 'image.reverse',
     label: '反推提示词',

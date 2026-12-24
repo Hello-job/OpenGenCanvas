@@ -32,7 +32,7 @@ func (s *Service) recoverWorker(tx *gorm.DB, r *Run) error {
 		r.SegmentStartedAt == nil ||
 		snap.Memory != nil || len(snap.Plugins) > 0 ||
 		snap.Director != nil || snap.Studio != nil || snap.Script != nil ||
-		snap.ImageToolPrompt != "" || r.ParentRunID != nil || r.ExecutionSource == "connector" {
+		snap.ToolFreePrompt != "" || r.ParentRunID != nil || r.ExecutionSource == "connector" {
 		return s.finishTx(tx, r, "agent_worker_interrupted")
 	}
 	if cid := runCanvasID(*r); cid != "" {

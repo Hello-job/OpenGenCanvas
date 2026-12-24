@@ -131,7 +131,7 @@ export function BatchGenerateButton({ node }: { node: CanvasNode }) {
     [error, setError] = useState(''),
     lock = useRef(false),
     submitBatch = useRef<ReturnType<typeof createImageBatchSubmission>>(undefined)
-  const { mediaRequestId, rotateRequest, blocked, cost, estimatedCredits } =
+  const { mediaRequestId, rotateRequest, blocked, retryQuote, deferred, cost, estimatedCredits } =
     useCanvasGenerationPrice(editor, node.id, catalog, writable && !busy, {
       count: node.data.imageBatch?.count ?? 1,
     })
@@ -155,7 +155,12 @@ export function BatchGenerateButton({ node }: { node: CanvasNode }) {
   return (
     <>
       <div className="ml-auto flex items-center gap-2">
-        <GenerationCredits amount={estimatedCredits} description={cost} />
+        <GenerationCredits
+          amount={estimatedCredits}
+          description={cost}
+          onRetry={retryQuote}
+          deferred={deferred}
+        />
         <Button
           disabled={!writable || busy || !!blocked}
           title={blocked || '生成 ' + node.data.imageBatch?.count + ' 张'}

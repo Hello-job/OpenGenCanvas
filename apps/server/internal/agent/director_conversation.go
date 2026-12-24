@@ -23,7 +23,7 @@ func directorChat(snap snapshot) bool {
 }
 
 func executionDefinitions(snap snapshot, r Run) []toolDefinition {
-	if snap.ImageToolPrompt != "" {
+	if snap.ToolFreePrompt != "" {
 		return []toolDefinition{}
 	}
 	if r.AgentID == "code" {

@@ -9,7 +9,11 @@ import { uploadCanvasMedia } from '@/services/api/media-assets'
 type Job = {
   id: string
   name: string
-  status: 'queued' | 'uploading' | 'failed'
+  status: 'queued' | 'uploading' | 'failed' | 'paused'
+  paused?: boolean
+  video: boolean
+  progress?: number
+  replace: (file: File) => void
   error?: string
   operation: ReturnType<typeof createMediaUploadOperation>
 }
@@ -49,8 +53,12 @@ export function useCanvasMediaUpload() {
             })
           queue.current = queue.current.filter((item) => item !== job)
         } catch (error) {
-          job.status = 'failed'
-          job.error = error instanceof Error ? error.message : '上传失败'
+          job.status = job.paused ? 'paused' : 'failed'
+          job.error = job.paused
+            ? '已暂停，分片保留 30 分钟'
+            : error instanceof Error
+              ? error.message
+              : '上传失败'
         }
         publish()
         // Unknown results and lease conflicts must be resolved before later files advance.
@@ -60,23 +68,48 @@ export function useCanvasMediaUpload() {
       running.current = false
     }
   }
-  const receive = (files: File[], point: { x: number; y: number }) => {
+  const receive = (
+    files: File[],
+    point: { x: number; y: number },
+    target?: { id: string; expected?: string },
+  ) => {
     if (!persistence || !editor.read().writable || !files.length) return
     const origin = flow.screenToFlowPosition(point)
-    files.forEach((file, index) =>
-      queue.current.push({
+    files.forEach((file, index) => {
+      const make = (input: File) =>
+        createMediaUploadOperation(
+          editor,
+          persistence.controller,
+          input,
+          { x: origin.x + index * 40, y: origin.y + index * 40 },
+          uploadCanvasMedia,
+          target,
+          (value) => {
+            job.progress = value
+            publish()
+          },
+        )
+      const job: Job = {
         id: crypto.randomUUID(),
         name: file.name,
         status: 'queued',
-        operation: createMediaUploadOperation(
-          editor,
-          persistence.controller,
-          file,
-          { x: origin.x + index * 40, y: origin.y + index * 40 },
-          uploadCanvasMedia,
-        ),
-      }),
-    )
+        video: file.type.startsWith('video/'),
+        operation: make(file),
+        replace(next) {
+          if (job.status !== 'failed' || job.operation.inserted) return
+          job.operation.dispose()
+          job.progress = undefined
+          job.name = next.name
+          job.video = next.type.startsWith('video/')
+          job.operation = make(next)
+          job.error = undefined
+          job.status = 'queued'
+          publish()
+          void process()
+        },
+      }
+      queue.current.push(job)
+    })
     publish()
     void process()
   }
@@ -101,9 +134,16 @@ export function useCanvasMediaUpload() {
       inputRef.current?.click()
     },
     picked: (files: File[]) => receive(files, destination.current),
+    pause: (id: string) => {
+      const job = queue.current.find((item) => item.id === id)
+      if (!job || job.operation.inserted || job.status !== 'uploading') return
+      job.paused = true
+      job.operation.pause()
+    },
     retry: (id: string) => {
       const job = queue.current.find((item) => item.id === id)
-      if (job?.status === 'failed') {
+      if (job?.status === 'failed' || job?.status === 'paused') {
+        job.paused = false
         job.status = 'queued'
         job.error = undefined
         void process()

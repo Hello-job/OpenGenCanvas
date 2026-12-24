@@ -3,6 +3,7 @@ package apimart
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -38,6 +39,9 @@ func (c *Client) SubmitAudio(ctx context.Context, conn models.RuntimeConnection,
 			return "", nil, &Error{Code: "upstream_invalid_input"}
 		}
 		body[target] = v
+	}
+	if p.AudioMode == "music" && body["custom"] != true {
+		delete(body, "duration")
 	}
 	if p.AudioMode != "tts" {
 		body["prompt"] = prompt
@@ -78,7 +82,34 @@ func (c *Client) SubmitAudio(ctx context.Context, conn models.RuntimeConnection,
 	if err != nil || len(data) == 0 || len(data) > 32*1024*1024 {
 		return "", nil, &Error{Code: "upstream_invalid_response", Uncertain: true}
 	}
+	completeSpeechHeader(data)
 	return "", data, nil
+}
+
+// Some streaming PCM encoders cannot seek back to write the final RIFF lengths.
+// Only seal paired stream markers after a complete bounded HTTP read. The archive
+// still verifies the full structure, PCM format and sample alignment.
+func completeSpeechHeader(data []byte) {
+	const unknown = ^uint32(0)
+	le := binary.LittleEndian
+	if len(data) < 44 || string(data[:4]) != "RIFF" || string(data[8:12]) != "WAVE" || le.Uint32(data[4:8]) != unknown {
+		return
+	}
+	for off := 12; off+8 <= len(data); {
+		length := le.Uint32(data[off+4 : off+8])
+		if string(data[off:off+4]) == "data" {
+			payload := len(data) - off - 8
+			if length == unknown && payload > 0 && payload%2 == 0 {
+				le.PutUint32(data[4:8], uint32(len(data)-8))
+				le.PutUint32(data[off+4:off+8], uint32(payload))
+			}
+			return
+		}
+		if uint64(length) > uint64(len(data)-off-8) {
+			return
+		}
+		off += 8 + int(length) + int(length&1)
+	}
 }
 func (c *Client) PollAudio(ctx context.Context, conn models.RuntimeConnection, id string) (AudioTask, error) {
 	if !taskID.MatchString(id) {

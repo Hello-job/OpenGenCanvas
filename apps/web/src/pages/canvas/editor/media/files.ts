@@ -1,6 +1,6 @@
 import type { MediaKind } from '@/types/media'
 export const MEDIA_UPLOAD_ACCEPT =
-  'image/png,image/jpeg,image/webp,video/*,.mp4,.mov,.webm,.mkv,.m4v,audio/mpeg,audio/wav,audio/x-wav,audio/wave,.mp3,.wav'
+  '.pdf,.txt,.md,.json,.csv,.srt,.vtt,image/png,image/jpeg,image/webp,video/*,.mp4,.mov,.webm,.mkv,.m4v,audio/mpeg,audio/wav,audio/x-wav,audio/wave,.mp3,.wav'
 export function mediaKind(file: { type: string; name: string }): MediaKind | undefined {
   if (['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) return 'image'
   if (

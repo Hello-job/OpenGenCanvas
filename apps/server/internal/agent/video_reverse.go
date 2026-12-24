@@ -220,7 +220,7 @@ func (s *Service) queueVideoReverse(tx *gorm.DB, sqlTx *sql.Tx, user string, in 
 		Turn: 1, AgentID: "main", Phase: "queued", RecoveryAction: "none", WorkerMaxAttempts: 3, Status: "queued"}
 	policy.Task.AgentModelCalls = 1
 	snap := snapshot{Alternatives: reverseAlternatives(sel, mode), VideoReverse: frozen,
-		ImageToolPrompt: reverseVideoInstruction, Policy: &policy,
+		ToolFreePrompt: reverseVideoInstruction, Policy: &policy,
 		RuntimeRevision: runtimeRevision,
 		Model:           sel.Model, UpstreamModel: sel.UpstreamModel, Config: sel.Config,
 		Route: sel.Route, TemplateRevision: sel.TemplateRevision,

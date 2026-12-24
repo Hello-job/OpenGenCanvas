@@ -197,7 +197,7 @@ export function ModelControls({
                         ? '模型参数版本已变更'
                         : '参数组合不支持，请调整'}
                     </span>
-                    {modelKind === 'image' && model && issues.includes('revision') && (
+                    {model && issues.includes('revision') && (
                       <Button
                         type="button"
                         size="sm"
@@ -211,7 +211,15 @@ export function ModelControls({
                 )}
                 {parameterControls}
                 {selectableFields(model, settings?.parameters)
-                  .filter((field) => !(model?.supportsVoiceLibrary && field.key === 'voice'))
+                  .filter(
+                    (field) =>
+                      !(model?.supportsVoiceLibrary && field.key === 'voice') &&
+                      !(
+                        model?.audioMode === 'music' &&
+                        field.key === 'duration' &&
+                        settings?.parameters.custom !== true
+                      ),
+                  )
                   .map((field) => (
                     <ParameterControl
                       key={`${model?.id}:${field.key}`}

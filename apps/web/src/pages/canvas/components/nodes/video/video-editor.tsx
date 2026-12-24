@@ -1,3 +1,4 @@
+import { VideoOptions } from './video-options'
 import { CinemaToolbar } from '@/pages/canvas/components/cinema-kit/toolbar'
 import { MediaGenerateButton } from '@/pages/canvas/components/media-generate-button'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
@@ -34,6 +35,7 @@ export function VideoEditor({ node }: { node: CanvasNode }) {
     >
       {(expanded, windowAction, cinemaAction) => (
         <>
+          <VideoOptions node={node} />
           <PromptInput
             node={node}
             expanded={expanded}

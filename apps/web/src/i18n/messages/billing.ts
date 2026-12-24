@@ -2,6 +2,12 @@ import { formatCredits as credits } from '@openmera/client/lib/credits/amount'
 import type { CreditEstimate } from '@openmera/client/types/credits'
 
 export const billing = {
+  retryEstimate: '重新估价',
+  estimateFailed: '估价失败',
+  estimatePending: '正在估价…',
+  quoteUnavailable: '暂时无法报价',
+  quotePending: '报价中…',
+  retryQuote: '重新获取',
   creditAmount: (amount: string) => `${amount} 积分`,
   usage: 'Token 只统计已返回的用量，0 也可能是未返回。按次计费的模型仍可能产生费用。',
   hint: '适用于每条新消息的推理与媒体费用合计。留空时仅按模型和平台规则限制，自动生成的媒体也会单独扣费。',
@@ -14,7 +20,7 @@ export const billing = {
   wallet: '查看钱包',
   adjustLimit: '调整上限',
 }
-export function describeBudget(q: CreditEstimate, automatic: boolean) {
+export function describeBudget(q: CreditEstimate, automatic: boolean, canvasText = false) {
   if (q.billingMode === 'shadow')
     return { blocked: false, summary: '仅试算，不扣积分', detail: '当前使用模拟计费。' }
   const tooSmall = q.firstCall !== undefined && BigInt(q.firstCall) > BigInt(q.amount)
@@ -35,7 +41,7 @@ export function describeBudget(q: CreditEstimate, automatic: boolean) {
   return {
     blocked: tooSmall || short,
     blocker: tooSmall ? 'limit' : short ? 'balance' : undefined,
-    summary: summary + ' · ' + (automatic ? '媒体自动另计' : '媒体另计'),
+    summary: canvasText ? summary : summary + ' · ' + (automatic ? '媒体自动另计' : '媒体另计'),
     detail: [
       difference,
       q.available !== undefined && '可用 ' + credits(q.available) + ' 积分',

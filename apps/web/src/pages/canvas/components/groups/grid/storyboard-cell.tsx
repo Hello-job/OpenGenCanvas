@@ -1,3 +1,4 @@
+import { StoryMediaActions } from '../../node-media-actions'
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
 import { Alert } from '@openmera/ui/components/ui/alert'
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
@@ -65,6 +66,7 @@ export function EmptyStoryCell({ groupId, slot }: { groupId: string; slot: numbe
               <Button variant="ghost" className={actionClass} onClick={() => add()}>
                 新建图片节点
               </Button>
+              <StoryMediaActions group={groupId} slot={slot} close={() => setOpen(false)} />
               {images.map((node) => (
                 <Button
                   key={node.id}
@@ -187,6 +189,14 @@ export const StoryboardCell = memo(function StoryboardCell({
                 >
                   编辑图片
                 </Button>
+                {writable && (
+                  <StoryMediaActions
+                    group={groupId}
+                    slot={slot}
+                    node={node}
+                    close={() => setOpen(false)}
+                  />
+                )}
                 <Button
                   variant="ghost"
                   className={actionClass}

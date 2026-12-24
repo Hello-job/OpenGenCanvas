@@ -423,6 +423,7 @@ export function createCanvasEditor(
       source?: string,
       target?: string,
       anchor: 'top-left' | 'left-center' | 'right-center' = 'top-left',
+      ai = false,
     ) {
       if (
         session.getState().scopeId?.startsWith('team:') &&
@@ -435,18 +436,61 @@ export function createCanvasEditor(
       const current = document.getState(),
         id = crypto.randomUUID()
       const policy = nodePolicies.get(type)
-      const model = read().catalog.find(
-        (item) => item.kind === policy.modelKind && (type !== 'audio' || item.audioMode === 'tts'),
+      const catalog = read().catalog
+      const peers = [
+        current.nodes.find((n) => n.id === (source ?? target)),
+        ...current.nodes.slice().reverse(),
+      ]
+      const recent = peers.find(
+        (n) =>
+          n &&
+          n.type === type &&
+          !n.data.imageOperation &&
+          !n.data.imageRecipe &&
+          !n.data.repaint &&
+          !n.data.imageEditor &&
+          !n.data.layerComposition &&
+          n.data.generation &&
+          catalog.some(
+            (m) =>
+              m.kind === policy.modelKind && m.id === n.data.generation?.modelId && m.canGenerate,
+          ),
       )
+      const model =
+        getModel(recent?.data.generation?.modelId, catalog) ??
+        catalog.find(
+          (item) =>
+            item.kind === policy.modelKind && (type !== 'audio' || item.audioMode === 'tts'),
+        )
       const node: CanvasNode = {
         id,
         type,
         schemaVersion: 1,
         position,
-        name: `${policy.defaultName} ${current.nodes.filter((n) => n.type === type).length + 1}`,
+        name: `${ai && type === 'text' ? 'AI 文本' : policy.defaultName} ${current.nodes.filter((n) => n.type === type).length + 1}`,
         data: {
           ...policy.createData(),
-          ...(model ? { generation: selectModel(undefined, model) } : {}),
+          ...(model
+            ? {
+                generation: selectModel(
+                  recent?.data.generation && { ...recent.data.generation, drafts: {} },
+                  model,
+                ),
+              }
+            : {}),
+          ...(ai && type === 'text'
+            ? {
+                authoring: {
+                  instruction: '',
+                  textModelId: peers.find(
+                    (n) => n?.type === 'text' && n.data.authoring?.textModelId,
+                  )?.data.authoring?.textModelId,
+                },
+              }
+            : {}),
+          ...(type === 'audio' && model?.audioMode
+            ? { audio: { mode: model.audioMode, drafts: {}, voiceId: recent?.data.audio?.voiceId } }
+            : {}),
         },
       }
       if (anchor !== 'top-left') {
@@ -457,15 +501,73 @@ export function createCanvasEditor(
         }
       }
       let next: CanvasDocument = { nodes: [...current.nodes, node], edges: current.edges }
-      if (
-        source &&
-        current.nodes.some((node) => node.id === source && node.type === 'group') &&
-        !canConnect(next, source, id)
-      )
-        throw new Error('分组内容无法全部连接到此节点')
-      if (source) next = connectNodes(next, source, id)
-      if (target) next = connectNodes(next, id, target)
+      if (source) {
+        if (!canConnect(next, source, id))
+          throw new Error(
+            isContainer(current.nodes.find((n) => n.id === source) ?? node)
+              ? '分组内容无法全部连接到此节点'
+              : '该节点无法作为输入',
+          )
+        next = connectNodes(next, source, id)
+      }
+      if (target) {
+        if (!canConnect(next, id, target)) throw new Error('无法连接到目标节点')
+        next = connectNodes(next, id, target)
+      }
       commit(next, id)
+      return id
+    },
+    setAuthoring(id: string, patch: NonNullable<CanvasNode['data']['authoring']>) {
+      if (!canEditNode(id)) return
+      commit(
+        updateNode(document.getState(), id, (n) => ({
+          ...n,
+          data: { ...n.data, authoring: { ...n.data.authoring, ...patch } },
+        })),
+      )
+    },
+    replaceMedia(id: string, asset: CanvasNode['data']['result'], expected?: string) {
+      if (!canEditNode(id)) throw new Error('节点已锁定或画布只读')
+      const current = document.getState()
+      const node = current.nodes.find((n) => n.id === id)
+      if (
+        !node ||
+        node.data.result?.id !== expected ||
+        !['image', 'video', 'audio'].includes(node.type) ||
+        node.data.layerComposition ||
+        (asset && !asset.contentType.startsWith(node.type + '/'))
+      )
+        throw new Error('素材或节点已变化，请重试')
+      const runtime = images.read()
+      const taskId = runtime.nodeTasks[id]
+      if (runtime.submissions[id] || isActiveTask(runtime.tasks[taskId]))
+        throw new Error('请等待当前任务结束')
+      finishHistory()
+      const next = updateNode(current, id, (n) => ({
+        ...n,
+        data: {
+          ...n.data,
+          result: asset,
+          outputSelection: undefined,
+          ...(taskId ? { authoring: { ...n.data.authoring, mutedTaskId: taskId } } : {}),
+        },
+      }))
+      // An empty source cannot back a saved structured mention. Keep the wire for the next run.
+      if (!asset)
+        next.nodes = next.nodes.map((n) =>
+          n.data.promptParts?.some((p) => p.type === 'reference' && p.nodeId === id)
+            ? {
+                ...n,
+                data: {
+                  ...n.data,
+                  promptParts: n.data.promptParts.filter(
+                    (p) => p.type !== 'reference' || p.nodeId !== id,
+                  ),
+                },
+              }
+            : n,
+        )
+      commit(next)
     },
     insertNode(node: CanvasNode, sourceId?: string) {
       if (!session.getState().writable) throw new Error('画布尚不可编辑')
@@ -692,6 +794,9 @@ export function createCanvasEditor(
             generation,
             result: asset,
             outputSelection: { taskId: version.taskId, assetId, baseTaskId },
+            ...(item.data.authoring
+              ? { authoring: { ...item.data.authoring, mutedTaskId: undefined } }
+              : {}),
           },
         })),
       )
@@ -1150,6 +1255,24 @@ export function createCanvasEditor(
           }
         }),
       )
+    },
+    directorBackground(id: string, source: string | CanvasNode) {
+      const current = document.getState()
+      if (!canEditNode(id) || current.nodes.find((n) => n.id === id)?.type !== 'director')
+        throw new Error('导演台当前不可编辑')
+      const existing = typeof source === 'string'
+      if (!existing && current.nodes.length >= 1000) throw new Error('节点数量已达上限')
+      const image = existing ? current.nodes.find((n) => n.id === source) : source
+      if (image?.type !== 'image' || !image.data.result || image.data.layerComposition)
+        throw new Error('需要可用图片')
+      const base = {
+        nodes: existing ? current.nodes : [...current.nodes, image],
+        edges: current.edges.filter((e) => e.target !== id || e.derived),
+      }
+      if (!canConnect(base, image.id, id)) throw new Error('此图无法连接到导演台')
+      finishHistory()
+      commit(connectNodes(base, image.id, id))
+      return image.data.result
     },
     connect(source: string, target: string) {
       const next = connectNodes(document.getState(), source, target)

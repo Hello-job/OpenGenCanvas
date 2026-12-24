@@ -147,7 +147,10 @@ func TestAudioGenerationIntegration(t *testing.T) {
 				if body["response_format"] != "wav" || body["voice"] == nil || body["speed"] == nil || body["input"] == nil || body["prompt"] != nil {
 					t.Error("wrong speech protocol")
 				}
-				return response(wav), nil
+				stream := bytes.Clone(wav)
+				binary.LittleEndian.PutUint32(stream[4:8], ^uint32(0))
+				binary.LittleEndian.PutUint32(stream[40:44], ^uint32(0))
+				return response(stream), nil
 			case "/v1/music/generations":
 				if body["model"] != "suno" || body["custom"] != false || body["instrumental"] == nil {
 					t.Error("wrong music protocol")

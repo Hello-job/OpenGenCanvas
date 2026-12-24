@@ -1,3 +1,5 @@
+import { useQuery } from '@tanstack/react-query'
+import { quoteGroup } from '../../groups/execute-group'
 import { Alert } from '@openmera/ui/components/ui/alert'
 import { useContext, useRef, useState } from 'react'
 import { useStore } from 'zustand'
@@ -87,6 +89,34 @@ export function ScriptGroupActions({ node }: { node: CanvasNode }) {
   const candidate = models[0]
   const settings = savedSettings ?? (candidate ? selectModel(undefined, candidate) : undefined)
   const model = catalog.find((m) => m.id === settings?.modelId)
+  const scopeId = useStore(editor.session, (s) => s.scopeId)
+  const videoPrice = useQuery({
+    queryKey: [
+      'script-videos-quote',
+      scopeId,
+      node.id,
+      settings,
+      source?.data.script,
+      node.data.group,
+      members.map((m) => m.data.result?.id),
+    ],
+    enabled: video && !!model && !!settings && !!scopeId && !videoUnavailable && !busy,
+    retry: false,
+    queryFn: ({ signal }) => {
+      const current = editor.read()
+      const plan = videoFromScriptImageGroup(node, current, model!, settings!, catalog)
+      return quoteGroup(
+        {
+          nodes: [...current.nodes, ...plan.graph.nodes],
+          edges: [...current.edges, ...plan.graph.edges],
+        },
+        plan.outputs,
+        catalog,
+        scopeId!,
+        signal,
+      )
+    },
+  })
   const setSettings = (value: GenerationSettings) => {
     try {
       const current = editor.read()
@@ -261,7 +291,10 @@ export function ScriptGroupActions({ node }: { node: CanvasNode }) {
                 setSettings({ ...settings, parameters: { ...settings.parameters, [key]: value } })
             }}
           />
-          <span className="ml-auto text-muted-foreground">{availableFrames} 个可用首帧</span>
+          <span className="ml-auto text-muted-foreground">
+            {availableFrames} 个可用首帧 ·{' '}
+            {videoPrice.data ?? (videoPrice.isError ? '无法估算总价' : '估算中…')}
+          </span>
           <IconButton
             aria-label="创建首帧视频组"
             disabled={busy || !model?.canGenerate || !!videoUnavailable}

@@ -50,7 +50,11 @@ export function reconcileResults(
   const nodes = document.nodes.map((node) => {
     if (node.type !== 'image' && node.type !== 'video' && node.type !== 'audio') return node
     const task = tasks[bindings[node.id]]
-    if (task && hasPinnedHistoryResult(node, task.id)) return node
+    if (
+      task &&
+      (node.data.authoring?.mutedTaskId === task.id || hasPinnedHistoryResult(node, task.id))
+    )
+      return node
     // Server-owned runs bind results through the authoritative canvas save.
     // Merely observing task completion must not create a second browser write.
     if (task?.canvasWriteOwner === 'server') return node

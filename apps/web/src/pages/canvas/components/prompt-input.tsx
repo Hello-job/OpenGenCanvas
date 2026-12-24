@@ -1,3 +1,5 @@
+import { TextAssistant } from './text-assistant'
+import { recognizeReferences } from '../editor/prompt-inference'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
 import { InlineReferencePreview } from '@/components/prompt/inline-reference-preview'
@@ -94,6 +96,17 @@ export function PromptInput({
       Extension.create({
         name: 'canvasHistory',
         addKeyboardShortcuts: () => ({
+          Tab: ({ editor: current }) => {
+            if (!current.isEditable) return false
+            const result = recognizeReferences(
+              fromPromptContent(current.getJSON()),
+              promptReferences(store.read(), node.id),
+            )
+            if (!result) return false
+            store.commands.editPrompt(node.id, result)
+            setPicker(null)
+            return true
+          },
           'Mod-z': () => {
             store.commands.undo()
             return true
@@ -352,6 +365,61 @@ export function PromptInput({
   )
   return (
     <>
+      <div className="flex flex-wrap items-center gap-1">
+        {node.type === 'audio' &&
+          node.data.audio?.mode === 'tts' &&
+          model?.fields.some((f) => f.key === 'pitch') &&
+          writable && (
+            <select
+              aria-label="插入停顿或语气词"
+              className="h-8 rounded-control bg-field px-2"
+              value=""
+              onChange={(e) =>
+                editor?.chain().focus().insertContent({ type: 'text', text: e.target.value }).run()
+              }
+            >
+              <option disabled value="">
+                插入停顿或语气词
+              </option>
+              {[
+                ['<#0.25#>', '停顿 0.25 秒'],
+                ['<#0.5#>', '停顿 0.5 秒'],
+                ['<#1#>', '停顿 1 秒'],
+                ['<#2#>', '停顿 2 秒'],
+                ['(laughs)', '笑声'],
+                ['(chuckle)', '轻笑'],
+                ['(sighs)', '叹气'],
+                ['(breath)', '呼吸'],
+                ['(gasps)', '惊叹'],
+                ['(coughs)', '咳嗽'],
+              ].map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          )}
+        <TextAssistant node={node} />
+        {writable && references.length > 0 && (
+          <Button
+            variant="ghost"
+            className="h-8 px-2 text-sm"
+            title="用 Tab 识别已连接的编号、名称或文件名"
+            onClick={() => {
+              if (!editor) return
+              const parts = recognizeReferences(fromPromptContent(editor.getJSON()), references)
+              if (!parts) {
+                setError('未找到可识别的编号或唯一名称')
+                return
+              }
+              store.commands.editPrompt(node.id, parts)
+              setError('')
+            }}
+          >
+            识别引用 · Tab
+          </Button>
+        )}
+      </div>
       <InlineReferencePreview
         editor={editor}
         items={references.map((ref) => ({

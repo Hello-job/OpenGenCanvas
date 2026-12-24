@@ -52,13 +52,26 @@ export function AudioEditor({ node }: { node: CanvasNode }) {
               ))}
             </SelectContent>
           </Select>
+          {mode === 'music' && model?.fields.some((f) => f.key === 'custom') && (
+            <label className="flex items-center gap-2 px-2 text-sm">
+              <input
+                type="checkbox"
+                disabled={!writable}
+                checked={node.data.generation?.parameters.custom === true}
+                onChange={(e) => editor.commands.setParameter(node.id, 'custom', e.target.checked)}
+              />
+              自定义歌词（目标时长在参数中设置）
+            </label>
+          )}
           <PromptInput
             node={node}
             expanded={expanded}
             placeholder={
               {
                 tts: '输入要朗读的文本…',
-                music: '描述音乐风格与氛围…',
+                music: node.data.generation?.parameters.custom
+                  ? '填写自定义歌词…'
+                  : '描述音乐风格与氛围…',
                 soundEffect: '描述声音与环境…',
               }[mode]
             }

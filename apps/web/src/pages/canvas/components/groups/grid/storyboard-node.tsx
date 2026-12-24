@@ -1,3 +1,4 @@
+import { GroupConnectionHandle } from '../basic/group-connection-handle'
 import { Alert } from '@openmera/ui/components/ui/alert'
 import {
   CanvasNodeLockBadge,
@@ -54,6 +55,7 @@ export const StoryboardNode = memo(function StoryboardNode({ node, selected }: N
         <CanvasNodeLockBadge nodeId={node.id} />
       </div>
       <CanvasNodeLockFrame nodeId={node.id} />
+      <GroupConnectionHandle nodeId={node.id} selected={selected} />
       <NodeToolbar
         isVisible={selected && single}
         position={Position.Top}

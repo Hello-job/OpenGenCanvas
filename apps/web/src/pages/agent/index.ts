@@ -1,6 +1,8 @@
 // Keep the data interface independent of the workspace's lazy-loaded UI.
+export { useAgentBudget } from './hooks/use-agent-budget'
 export { useStartAgentProject } from './hooks/use-start-agent-project'
 export {
+  getAgentCatalog,
   getAgentArtifact,
   getAgentDirectorPreview,
   getAgentRequest,

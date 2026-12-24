@@ -3,6 +3,8 @@ import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
 import * as Popover from '@openmera/ui/components/ui/beui/popover'
 import { canGroupSelection } from '@/pages/canvas/editor/groups/membership'
 import { selectionGroupTools } from './groups/selection-tools'
+import { useGroupDownload } from '../hooks/use-group-download'
+import { SelectionCollection } from './selection-collection'
 import { useState } from 'react'
 import { NodeToolbar, Position } from '@xyflow/react'
 import { useStore } from 'zustand'
@@ -29,6 +31,7 @@ export function SelectionToolbar({ execute }: { execute: (tool: string, id?: str
   const writable = useStore(editor.session, (s) => s.writable)
   const canGroup = useStore(editor.document, (s) => canGroupSelection(s.nodes, ids))
   const canGridGroup = useStore(editor.document, (s) => canGroupSelection(s.nodes, ids, true))
+  const download = useGroupDownload(editor, ids)
   const [groupMenu, setGroupMenu] = useState(false)
   const [menu, setMenu] = useState<MenuPosition | null>(null)
   if (ids.length < 2) return null
@@ -43,6 +46,16 @@ export function SelectionToolbar({ execute }: { execute: (tool: string, id?: str
         data-canvas-controls
         className="nodrag nopan flex min-h-10 max-w-[calc(100vw-24px)] flex-wrap items-center gap-0.5 rounded-[var(--radius-navigation)] border border-border bg-surface px-1 py-0.5 text-sm"
       >
+        <Button
+          variant="ghost"
+          className="h-8 px-2"
+          disabled={download.busy}
+          onClick={() => void download.download()}
+        >
+          批量下载
+        </Button>
+        {download.error && <span role="alert">{download.error}</span>}
+        {writable && <SelectionCollection ids={ids} />}
         <Button
           variant="ghost"
           disabled={!writable}

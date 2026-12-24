@@ -45,6 +45,7 @@ export const OutputContext = createContext<
 >(() => {})
 
 export const PersistenceContext = createContext<{
+  userId?: string
   controller: CanvasSaveController
   status: SaveStatus
 } | null>(null)

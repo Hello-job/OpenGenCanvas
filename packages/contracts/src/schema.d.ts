@@ -774,6 +774,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/media-assets/pdf-text": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["extractCanvasPDF"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media-assets/collections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["organizeMediaAssets"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/media-assets": {
         parameters: {
             query?: never;
@@ -3137,6 +3169,23 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/media-assets/uploads/{requestId}/parts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove only this caller's uncommitted upload parts */
+        delete: operations["cancelCanvasMediaUploadParts"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6135,6 +6184,8 @@ export interface components {
             draftId?: string;
             agentPromptLength?: number;
             runLimit?: string;
+            /** @description Quote a single tool-free canvas text call with agentBudget. */
+            canvasText?: boolean;
             /** @description Return the standard Agent run inference budget ceiling for the personal scope. Prompt may be empty. Media tools are priced separately. */
             agentBudget?: boolean;
             input: components["schemas"]["CreditQuoteInput"];
@@ -7357,6 +7408,8 @@ export interface components {
             budgetPreview?: string;
             /** @description Optional total Agent turn ceiling in millionths of a credit across inference and media. New ordinary Agent submissions use the saved account preference when omitted. */
             runLimit?: string;
+            /** @description A new canvas text or translation request without tools. */
+            canvasText?: boolean;
             /** @enum {string} */
             imageToolId?: "reverse-prompt";
             codeRequirement?: components["schemas"]["AgentCodeRequirementInput"];
@@ -8018,6 +8071,7 @@ export interface components {
         };
         PublicModel: {
             videoTaskModes?: ("reference" | "edit" | "extend")[];
+            supportsSeedanceDraft?: boolean;
             supportsAudioReference?: boolean;
             tags?: string[];
             availability?: components["schemas"]["PublicAvailability"];
@@ -8085,6 +8139,7 @@ export interface components {
             maxImages?: number;
             minVideos?: number;
             videoTaskModes?: ("reference" | "edit" | "extend")[];
+            supportsSeedanceDraft?: boolean;
             supportsAudioReference?: boolean;
             maxVideos?: number;
             unavailableReason?: string;
@@ -9465,6 +9520,12 @@ export interface components {
             parameters: {
                 [key: string]: string | number | boolean;
             };
+            /** @enum {string} */
+            videoMode?: "frames" | "reference" | "edit" | "draft" | "final";
+            videoEffectId?: string;
+            /** Format: uuid */
+            draftAssetId?: string;
+            inputAudioAssetIds?: string[];
             inputVideoAssetIds?: string[];
             inputAssetIds: string[];
             collaboration?: components["schemas"]["CanvasWriteContext"];
@@ -9730,6 +9791,7 @@ export interface components {
             id: string;
             /** @enum {string} */
             contentType: "audio/mpeg" | "audio/wav";
+            durationMs?: number;
             byteSize: number;
             /** @constant */
             width: 0;
@@ -10089,6 +10151,7 @@ export interface components {
             position: components["schemas"]["DirectorVector3"];
             rotation: components["schemas"]["DirectorVector3"];
             backgroundColor: string;
+            flatBackground?: boolean;
             panoramaRotation: number;
             panoramaRadius: number;
             labelsVisible: boolean;
@@ -10535,7 +10598,28 @@ export interface components {
                 strength?: number;
             };
         };
+        CanvasAuthoring: {
+            instruction?: string;
+            textModelId?: string;
+            /** Format: uuid */
+            mutedTaskId?: string;
+            /** @enum {string} */
+            videoMode?: "auto" | "frames" | "reference" | "edit" | "draft" | "final";
+            videoEffectId?: string;
+            videoCount?: number;
+            timeline?: {
+                /** Format: uuid */
+                assetId: string;
+                /** Format: uuid */
+                audioId?: string;
+                start: number;
+                end: number;
+                mute: boolean;
+            }[];
+            svg?: string;
+        };
         CanvasNodeData: {
+            authoring?: components["schemas"]["CanvasAuthoring"];
             cinemaLook?: components["schemas"]["CanvasCinemaLook"];
             scriptView?: components["schemas"]["CanvasScriptView"];
             script?: components["schemas"]["CanvasScriptDocument"];
@@ -12369,9 +12453,74 @@ export interface operations {
             503: components["responses"]["Error"];
         };
     };
+    extractCanvasPDF: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Extracted text of the selected PDF. The source file is not retained. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        text: string;
+                    };
+                };
+            };
+            400: components["responses"]["Error"];
+        };
+    };
+    organizeMediaAssets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    scopeId: string;
+                    folder: string;
+                    tags?: string[];
+                    items: {
+                        /** Format: uuid */
+                        id: string;
+                        /** @enum {string} */
+                        kind: "image" | "video" | "audio";
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description Saved to the scope collection. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
     listMediaAssets: {
         parameters: {
             query?: {
+                collection?: string;
                 scopeId?: string;
                 kind?: "image" | "video" | "audio";
                 cursor?: string;
@@ -17317,6 +17466,28 @@ export interface operations {
             404: components["responses"]["Error"];
         };
     };
+    cancelCanvasMediaUploadParts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No incomplete upload remains for this caller. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
     getCanvasMediaUpload: {
         parameters: {
             query: {
@@ -17353,6 +17524,10 @@ export interface operations {
         requestBody: {
             content: {
                 "multipart/form-data": {
+                    /** @description Byte offset for resumable video upload in 4 MiB parts. */
+                    offset?: string;
+                    /** @description Total video size in bytes. */
+                    total?: string;
                     /** @description JSON encoded MediaUploadInput */
                     input: string;
                     /** Format: binary */
@@ -17368,6 +17543,17 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ImageAsset"] | components["schemas"]["VideoAsset"] | components["schemas"]["AudioAsset"];
+                };
+            };
+            /** @description Part stored for up to 30 minutes on this instance. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        nextOffset: number;
+                    };
                 };
             };
             400: components["responses"]["Error"];

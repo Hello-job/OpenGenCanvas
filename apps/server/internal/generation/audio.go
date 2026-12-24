@@ -83,7 +83,8 @@ func (s *Service) submitAudio(ctx, callCtx context.Context, task Task, saved run
 		if err = s.markBilling(ctx, task, "sent", ""); err != nil {
 			return err
 		}
-		data, err = s.Upstream.MiniMaxSpeech(callCtx, saved.connection(), task.UpstreamModel, task.Prompt, saved.VoiceKey, params["speed"])
+		data, err = s.Upstream.MiniMaxSpeech(
+			callCtx, saved.connection(), task.UpstreamModel, task.Prompt, saved.VoiceKey, params)
 	} else {
 		if err = s.markBilling(ctx, task, "sent", ""); err != nil {
 			return err
@@ -116,7 +117,7 @@ func (s *Service) recoverSpeech(ctx, callCtx context.Context, task Task, p platf
 
 func (s *Service) storeSpeech(ctx, callCtx context.Context, task Task, data []byte, p platform.Policy) error {
 	info, err := storage.InspectAudio(data)
-	if err != nil || info.MIME != "audio/wav" {
+	if err != nil || (info.MIME != "audio/wav" && info.MIME != "audio/mpeg") {
 		return s.finish(ctx, task.ID, "failed", "invalid_audio_outputs")
 	}
 	// Binary speech cannot be fetched again without billing. Store its bytes before
@@ -303,6 +304,12 @@ func recordArchivedAudioOutput(tx *gorm.DB, task Task, index int, name string, o
 		ContentType: object.MIME, ByteSize: object.Size}
 	if err := tx.Table("audio_assets").Create(&asset).Error; err != nil {
 		return err
+	}
+	if object.DurationMS > 0 {
+		if err := tx.Table("audio_assets").Where("id=? AND scope_id=?", id, task.ScopeID).
+			UpdateColumn("duration_ms", object.DurationMS).Error; err != nil {
+			return err
+		}
 	}
 	row := audioOutputRow{TaskID: task.ID, OutputIndex: index, AssetID: id, Name: name}
 	if err := tx.Create(&row).Error; err != nil {

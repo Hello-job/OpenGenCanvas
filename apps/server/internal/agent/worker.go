@@ -465,7 +465,7 @@ func (s *Service) process(ctx context.Context, r Run, snap snapshot) string {
 }
 
 func runtimeToolAllowed(snap snapshot, name string) bool {
-	return snap.ImageToolPrompt == "" && (snap.Director == nil || directorToolAllowed(snap, name))
+	return snap.ToolFreePrompt == "" && (snap.Director == nil || directorToolAllowed(snap, name))
 }
 
 func validateFinishedMessage(m Message, r Run, snap snapshot) error {
@@ -599,8 +599,8 @@ func (s *Service) executionStart(ctx context.Context,
 		"config": snap.Config, "maxTokens": outputLimit(snap), "systemPrompt": prompt,
 		"messages": messages, "tools": definitions,
 	}
-	if snap.ImageToolPrompt != "" {
-		start["systemPrompt"] = snap.ImageToolPrompt
+	if snap.ToolFreePrompt != "" {
+		start["systemPrompt"] = snap.ToolFreePrompt
 		start["contextManagement"] = false
 		return start, nil
 	}

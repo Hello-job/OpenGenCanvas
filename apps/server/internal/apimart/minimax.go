@@ -122,8 +122,17 @@ func (c *Client) MiniMaxClone(ctx context.Context, conn models.RuntimeConnection
 	}
 	return nil
 }
-func (c *Client) MiniMaxSpeech(ctx context.Context, conn models.RuntimeConnection, model, prompt, voice string, speed any) ([]byte, error) {
-	body := map[string]any{"model": model, "text": prompt, "stream": false, "output_format": "hex", "voice_setting": map[string]any{"voice_id": voice, "speed": speed}, "audio_setting": map[string]any{"sample_rate": 24000, "format": "wav", "channel": 1}}
+func (c *Client) MiniMaxSpeech(ctx context.Context, conn models.RuntimeConnection,
+	model, prompt, voice string, params map[string]any) ([]byte, error) {
+	settings := map[string]any{"voice_id": voice, "speed": params["speed"]}
+	for _, key := range []string{"vol", "pitch", "emotion"} {
+		if value, ok := params[key]; ok && value != "auto" {
+			settings[key] = value
+		}
+	}
+	body := map[string]any{"model": model, "text": prompt, "stream": false, "output_format": "hex",
+		"voice_setting": settings,
+		"audio_setting": map[string]any{"sample_rate": 24000, "format": "wav", "channel": 1}}
 	raw, e := json.Marshal(body)
 	if e != nil {
 		return nil, &Error{Code: "upstream_invalid_input"}

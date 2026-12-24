@@ -182,6 +182,7 @@ export function DirectorViewport({
           <Suspense fallback={null}>
             {scene.panoramaUrl ? (
               <PanoramaBackground
+                flat={scene.flatBackground}
                 url={scene.panoramaUrl}
                 radius={scene.panoramaRadius}
                 rotation={scene.panoramaRotation}

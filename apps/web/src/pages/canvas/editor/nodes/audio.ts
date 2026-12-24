@@ -7,7 +7,7 @@ export const audioPolicy: NodePolicy = {
   defaultName: '音频',
   createData: () => ({ text: '', prompt: '', audio: { mode: 'tts', drafts: {} } }),
   outputPort: 'audio',
-  referencePort: 'reference-video',
+  referencePort: 'reference-audio',
   inputField: 'prompt',
   modelKind: 'audio',
   acceptsInput: true,

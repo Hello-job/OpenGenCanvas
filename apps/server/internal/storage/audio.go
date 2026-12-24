@@ -11,6 +11,7 @@ type AudioInfo struct {
 
 func InspectAudio(data []byte) (Info, error) {
 	info, err := InspectAudioDetails(data)
+	info.Info.DurationMS = info.DurationMS
 	return info.Info, err
 }
 func InspectAudioDetails(data []byte) (AudioInfo, error) {

@@ -50,5 +50,5 @@ export function useCanvasPersistence(
     },
     enableBeforeUnload: () => controller.needsUnloadWarning,
   })
-  return { controller, status }
+  return { controller, status, userId }
 }

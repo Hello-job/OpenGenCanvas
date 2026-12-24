@@ -25,6 +25,7 @@ export const VideoNode = memo(function VideoNode(props: NodeViewProps) {
   const result =
     !writable &&
     task?.kind === 'video' &&
+    task.id !== props.node.data.authoring?.mutedTaskId &&
     task.status === 'succeeded' &&
     !hasPinnedHistoryResult(props.node, task.id)
       ? task.result
