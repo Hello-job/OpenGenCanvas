@@ -52,6 +52,7 @@
       "apimart:kling-v4",
       "apimart:kling-3.0"
     ],
+    "Wan Video Edit": ["apimart:wan2.7-videoedit"],
     "Wan Video": [
       "apimart:wan3.0-video-prime",
       "apimart:wan3.0-video"

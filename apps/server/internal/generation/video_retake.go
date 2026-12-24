@@ -75,6 +75,12 @@ func (s *Service) retakeMedia(tx *gorm.DB, scopeID, id string) (Asset, error) {
 	return asset, err
 }
 
+func validWanSource(clip Asset) bool {
+	return clip.ByteSize <= 100_000_000 && clip.DurationMS >= 2000 && clip.DurationMS <= 10000 &&
+		clip.Width >= 240 && clip.Height >= 240 && clip.Width <= 4096 && clip.Height <= 4096 &&
+		clip.Width <= 8*clip.Height && clip.Height <= 8*clip.Width
+}
+
 func (s *Service) validateRetake(tx *gorm.DB, scopeID string, in Input, model storefront.Execution) error {
 	r := in.retake
 	if !model.Model.SupportsVideoRetake || !validID(r.SourceAssetID) || len(in.InputVideoAssetIDs) != 1 {
@@ -102,10 +108,7 @@ func (s *Service) validateRetake(tx *gorm.DB, scopeID string, in Input, model st
 		return ErrRetakeClip
 	}
 	// MOV/MP4 containers may round the final frame when cutting at an arbitrary millisecond.
-	if clip.ByteSize > 100_000_000 || clip.DurationMS < 2000 || clip.DurationMS > 10000 ||
-		clip.DurationMS < duration-100 || clip.DurationMS > duration+100 ||
-		clip.Width < 240 || clip.Height < 240 || clip.Width > 4096 || clip.Height > 4096 ||
-		clip.Width > 8*clip.Height || clip.Height > 8*clip.Width {
+	if !validWanSource(clip) || clip.DurationMS < duration-100 || clip.DurationMS > duration+100 {
 		return ErrRetakeClip
 	}
 	return nil

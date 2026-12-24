@@ -38,6 +38,7 @@ type ParameterRule struct {
 }
 type PublicModel struct {
 	GatewayModelID         string              `json:"gatewayModelId,omitempty"`
+	VideoTaskModes         []string            `json:"videoTaskModes,omitempty"`
 	SupportsAudioReference bool                `json:"supportsAudioReference,omitempty"`
 	Availability           *PublicAvailability `json:"availability,omitempty"`
 	Tags                   []string            `json:"tags,omitempty"`

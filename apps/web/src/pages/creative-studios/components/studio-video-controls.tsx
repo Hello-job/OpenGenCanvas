@@ -11,7 +11,13 @@ import { VideoToolParameters } from '@/components/media/generation/video-paramet
 import { CreationDetail } from '@/components/media/video-creations/creation-detail'
 import { getImageToolModels } from '@/lib/image-tool/services/image-tool'
 import { videoToolIssue, videoToolReuseSettings } from '@/lib/video-tool/generation'
-import { supportsVideoWorkflow } from '@/lib/video-tool/workflows'
+import {
+  supportsVideoWorkflow,
+  videoTaskMode,
+  videoTaskSettings,
+  videoTaskFields,
+  sourceVideoIssue,
+} from '@/lib/video-tool/workflows'
 import { useVideoToolSubmission } from '@/lib/video-tool'
 import { useToolGenerationQuote } from '@/hooks/use-tool-generation-quote'
 import { selectModel, type GenerationSettings } from '@openmera/client/lib/models/parameters'
@@ -64,19 +70,42 @@ export function StudioVideoControls({
   const models = useMemo(
     () =>
       (catalog.data?.models ?? []).filter(
-        (m) => supportsVideoWorkflow(m, undefined) && (!redraw || (m.maxVideos ?? 0) > 0),
+        (m) =>
+          supportsVideoWorkflow(m, redraw ? 'edit' : undefined) &&
+          (redraw || !m.minVideos || !!video),
       ),
-    [catalog.data, redraw],
+    [catalog.data, redraw, video],
   )
   const [chosen, setChosen] = useState<GenerationSettings>()
-  const settings = useMemo(
-    () => chosen ?? (models[0] ? selectModel(undefined, models[0]) : undefined),
-    [chosen, models],
-  )
+  const draft = useMemo(() => {
+    if (chosen) return chosen
+    const selected =
+      models.find(
+        (m) =>
+          (m.maxImages ?? 0) >= images.length &&
+          (!video || m.maxVideos) &&
+          !sourceVideoIssue(m, video, videoTaskMode(m, redraw ? 'edit' : undefined)),
+      ) ?? models[0]
+    return selected && selectModel(undefined, selected)
+  }, [chosen, models, images.length, video, redraw])
   useEffect(() => onSettingsDirty?.(!!chosen), [chosen, onSettingsDirty])
-  const model = models.find((m) => m.id === settings?.modelId)
+  const model = models.find((m) => m.id === draft?.modelId)
+  const videoMode = useMemo(
+    () => videoTaskMode(model, redraw ? 'edit' : undefined),
+    [model, redraw],
+  )
+  const submissionMode =
+    !redraw && !workbench && images.length && model?.videoTaskModes?.includes('reference')
+      ? 'reference'
+      : videoMode
+  const durationMs = video?.durationMs
+  const settings = useMemo(
+    () => videoTaskSettings(draft, videoMode, durationMs),
+    [draft, videoMode, durationMs],
+  )
   const error =
     (new Set(images.map((a) => a.id)).size !== images.length ? '请为不同参考位选择不同图片' : '') ||
+    sourceVideoIssue(model, video, videoMode) ||
     videoToolIssue(model, settings, prompt, images.length, video ? 1 : 0) ||
     (redraw && !video ? '请添加参考视频' : '')
   const quoteInput = useMemo(
@@ -136,6 +165,7 @@ export function StudioVideoControls({
             if (canSend && quoteInput)
               void send.submit({
                 ...quoteInput.input,
+                ...(submissionMode ? { videoMode: submissionMode } : {}),
                 inputVideoAssetIds: quoteInput.inputVideoAssetIds,
                 requestId: crypto.randomUUID(),
               })
@@ -162,7 +192,7 @@ export function StudioVideoControls({
     <>
       {model && (
         <VideoToolParameters
-          fields={model.fields}
+          fields={videoTaskFields(model, videoMode)}
           settings={settings}
           disabled={disabled}
           onChange={(key, v) => {

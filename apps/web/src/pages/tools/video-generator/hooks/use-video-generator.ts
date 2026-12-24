@@ -4,6 +4,10 @@ import { useVideoInput } from '@/lib/media/hooks/use-video-input'
 import { useBlocker } from '@tanstack/react-router'
 import {
   supportsVideoWorkflow,
+  videoTaskMode,
+  videoTaskSettings,
+  videoTaskFields,
+  sourceVideoIssue,
   videoWorkflowIssue,
   continuationInstruction,
   remakeModes,
@@ -56,7 +60,7 @@ export function useVideoGenerator({
     () => (catalog.data?.models ?? []).filter((model) => supportsVideoWorkflow(model, workflow)),
     [catalog.data, workflow],
   )
-  const [settings, setSettings] = useState<GenerationSettings>()
+  const [draft, setSettings] = useState<GenerationSettings>()
   const [prompt, setPrompt] = useState(initialPrompt ?? '')
   const entryMode = remakeModes.find((m) => m.id === initialRemakeMode) ?? remakeModes[0]
   const [mode, setMode] = useState<RemakeMode>(entryMode)
@@ -125,7 +129,17 @@ export function useVideoGenerator({
           : value,
       )
   }
-  const model = models.find((item) => item.id === settings?.modelId)
+  const model = models.find((item) => item.id === draft?.modelId)
+  const videoMode = useMemo(
+    () => videoTaskMode(model, workflow, mode.id),
+    [model, workflow, mode.id],
+  )
+  const durationMs = video?.durationMs
+  const settings = useMemo(
+    () => videoTaskSettings(draft, videoMode, durationMs),
+    [draft, videoMode, durationMs],
+  )
+  const fields = videoTaskFields(model, videoMode)
   const references = useImageToolReferences(scopeId, Math.min(4, model?.maxImages ?? 0))
   const referenceCount = references.assets.length
   const videoId = video?.id
@@ -158,7 +172,7 @@ export function useVideoGenerator({
   const quoteIssue = videoToolIssue(
     model,
     settings,
-    prompt,
+    effectivePrompt,
     references.assets.length,
     video ? 1 : 0,
     false,
@@ -175,6 +189,7 @@ export function useVideoGenerator({
     audio && !model?.supportsAudioReference ? videoGeneratorMessages.audioUnsupported : ''
   const issue =
     workflowIssue ||
+    sourceVideoIssue(model, video, videoMode) ||
     quoteIssue ||
     audioIssue ||
     (effectivePrompt ? '' : videoGeneratorMessages.missingPrompt)
@@ -209,6 +224,7 @@ export function useVideoGenerator({
       templateRevision: settings.templateRevision,
       prompt: effectivePrompt,
       parameters: { ...settings.parameters },
+      ...(videoMode ? { videoMode } : {}),
       inputAssetIds: references.assets.map((asset) => asset.id),
       inputVideoAssetIds: video ? [video.id] : [],
       ...(audio ? { inputAudioAssetIds: [audio.id] } : {}),
@@ -247,6 +263,7 @@ export function useVideoGenerator({
     models,
     model,
     settings,
+    fields,
     changeModel,
     changeParameter,
     refreshModel,

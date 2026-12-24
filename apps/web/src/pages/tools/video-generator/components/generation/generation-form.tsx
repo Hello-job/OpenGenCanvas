@@ -21,6 +21,7 @@ export function VideoGeneratorForm({
   models,
   model,
   settings,
+  fields,
   prompt,
   disabled,
   generating,
@@ -42,6 +43,7 @@ export function VideoGeneratorForm({
   models: ModelTemplate[]
   model?: ModelTemplate
   settings?: GenerationSettings
+  fields: ModelTemplate['fields']
   prompt: string
   disabled: boolean
   generating: boolean
@@ -158,7 +160,7 @@ export function VideoGeneratorForm({
       <div className="flex shrink-0 flex-col gap-3 p-4 pt-4">
         {workflowTitle && modelPicker}
         <VideoToolParameters
-          fields={model?.fields ?? []}
+          fields={fields}
           settings={settings}
           disabled={disabled || generating}
           onChange={onParameter}

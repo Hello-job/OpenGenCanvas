@@ -5153,7 +5153,7 @@
   },
   {
     "id": "apimart:seedance-2.5",
-    "revision": "apimart-2026-11-20-v3",
+    "revision": "seedance-2-5-drafts-v1",
     "name": "Seedance 2.5",
     "kind": "video",
     "source": "https://docs.apimart.ai/en/api-reference/videos/seedance-2-5/generation",
@@ -5212,6 +5212,10 @@
           {
             "value": "1080p",
             "label": "1080p"
+          },
+          {
+            "value": "4k",
+            "label": "4K"
           }
         ]
       },
@@ -5259,10 +5263,12 @@
       "maxVideos": 1,
       "referenceVideoTaskType": "reference",
       "minImages": 0,
-      "maxImages": 1,
+      "maxImages": 4,
       "promptLimit": 4000,
       "uploadImages": true
-    }
+    },
+    "videoTaskModes": ["reference", "edit", "extend"],
+    "supportsAudioReference": true
   },
   {
     "id": "apimart:flux-3-video",
@@ -6488,6 +6494,7 @@
   },
   {
     "id": "apimart:kling-v4",
+    "videoTaskModes": ["reference"],
     "revision": "apimart-2026-12-09-v1",
     "name": "kling-v4",
     "kind": "video",

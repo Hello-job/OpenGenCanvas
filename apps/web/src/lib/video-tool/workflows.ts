@@ -1,4 +1,5 @@
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { videoGeneratorMessages as messages } from '@/i18n/messages/video-generator'
+import type { GenerationSettings, ModelTemplate } from '@openmera/client/lib/models/parameters'
 import type { VideoAsset } from '@/types/video-tool'
 export const remakeModes = [
   {
@@ -36,7 +37,66 @@ export type GenerationWorkflow = 'edit' | 'remake' | 'extend'
 export function supportsVideoWorkflow(model: ModelTemplate, workflow?: GenerationWorkflow) {
   if (model.kind !== 'video' || !model.canGenerate) return false
   if (!workflow) return true
-  return (model.maxVideos ?? 0) > 0 && (workflow !== 'remake' || (model.maxImages ?? 0) > 0)
+  if (!model.maxVideos) return false
+  if (workflow === 'remake')
+    return !!model.maxImages && !!model.videoTaskModes?.includes('reference')
+  if (workflow === 'edit' && model.supportsVideoRetake) return true
+  return !!model.videoTaskModes?.includes(workflow)
+}
+
+export function videoTaskMode(
+  model: ModelTemplate | undefined,
+  workflow?: GenerationWorkflow,
+  remake?: RemakeMode['id'],
+) {
+  if (workflow === 'extend' && model?.videoTaskModes?.includes('extend')) return 'extend' as const
+  if (
+    (workflow === 'edit' || (workflow === 'remake' && remake === 'subject')) &&
+    model?.videoTaskModes?.includes('edit')
+  )
+    return 'edit' as const
+}
+
+// The estimate uses the source duration for edits. Only the server translates
+// that value to the provider's automatic duration at dispatch.
+export function videoTaskSettings(
+  draft: GenerationSettings | undefined,
+  mode: ReturnType<typeof videoTaskMode>,
+  durationMs?: number,
+): GenerationSettings | undefined {
+  if (!draft || !mode) return draft
+  const parameters = { ...draft.parameters, ratio: 'adaptive' }
+  return {
+    ...draft,
+    parameters:
+      mode === 'edit' && durationMs
+        ? { ...parameters, duration: Math.ceil(durationMs / 1000) }
+        : parameters,
+  }
+}
+
+export function videoTaskFields(
+  model: ModelTemplate | undefined,
+  mode: ReturnType<typeof videoTaskMode>,
+) {
+  const fields = model?.fields ?? []
+  return mode
+    ? fields.filter(({ key }) => key !== 'ratio' && (mode !== 'edit' || key !== 'duration'))
+    : fields
+}
+
+export function sourceVideoIssue(
+  model: ModelTemplate | undefined,
+  source: VideoAsset | undefined,
+  mode?: ReturnType<typeof videoTaskMode>,
+) {
+  if (!source || !model) return ''
+  const ms = source.durationMs ?? 0
+  if (model.supportsVideoRetake && ms && (ms < 2000 || ms > 10000)) return messages.editRange
+  if (!model.videoTaskModes?.length) return ''
+  if (mode === 'edit' && (ms < 4000 || ms > 30000)) return messages.nativeEditRange
+  if (ms && (ms < 2000 || ms > 30000)) return messages.referenceRange
+  return ''
 }
 export function videoWorkflowIssue(
   workflow: GenerationWorkflow | undefined,

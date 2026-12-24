@@ -53,6 +53,7 @@ export function VideoGeneratorWorkspace({
     models,
     model,
     settings,
+    fields,
     changeModel,
     changeParameter,
     refreshModel,
@@ -164,6 +165,7 @@ export function VideoGeneratorWorkspace({
             models={models}
             model={model}
             settings={settings}
+            fields={fields}
             prompt={prompt}
             disabled={disabled}
             generating={submission.busy}

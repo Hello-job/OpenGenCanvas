@@ -22,6 +22,12 @@ func (s *Service) submitProtocol(ctx, callCtx context.Context, task Task, saved 
 		return "", nil, "", "billing", err
 	}
 	prompt := operationPrompt(frozenImagePrompt(task, saved), saved.ImageOperation)
+	if protocol.Manifest == nil && saved.Provider == "apimart" && task.UpstreamModel == "seedance-2.5" &&
+		(saved.VideoMode != "" || audio != "") {
+		id, err := s.Upstream.SubmitSeedance(callCtx, saved.connection(), saved.VideoMode,
+			saved.DraftTaskID, prompt, values, images, videos, audio)
+		return id, nil, "", "", err
+	}
 	if protocol.Manifest == nil {
 		id, err := s.Upstream.SubmitMedia(callCtx, saved.connection(),
 			task.UpstreamModel, prompt, values, images, videos, protocol)
