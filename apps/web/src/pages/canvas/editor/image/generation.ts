@@ -252,6 +252,26 @@ export function imageInput(
   if ([...prompt].length > (model.promptLimit ?? 10000))
     throw new Error(`提示词最多 ${model.promptLimit ?? 10000} 字`)
   const unique = [...new Set([...inputAssetIds, ...styleReferenceAssetIds])]
+  if (
+    settings.parameters.background === 'transparent' &&
+    settings.parameters.outputFormat === 'jpeg'
+  )
+    throw new Error('透明背景请选择 PNG')
+  if (settings.parameters.useMask === true) {
+    const assets = unique.map(
+      (id) => document.nodes.find((n) => n.data.result?.id === id)?.data.result,
+    )
+    const first = assets[0],
+      mask = assets.at(-1)
+    if (
+      unique.length < 2 ||
+      !first ||
+      mask?.contentType !== 'image/png' ||
+      mask.width !== first.width ||
+      mask.height !== first.height
+    )
+      throw new Error('末张图需为与首图同尺寸的 PNG 蒙版')
+  }
   const max = model.maxImages ?? 0
   if (unique.length > max)
     throw new Error(max === 0 ? '该模型不支持参考图' : `最多引用 ${max} 张图片`)

@@ -23,6 +23,11 @@ type imageOperationSnapshot struct {
 	Height int
 }
 
+func (s runtimeSnapshot) orderedLayers() bool {
+	return s.Protocol != nil && s.Protocol.OrderedLayers && s.ImageOperation != nil &&
+		(s.ImageOperation.Input.Kind == "cutout" || s.ImageOperation.Input.Kind == "layers")
+}
+
 func freezeImageOperation(tx *gorm.DB, user string, input *canvas.ImageOperation, protocol *models.MediaProtocol) (*imageOperationSnapshot, error) {
 	if input == nil {
 		return nil, nil
@@ -100,7 +105,9 @@ func operationProtocol(protocol models.MediaProtocol, params map[string]any, op 
 	defaults["output_format"] = "png"
 	if op.Input.Kind == "cutout" || op.Input.Kind == "layers" {
 		defaults["layer_decomposition"] = true
-		defaults["size"] = "auto"
+		if !protocol.OrderedLayers {
+			defaults["size"] = "auto"
+		}
 	} else if op.Input.Kind == "layer-redraw" {
 		defaults["background"] = "transparent"
 		defaults["size"] = "2K"

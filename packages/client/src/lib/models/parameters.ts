@@ -121,6 +121,24 @@ export function getModel(id?: string, catalog: ModelTemplate[] = []) {
   return catalog.find((model) => model.id === id)
 }
 export function validValue(field: ParameterField, value: ParameterValue | undefined): boolean {
+  if (
+    field.key === 'size' &&
+    field.kind === 'choices' &&
+    field.options.length === 46 &&
+    field.options[0]?.imageSize &&
+    typeof value === 'string' &&
+    /^[1-9]\d{0,3}x[1-9]\d{0,3}$/.test(value)
+  ) {
+    const [w, h] = value.split('x').map(Number)
+    return (
+      w % 16 === 0 &&
+      h % 16 === 0 &&
+      Math.max(w, h) <= 3840 &&
+      w * h >= 655360 &&
+      w * h <= 8294400 &&
+      Math.max(w, h) <= 3 * Math.min(w, h)
+    )
+  }
   return field.kind === 'choices'
     ? field.options.some((option) => option.value === value)
     : typeof value === 'number' &&

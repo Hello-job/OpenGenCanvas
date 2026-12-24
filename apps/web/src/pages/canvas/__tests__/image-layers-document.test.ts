@@ -14,6 +14,24 @@ import { builtinModels } from '@tests/fixtures/models'
 import { asset, layersTask } from '@tests/fixtures/layers'
 
 describe('compact layer document', () => {
+  it('keeps full-canvas PNG layers aligned when the provider omits names and bounds', () => {
+    if (layersTask.kind !== 'image' || !layersTask.outputs) throw new Error('Missing layer outputs')
+    const outputs = layersTask.outputs.map((o, i) => ({
+      ...o,
+      asset: { ...o.asset, width: 512, height: 256 },
+      zIndex: i,
+      name: '',
+      bounds: undefined,
+    }))
+    const doc = compositionFromTask({ ...layersTask, outputs: outputs.reverse() })!
+    expect(doc.layers.map((layer) => layer.assetId)).toEqual([
+      asset(1).id,
+      asset(2).id,
+      asset(3).id,
+    ])
+    for (const layer of doc.layers)
+      expect(layer).toMatchObject({ x: 0, y: 0, width: 1, height: 1, visible: true })
+  })
   it('uses ordered output bounds and keeps the full base frame', () => {
     const doc = compositionFromTask(layersTask)!
     expect(doc.layers[0]).toMatchObject({ x: 0, y: 0, width: 1, height: 1 })

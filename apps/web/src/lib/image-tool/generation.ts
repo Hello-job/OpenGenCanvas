@@ -23,6 +23,11 @@ export const imageToolStatus: Record<ImageToolTask['status'], string> = {
   uncertain: '待核对',
 }
 
+function batchLimit(product: boolean, templateId: string | undefined) {
+  if (templateId === 'image-resize' || templateId === 'image-translate') return 8
+  return product ? 12 : 4
+}
+
 export function imageToolReuseSettings(input: ImageToolReuse): GenerationSettings {
   const parameters: GenerationSettings['parameters'] = {}
   for (const [key, value] of Object.entries(input.task.parameters)) {
@@ -39,7 +44,7 @@ export function imageToolReuseSettings(input: ImageToolReuse): GenerationSetting
     input.references.some((asset, index) => asset.id !== input.task.inputAssetIds[index]) ||
     !Number.isInteger(input.count) ||
     input.count < 1 ||
-    input.count > (input.task.productSet ? 12 : 4)
+    input.count > batchLimit(!!input.task.productSet, input.task.imageTemplate?.id)
   )
     throw new Error('历史输入不完整，未覆盖当前输入')
   return {
@@ -110,7 +115,7 @@ export function readImageToolPending(key: string, scopeId: string): ImageToolInp
         !!input.style.revision)) &&
     Number.isInteger(input.count) &&
     input.count >= 1 &&
-    input.count <= (input.productSet ? 12 : 4) &&
+    input.count <= batchLimit(!!input.productSet, input.creation?.templateId) &&
     input.parameters &&
     typeof input.parameters === 'object' &&
     Array.isArray(input.inputAssetIds) &&

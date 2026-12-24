@@ -46,6 +46,8 @@ import (
 
 func TestImageToolIntegration(t *testing.T) { imageToolScenario(t, "full") }
 
+func TestImageResizeIntegration(t *testing.T) { imageToolScenario(t, "resize") }
+
 func TestImageReferencePricingIntegration(t *testing.T) { imageToolScenario(t, "pricing") }
 
 func TestSelectedPosterIntegration(t *testing.T) { imageToolScenario(t, "poster") }
@@ -151,11 +153,20 @@ func imageToolScenario(t *testing.T, scenario string) {
 		}
 		body, status := "", 200
 		switch {
+		case scenario == "resize" && req.URL.Path == "/v1/uploads/images":
+			body = `{"url":"https://media.example.com/input.png"}`
 		case req.URL.Path == "/v1/images/generations":
 			var input apimart.ImageInput
 			must(json.NewDecoder(req.Body).Decode(&input))
 			n := submits.Add(1)
-			if input.N != 1 || input.Model != "seedream-4.5" {
+			if scenario == "resize" {
+				if input.N != 1 || input.Resolution != "2K" || len(input.Images) != 1 ||
+					(input.Model != "gemini-nano-banana-3" && input.Model != "seedream-5-0-pro") ||
+					!(input.Size == "1:1" && strings.Contains(input.Prompt, "320 × 320") ||
+						input.Size == "9:16" && strings.Contains(input.Prompt, "270 × 480")) {
+					t.Errorf("wrong resize request: model=%s size=%s", input.Model, input.Size)
+				}
+			} else if input.N != 1 || input.Model != "seedream-4.5" {
 				t.Error("incorrect dispatch contract")
 			}
 			if input.Prompt == "uncertain" {
@@ -277,6 +288,46 @@ func imageToolScenario(t *testing.T, scenario string) {
 			}
 			time.Sleep(50 * time.Millisecond)
 		}
+	}
+	if scenario == "resize" {
+		asset := upload(id(), teamScope, "owner", picture.Bytes(), 201)
+		in.InputAssetIDs = []string{asset.ID}
+		in.Prompt = ""
+		must(queue.Start(ctx))
+		defer queue.StopAndCancel(ctx)
+		for _, template := range []string{"apimart:gemini-nano-banana-3", "apimart:seedream-5-0-pro"} {
+			row, err := modelService.SaveModel(ctx, "", models.ModelInput{
+				ConnectionID: connection.ID, TemplateID: template, Enabled: imagePtr(true),
+			})
+			must(err)
+			publishScenarioModel(t, modelService, row.ID)
+			def, err := modelService.ChannelDefinition(ctx, row.ID)
+			must(err)
+			in.RequestID, in.ModelID, in.TemplateRevision = id(), row.ID, def.Revision
+			in.Creation = &generation.ImageCreationSelection{
+				ID: id(), TemplateID: "image-resize", TemplateRevision: "image-resize-v1",
+				Targets: []generation.ImageAdaptationTarget{
+					{Width: 320, Height: 320, Ratio: "1:1"},
+					{Width: 270, Height: 480, Ratio: "9:16"},
+				},
+			}
+			var batch generation.ImageToolBatch
+			must(json.Unmarshal(request("POST", path, in, "owner", true, 201), &batch))
+			if len(batch.Tasks) != len(in.Creation.Targets) {
+				t.Fatal("one task is required for each target")
+			}
+			for i, task := range batch.Tasks {
+				want := in.Creation.Targets[i]
+				got := waitTask(task.ID, "succeeded").Result
+				if got == nil || got.Width != want.Width || got.Height != want.Height {
+					t.Fatalf("%s: expected %dx%d at index %d", template, want.Width, want.Height, i)
+				}
+			}
+		}
+		if submits.Load() != 4 {
+			t.Fatal("unexpected number of resize requests", submits.Load())
+		}
+		return
 	}
 	if scenario == "poster" {
 		for range 4 {
@@ -670,7 +721,7 @@ func imageToolScenario(t *testing.T, scenario string) {
 	testImageCreations(t, db, in, request, id, waitTask)
 	testImageTemplateManagement(t, db, in, request, id, waitTask, router, tokens, picture.Bytes())
 	serveImageToolFixture(t, router)
-	testEcommerceConfigurationIntegration(t, db, productInput, request, id, submits.Load)
+	testEcommerceConfigurationIntegration(t, db, modelService, productInput, request, id, submits.Load)
 }
 
 func serveImageToolFixture(t *testing.T, router http.Handler) {

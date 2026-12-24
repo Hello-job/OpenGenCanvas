@@ -3,6 +3,8 @@ import { act, createRef, useImperativeHandle } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { imageSizes, resolveTargets } from '@/lib/image-tool/dedicated-tools'
+import { builtinModels } from '@tests/fixtures/models'
 import { useImageToolSubmission } from '@/lib/image-tool/hooks/use-image-tool-submission'
 import { createImageToolTasks, getImageToolRequest } from '@/lib/image-tool/services/image-tool'
 import { APIError } from '@openmera/client/services/api/auth'
@@ -113,6 +115,32 @@ it('blocks submission when pending-request storage cannot be trusted', async () 
   expect(current().ready).toBe(false)
   expect(current().error).toContain('无法读取')
   await act(async () => current().submit(input))
+  expect(createImageToolTasks).not.toHaveBeenCalled()
+})
+
+it('recovers all eight resize targets without resubmitting a paid task', async () => {
+  const targets = resolveTargets(
+    imageSizes.map(([width, height]) => ({ width, height })),
+    builtinModels[1],
+  )
+  expect(targets.map((target) => target.ratio)).toEqual(imageSizes.map((size) => size[2]))
+  const resize: ImageToolInput = {
+    ...input,
+    style: undefined,
+    count: targets.length,
+    inputAssetIds: ['source'],
+    creation: {
+      id: crypto.randomUUID(),
+      revision: 0,
+      templateId: 'image-resize',
+      templateRevision: 'image-resize-v1',
+      targets,
+    },
+  }
+  sessionStorage.setItem(storageKey, JSON.stringify(resize))
+  vi.mocked(getImageToolRequest).mockRejectedValue(new APIError(404, 'image_task_not_found'))
+  const current = await mount()
+  expect(current().pending?.creation?.targets).toEqual(targets)
   expect(createImageToolTasks).not.toHaveBeenCalled()
 })
 

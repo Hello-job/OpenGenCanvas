@@ -2,7 +2,7 @@
 
 核对日期：2026-10-26。来源为 APIMart 官方 API 文档及公开市场目录；不是对账户 Key 权限或真实付费生成结果的保证。
 
-2026-10-30 局部复核：Seedream Pro 模板移除官方文档不支持的 `9:21`，修订提升为 `apimart-2026-10-30-v3`。该模型官方已声明图层分解与透明输入编辑，但本仓库尚未实现多输出归档，不能据此认为抠图/分层已经可执行。完整接口差异及音频单节点边界见 [tamen 接入核对](tamen-node-integration.md)。
+画布图片工具通过 APIMart 接入。去背景、图层分离和图片多尺寸支持 Nano Banana 3 与 Seedream 5.0 Pro。扩图和图层重绘使用 Seedream 5.0 Pro。渠道添加后需启用模型、配置相应操作的积分规则并上架，前台才会显示可用选项。完整接口差异见 [tamen 接入核对](tamen-node-integration.md)。
 
 ## 当前精简目录
 
@@ -42,6 +42,10 @@
 
 ## 图片模板
 
+[Nano Banana 3](https://docs.apimart.ai/en/api-reference/images/gemini-nano-banana-3/generation#decompose-an-image-into-layers) 使用 `gemini-nano-banana-3`。抠图和分层传一张参考图、提示词、`layer_decomposition: true`、`n: 1` 和 PNG 输出格式，省略 `size` 和 `background`。模板提供 1K、2K 两档。按返回顺序将第一张 PNG 作为不透明背景，其余作为同尺寸的透明前景。普通图片生成保留单图处理。
+
+图片多尺寸按每个目标匹配模型支持的比例，分别计价、提交并归档到目标像素尺寸，单批最多八个尺寸。
+
 2026-10-30 第三批：Seedream Pro 模板修订为 `apimart-2026-10-30-v5`，公开 `imageOperations: [expand, cutout, layers, layer-redraw]`，权威协议为 [Seedream 5 Pro](https://docs.apimart.ai/en/api-reference/images/seedream-5-0-pro/generation)。能力存于内置目录及执行协议快照，非管理员任意参数；保存或启用不触发请求，新的操作只在用户点击生成后消费。旧任务沿用冻结快照，旧节点保留输入并按既有修订冲突处理。
 
 扩图通过单张带透明留白的 PNG 参考图执行，显式 frame 取代普通 ratio；框内原图完整保留，输出恢复目标像素和原图像素。选区宽高 32..4096、面积不超过 4,194,304、宽高比不超过 16；不足上游最低面积时等比放大请求，归档恢复选区尺寸。抠图来源面积 262,144..36,000,000，准备为单 PNG，使用 layer_decomposition/size=auto/output_format=png，最多 17 张输出；前景必须具有透明像素和可见内容。普通生成不增加数量控件。
@@ -66,6 +70,7 @@
 | `gemini-3.1-flash-lite-image` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/gemini-3.1-flash/generation-lite) |
 | `gemini-3.1-flash-lite-image-ext` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/gemini-3.1-flash/generation-lite) |
 | `gemini-nano-banana-2.1` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/gemini-nano-banana-2.1/generation) |
+| `gemini-nano-banana-3` | 基础生成、图片多尺寸、抠图、分层 | [文档](https://docs.apimart.ai/en/api-reference/images/gemini-nano-banana-3/generation) |
 | `gemini-nano-banana-2.1-ext` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/gemini-nano-banana-2.1/generation) |
 | `gpt-image-1-official` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/gpt-image-1/generation) |
 | `gpt-image-1.5-official` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/gpt-image-1/generation) |
@@ -90,7 +95,7 @@
 | `seedream-4.0` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/seedream-4/generation) |
 | `seedream-4.5` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/seedream-4.5/generation) |
 | `seedream-5-0-lite` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/seedream-5-lite/generation) |
-| `seedream-5-0-pro` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/seedream-5-0-pro/generation) |
+| `seedream-5-0-pro` | 基础生成、图片多尺寸、抠图、分层、扩图、图层重绘 | [文档](https://docs.apimart.ai/en/api-reference/images/seedream-5-0-pro/generation) |
 | `seedream-5-0-flash` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/seedream-5-0-flash/generation) |
 | `wan2.7-image` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/wan2.7-image/generation) |
 | `wan2.7-image-pro` | 基础生成已接入 | [文档](https://docs.apimart.ai/en/api-reference/images/wan2.7-image/generation) |

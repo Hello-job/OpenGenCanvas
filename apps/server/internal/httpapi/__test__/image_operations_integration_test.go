@@ -149,7 +149,11 @@ func TestImageOperationsIntegration(t *testing.T) {
 	var submits atomic.Int32
 	var failDownload atomic.Bool
 	var opaqueForeground atomic.Bool
+	var mismatchedCanvas atomic.Bool
 	var ambiguous atomic.Bool
+	nanoLayer := image.NewNRGBA(base.Bounds())
+	nanoLayer.SetNRGBA(200, 300, color.NRGBA{R: 230, A: 255})
+	imageBytes["/aligned.png"] = encode(nanoLayer)
 	var mu sync.Mutex
 	kinds := map[string]string{}
 	upstream := &apimart.Client{HTTP: &http.Client{Transport: imageTransport(func(req *http.Request) (*http.Response, error) {
@@ -164,6 +168,9 @@ func TestImageOperationsIntegration(t *testing.T) {
 				return nil, errors.New("simulated output download failure")
 			}
 			data, ok := imageBytes[req.URL.Path]
+			if req.URL.Path == "/aligned.png" && mismatchedCanvas.Load() {
+				data = imageBytes["/first.png"]
+			}
 			if req.URL.Path == "/first.png" && opaqueForeground.Load() {
 				data = imageBytes["/base.png"]
 			}
@@ -222,7 +229,13 @@ func TestImageOperationsIntegration(t *testing.T) {
 			}
 			if body["layer_decomposition"] == true {
 				kind = "cutout"
-				if body["size"] != "auto" {
+				if body["model"] == "gemini-nano-banana-3" {
+					kind = "nano"
+					if body["size"] != nil || body["background"] != nil || body["resolution"] != "1K" ||
+						body["n"] != float64(1) || body["image_urls"] == nil || body["prompt"] == "" {
+						t.Error("invalid Nano Banana 3 decomposition", body)
+					}
+				} else if body["size"] != "auto" {
 					t.Error("cutout ratio was incorrectly forwarded")
 				}
 			}
@@ -243,6 +256,10 @@ func TestImageOperationsIntegration(t *testing.T) {
 				result := `{"images":[{"url":["https://outputs.example.com/expand.png"]}]}`
 				if kind == "layer-redraw" {
 					result = `{"images":[{"url":["https://outputs.example.com/first.png"]}]}`
+				}
+				if kind == "nano" {
+					result = `{"images":[{"url":["https://outputs.example.com/base.png"]},
+{"url":["https://outputs.example.com/aligned.png"]}]}`
 				}
 				if kind == "cutout" {
 					result = `{"images":[{"url":["https://outputs.example.com/base.png","https://outputs.example.com/first.png","https://outputs.example.com/second.png"],"sizes":["512x512","128x128","128x128"],"layer_decomposition":true,"layers":[{"z_index":0},{"z_index":1,"name":"主体一","bounding_box":{"normalized":[10,20,250,260]}},{"z_index":2,"name":"主体二","bounding_box":{"normalized":[500,500,750,750]}}]}]}`
@@ -299,7 +316,7 @@ func TestImageOperationsIntegration(t *testing.T) {
 	if err := db.ORM.Create(&source).Error; err != nil {
 		t.Fatal(err)
 	}
-	makeCanvas := func(kind string) (generation.Input, canvas.Access) {
+	makeCanvasWithModel := func(kind string, model models.PublicModel) (generation.Input, canvas.Access) {
 		t.Helper()
 		canvasID, sessionID := uid(), uid()
 		if _, err := canvases.Create(ctx, "image-operations-user", canvasID, "图片操作验收"); err != nil {
@@ -322,6 +339,10 @@ func TestImageOperationsIntegration(t *testing.T) {
 			t.Fatal(err)
 		}
 		return generation.Input{CanvasID: canvasID, CanvasRevision: saved.Canvas.Revision, SessionID: sessionID, LeaseGeneration: lease.Generation, RequestID: uid(), NodeID: resultNode, ModelID: model.ID, TemplateRevision: model.Revision, Prompt: nodes[1].Data.Prompt, Parameters: nodes[1].Data.Generation.Parameters, InputAssetIDs: []string{sourceID}, ImageOperation: op}, access
+	}
+	makeCanvas := func(kind string) (generation.Input, canvas.Access) {
+		t.Helper()
+		return makeCanvasWithModel(kind, model)
 	}
 	worker := &generation.Worker{Service: service}
 	tick := func(id string) {
@@ -490,6 +511,55 @@ func TestImageOperationsIntegration(t *testing.T) {
 		db.ORM.Table("resource_reservations").Where("task_id=?", task.ID).Count(&remaining)
 		if remaining != 0 {
 			t.Fatal("rejected foreground retained quota reservation")
+		}
+	})
+	t.Run("Nano Banana 3 ordered PNG layers and transparent cutout", func(t *testing.T) {
+		row, err := modelService.SaveModel(ctx, "", models.ModelInput{
+			ConnectionID: connection.ID, TemplateID: "apimart:gemini-nano-banana-3", Enabled: &yes,
+		})
+		mustProvider(t, err)
+		publishScenarioModel(t, modelService, row.ID)
+		rows, err := modelService.Public(ctx)
+		mustProvider(t, err)
+		var nano models.PublicModel
+		for _, candidate := range rows {
+			if candidate.ID == row.ID {
+				nano = candidate
+			}
+		}
+		if len(nano.ImageOperations) != 2 {
+			t.Fatal("Nano operations not available in the public catalog")
+		}
+		for _, kind := range []string{"layers", "cutout"} {
+			input, _ := makeCanvasWithModel(kind, nano)
+			var task generation.Task
+			payload := request("POST", "/api/v1/image-tasks", input, token, 201)
+			mustProvider(t, json.Unmarshal(payload.Body.Bytes(), &task))
+			for range 3 {
+				tick(task.ID)
+			}
+			done := get(task.ID)
+			if done.Status != "succeeded" || done.Result == nil || len(done.Outputs) != 2 ||
+				done.Outputs[0].Role != "base" || done.Outputs[1].Role != "foreground" ||
+				done.Outputs[1].ZIndex != 1 || len(done.Outputs[1].Bounds) != 0 ||
+				done.Outputs[1].Asset.Width != done.Outputs[0].Asset.Width {
+				t.Fatal("missing aligned output", kind, done.Status, done.ErrorCode)
+			}
+			if kind == "cutout" && done.Result.ID != done.Outputs[1].ID {
+				t.Fatal("cutout selected the background")
+			}
+		}
+		mismatchedCanvas.Store(true)
+		defer mismatchedCanvas.Store(false)
+		input, _ := makeCanvasWithModel("layers", nano)
+		var task generation.Task
+		mustProvider(t, json.Unmarshal(request("POST", "/api/v1/image-tasks", input, token, 201).Body.Bytes(), &task))
+		for range 3 {
+			tick(task.ID)
+		}
+		if done := get(task.ID); done.ErrorCode != "invalid_image_outputs" ||
+			done.Result != nil || len(done.Outputs) != 0 {
+			t.Fatal("incompatible layer dimensions must not be stretched to the base")
 		}
 	})
 	t.Run("layer documents, owned references and frozen composition receipts", func(t *testing.T) {

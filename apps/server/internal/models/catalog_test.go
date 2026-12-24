@@ -3,6 +3,7 @@ package models
 import (
 	"encoding/json"
 	"os"
+	"slices"
 	"testing"
 )
 
@@ -135,5 +136,27 @@ func TestAPIMartChatPresetsExcludeNonChatEndpoints(t *testing.T) {
 	}
 	if seen["text-embedding-3-small"] || seen["gpt-4o-transcribe"] {
 		t.Fatal("non-chat endpoint advertised as a text model")
+	}
+}
+
+func TestAPIMartLayerModels(t *testing.T) {
+	for _, id := range []string{"apimart:gemini-nano-banana-3", "apimart:seedream-5-0-pro"} {
+		m, ok := template(id)
+		if !ok || !executable(m) || !CuratedSelection("image", id) {
+			t.Fatalf("missing layer template %s", id)
+		}
+		p := m.Execution
+		if !slices.Contains(p.ImageOperations, "cutout") || !slices.Contains(p.ImageOperations, "layers") ||
+			p.ImageField != "image_urls" || !p.UploadImages || p.Parameters["ratio"] != "size" {
+			t.Fatalf("invalid APIMart image contract: %s", id)
+		}
+		admin := adminTemplate(m)
+		if admin.Execution != nil || !slices.Equal(admin.ImageOperations, p.ImageOperations) {
+			t.Fatalf("admin catalog must expose actions without the execution protocol: %s", id)
+		}
+		nano := id == "apimart:gemini-nano-banana-3"
+		if p.OrderedLayers != nano || slices.Contains(p.ImageOperations, "expand") == nano {
+			t.Fatalf("incorrect expansion or layer format: %s", id)
+		}
 	}
 }

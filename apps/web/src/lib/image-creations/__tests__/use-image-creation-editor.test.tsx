@@ -8,6 +8,8 @@ import type { getImageTemplates } from '@/lib/image-creations/services/image-cre
 import { getImageDraft, saveImageDraft } from '@/lib/image-creations/services/image-creations'
 import type { getImageToolModels, getImageStyles } from '@/lib/image-tool/services/image-tool'
 import { createImageToolTasks } from '@/lib/image-tool/services/image-tool'
+import { resolveTargets } from '@/lib/image-tool/dedicated-tools'
+import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
 import { estimateCredits } from '@openmera/client/services/api/credits'
 import type { getEcommerceConfiguration } from '@openmera/client/services/api/ecommerce'
 import type { useBlocker } from '@tanstack/react-router'
@@ -79,10 +81,10 @@ afterEach(async () => {
   client.clear()
   vi.useRealTimers()
 })
-async function mount(writable = true) {
+async function mount(writable = true, initialTemplate?: string) {
   const handle = createRef<ReturnType<typeof useImageCreationEditor>>()
   function Probe() {
-    const editor = useImageCreationEditor(userId, scopeId, writable, undefined)
+    const editor = useImageCreationEditor(userId, scopeId, writable, initialTemplate)
     useImperativeHandle(handle, () => editor)
     return null
   }
@@ -99,6 +101,109 @@ const settle = () =>
   act(async () => {
     await vi.advanceTimersByTimeAsync(1000)
   })
+
+it('quotes and submits the same per-slot sizes after switching resize model families', async () => {
+  const sizeModel: ModelTemplate = {
+    ...builtinModels[0],
+    id: 'size-model',
+    fields: [
+      {
+        key: 'size',
+        label: '尺寸',
+        kind: 'choices',
+        default: '1024x1024',
+        options: [
+          { value: 'auto', label: '自动' },
+          { value: '1024x1024', label: '方形', imageSize: { ratio: '1:1', resolution: '1K' } },
+          { value: '864x1536', label: '竖屏', imageSize: { ratio: '9:16', resolution: '1K' } },
+          { value: '1152x2048', label: '竖屏', imageSize: { ratio: '9:16', resolution: '2K' } },
+        ],
+      },
+      {
+        key: 'quality',
+        label: '质量',
+        kind: 'choices',
+        default: 'medium',
+        options: [{ value: 'medium', label: '中' }],
+      },
+    ],
+  }
+  const resize = {
+    ...template,
+    id: 'image-resize',
+    revision: 'image-resize-v1',
+    minReferences: 1,
+    maxReferences: 1,
+  }
+  client.setQueryData(['image-templates', userId], { templates: [resize] })
+  client.setQueryData(['image-tool-models'], {
+    models: [{ ...sizeModel, id: 'no-sizing', fields: [] }, sizeModel, builtinModels[0]],
+  })
+  vi.mocked(estimateCredits).mockImplementation(async ({ input }) => ({
+    amount: input.parameters?.size === '1152x2048' ? '2000000' : '1000000',
+  }))
+  vi.mocked(createImageToolTasks).mockImplementation(async ({ requestId }) => ({
+    requestId,
+    tasks: [],
+  }))
+  const current = await mount(true, resize.id)
+  await settle()
+  expect(current().models.map((m) => m.id)).toEqual([sizeModel.id, builtinModels[0].id])
+  const targets = resolveTargets(
+    [
+      { width: 1024, height: 1024 },
+      { width: 1080, height: 1920 },
+    ],
+    current().model,
+  )
+  expect(targets).toEqual([
+    { width: 1024, height: 1024, size: '1024x1024' },
+    { width: 1080, height: 1920, size: '1152x2048' },
+  ])
+  await act(async () => {
+    current().patch({ count: 2, creation: { ...current().raw.creation!, targets } })
+    current().setModel(builtinModels[0])
+  })
+  expect(current().input.creation?.targets).toEqual([
+    { width: 1024, height: 1024, ratio: '1:1' },
+    { width: 1080, height: 1920, ratio: '9:16' },
+  ])
+  await act(async () => {
+    current().setModel(sizeModel)
+    current().references.replace([
+      {
+        id: 'source',
+        width: 640,
+        height: 480,
+        contentType: 'image/png',
+        byteSize: 100,
+        url: '/source',
+        createdAt: '',
+      },
+    ])
+  })
+  await settle()
+  await settle()
+  expect(current().canGenerate).toBe(true)
+  expect(current().estimatedCredits).toBe('3')
+  // A successful dispatch rotates the request ID and prepares a new quote.
+  const quotes = vi.mocked(estimateCredits).mock.calls.map(([quote]) => quote)
+  expect(quotes).toHaveLength(2)
+  await act(async () => current().generate())
+  expect(createImageToolTasks).toHaveBeenCalledTimes(1)
+  const submitted = vi.mocked(createImageToolTasks).mock.calls[0][0]
+  expect(submitted.creation?.targets).toEqual(targets)
+  expect(submitted.parameters).toEqual({ size: '1024x1024', quality: 'medium' })
+  quotes.forEach((quote, index) => {
+    expect(quote.mediaRequestId).toBe(submitted.requestId)
+    expect(quote.batchIndex).toBe(index)
+    expect(quote.input.inputAssetIds).toEqual(submitted.inputAssetIds)
+    expect(quote.input.parameters).toEqual({
+      ...submitted.parameters,
+      size: submitted.creation!.targets![index].size,
+    })
+  })
+})
 
 it.each([403, 409, 500])(
   'keeps input editable after template autosave fails with %s, without retrying or generating',

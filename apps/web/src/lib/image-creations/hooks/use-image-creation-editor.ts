@@ -1,7 +1,8 @@
 import { imageGeneratorMessages } from '@/i18n/messages/image-generator'
 import {
   dedicatedImageTools,
-  targetRatio,
+  resizeParameter,
+  targetParameters,
   targetLabel,
   resolveTargets,
 } from '@/lib/image-tool/dedicated-tools'
@@ -135,7 +136,7 @@ export function useImageCreationEditor(
           (!adaptation ||
             ((item.maxImages ?? 0) >= 1 &&
               (item.minImages ?? 0) <= 1 &&
-              (initialTemplate !== 'image-resize' || !!targetRatio(item, 1, 1)))) &&
+              (initialTemplate !== 'image-resize' || !!resizeParameter(item, 1, 1)))) &&
           (!remakeWorkspace || ((item.maxImages ?? 0) >= 2 && (item.minImages ?? 0) <= 4)),
       ) ?? [],
     [catalog.data, remakeWorkspace, adaptation, initialTemplate],
@@ -317,7 +318,7 @@ export function useImageCreationEditor(
         (adaptation && (!targets?.length || targets.length !== raw.count)
           ? '请选择输出目标'
           : '') ||
-        (initialTemplate === 'image-resize' && targets?.some((t) => !t.ratio)
+        (initialTemplate === 'image-resize' && targets?.some((t) => !!t.ratio === !!t.size)
           ? '当前模型不支持该输出画幅'
           : '') ||
         (input.inputAssetIds.length > (template.maxReferences ?? 4)
@@ -379,9 +380,10 @@ export function useImageCreationEditor(
                 scopeId,
                 modelId: settled.modelId,
                 templateRevision: settled.templateRevision,
-                parameters: targets?.[index]?.ratio
-                  ? { ...settled.parameters, ratio: targets[index].ratio! }
-                  : settled.parameters,
+                parameters: targetParameters(
+                  settled.parameters,
+                  settled.creation?.targets?.[index],
+                ),
                 prompt,
                 inputAssetIds: settled.inputAssetIds,
                 ...(tool

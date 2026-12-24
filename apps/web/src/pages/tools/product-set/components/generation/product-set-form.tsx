@@ -1,3 +1,5 @@
+import { marketingToolMessages as copy } from '@/i18n/messages/marketing-tools'
+import { Alert } from '@openmera/ui/components/ui/alert'
 import { GenerationCredits } from '@/components/credits/generation-credits'
 import { Spinner } from '@openmera/ui/components/ui/spinner'
 import { ProductToolFields } from './tool-fields'
@@ -31,7 +33,8 @@ export function ProductSetForm({
   scopeId: string
   onGenerate?: () => void
 }) {
-  const { selection, setSelection, submission, references, model, settings } = state
+  const { selection, setSelection, submission, references, model, settings, recipe, replica } =
+    state
   const locked = state.disabled || submission.busy
   const total = selection.white + selection.scene + selection.selling + selection.detail
   return (
@@ -45,16 +48,20 @@ export function ProductSetForm({
     >
       <h1 className="flex items-center gap-2 font-medium">
         <ShoppingBag className="size-3.5" />
-        {productTools.find((item) => item.id === state.tool)?.name}
+        {recipe?.title ?? productTools.find((item) => item.id === state.tool)?.name}
       </h1>
+      {state.configurationIssue && <Alert>{state.configurationIssue}</Alert>}
       <ImageToolReferences
         userId={userId}
         scopeId={scopeId}
         references={references}
-        limit={state.referenceLimit}
+        limit={recipe && locked && !state.referenceLimit ? 1 : state.referenceLimit}
         disabled={locked}
         styleControl={null}
-        label="商品原图"
+        label={recipe ? copy.product : '商品原图'}
+        product={!!recipe}
+        inlineUpload={!!recipe}
+        exclude={state.styleReference.assets.map((asset) => asset.id)}
       />
       {state.tool === 'hot-seller-replicate' && (
         <ImageToolReferences
@@ -64,27 +71,32 @@ export function ProductSetForm({
           limit={1}
           disabled={locked}
           styleControl={null}
-          label="参考图（爆款图）"
+          label={recipe?.reference ?? '参考图（爆款图）'}
+          product={!!recipe}
+          inlineUpload={!!recipe}
+          exclude={references.assets.map((asset) => asset.id)}
         />
       )}
-      {state.tool !== 'product-retouch' && state.tool !== 'product-recolor' && (
-        <div className="grid grid-cols-2 gap-3">
-          <Option
-            label="上架平台"
-            value={selection.platform}
-            options={productPlatforms}
-            disabled={locked}
-            onChange={(platform) => setSelection({ ...selection, platform })}
-          />
-          <Option
-            label="语言"
-            value={selection.language}
-            options={productLanguages}
-            disabled={locked}
-            onChange={(language) => setSelection({ ...selection, language })}
-          />
-        </div>
-      )}
+      {replica !== 'product-swap' &&
+        state.tool !== 'product-retouch' &&
+        state.tool !== 'product-recolor' && (
+          <div className="grid grid-cols-2 gap-3">
+            <Option
+              label="上架平台"
+              value={selection.platform}
+              options={productPlatforms}
+              disabled={locked}
+              onChange={(platform) => setSelection({ ...selection, platform })}
+            />
+            <Option
+              label="语言"
+              value={selection.language}
+              options={productLanguages}
+              disabled={locked}
+              onChange={(language) => setSelection({ ...selection, language })}
+            />
+          </div>
+        )}
       {model?.fields
         .filter((field) => field.kind === 'choices' && field.visual === 'ratio')
         .map((field) => (
@@ -106,21 +118,25 @@ export function ProductSetForm({
         ))}
       <section className="space-y-2">
         <label htmlFor="product-set-requirements" className="block text-soft">
-          {state.tool === 'product-set' || state.tool === 'detail-page'
-            ? '商品卖点与要求'
-            : '补充要求'}
+          {recipe?.field ??
+            (state.tool === 'product-set' || state.tool === 'detail-page'
+              ? '商品卖点与要求'
+              : '补充要求')}
         </label>
         <textarea
           id="product-set-requirements"
           value={state.prompt}
-          maxLength={3000}
+          maxLength={3000 - (recipe ? recipe.direction.length + 1 : 0)}
+          placeholder={recipe?.placeholder}
           rows={4}
           disabled={locked}
           onChange={(event) => state.setPrompt(event.target.value)}
           className="block min-h-28 w-full resize-y rounded-xl border border-border bg-surface-dim p-3 leading-6 outline-none focus:border-border-strong focus-visible:outline-none"
         />
       </section>
-      <ProductToolFields selection={selection} onChange={setSelection} disabled={locked} />
+      {!recipe && (
+        <ProductToolFields selection={selection} onChange={setSelection} disabled={locked} />
+      )}
       {state.tool === 'product-set' && (
         <section className="space-y-3" aria-label="套图结构">
           <span className="block text-soft">套图结构</span>
@@ -185,7 +201,8 @@ export function ProductSetForm({
           </div>
         </section>
       )}
-      {state.error && (
+      {recipe && state.issue === recipe.duplicate && <Alert>{state.issue}</Alert>}
+      {(state.configurationIssue || state.error) && !state.retryEstimate && (
         <Button
           type="button"
           variant="ghost"
@@ -223,7 +240,12 @@ export function ProductSetForm({
         </div>
       )}
       <div className="flex items-center gap-2">
-        <GenerationCredits amount={state.estimatedCredits} description={state.deferredCost} />
+        <GenerationCredits
+          amount={state.estimatedCredits}
+          description={state.estimateDescription}
+          deferred={state.deferredCost}
+          onRetry={state.retryEstimate}
+        />
         <Tooltip content={state.issue || '生成后逐张归档，可在作品中核对任务和下载'}>
           <Button
             type="submit"
@@ -240,7 +262,7 @@ export function ProductSetForm({
                   : state.tool === 'detail-page'
                     ? `生成详情页 · ${selection.modules?.length ?? 0} 张`
                     : state.tool === 'hot-seller-replicate'
-                      ? '生成复刻图'
+                      ? (recipe?.generate ?? '生成复刻图')
                       : state.tool === 'product-retouch'
                         ? '生成精修图'
                         : '生成换色图'}

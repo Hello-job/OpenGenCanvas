@@ -15,6 +15,15 @@ describe('expansion geometry', () => {
     expect(moved.x + source.width).toBe(frame.width)
     expect(moved.y).toBe(0)
   })
+  it('fits large originals and reduces only the padding when switching aspect ratios', () => {
+    const large = { width: 1920, height: 1600 }
+    const frame = initialExpandFrame(large)
+    expect(validExpandFrame(frame, large)).toBe(true)
+    const square = expandAspect(frame, large, 1)
+    expect(square.width).toBe(square.height)
+    expect(validExpandFrame(square, large)).toBe(true)
+    expect(expandAspect(square, large, 9 / 16)).toBe(square)
+  })
   it('resizes padding from each corner while retaining every source pixel', () => {
     const frame = initialExpandFrame(source)
     const next = resizeExpandFrame(frame, source, 'tl', -40, -30)

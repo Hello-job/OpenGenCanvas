@@ -1,3 +1,4 @@
+import { ImageReferences } from './image-references'
 import { CinemaToolbar } from '@/pages/canvas/components/cinema-kit/toolbar'
 import { useStore } from 'zustand'
 import { useImageNodeTask } from '@/pages/canvas/hooks/use-canvas-image-data'
@@ -60,6 +61,7 @@ export function ImageEditor({ node }: { node: CanvasNode }) {
               {windowAction}
             </div>
           )}
+          {!node.data.imageOperation && !node.data.repaint && <ImageReferences node={node} />}
           <PromptInput
             prefix={
               node.data.imageRecipe && node.data.imageRecipe.id !== 'custom' ? (

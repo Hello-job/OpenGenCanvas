@@ -2,6 +2,7 @@ package models
 
 import (
 	"context"
+	"fmt"
 	"slices"
 	"strings"
 
@@ -31,6 +32,10 @@ func gptImage26Template(variant, name, revision string) Template {
 					{Value: "max", Label: "最高"},
 					{Value: "auto", Label: "自动"},
 				}},
+				{Key: "outputFormat", Label: "输出格式", Kind: "choices", Default: "png",
+					Options: []Option{{Value: "png", Label: "PNG"}, {Value: "jpeg", Label: "JPEG"}}},
+				{Key: "useMask", Label: "末张图作为蒙版", Kind: "choices", Default: false,
+					Options: []Option{{Value: false, Label: "关闭"}, {Value: true, Label: "开启"}}},
 				{Key: "background", Label: "图片背景", Kind: "choices", Default: "opaque", Options: []Option{
 					{Value: "opaque", Label: "不透明背景"},
 					{Value: "transparent", Label: "透明背景"},
@@ -41,7 +46,9 @@ func gptImage26Template(variant, name, revision string) Template {
 		Source: "https://developers.openai.com/api/reference/resources/images/methods/generate",
 		Execution: &MediaProtocol{
 			OpenAIImage: true, MaxImages: 4, Path: "/images/generations", PromptLimit: 10000,
-			Parameters: map[string]string{"size": "size", "quality": "quality", "background": "background"},
+			Parameters: map[string]string{
+				"size": "size", "quality": "quality", "background": "background",
+				"outputFormat": "outputFormat", "useMask": "useMask"},
 		},
 	}
 }
@@ -123,4 +130,22 @@ func (s *Directory) SyncGatewayImage(ctx context.Context, entries []newapi.Model
 		return nil, nil
 	}
 	return &row, nil
+}
+
+// Only the full reviewed size picker accepts exact pixel dimensions. A channel
+// with a restricted set of presets retains its allowlist.
+func customImageSize(field Field, value any) bool {
+	if field.Key != "size" || len(field.Options) != 46 || field.Options[0].ImageSize == nil {
+		return false
+	}
+	raw, ok := value.(string)
+	if !ok || len(raw) > 9 {
+		return false
+	}
+	var w, h int
+	if _, err := fmt.Sscanf(raw, "%dx%d", &w, &h); err != nil || fmt.Sprintf("%dx%d", w, h) != raw {
+		return false
+	}
+	return w > 0 && h > 0 && w%16 == 0 && h%16 == 0 && max(w, h) <= 3840 &&
+		w*h >= 655360 && w*h <= 8294400 && max(w, h) <= 3*min(w, h)
 }

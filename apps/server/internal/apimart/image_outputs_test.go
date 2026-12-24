@@ -26,3 +26,23 @@ func TestEveryOutputURLIsValidated(t *testing.T) {
 		t.Fatal("unsafe later output was ignored")
 	}
 }
+
+func TestNanoLayersPreserveStackingAcrossGroups(t *testing.T) {
+	var wire []wireImage
+	if err := json.Unmarshal([]byte(`[{"url":"https://cdn.example.com/base.png"},
+{"layer_decomposition":true,"url":[
+"https://cdn.example.com/apple.png","https://cdn.example.com/leaf.png"]}]`), &wire); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := imageOutputs(wire); err == nil {
+		t.Fatal("Seedream layer metadata must remain mandatory")
+	}
+	got, err := orderedLayerOutputs(wire)
+	if err != nil || len(got) != 3 || got[0].Role != "base" || got[1].Role != "foreground" ||
+		got[2].ZIndex != 2 || got[2].Role != "foreground" || got[2].URL != "https://cdn.example.com/leaf.png" {
+		t.Fatal("full canvas output order lost", got, err)
+	}
+	if _, err := orderedLayerOutputs(wire[:1]); err == nil {
+		t.Fatal("a single flat image cannot represent a decomposition")
+	}
+}

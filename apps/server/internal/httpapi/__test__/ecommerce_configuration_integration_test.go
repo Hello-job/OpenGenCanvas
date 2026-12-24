@@ -65,7 +65,9 @@ func setupEcommerceConfiguration(t *testing.T, input generation.ImageToolInput,
 	}
 }
 
-func testEcommerceConfigurationIntegration(t *testing.T, db *database.DB, input generation.ImageToolInput,
+func testEcommerceConfigurationIntegration(
+	t *testing.T, db *database.DB, directory *storefront.Service,
+	input generation.ImageToolInput,
 	request func(string, string, any, string, bool, int) []byte, id func() string, submits func() int32,
 ) {
 	t.Helper()
@@ -163,6 +165,16 @@ func testEcommerceConfigurationIntegration(t *testing.T, db *database.DB, input 
 	change := models.ModelInput{Version: published.Version, ConnectionID: published.ConnectionID,
 		TemplateID: published.TemplateID, Name: published.Name, Enabled: imagePtr(true), Overrides: &overrides}
 	request("PUT", "/api/v1/admin/models/"+published.ID, change, "owner", true, 200)
+	// The old price cannot make a new channel revision available. Only after the
+	// new revision is listed can the tools report that their binding is stale.
+	must(json.Unmarshal(request("GET", "/api/v1/tools/ecommerce/configuration", nil, "owner", false, 200), &public))
+	for _, tool := range public.Tools {
+		if tool.Available || tool.Reason != "model_unavailable" {
+			t.Fatalf("%s exposed an unpriced model revision: available=%v reason=%s",
+				tool.Tool, tool.Available, tool.Reason)
+		}
+	}
+	publishScenarioModel(t, directory, published.ID)
 	must(json.Unmarshal(request("GET", "/api/v1/tools/ecommerce/configuration", nil, "owner", false, 200), &public))
 	for _, tool := range public.Tools {
 		if tool.Available || tool.Reason != "model_changed" {

@@ -79,8 +79,9 @@ export function ImageOperationWorkspace(
   const auto = useRef(false)
   useEffect(() => {
     if (props.kind !== 'cutout' || props.options?.confirmCutout || auto.current) return
+    if (!valid || !state.settings || state.locked) return
     auto.current = true
-    if (valid && state.settings && !state.locked)
+    if (state.models.length === 1)
       void state.submit('', { kind: 'cutout', sourceAssetId: source.id })
   }, [props.kind, props.options?.confirmCutout, valid, state, source.id])
   const error =
@@ -133,6 +134,32 @@ export function ImageOperationWorkspace(
         ))}
       </SelectContent>
     </Select>
+  )
+  const generationOptions = (
+    <ImageGenerationOptions
+      resolution={String((resolution && state.settings?.parameters[resolution.key]) || '')}
+      resolutions={
+        resolution?.kind === 'choices'
+          ? resolution.options.map((option) => String(option.value))
+          : []
+      }
+      count={count}
+      counts={
+        props.kind === 'expand' ? Array.from({ length: maxCount }, (_, index) => index + 1) : []
+      }
+      countSuffix="x"
+      disabled={state.locked}
+      onCountChange={setCount}
+      onResolutionChange={(value) => {
+        if (resolution?.kind !== 'choices' || !state.settings) return
+        const option = resolution.options.find((option) => String(option.value) === value)
+        if (option)
+          state.setSettings({
+            ...state.settings,
+            parameters: { ...state.settings.parameters, [resolution.key]: option.value },
+          })
+      }}
+    />
   )
   const close = (
     <Button
@@ -286,8 +313,9 @@ export function ImageOperationWorkspace(
                   {instruction.length}/200
                 </div>
               </div>
-              <div className="flex items-center justify-end gap-2">
-                {state.models.length > 1 && <span className="mr-auto">{modelPicker}</span>}
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <span className="mr-auto">{modelPicker}</span>
+                {generationOptions}
                 <Button
                   variant="outline"
                   size="sm"
@@ -307,8 +335,8 @@ export function ImageOperationWorkspace(
                 value={aspect}
                 disabled={state.locked}
                 onValueChange={(value) => {
-                  setAspect(value)
-                  if (value !== 'free') {
+                  if (value === 'free') setAspect(value)
+                  else {
                     const ratio =
                       value === 'original'
                         ? source.width / source.height
@@ -316,7 +344,11 @@ export function ImageOperationWorkspace(
                             .split(':')
                             .map(Number)
                             .reduce((w, h) => w / h)
-                    setFrame((f) => expandAspect(f, source, ratio))
+                    const next = expandAspect(frame, source, ratio)
+                    if (next !== frame) {
+                      setAspect(value)
+                      setFrame(next)
+                    }
                   }
                 }}
               >
@@ -390,30 +422,7 @@ export function ImageOperationWorkspace(
                   </Popover.Content>
                 </Popover.Portal>
               </Popover.Root>
-              <ImageGenerationOptions
-                resolution={String(
-                  (resolution && state.settings?.parameters[resolution.key]) || '',
-                )}
-                resolutions={
-                  resolution?.kind === 'choices'
-                    ? resolution.options.map((option) => String(option.value))
-                    : []
-                }
-                count={count}
-                counts={Array.from({ length: maxCount }, (_, index) => index + 1)}
-                countSuffix="x"
-                disabled={state.locked}
-                onCountChange={setCount}
-                onResolutionChange={(value) => {
-                  if (resolution?.kind !== 'choices' || !state.settings) return
-                  const option = resolution.options.find((option) => String(option.value) === value)
-                  if (option)
-                    state.setSettings({
-                      ...state.settings,
-                      parameters: { ...state.settings.parameters, [resolution.key]: option.value },
-                    })
-                }}
-              />
+              {generationOptions}
               {modelPicker}
               <Popover.Root>
                 <Popover.Trigger asChild>
@@ -442,9 +451,10 @@ export function ImageOperationWorkspace(
               {go}
             </div>
           ) : (
-            <div className="flex items-center gap-2 px-2 py-1.5">
+            <div className="flex flex-wrap items-center gap-2 px-2 py-1.5">
               {close}
               {modelPicker}
+              {generationOptions}
               {go}
             </div>
           )}

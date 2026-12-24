@@ -882,9 +882,21 @@ func (s *Service) validateReferenceAssets(tx *gorm.DB, scopeID string, in Input,
 	}
 
 	var total, inputPixels int64
-	for _, id := range in.InputAssetIDs {
+	var base Asset
+	mask := resolved.Protocol.OpenAIImage && in.Parameters["useMask"] == true
+	if mask && len(in.InputAssetIDs) < 2 {
+		return ErrInvalid
+	}
+	for index, id := range in.InputAssetIDs {
 		var asset Asset
 		if e := tx.First(&asset, "id = ? AND scope_id = ?", id, scopeID).Error; e != nil {
+			return ErrInvalid
+		}
+		if index == 0 {
+			base = asset
+		}
+		if mask && index == len(in.InputAssetIDs)-1 &&
+			(asset.ContentType != "image/png" || asset.Width != base.Width || asset.Height != base.Height) {
 			return ErrInvalid
 		}
 		if e := resolved.ValidateImage(asset.Width, asset.Height, asset.ByteSize); e != nil {

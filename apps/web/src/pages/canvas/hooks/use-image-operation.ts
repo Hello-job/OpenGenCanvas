@@ -1,3 +1,4 @@
+import type { GenerationSettings } from '@openmera/client/lib/models/parameters'
 import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
@@ -32,12 +33,14 @@ export function useImageOperation(
         : kind === 'layer-redraw'
           ? '图层重绘'
           : '抠图'
-  const [settings, setSettings] = useState(() => {
-    const model = models.find((m) => m.id === source?.data.generation?.modelId) ?? models[0]
-    return model
-      ? repaintSettings(model, source?.data.generation, asset ? asset.width / asset.height : 1)
-      : undefined
-  })
+  const [selection, setSettings] = useState<GenerationSettings>()
+  const model = selection
+    ? models.find((m) => m.id === selection.modelId)
+    : (models.find((m) => m.id === source?.data.generation?.modelId) ?? models[0])
+  const settings = model
+    ? (selection ??
+      repaintSettings(model, source?.data.generation, asset ? asset.width / asset.height : 1))
+    : undefined
   const [operation] = useState(() => {
     if (!asset || !persistence) throw new Error('图片或保存服务不可用')
     return createImageToolOperation(

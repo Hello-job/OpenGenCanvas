@@ -35,10 +35,13 @@ func NewClientWithDNS(raw string) (*http.Client, error) {
 		return nil, e
 	}
 	resolverClient := NewClient()
-	resolverClient.Timeout = 5 * time.Second
+	resolverClient.Timeout = dohLookupTimeout
 	resolver := dohResolver{endpoint: raw, http: resolverClient}
 	return newClient(resolver.lookup), nil
 }
+
+// Share one bounded lookup window across both address families and respect earlier request deadlines.
+const dohLookupTimeout = 10 * time.Second
 
 type dohResolver struct {
 	endpoint string
@@ -47,7 +50,7 @@ type dohResolver struct {
 
 func (d dohResolver) lookup(ctx context.Context, host string) ([]netip.Addr, error) {
 	// A finite lookup budget covers both families, not a separate timeout for each record.
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, dohLookupTimeout)
 	defer cancel()
 	var ips []netip.Addr
 	for _, kind := range []string{"A", "AAAA"} {

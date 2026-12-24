@@ -86,6 +86,9 @@ export function MoreImageTools({
             <SheetOptions onPick={(preset) => open('image.sheets', nodeId, { preset })} />
           </DropdownMenuSubContent>
         </DropdownMenuSub>
+        {item('upscale')}
+        {item('grade')}
+        {item('makeup')}
         {item('vector')}
         {item('erase')}
         {item('cutout')}
