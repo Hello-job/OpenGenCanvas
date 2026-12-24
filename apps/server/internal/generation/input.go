@@ -13,6 +13,10 @@ import (
 )
 
 func validateMediaContext(in Input, kind string) error {
+	if in.VideoMode != "" && (kind != "video" || !in.toolVideo || in.CanvasID != "" ||
+		in.retake != nil || in.avatar != nil || !validToolVideoMode(in)) {
+		return ErrInvalid
+	}
 	if len(in.InputAudioAssetIDs) != 0 && (kind != "video" || !in.toolVideo || in.retake != nil || in.avatar != nil ||
 		in.CanvasID != "") {
 		return ErrInvalid

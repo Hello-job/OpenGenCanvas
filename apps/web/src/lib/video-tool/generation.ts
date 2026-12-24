@@ -53,6 +53,10 @@ export function readVideoToolPending(key: string, scopeId: string): VideoToolInp
   const input = value as VideoToolInput
   if (
     input.scopeId !== scopeId ||
+    (input.videoMode !== undefined &&
+      input.videoMode !== 'reference' &&
+      input.videoMode !== 'edit' &&
+      input.videoMode !== 'extend') ||
     typeof input.requestId !== 'string' ||
     typeof input.modelId !== 'string' ||
     typeof input.templateRevision !== 'string' ||

@@ -113,7 +113,12 @@ func (c *Client) uploadReference(ctx context.Context, conn models.RuntimeConnect
 	data []byte, mime, kind string) (string, error) {
 	ctx = outbound.WithRequestKind(ctx, "upload")
 	extension := manifestFileExtension(mime, kind)
-	if len(data) == 0 || len(data) > ManifestFileLimit || extension == "" {
+	limit := ManifestFileLimit
+	if kind == "video" && u.Path == relayVideoPath && conn.Provider == "apimart" &&
+		models.UsesAPIMartBilling(conn.Provider, conn.BaseURL) {
+		limit = RelayVideoLimit
+	}
+	if len(data) == 0 || len(data) > limit || extension == "" {
 		return "", &Error{Code: "upstream_invalid_input"}
 	}
 	var result manifestReply

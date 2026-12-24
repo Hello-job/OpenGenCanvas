@@ -29,26 +29,56 @@ func seedanceBillingResponse(t *testing.T, req *http.Request) (*http.Response, e
 		return &http.Response{StatusCode: status, Body: io.NopCloser(strings.NewReader(body))}, nil
 	}
 	switch req.URL.Path {
+	case "/v1/uploads/videos":
+		if req.Method != "POST" || req.URL.Query().Get("retention_days") != "3" {
+			t.Error("incorrect relay video upload")
+		}
+		file, header, err := req.FormFile("file")
+		if err != nil {
+			t.Error(err)
+			return response(400, "{}")
+		}
+		defer file.Close()
+		if header.Header.Get("Content-Type") != "video/mp4" || header.Size == 0 {
+			t.Error("invalid uploaded video")
+		}
+		return response(200, `{"url":"https://cdn.example.com/staged.mp4"}`)
 	case "/v1/videos/generations":
 		var payload struct {
-			Model  string   `json:"model"`
-			Prompt string   `json:"prompt"`
-			Mode   string   `json:"omni_reference_task_type"`
-			Videos []string `json:"video_urls"`
+			Model    string   `json:"model"`
+			Prompt   string   `json:"prompt"`
+			Mode     string   `json:"omni_reference_task_type"`
+			Videos   []string `json:"video_urls"`
+			Size     string   `json:"size"`
+			Duration int      `json:"duration"`
 		}
 		if json.NewDecoder(req.Body).Decode(&payload) != nil || req.Method != "POST" ||
-			payload.Model != "seedance-2.5" || payload.Mode != "reference" || len(payload.Videos) != 1 {
+			payload.Model != "seedance-2.5" || len(payload.Videos) != 1 {
 			t.Error("expected the validated reference-video generation request")
+		}
+		if strings.HasPrefix(payload.Prompt, "local mode ") {
+			want := strings.TrimPrefix(payload.Prompt, "local mode ")
+			seconds := map[string]int{"edit": -1, "extend": 6}[want]
+			if payload.Size != "adaptive" || payload.Mode != want || payload.Duration != seconds ||
+				len(payload.Videos) != 1 || payload.Videos[0] != "https://cdn.example.com/staged.mp4" {
+				t.Errorf("incorrect native %s delivery: %+v", want, payload)
+			}
+			return response(200, `{"code":200,"data":[{"task_id":"seedance_`+want+`_fixture"}]}`)
+		}
+		if payload.Mode != "reference" {
+			t.Error("expected reference task")
 		}
 		if payload.Prompt == "formula only" {
 			return response(200, `{"code":200,"data":[{"task_id":"seedance_formula_fixture"}]}`)
 		}
 		return response(200, `{"code":200,"data":[{"task_id":"seedance_billing_fixture"}]}`)
-	case "/v1/tasks/seedance_billing_fixture":
-		return response(200, `{"code":200,"data":{"id":"seedance_billing_fixture","status":"completed",`+
+	case "/v1/tasks/seedance_edit_fixture", "/v1/tasks/seedance_extend_fixture", "/v1/tasks/seedance_billing_fixture":
+		id := strings.TrimPrefix(req.URL.Path, "/v1/tasks/")
+		return response(200, `{"code":200,"data":{"id":"`+id+`","status":"completed",`+
 			`"cost":1.026,"usage":{"completion_tokens":171000},"result":{"videos":`+
 			`[{"url":["https://cdn.example.com/result.mp4"]}]}}}`)
-	case "/v1/logs/requests/seedance_billing_fixture":
+	case "/v1/logs/requests/seedance_edit_fixture", "/v1/logs/requests/seedance_extend_fixture",
+		"/v1/logs/requests/seedance_billing_fixture":
 		return response(404, `{"error":{"message":"no log yet"}}`)
 	case "/v1/tasks/seedance_formula_fixture":
 		return response(200, `{"code":200,"data":{"id":"seedance_formula_fixture","status":"completed",`+
@@ -181,6 +211,7 @@ func testSeedanceVideoPricing(
 		t.Fatal("verified legacy duration was not persisted")
 	}
 	assertSeedanceSettlement(t, media, request, model, scopeID, assetID, params)
+	t.Run("relay-input", func(t *testing.T) { testRelayVideoModes(t, media, request, model, scopeID, assetID) })
 	input.Input.ScopeID = scopeID
 	testVideoChargeItems(t, request, input)
 	testSeedancePixelFrameQuote(t, media, request, input)

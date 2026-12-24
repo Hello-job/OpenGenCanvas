@@ -31,6 +31,21 @@ func validInputBase(raw string) bool {
 	return e == nil
 }
 
+// A relay cannot fetch a loopback URL. Only use its temporary upload
+// endpoint for reviewed, built-in adapters on a local installation.
+func localRelayInput(base string, conn models.RuntimeConnection, upstream string, manifest *models.Manifest) bool {
+	if manifest != nil || conn.Provider != "apimart" || !models.UsesAPIMartBilling(conn.Provider, conn.BaseURL) ||
+		(upstream != "seedance-2.5" && upstream != "wan2.7-videoedit") {
+		return false
+	}
+	u, err := url.Parse(base)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.User != nil ||
+		u.RawQuery != "" || u.Fragment != "" || (u.Path != "" && u.Path != "/") {
+		return false
+	}
+	return u.Hostname() == "localhost" || u.Hostname() == "127.0.0.1" || u.Hostname() == "::1"
+}
+
 // This token authorizes one already-owned input of one accepted task, with a bounded lifetime.
 // It is unrelated to the provider API key and is not persisted in browser state or task JSON.
 func (s *Service) videoInputURL(task Task, base, assetID string) (string, error) {
@@ -65,6 +80,10 @@ func (s *Service) VideoInput(ctx context.Context, taskID, assetID, token string)
 		if id == assetID {
 			return s.frozenAsset(ctx, task.ScopeID, "video", assetID)
 		}
+	}
+	if task.UpstreamModel == "seedance-2.5" && json.Unmarshal([]byte(task.InputAudioJSON), &ids) == nil &&
+		len(ids) == 1 && ids[0] == assetID {
+		return assets.ScopedAudioReference(s.DB.ORM.WithContext(ctx), assetID, task.ScopeID)
 	}
 	return Asset{}, ErrNotFound
 }
@@ -112,7 +131,8 @@ func (s *Service) protocolVideos(ctx, callCtx context.Context, task Task, saved 
 	}
 	m := saved.Protocol.Manifest
 	for _, id := range ids {
-		if m != nil && m.ReadsVideoFiles() {
+		if m != nil && m.ReadsVideoFiles() ||
+			localRelayInput(saved.InputBaseURL, saved.connection(), task.UpstreamModel, m) {
 			value, code := s.protocolVideoFile(ctx, callCtx, task, saved, id)
 			if code != "" {
 				return nil, code
@@ -131,15 +151,22 @@ func (s *Service) protocolVideos(ctx, callCtx context.Context, task Task, saved 
 
 func (s *Service) protocolVideoFile(ctx, callCtx context.Context, task Task, saved runtimeSnapshot,
 	id string) (string, string) {
+	m := saved.Protocol.Manifest
+	limit := apimart.ManifestFileLimit
+	if m == nil {
+		limit = apimart.RelayVideoLimit
+	}
 	a, err := s.frozenAsset(ctx, task.ScopeID, "video", id)
-	if err != nil || a.ByteSize <= 0 || a.ByteSize > apimart.ManifestFileLimit {
+	if err != nil || a.ByteSize <= 0 || a.ByteSize > int64(limit) {
 		return "", "invalid_video_asset"
 	}
 	data, err := s.Storage.ReadObject(ctx, a.StorageProfileID, a.StorageKey)
-	if err != nil || len(data) == 0 || len(data) > apimart.ManifestFileLimit {
+	if err != nil || len(data) == 0 || len(data) > limit {
 		return "", "invalid_video_asset"
 	}
-	m := saved.Protocol.Manifest
+	if m == nil {
+		return s.stageRelayInput(callCtx, saved, data, a.ContentType, false)
+	}
 	if m.VideoUpload != nil {
 		reference, err := s.Upstream.UploadManifestVideo(callCtx, saved.connection(), data, a.ContentType, *m)
 		if err != nil {
@@ -150,18 +177,32 @@ func (s *Service) protocolVideoFile(ctx, callCtx context.Context, task Task, sav
 	return "data:" + a.ContentType + ";base64," + base64.StdEncoding.EncodeToString(data), ""
 }
 
-func (s *Service) validateVideoReferences(tx *gorm.DB, scopeID string, ids []string, manifest *models.Manifest) error {
+func (s *Service) stageRelayInput(
+	ctx context.Context, saved runtimeSnapshot, data []byte, mime string, audio bool) (string, string) {
+	value, err := s.Upstream.UploadVideoInput(ctx, saved.connection(), data, mime, audio)
+	if err != nil {
+		return "", errorCode(err)
+	}
+	return value, ""
+}
+
+func (s *Service) validateVideoReferences(
+	tx *gorm.DB, scopeID string, ids []string, manifest *models.Manifest, local bool) error {
 	if len(ids) == 0 {
 		return nil
 	}
 	files := manifest != nil && manifest.ReadsVideoFiles()
-	if !files && !validInputBase(s.InputBaseURL) {
+	if !files && !local && !validInputBase(s.InputBaseURL) {
 		return ErrVideoInputDelivery
 	}
 	var total int64
 	for _, id := range ids {
 		var video Asset
 		if err := tx.Table("video_assets").Where("id=? AND scope_id=?", id, scopeID).Take(&video).Error; err != nil {
+			return ErrInvalid
+		}
+		if local && (video.ByteSize <= 0 || video.ByteSize > apimart.RelayVideoLimit ||
+			video.ContentType != "video/mp4" && video.ContentType != "video/quicktime") {
 			return ErrInvalid
 		}
 		if video.ByteSize > 100*1024*1024 || files && !validManifestVideoFile(video) {
@@ -186,7 +227,22 @@ func (s *Service) protocolAudio(ctx, callCtx context.Context, task Task, saved r
 	}
 	var ids []string
 	m := saved.Protocol.Manifest
-	if m == nil || m.AudioField == "" || json.Unmarshal([]byte(task.InputAudioJSON), &ids) != nil || len(ids) != 1 {
+	if json.Unmarshal([]byte(task.InputAudioJSON), &ids) != nil || len(ids) != 1 {
+		return "", "invalid_audio_asset"
+	}
+	local := task.UpstreamModel == "seedance-2.5" &&
+		localRelayInput(saved.InputBaseURL, saved.connection(), task.UpstreamModel, m)
+	if !local && m == nil && saved.Provider == "apimart" && task.UpstreamModel == "seedance-2.5" {
+		if !validInputBase(saved.InputBaseURL) {
+			return "", "video_input_delivery_unavailable"
+		}
+		url, err := s.videoInputURL(task, saved.InputBaseURL, ids[0])
+		if err != nil {
+			return "", "video_input_delivery_unavailable"
+		}
+		return url, ""
+	}
+	if !local && (m == nil || m.AudioField == "") {
 		return "", "invalid_audio_asset"
 	}
 	a, err := assets.ScopedAudioReference(s.DB.ORM.WithContext(ctx), ids[0], task.ScopeID)
@@ -196,6 +252,9 @@ func (s *Service) protocolAudio(ctx, callCtx context.Context, task Task, saved r
 	data, err := s.Storage.ReadObject(ctx, a.StorageProfileID, a.StorageKey)
 	if err != nil || len(data) == 0 || len(data) > assets.AudioReferenceBytes {
 		return "", "invalid_audio_asset"
+	}
+	if local {
+		return s.stageRelayInput(callCtx, saved, data, a.ContentType, true)
 	}
 	if m.AudioUpload != nil {
 		reference, err := s.Upstream.UploadManifestAudio(callCtx, saved.connection(), data, a.ContentType, *m)

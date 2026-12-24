@@ -16,6 +16,7 @@ const VideoToolSource = "video-generator"
 
 // VideoToolInput cannot grant canvas access or choose provider credentials.
 type VideoToolInput struct {
+	VideoMode          string         `json:"videoMode,omitempty"`
 	Retake             *VideoRetake   `json:"retake,omitempty"`
 	ScopeID            string         `json:"scopeId"`
 	RequestID          string         `json:"requestId"`
@@ -32,7 +33,8 @@ func (s *Service) CreateToolVideo(ctx context.Context, user string, input VideoT
 	if input.ScopeID == "" || s.Queue == nil {
 		return Task{}, ErrInvalid
 	}
-	in := Input{toolVideo: true, retake: input.Retake, ScopeID: input.ScopeID, RequestID: input.RequestID,
+	in := Input{toolVideo: true, VideoMode: input.VideoMode, retake: input.Retake,
+		ScopeID: input.ScopeID, RequestID: input.RequestID,
 		ModelID: input.ModelID, TemplateRevision: input.TemplateRevision, Prompt: input.Prompt,
 		Parameters: input.Parameters, InputAssetIDs: input.InputAssetIDs,
 		InputVideoAssetIDs: input.InputVideoAssetIDs, InputAudioAssetIDs: input.InputAudioAssetIDs}

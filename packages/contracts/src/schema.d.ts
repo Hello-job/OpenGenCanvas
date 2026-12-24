@@ -8017,6 +8017,7 @@ export interface components {
             shadow?: boolean;
         };
         PublicModel: {
+            videoTaskModes?: ("reference" | "edit" | "extend")[];
             supportsAudioReference?: boolean;
             tags?: string[];
             availability?: components["schemas"]["PublicAvailability"];
@@ -8083,6 +8084,7 @@ export interface components {
             minImages?: number;
             maxImages?: number;
             minVideos?: number;
+            videoTaskModes?: ("reference" | "edit" | "extend")[];
             supportsAudioReference?: boolean;
             maxVideos?: number;
             unavailableReason?: string;
@@ -9300,6 +9302,8 @@ export interface components {
             endMs: number;
         };
         VideoToolInput: {
+            /** @enum {string} */
+            videoMode?: "reference" | "edit" | "extend";
             retake?: components["schemas"]["VideoRetake"];
             scopeId: string;
             /** Format: uuid */

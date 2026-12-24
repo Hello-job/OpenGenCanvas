@@ -74,6 +74,7 @@ type Input struct {
 	InputAssetIDs          []string               `json:"inputAssetIds"`
 	InputVideoAssetIDs     []string               `json:"inputVideoAssetIds,omitempty"`
 	InputAudioAssetIDs     []string               `json:"inputAudioAssetIds,omitempty"`
+	VideoMode              string                 `json:"videoMode,omitempty"`
 }
 type Task struct {
 	CanvasNodePrompt       *string                    `json:"-"`
@@ -183,6 +184,8 @@ func newID() string {
 
 // runtimeSnapshot is encrypted before persistence; never marshal it into an HTTP response or log.
 type runtimeSnapshot struct {
+	VideoMode                               string                    `json:",omitempty"`
+	DraftTaskID                             string                    `json:",omitempty"`
 	NewAPIReceipts                          bool                      `json:",omitempty"`
 	Route                                   storefront.RouteSelection `json:",omitempty"`
 	Alternatives                            []mediaAlternative        `json:",omitempty"`
@@ -340,6 +343,7 @@ func (s *Service) createTx(
 	task.Parameters = in.Parameters
 	task.InputAssetIDs = in.InputAssetIDs
 	task.InputVideoAssetIDs = in.InputVideoAssetIDs
+	task.InputAudioAssetIDs = in.InputAudioAssetIDs
 	return task, nil
 }
 
@@ -562,7 +566,13 @@ func (s *Service) freezeTask(tx *gorm.DB, task *Task, in Input, policy platform.
 	runtime.Protocol = resolved.Protocol
 	runtime.InputBaseURL = s.InputBaseURL
 	runtime.Route = resolved.Route
-	runtime.Alternatives, e = s.freezeAlternatives(tx, scopeID, kind, in, runtime, resolved.Alternatives)
+	if in.VideoMode != "" {
+		if err := freezeToolVideoMode(in, resolved, &runtime); err != nil {
+			return nil, err
+		}
+	} else {
+		runtime.Alternatives, e = s.freezeAlternatives(tx, scopeID, kind, in, runtime, resolved.Alternatives)
+	}
 	if e != nil {
 		return nil, e
 	}
@@ -861,16 +871,8 @@ func (s *Service) frozenAsset(ctx context.Context, scopeID, kind, id string) (As
 }
 
 func (s *Service) validateReferenceAssets(tx *gorm.DB, scopeID string, in Input, resolved storefront.Execution) error {
-	if err := s.validateVideoReferences(tx, scopeID, in.InputVideoAssetIDs, resolved.Protocol.Manifest); err != nil {
+	if err := s.validateVideoInputs(tx, scopeID, in, resolved); err != nil {
 		return err
-	}
-	if len(in.InputAudioAssetIDs) > 0 {
-		if _, err := assets.ScopedAudioReference(tx, in.InputAudioAssetIDs[0], scopeID); err != nil {
-			if errors.Is(err, assets.ErrInvalid) {
-				return ErrInvalid
-			}
-			return err
-		}
 	}
 
 	var total, inputPixels int64

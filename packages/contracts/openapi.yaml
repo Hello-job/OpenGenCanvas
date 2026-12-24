@@ -12560,6 +12560,7 @@ components:
       type: object
       additionalProperties: false
       properties:
+        videoTaskModes: {type: array, items: {type: string, enum: [reference, edit, extend]}}
         supportsAudioReference: {type: boolean}
         tags: {type: array, items: {type: string}}
         availability: {$ref: '#/components/schemas/PublicAvailability'}
@@ -12649,6 +12650,7 @@ components:
         minImages: {type: integer, minimum: 0}
         maxImages: {type: integer, minimum: 0, maximum: 4}
         minVideos: {type: integer, minimum: 0, maximum: 1}
+        videoTaskModes: {type: array, items: {type: string, enum: [reference, edit, extend]}}
         supportsAudioReference: {type: boolean}
         maxVideos: {type: integer, minimum: 0, maximum: 1}
         unavailableReason: {type: string}
@@ -14173,6 +14175,7 @@ components:
       additionalProperties: false
       required: [scopeId, requestId, modelId, templateRevision, prompt, parameters, inputAssetIds, inputVideoAssetIds]
       properties:
+        videoMode: {type: string, enum: [reference, edit, extend]}
         retake: {$ref: '#/components/schemas/VideoRetake'}
         scopeId: {type: string}
         requestId: {type: string, format: uuid}
