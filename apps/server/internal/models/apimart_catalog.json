@@ -5268,6 +5268,7 @@
       "uploadImages": true
     },
     "videoTaskModes": ["reference", "edit", "extend"],
+    "supportsSeedanceDraft": true,
     "supportsAudioReference": true
   },
   {

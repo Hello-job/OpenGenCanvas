@@ -49,6 +49,43 @@ const target: CanvasNode = {
 }
 
 describe('video generation ownership and recovery', () => {
+  it('validates the duration of Seedance audio and sends the audio and effect IDs', () => {
+    const seed = {
+      ...model,
+      minVideos: 0,
+      supportsSeedanceDraft: true,
+      supportsAudioReference: true,
+    }
+    const audio: CanvasNode = {
+      ...source,
+      type: 'audio',
+      data: {
+        text: '',
+        prompt: '',
+        result: { ...asset, width: 0, height: 0, contentType: 'audio/mpeg', durationMs: 4500 },
+      },
+    }
+    const effect: CanvasNode = {
+      ...source,
+      id: 'style',
+      type: 'text',
+      data: { text: '水墨', prompt: '', authoring: { videoEffectId: 'ink' } },
+    }
+    const doc = {
+      nodes: [audio, effect, target],
+      edges: [
+        { id: 'a', source: audio.id, target: target.id, order: 0 },
+        { id: 'b', source: effect.id, target: target.id, order: 1 },
+      ],
+    }
+    const input = imageInput(doc, [seed], target.id)
+    expect(input.inputAudioAssetIds).toEqual([asset.id])
+    expect(input.prompt).toContain('水墨')
+    expect(input.videoEffectId).toBe('ink')
+    if (audio.data.result?.contentType === 'audio/mpeg') audio.data.result.durationMs = 31000
+    expect(() => imageInput(doc, [seed], target.id)).toThrow('2–30 秒')
+    expect(() => imageInput(doc, [model], target.id)).toThrow('不支持参考音频')
+  })
   it('submits ordered asset IDs and requires the model’s source video', () => {
     expect(() => imageInput({ nodes: [target], edges: [] }, [model], target.id)).toThrow('参考视频')
     const input = imageInput(

@@ -12,6 +12,7 @@ export function useAgentBudget(
   fileIds: string[],
   effort: string | undefined,
   automatic: boolean,
+  canvasText = false,
 ) {
   const [requestId, setRequestId] = useState(() => crypto.randomUUID())
   const length = Array.from(text.trim()).length
@@ -25,6 +26,7 @@ export function useAgentBudget(
     queryKey: [
       'agent-budget',
       user,
+      canvasText,
       requestId,
       model?.id,
       model?.revision,
@@ -37,6 +39,7 @@ export function useAgentBudget(
       estimateCredits(
         {
           agentBudget: true,
+          canvasText: canvasText || undefined,
           agentRequestId: requestId,
           agentPromptLength: size,
           agentFileIds: fileIds,
@@ -58,11 +61,14 @@ export function useAgentBudget(
     staleTime: 0,
   })
   const current = !query.isError && length === size ? query.data : undefined
-  const label = current && current.budgetPreview ? describeBudget(current, automatic) : undefined
+  const label =
+    current && current.budgetPreview ? describeBudget(current, automatic, canvasText) : undefined
   return {
     requestId,
     next: () => setRequestId(crypto.randomUUID()),
     refresh: query.refetch,
+    label,
+    error: query.isError ? query.error : undefined,
     preview: current?.budgetPreview,
     blocker: label?.blocker,
   }

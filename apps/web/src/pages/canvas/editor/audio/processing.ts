@@ -54,7 +54,11 @@ export function audioPeaks(buffer: AudioSamples, count = 96): number[] {
   return peaks
 }
 
-export function encodeAudioWAV(buffer: AudioSamples, range: MediaTrimRange): Blob {
+export function encodeAudioWAV(
+  buffer: AudioSamples,
+  range: MediaTrimRange,
+  targetSeconds?: number,
+): Blob {
   const { sampleRate, numberOfChannels: channels, length, duration } = buffer
   if (
     !Number.isInteger(sampleRate) ||
@@ -75,9 +79,10 @@ export function encodeAudioWAV(buffer: AudioSamples, range: MediaTrimRange): Blo
     throw new Error('音频或裁剪范围无效')
   const start = Math.round(range[0] * sampleRate),
     end = Math.min(length, Math.round(range[1] * sampleRate)),
-    frames = end - start,
+    span = end - start,
+    frames = targetSeconds === undefined ? span : Math.round(sampleRate * targetSeconds),
     dataSize = frames * channels * 2
-  if (frames <= 0) throw new Error('裁剪片段过短')
+  if (!Number.isSafeInteger(frames) || span <= 0 || frames <= 0) throw new Error('裁剪片段过短')
   if (dataSize + 44 > MAX_AUDIO_BYTES) throw new Error('裁剪结果超过 32 MB，请缩短选区')
   const bytes = new ArrayBuffer(44 + dataSize),
     view = new DataView(bytes)
@@ -100,11 +105,12 @@ export function encodeAudioWAV(buffer: AudioSamples, range: MediaTrimRange): Blo
   for (let channel = 0; channel < channels; channel++) {
     const samples = buffer.getChannelData(channel)
     if (samples.length !== length) throw new Error('音频声道长度不一致')
-    for (let frame = start; frame < end; frame++) {
+    for (let index = 0; index < frames; index++) {
+      const frame = start + (index % span)
       if (!Number.isFinite(samples[frame])) throw new Error('音频采样无效')
       const value = Math.max(-1, Math.min(1, samples[frame]))
       view.setInt16(
-        44 + ((frame - start) * channels + channel) * 2,
+        44 + (index * channels + channel) * 2,
         Math.round(value * (value < 0 ? 32768 : 32767)),
         true,
       )

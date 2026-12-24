@@ -20,6 +20,7 @@ import (
 	"openmera.local/server/internal/agent"
 	"openmera.local/server/internal/auth"
 	"openmera.local/server/internal/canvas"
+	"openmera.local/server/internal/credits"
 	"openmera.local/server/internal/database"
 	"openmera.local/server/internal/generation"
 	"openmera.local/server/internal/httpapi"
@@ -115,6 +116,12 @@ func TestAgentCanvasSessionIsolation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if err = db.ORM.Create(&auth.User{
+		ID: user + "-admin", Email: user + "-admin@example.test",
+		PasswordHash: hash, Role: "admin"}).Error; err != nil {
+		t.Fatal(err)
+	}
+	listFixture(t, &credits.Service{DB: db.ORM, Models: modelService}, user+"-admin", model.ID, 0)
 	runtime, err := filepath.Abs("../../../../agent-runtime/dist/index.js")
 	if err != nil {
 		t.Fatal(err)

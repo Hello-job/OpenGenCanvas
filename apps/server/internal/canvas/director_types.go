@@ -10,6 +10,7 @@ type DirectorSceneSettings struct {
 	Position         DirectorVector3 `json:"position"`
 	Rotation         DirectorVector3 `json:"rotation"`
 	BackgroundColor  string          `json:"backgroundColor"`
+	FlatBackground   bool            `json:"flatBackground,omitempty"`
 	PanoramaRotation float64         `json:"panoramaRotation"`
 	PanoramaRadius   float64         `json:"panoramaRadius"`
 	LabelsVisible    *bool           `json:"labelsVisible"`

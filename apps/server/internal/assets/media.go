@@ -257,7 +257,7 @@ func createMediaUploadAsset(
 		"storage_backend": object.Backend, "storage_key": object.Key, "content_type": object.MIME,
 		"byte_size": object.Size, "width": object.Width, "height": object.Height,
 	}
-	if table == "video_assets" {
+	if table == "video_assets" || table == "audio_assets" {
 		record["duration_ms"] = object.DurationMS
 	}
 	if err := tx.Table(table).Create(record).Error; err != nil {

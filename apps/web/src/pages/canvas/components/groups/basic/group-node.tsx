@@ -8,7 +8,8 @@ import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/component
 import { memo, useState } from 'react'
 import { useStore } from 'zustand'
 import { NodeResizer, NodeToolbar, Position } from '@xyflow/react'
-import { ScanLine, Ungroup, Play, Download } from 'lucide-react'
+import { ExecuteGroup } from '../execute-group'
+import { ScanLine, Ungroup, Download } from 'lucide-react'
 import { NodeTitle } from '@/pages/canvas/components/node-title'
 import { IconButton } from '@openmera/ui/components/ui/button'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
@@ -101,14 +102,7 @@ export const GroupNode = memo(function GroupNode({ node, selected }: NodeViewPro
           {node.data.group?.scriptSource ? (
             <ScriptGroupActions node={node} />
           ) : (
-            <Tooltip content="整组执行尚未接入服务端调度">
-              <span aria-label="整组执行尚未接入服务端调度">
-                <Button variant="ghost" disabled className="h-8 gap-1.5 px-2 text-sm">
-                  <Play className="size-3.5" />
-                  整组执行
-                </Button>
-              </span>
-            </Tooltip>
+            <ExecuteGroup id={node.id} />
           )}
           <Tooltip content={convertible ? null : '仅支持 1–25 个图片节点组成的组'}>
             <span>

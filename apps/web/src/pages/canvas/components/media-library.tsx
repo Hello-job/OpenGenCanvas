@@ -26,13 +26,15 @@ export function MediaLibrary() {
   const scopeId = useStore(editor.session, (s) => s.scopeId)
   const writable = useStore(editor.session, (s) => s.writable)
   const [open, setOpen] = useState(false)
+  const [collection, setCollection] = useState('')
   const [kind, setKind] = useState<MediaKind>('image')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const library = useInfiniteQuery(
     {
-      queryKey: ['media-library', ...editor.modelsKey, scopeId, kind],
-      queryFn: ({ pageParam, signal }) => listMediaAssets(scopeId!, kind, pageParam, signal),
+      queryKey: ['media-library', ...editor.modelsKey, scopeId, kind, collection],
+      queryFn: ({ pageParam, signal }) =>
+        listMediaAssets(scopeId!, kind, pageParam, signal, collection),
       initialPageParam: null as string | null,
       getNextPageParam: (page) => page.nextCursor ?? undefined,
       enabled: open && !!scopeId,
@@ -91,6 +93,14 @@ export function MediaLibrary() {
           cornerRadius={24}
           className="z-50 w-[min(360px,calc(100vw-24px))] rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-sm"
         >
+          <input
+            type="search"
+            className="mb-2 h-8 w-full rounded-control bg-field px-2"
+            value={collection}
+            onChange={(e) => setCollection(e.target.value)}
+            maxLength={80}
+            placeholder="按完整文件夹名或标签筛选"
+          />
           <Select
             value={kind}
             disabled={busy}

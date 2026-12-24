@@ -2,10 +2,21 @@ import { IconButton } from '@openmera/ui/components/ui/button'
 import { RotateCcw, X } from 'lucide-react'
 export function ImageUploadStatus({
   jobs,
+  pause,
   retry,
   dismiss,
 }: {
-  jobs: { id: string; name: string; status: string; error?: string }[]
+  jobs: {
+    id: string
+    name: string
+    status: string
+    error?: string
+    video: boolean
+    progress?: number
+    operation: { inserted: boolean }
+    replace: (file: File) => void
+  }[]
+  pause: (id: string) => void
   retry: (id: string) => void
   dismiss: (id: string) => void
 }) {
@@ -19,10 +30,46 @@ export function ImageUploadStatus({
         <div key={job.id} className="flex items-center gap-2 p-1">
           <div className="min-w-0 flex-1">
             <p className="truncate">{job.name}</p>
+            {job.progress !== undefined && (
+              <progress
+                className="block w-full"
+                max={100}
+                value={job.progress}
+                aria-label={'上传进度 ' + job.name}
+              />
+            )}
             <p className={job.error ? 'text-warning' : 'text-soft'}>
-              {job.error ?? (job.status === 'queued' ? '等待上传' : '正在上传并保存…')}
+              {job.error ??
+                (job.status === 'queued'
+                  ? '等待上传'
+                  : job.progress !== undefined
+                    ? '已上传 ' + job.progress + '%'
+                    : '正在上传并保存…')}
             </p>
           </div>
+          {job.video && job.status === 'uploading' && !job.operation.inserted && (
+            <button type="button" onClick={() => pause(job.id)}>
+              暂停
+            </button>
+          )}
+          {job.status === 'paused' && (
+            <button type="button" onClick={() => retry(job.id)}>
+              继续
+            </button>
+          )}
+          {job.status === 'failed' && !job.operation.inserted && (
+            <label className="cursor-pointer">
+              换文件
+              <input
+                type="file"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0]
+                  if (file) job.replace(file)
+                }}
+              />
+            </label>
+          )}
           {job.status === 'failed' && (
             <IconButton aria-label={`重试上传 ${job.name}`} onClick={() => retry(job.id)}>
               <RotateCcw />

@@ -1,4 +1,4 @@
-import { expandSelection, pruneMembers } from './groups/membership'
+import { isContainer, expandSelection, pruneMembers } from './groups/membership'
 import { canConnect, connectionSources, type CanvasDocument, type CanvasNode } from './document'
 
 export function updateNode(
@@ -21,7 +21,7 @@ export function connectNodes(
   target: string,
 ): CanvasDocument {
   if (!canConnect(document, source, target)) return document
-  if (document.nodes.some((node) => node.id === source && node.type === 'group'))
+  if (document.nodes.some((node) => node.id === source && isContainer(node)))
     return connectionSources(document, source).reduce(
       (next, member) => connectNodes(next, member.id, target),
       document,

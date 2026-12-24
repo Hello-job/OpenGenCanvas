@@ -18,6 +18,7 @@ import (
 )
 
 type EstimateInput struct {
+	CanvasText           bool       `json:"canvasText,omitempty"`
 	DraftID              string     `json:"draftId,omitempty"`
 	RunLimit             string     `json:"runLimit,omitempty"`
 	AgentFileIDs         []string   `json:"agentFileIds,omitempty"`
@@ -63,7 +64,8 @@ func (s *Service) Estimate(ctx context.Context, actor string, in EstimateInput) 
 	if in.DraftID != "" && (!validID(in.DraftID) || !in.BindQuote || in.AgentBudget) || !in.validMediaSeed() ||
 		in.AgentPromptLength < 0 ||
 		in.AgentPromptLength > 32768 ||
-		(!in.AgentBudget && (in.RunLimit != "" || in.AgentPromptLength != 0 || len(in.AgentFileIDs) != 0)) {
+		(!in.AgentBudget && (in.CanvasText || in.RunLimit != "" ||
+			in.AgentPromptLength != 0 || len(in.AgentFileIDs) != 0)) {
 		return out, ErrInvalid
 	}
 	if in.AgentBudget {
@@ -182,7 +184,8 @@ func addEstimateDocuments(tx *gorm.DB, actor string, ids []string, intent *model
 func (s *Service) agentBudgetEstimate(ctx context.Context, actor string, in EstimateInput) (Estimate, error) {
 	var out Estimate
 	input := in.Input
-	if input.ScopeID != scope.PersonalID(actor) || !validID(input.ModelID) ||
+	if (in.CanvasText && len(in.AgentFileIDs) > 0) ||
+		input.ScopeID != scope.PersonalID(actor) || !validID(input.ModelID) ||
 		(in.AgentRequestID != "" && !validID(in.AgentRequestID)) ||
 		in.ReferenceCount == nil || (*in.ReferenceCount < 0 || *in.ReferenceCount > 128) ||
 		len(input.InputAssetIDs)+len(in.InputVideoAssetIDs)+len(input.InputVideoAssetIDs)+len(input.Parameters) != 0 ||
@@ -231,6 +234,9 @@ func (s *Service) estimateAgentTx(
 		return ErrPricing
 	}
 	task := settings.Policy.Task
+	if in.CanvasText {
+		task.AgentModelCalls = 1
+	}
 	raw := in.RunLimit
 	if raw == "" {
 		raw, err = ReadRunLimitTx(tx, actor)

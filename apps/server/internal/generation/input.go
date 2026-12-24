@@ -13,12 +13,17 @@ import (
 )
 
 func validateMediaContext(in Input, kind string) error {
-	if in.VideoMode != "" && (kind != "video" || !in.toolVideo || in.CanvasID != "" ||
-		in.retake != nil || in.avatar != nil || !validToolVideoMode(in)) {
+	if in.toolVideo && in.VideoMode != "" {
+		if kind != "video" || in.retake != nil || in.avatar != nil || in.DraftAssetID != "" ||
+			in.VideoEffectID != "" || in.CanvasID != "" || !validToolVideoMode(in) {
+			return ErrInvalid
+		}
+	} else if (in.VideoMode != "" || in.VideoEffectID != "" || in.DraftAssetID != "") &&
+		(kind != "video" || in.CanvasID == "") {
 		return ErrInvalid
 	}
-	if len(in.InputAudioAssetIDs) != 0 && (kind != "video" || !in.toolVideo || in.retake != nil || in.avatar != nil ||
-		in.CanvasID != "") {
+	if len(in.InputAudioAssetIDs) != 0 && (kind != "video" || (!in.toolVideo && in.CanvasID == "") ||
+		in.retake != nil || in.avatar != nil) {
 		return ErrInvalid
 	}
 	if in.VoiceID != "" && (kind != "audio" || in.AudioMode != "tts" || !validID(in.VoiceID)) {

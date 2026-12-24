@@ -1,4 +1,12 @@
 export const canvasMessages = {
+  textAssistant: {
+    unavailable: '文本服务暂不可用',
+    checkInput: '请检查文本输入',
+    audioUnsupported: '文本模型不支持引用音频',
+    tooLong: '文本过长，请缩短指令或引用内容',
+    generate: '生成',
+    translate: '翻译',
+  },
   crew: {
     meet: '开会',
     shoot: '开拍',

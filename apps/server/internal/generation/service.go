@@ -75,6 +75,8 @@ type Input struct {
 	InputVideoAssetIDs     []string               `json:"inputVideoAssetIds,omitempty"`
 	InputAudioAssetIDs     []string               `json:"inputAudioAssetIds,omitempty"`
 	VideoMode              string                 `json:"videoMode,omitempty"`
+	VideoEffectID          string                 `json:"videoEffectId,omitempty"`
+	DraftAssetID           string                 `json:"draftAssetId,omitempty"`
 }
 type Task struct {
 	CanvasNodePrompt       *string                    `json:"-"`
@@ -495,6 +497,9 @@ func matchesCanvasInput(in Input, kind string, resolved canvas.ExecutionInput) b
 		reflect.DeepEqual(in.Parameters, resolved.Parameters) &&
 		reflect.DeepEqual(in.InputAssetIDs,
 			mergeAgentReferences(resolved.InputAssetIDs, in.agentReferenceAssetIDs)) &&
+		in.VideoMode == resolved.VideoMode && in.VideoEffectID == resolved.VideoEffectID &&
+		in.DraftAssetID == resolved.DraftAssetID &&
+		equalVideoIDs(in.InputAudioAssetIDs, resolved.InputAudioAssetIDs) &&
 		equalVideoIDs(in.InputVideoAssetIDs, resolved.InputVideoAssetIDs)
 }
 
@@ -566,12 +571,13 @@ func (s *Service) freezeTask(tx *gorm.DB, task *Task, in Input, policy platform.
 	runtime.Protocol = resolved.Protocol
 	runtime.InputBaseURL = s.InputBaseURL
 	runtime.Route = resolved.Route
-	if in.VideoMode != "" {
-		if err := freezeToolVideoMode(in, resolved, &runtime); err != nil {
-			return nil, err
-		}
-	} else {
+	switch {
+	case in.VideoMode == "":
 		runtime.Alternatives, e = s.freezeAlternatives(tx, scopeID, kind, in, runtime, resolved.Alternatives)
+	case in.toolVideo:
+		e = freezeToolVideoMode(in, resolved, &runtime)
+	default:
+		e = s.freezeVideoMode(tx, scopeID, in, resolved, &runtime)
 	}
 	if e != nil {
 		return nil, e

@@ -1,5 +1,7 @@
 import type { CanvasDocument, CanvasNode } from './document'
 import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { safeVectorSource } from './image/svg-source'
+import { isRecord } from './nodes/draft-data'
 import { nodePolicies } from './nodes/builtins'
 
 export function parseClipboardNode(text: string, catalog: ModelTemplate[] = []): CanvasNode | null {
@@ -11,6 +13,43 @@ export function parseClipboardNode(text: string, catalog: ModelTemplate[] = []):
       return null
     const data = nodePolicies.get(n.type).clipboard(n.data, catalog)
     if (!data) return null
+    const a: unknown = n.data.authoring
+    if (isRecord(a)) {
+      const settings: NonNullable<CanvasNode['data']['authoring']> = {}
+      if (n.type === 'text' && !data.imageStyle) {
+        if (typeof a.instruction === 'string' && a.instruction.length <= 12000) {
+          settings.instruction = a.instruction
+          if (typeof a.textModelId === 'string' && /^[a-zA-Z0-9._:/-]{1,160}$/.test(a.textModelId))
+            settings.textModelId = a.textModelId
+        } else if (
+          typeof a.videoEffectId === 'string' &&
+          /^[a-z0-9_-]{1,80}$/.test(a.videoEffectId)
+        ) {
+          settings.videoEffectId = a.videoEffectId
+        }
+      } else if (n.type === 'video') {
+        const { videoMode, videoCount } = a
+        if (
+          videoMode === 'auto' ||
+          videoMode === 'frames' ||
+          videoMode === 'reference' ||
+          videoMode === 'edit' ||
+          videoMode === 'draft' ||
+          videoMode === 'final'
+        )
+          settings.videoMode = videoMode
+        if (
+          typeof videoCount === 'number' &&
+          Number.isInteger(videoCount) &&
+          videoCount >= 1 &&
+          videoCount <= 8
+        )
+          settings.videoCount = videoCount
+      } else if (n.type === 'image' && typeof a.svg === 'string' && a.svg.length <= 105000) {
+        settings.svg = safeVectorSource(a.svg)
+      }
+      if (Object.keys(settings).length) data.authoring = settings
+    }
     return {
       id: '',
       schemaVersion: 1,

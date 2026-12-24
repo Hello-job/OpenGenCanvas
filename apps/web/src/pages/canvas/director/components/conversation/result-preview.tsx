@@ -29,6 +29,7 @@ function Scene({ document }: { document: DirectorStoredDocument }) {
       <Suspense fallback={null}>
         {scene.panoramaAssetId && (
           <PanoramaBackground
+            flat={scene.flatBackground}
             url={`/api/v1/image-assets/${scene.panoramaAssetId}`}
             radius={scene.panoramaRadius}
             rotation={scene.panoramaRotation}

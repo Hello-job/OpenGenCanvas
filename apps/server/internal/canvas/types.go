@@ -97,7 +97,26 @@ type AudioConfig struct {
 	Mode    string                `json:"mode"`
 	Drafts  map[string]AudioDraft `json:"drafts"`
 }
+type TimelineClip struct {
+	AssetID string  `json:"assetId"`
+	AudioID string  `json:"audioId,omitempty"`
+	Start   float64 `json:"start"`
+	End     float64 `json:"end"`
+	Mute    bool    `json:"mute"`
+}
+type Authoring struct {
+	Timeline      []TimelineClip `json:"timeline,omitempty"`
+	Instruction   *string        `json:"instruction,omitempty"`
+	TextModelID   string         `json:"textModelId,omitempty"`
+	MutedTaskID   string         `json:"mutedTaskId,omitempty"`
+	VideoEffectID string         `json:"videoEffectId,omitempty"`
+	VideoMode     string         `json:"videoMode,omitempty"`
+	VideoCount    int            `json:"videoCount,omitempty"`
+	SVG           string         `json:"svg,omitempty"`
+}
+
 type Data struct {
+	Authoring        *Authoring                `json:"authoring,omitempty"`
 	CinemaLook       *CinemaLook               `json:"cinemaLook,omitempty"`
 	ImageBatch       *ImageBatch               `json:"imageBatch,omitempty"`
 	ImageEditor      *ImageEditorDocument      `json:"imageEditor,omitempty"`
@@ -123,6 +142,7 @@ type Data struct {
 	AssetID          string                    `json:"assetId,omitempty"`
 }
 type Asset struct {
+	DurationMS  int64     `json:"durationMs,omitempty" gorm:"->"`
 	ScopeID     string    `json:"scopeId"`
 	ID          string    `json:"id"`
 	ContentType string    `json:"contentType"`

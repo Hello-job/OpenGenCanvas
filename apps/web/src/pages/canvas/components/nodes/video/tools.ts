@@ -1,9 +1,15 @@
 import { lazy } from 'react'
-import { Scissors, Camera, Split, Maximize } from 'lucide-react'
+import { Film, Scissors, Camera, Split, Maximize } from 'lucide-react'
 import type { ToolWorkspaceDefinition } from '@/pages/canvas/components/tools/workspace-context'
 import type { ToolDefinition } from '@/pages/canvas/editor/tool-registry'
 import { VideoFrameTrigger } from './frame-trigger'
 export const videoWorkspaces: readonly ToolWorkspaceDefinition[] = [
+  {
+    id: 'video.timeline',
+    label: '视频剪辑',
+    Icon: Film,
+    Component: lazy(() => import('../production/timeline')),
+  },
   {
     id: 'video.trim',
     label: '裁剪',

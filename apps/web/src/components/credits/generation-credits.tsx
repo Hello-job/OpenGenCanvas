@@ -4,13 +4,30 @@ import { billing } from '@/i18n/messages/billing'
 export function GenerationCredits({
   amount,
   description,
+  deferred,
+  onRetry,
 }: {
   amount: string
   description?: string
+  deferred?: string
+  onRetry?: () => void
 }) {
+  if (onRetry)
+    return (
+      <button className="text-xs underline" type="button" onClick={onRetry}>
+        {billing.retryEstimate}
+      </button>
+    )
+  if (deferred)
+    return (
+      <span role="status" className="text-xs text-muted-foreground">
+        {deferred}
+      </span>
+    )
   return (
     <span
       role="status"
+      title={description}
       aria-label={description || (amount ? billing.creditAmount(amount) : undefined)}
       className={
         amount

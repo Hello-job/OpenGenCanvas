@@ -9,19 +9,21 @@ import (
 )
 
 type ExecutionInput struct {
-	NodePrompt                        string
-	RepaintUserPrompt                 string
-	ImageRecipe                       *imagetools.Recipe
-	VoiceID                           string
-	ModelID, TemplateRevision, Prompt string
-	Kind                              string
-	AudioMode                         string
-	Parameters                        map[string]any
-	InputAssetIDs                     []string
-	InputVideoAssetIDs                []string
-	Repaint                           *RepaintInput
-	ImageOperation                    *ImageOperation
-	legacyCinemaPrompt                string
+	NodePrompt                             string
+	RepaintUserPrompt                      string
+	ImageRecipe                            *imagetools.Recipe
+	VoiceID                                string
+	ModelID, TemplateRevision, Prompt      string
+	Kind                                   string
+	AudioMode                              string
+	Parameters                             map[string]any
+	InputAssetIDs                          []string
+	InputVideoAssetIDs                     []string
+	InputAudioAssetIDs                     []string
+	VideoMode, VideoEffectID, DraftAssetID string
+	Repaint                                *RepaintInput
+	ImageOperation                         *ImageOperation
+	legacyCinemaPrompt                     string
 }
 
 func (input ExecutionInput) MatchesPrompt(prompt string) bool {
@@ -80,6 +82,9 @@ func (s *Service) Execution(tx *gorm.DB, user, id, nodeID string, revision int64
 		ImageRecipe: node.Data.ImageRecipe, Kind: node.Type, ModelID: g.ModelID, TemplateRevision: g.TemplateRevision,
 		Parameters: g.Parameters, InputAssetIDs: []string{}, InputVideoAssetIDs: []string{},
 	}
+	if a := node.Data.Authoring; node.Type == "video" && a != nil && a.VideoMode != "auto" {
+		result.VideoMode = a.VideoMode
+	}
 	if node.Type == "audio" {
 		if node.Data.Audio == nil {
 			return result, ErrInvalid
@@ -102,17 +107,14 @@ func connectedInputs(
 	nodes map[string]Node,
 	edges map[string]Edge,
 ) (ExecutionInput, error) {
-	incoming := []Edge{}
-	for _, edge := range edges {
-		if edge.Target == node.ID && edge.TargetPort != "source-media" {
-			incoming = append(incoming, edge)
-		}
-	}
-	sort.Slice(incoming, func(i, j int) bool { return incoming[i].Order < incoming[j].Order })
+	incoming := generationInputs(node.ID, edges)
 	text := []string{}
 	seen := map[string]bool{}
 	for _, edge := range incoming {
 		source := nodes[edge.Source]
+		if result.VideoMode == "final" && (len(incoming) != 1 || source.Type != "video" || source.Data.AssetID == "") {
+			return result, ErrInvalid
+		}
 		if source.Data.LayerComposition != nil {
 			return result, ErrInvalid
 		}
@@ -121,6 +123,9 @@ func connectedInputs(
 				return result, err
 			}
 		} else if source.Type == "text" {
+			if err := result.connectVideoEffect(source.Data.Authoring); err != nil {
+				return result, err
+			}
 			if value := strings.TrimSpace(source.Data.Text); value != "" {
 				text = append(text, value)
 			}
@@ -143,7 +148,8 @@ func connectedInputs(
 }
 func (result *ExecutionInput) connectMedia(source Node, seen map[string]bool) bool {
 	asset := source.Data.AssetID
-	if asset == "" || (source.Type != "image" && !(source.Type == "video" && result.Kind == "video")) {
+	videoReference := (source.Type == "video" || source.Type == "audio") && result.Kind == "video"
+	if asset == "" || (source.Type != "image" && !videoReference) {
 		return false
 	}
 	key := source.Type + ":" + asset
@@ -153,6 +159,10 @@ func (result *ExecutionInput) connectMedia(source Node, seen map[string]bool) bo
 	seen[key] = true
 	if source.Type == "image" {
 		result.InputAssetIDs = append(result.InputAssetIDs, asset)
+	} else if source.Type == "audio" {
+		result.InputAudioAssetIDs = append(result.InputAudioAssetIDs, asset)
+	} else if result.VideoMode == "final" {
+		result.DraftAssetID = asset
 	} else {
 		result.InputVideoAssetIDs = append(result.InputVideoAssetIDs, asset)
 	}
@@ -262,4 +272,26 @@ func (s *Service) ValidateAgentPlan(tx *gorm.DB, user string, plan AgentPlan, as
 		}
 	}
 	return nil
+}
+
+func (result *ExecutionInput) connectVideoEffect(a *Authoring) error {
+	if a == nil || a.VideoEffectID == "" {
+		return nil
+	}
+	if result.Kind != "video" || result.VideoEffectID != "" {
+		return ErrInvalid
+	}
+	result.VideoEffectID = a.VideoEffectID
+	return nil
+}
+
+func generationInputs(nodeID string, edges map[string]Edge) []Edge {
+	incoming := []Edge{}
+	for _, edge := range edges {
+		if edge.Target == nodeID && edge.TargetPort != "source-media" {
+			incoming = append(incoming, edge)
+		}
+	}
+	sort.Slice(incoming, func(i, j int) bool { return incoming[i].Order < incoming[j].Order })
+	return incoming
 }

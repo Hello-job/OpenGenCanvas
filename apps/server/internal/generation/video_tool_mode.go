@@ -75,7 +75,7 @@ func (s *Service) validateVideoInputs(
 	if err != nil || !seedance {
 		return err
 	}
-	return s.validateSeedanceAudio(tx, audio, local)
+	return s.validateSeedanceAudio(tx, scopeID, audio, local)
 }
 
 func (s *Service) validateRelaySource(tx *gorm.DB, scopeID, model string, in Input) error {
@@ -102,7 +102,7 @@ func (s *Service) validateRelaySource(tx *gorm.DB, scopeID, model string, in Inp
 	return nil
 }
 
-func (s *Service) validateSeedanceAudio(tx *gorm.DB, a Asset, local bool) error {
+func (s *Service) validateSeedanceAudio(tx *gorm.DB, scopeID string, a Asset, local bool) error {
 	if !local && !validInputBase(s.InputBaseURL) {
 		return ErrVideoInputDelivery
 	}
@@ -119,6 +119,10 @@ func (s *Service) validateSeedanceAudio(tx *gorm.DB, a Asset, local bool) error 
 			return ErrInvalid
 		}
 		a.DurationMS = info.DurationMS
+		if err = tx.Table("audio_assets").Where("id=? AND scope_id=? AND duration_ms=0", a.ID, scopeID).
+			UpdateColumn("duration_ms", a.DurationMS).Error; err != nil {
+			return err
+		}
 	}
 	if a.DurationMS < 2000 || a.DurationMS > 30000 {
 		return ErrInvalid

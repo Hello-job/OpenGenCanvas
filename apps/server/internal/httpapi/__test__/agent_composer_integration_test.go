@@ -63,29 +63,8 @@ func TestAgentComposerIntegration(t *testing.T) {
 	if err = database.Migrate(ctx, db); err != nil {
 		t.Fatal(err)
 	}
-	defer func() {
-		if e := db.ORM.Exec("DELETE FROM canvases WHERE owner_id LIKE 'composer-%'").Error; e != nil {
-			t.Error(e)
-		}
-		for _, table := range []string{"agent_media_requests", "agent_artifacts", "agent_steps", "agent_messages", "agent_runs", "agent_sessions", "agent_image_upload_requests", "agent_file_upload_requests", "agent_files", "image_assets", "image_tasks", "users"} {
-			filter := "user_id LIKE 'composer-%'"
-			if table == "agent_artifacts" || table == "agent_steps" || table == "agent_messages" {
-				filter = "run_id IN (SELECT id FROM agent_runs WHERE user_id LIKE 'composer-%')"
-			}
-			if table == "users" {
-				filter = "id LIKE 'composer-%'"
-			}
-			if e := db.ORM.Exec("DELETE FROM " + table + " WHERE " + filter).Error; e != nil {
-				t.Error(e)
-			}
-		}
-		if e := db.ORM.Exec("DELETE FROM published_models WHERE connection_id IN (SELECT id FROM provider_connections WHERE name LIKE 'Composer%')").Error; e != nil {
-			t.Error(e)
-		}
-		if e := db.ORM.Exec("DELETE FROM provider_connections WHERE name LIKE 'Composer%'").Error; e != nil {
-			t.Error(e)
-		}
-	}()
+	// This fixture owns a disposable database. Immutable price and ledger rows
+	// keep their actor and model references until the runner removes that database.
 	password := "Composer fixture password 123!"
 	hash, _ := auth.HashPassword(password)
 	for _, role := range []string{"user", "other"} {
@@ -122,6 +101,15 @@ func TestAgentComposerIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if err = db.ORM.Create(&auth.User{
+		ID: "composer-admin", Email: "composer-admin@example.test",
+		PasswordHash: hash, Role: "admin"}).Error; err != nil {
+		t.Fatal(err)
+	}
+	pricing := &credits.Service{DB: db.ORM, Models: modelService}
+	for _, id := range []string{model.ID, textModel.ID, imageModel.ID} {
+		listFixture(t, pricing, "composer-admin", id, 0)
+	}
 	catalog, err := modelService.Public(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -131,6 +119,19 @@ func TestAgentComposerIntegration(t *testing.T) {
 		if candidate.ID == imageModel.ID {
 			revision = candidate.Revision
 		}
+	}
+	// Each capability change invalidates the previous retail revision.
+	reprice := func(id string) {
+		t.Helper()
+		d, e := modelService.ChannelDefinition(ctx, id)
+		mustProvider(t, e)
+		var version int64
+		mustProvider(t, db.ORM.Table("model_price_books").Select("version").
+			Where("model_id=?", id).Scan(&version).Error)
+		_, e = pricing.Publish(ctx, "composer-admin", id, credits.PriceInput{
+			Version: version, TemplateRevision: d.Revision,
+			Rules: []credits.Rule{{Action: "inference", When: map[string]any{}, Unit: "request", Rate: "2000"}}})
+		mustProvider(t, e)
 	}
 	// Recreate a pre-limit catalogue and execute the actual upgrade SQL without
 	// deleting Goose history: newer migrations may already follow version 23.
@@ -145,6 +146,8 @@ func TestAgentComposerIntegration(t *testing.T) {
 	if err := db.ORM.Exec(strings.TrimPrefix(strings.Split(string(upgrade), "-- +goose Down")[0], "-- +goose Up")).Error; err != nil {
 		t.Fatal(err)
 	}
+	reprice(model.ID)
+	reprice(textModel.ID)
 	migrated, err := modelService.PublicChat(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -161,6 +164,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	reprice(model.ID)
 	textModel.Version++
 	for _, limit := range []int{0, 33} {
 		invalid := config
@@ -199,6 +203,10 @@ func TestAgentComposerIntegration(t *testing.T) {
 		}
 		if err := json.Unmarshal(raw, &body); err != nil {
 			return nil, err
+		}
+		if strings.Contains(string(raw), "canvas-text-fixture") &&
+			(bytes.Contains(raw, []byte(`"tools":`)) || bytes.Contains(raw, []byte(`"tool_choice":`))) {
+			t.Error("canvas text exposed tools")
 		}
 		if strings.Contains(string(raw), "请根据提供的参考图片反推") {
 			var wire struct {
@@ -379,6 +387,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	reprice(model.ID)
 	input.ModelRevision = fmt.Sprintf("chat-v1:%d", model.Version)
 	textInput := input
 	textInput.RequestID = uid(7)
@@ -431,6 +440,43 @@ func TestAgentComposerIntegration(t *testing.T) {
 	request("POST", "/api/v1/agent/runs", token, nodeInput, 409)
 	nodeInput.Parts[1].NodeID = source.ID
 	request("POST", "/api/v1/agent/runs", token, nodeInput, 202)
+	t.Run("single call canvas text", func(t *testing.T) {
+		msg := "canvas-text-fixture"
+		req := agent.Input{
+			CanvasText: true, RequestID: uid(218), ModelID: model.ID,
+			ModelRevision: input.ModelRevision, Text: msg,
+			Parts: []agent.PromptPart{{Type: "text", Text: msg}}, PluginIDs: &[]string{},
+			MediaOptions: &agent.MediaOptions{PermissionMode: "manual",
+				Context: &canvas.AgentContext{CanvasID: uid(21)}}}
+		estimate := credits.EstimateInput{
+			AgentBudget: true, CanvasText: true, AgentRequestID: req.RequestID,
+			AgentPromptLength: len(msg), ReferenceCount: imagePtr(0),
+			Input: credits.QuoteInput{
+				ModelID: req.ModelID, TemplateRevision: req.ModelRevision,
+				ScopeID: "personal:composer-user"}}
+		var q credits.Estimate
+		if err := json.Unmarshal(request("POST", "/api/v1/credit-estimates", token, estimate, 200), &q); err != nil ||
+			q.Calls != 1 || q.BudgetPreview == "" {
+			t.Fatal("single call quote", q.Calls, err)
+		}
+		req.BudgetPreview = q.BudgetPreview
+		bad := req
+		bad.PluginIDs = &[]string{"unexpected"}
+		request("POST", "/api/v1/agent/runs", token, bad, 400)
+		var accepted agent.Run
+		if err := json.Unmarshal(request("POST", "/api/v1/agent/runs", token, req, 202), &accepted); err != nil {
+			t.Fatal(err)
+		}
+		if err := service.Execute(ctx, accepted.ID); err != nil {
+			t.Fatal(err)
+		}
+		var detail agent.Detail
+		detailPath := "/api/v1/agent/requests/" + req.RequestID + "?canvasId=" + uid(21)
+		rawDetail := request("GET", detailPath, token, nil, 200)
+		if err := json.Unmarshal(rawDetail, &detail); err != nil || detail.Run.Status != "succeeded" {
+			t.Fatal("canvas text result", detail.Run.Status, detail.Run.ErrorCode, err)
+		}
+	})
 	t.Run("canvas image reverse prompt", func(t *testing.T) {
 		const marker = "[ImageTool:v1:reverse-prompt]\n"
 		selection := &canvas.AgentContext{CanvasID: uid(21), SelectedNodeIDs: []string{source.ID}}
@@ -509,6 +555,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 	}
 	excess := mediaInput
 	excess.RequestID = uid(33)
+	reprice(model.ID)
 	excess.ModelRevision = fmt.Sprintf("chat-v1:%d", model.Version)
 	request("POST", "/api/v1/agent/runs", token, excess, 400)
 	db.ORM.Table("agent_runs").Where("request_id = ?", excess.RequestID).Count(&count)
@@ -533,9 +580,15 @@ func TestAgentComposerIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := modelService.SaveModel(ctx, "", models.ModelInput{ConnectionID: connection.ID, TemplateID: models.ChatTemplateID, Name: "单图测试模型", Enabled: &enabled, UpstreamModel: imagePtr("composer-vision-single"), ChatConfig: &low}); err != nil {
+	reprice(model.ID)
+	single, err := modelService.SaveModel(ctx, "", models.ModelInput{
+		ConnectionID: connection.ID, TemplateID: models.ChatTemplateID,
+		Name: "单图测试模型", Enabled: &enabled,
+		UpstreamModel: imagePtr("composer-vision-single"), ChatConfig: &low})
+	if err != nil {
 		t.Fatal(err)
 	}
+	listFixture(t, pricing, "composer-admin", single.ID, 0)
 	requests, err := service.MediaRequests(ctx, "composer-user", mediaRun.SessionID)
 	if err != nil || len(requests) != 1 || len(requests[0].InputAssetIDs) != 2 || requests[0].InputAssetIDs[0] != second.ID || requests[0].InputAssetIDs[1] != asset.ID || requests[0].GenerationTaskID != nil || requests[0].Status != "pending" {
 		t.Fatal("explicit image inputs not consumed by proposal", requests, err)
@@ -586,6 +639,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 		if err != nil || channel.ChatConfig.MaxImages != nil || channel.ChatConfig.MaxDocuments != nil {
 			t.Fatal("save materialized defaults", err)
 		}
+		listFixture(t, pricing, "composer-admin", channel.ID, 0)
 		catalogItem := func(id string) models.ChatModel {
 			t.Helper()
 			var catalog struct {
@@ -697,8 +751,8 @@ func TestAgentComposerIntegration(t *testing.T) {
 			t.Fatal("budget preview ignored document limits", string(response))
 		}
 		estimate.AgentFileIDs = []string{files[1].ID, files[1].ID}
-		// Repeated references pass the attachment check and reach this fixture's unpriced model.
-		request("POST", "/api/v1/credit-estimates", token, estimate, 422)
+		// Repeated references are one document for the priced channel.
+		request("POST", "/api/v1/credit-estimates", token, estimate, 200)
 		estimate.AgentFileIDs = []string{uid(999)}
 		request("POST", "/api/v1/credit-estimates", token, estimate, 400)
 		big := build(121, 5)
@@ -760,6 +814,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		reprice(channel.ID)
 		five.ModelRevision = catalogItem(channel.ID).Revision
 		request("POST", "/api/v1/agent/runs", token, five, 202)
 	})

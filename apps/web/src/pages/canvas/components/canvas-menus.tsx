@@ -1,3 +1,6 @@
+import { useStore } from 'zustand'
+import { useCanvasEditor } from './context'
+import { canAddConnected } from '../editor/document'
 import type { RefObject } from 'react'
 import type { NodeKind } from '@/pages/canvas/editor/document'
 import type { ToolContext } from '@/pages/canvas/editor/tool-registry'
@@ -31,9 +34,10 @@ export function CanvasMenus({
   showAddMenu: () => void
   toolContext: (nodeId?: string, edgeId?: string) => ToolContext
   executeTool: (id: string, nodeId?: string, edgeId?: string) => void
-  add: (type: NodeKind) => void
+  add: (type: NodeKind, ai?: boolean, workspace?: 'vector' | 'timeline') => void
   upload: () => void
 }) {
+  const doc = useStore(useCanvasEditor().document)
   return (
     <CanvasMenu
       key={`${menu.kind}:${menu.id ?? ''}:${menu.x}:${menu.y}`}
@@ -113,10 +117,25 @@ export function CanvasMenus({
               图片编辑器
             </MenuItem>
           )}
+          {!menu.source && !menu.target && (
+            <MenuItem disabled={!writable} onClick={() => add('image', false, 'vector')}>
+              SVG 矢量编辑器
+            </MenuItem>
+          )}
+          {!menu.source && !menu.target && (
+            <MenuItem disabled={!writable} onClick={() => add('video', false, 'timeline')}>
+              视频剪辑器
+            </MenuItem>
+          )}
+          {!team && canAddConnected(doc, 'text', menu.source, menu.target, true) && (
+            <MenuItem disabled={!writable} onClick={() => add('text', true)}>
+              AI 文本
+            </MenuItem>
+          )}
           {nodeRegistry.list
             .filter(
               (entry) =>
-                (!menu.source || entry.acceptsInput) &&
+                canAddConnected(doc, entry.type, menu.source, menu.target) &&
                 (!team || !['script', 'director'].includes(entry.type)),
             )
             .map(({ type, Icon, label }) => {

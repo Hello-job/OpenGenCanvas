@@ -1461,12 +1461,74 @@ paths:
         '422': {$ref: '#/components/responses/Error'}
         '502': {$ref: '#/components/responses/Error'}
         '503': {$ref: '#/components/responses/Error'}
+  /api/v1/media-assets/pdf-text:
+    post:
+      operationId: extractCanvasPDF
+      security:
+      - session: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: {type: string, format: binary}
+      responses:
+        '200':
+          description: Extracted text of the selected PDF. The source file is not retained.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [text]
+                properties:
+                  text: {type: string}
+        '400':
+          $ref: '#/components/responses/Error'
+  /api/v1/media-assets/collections:
+    post:
+      operationId: organizeMediaAssets
+      security:
+      - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scopeId, folder, items]
+              properties:
+                scopeId: {type: string}
+                folder: {type: string, minLength: 1, maxLength: 80}
+                tags: {type: array, maxItems: 20, items: {type: string, maxLength: 80}}
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 1000
+                  items:
+                    type: object
+                    required: [id, kind]
+                    properties:
+                      id: {type: string, format: uuid}
+                      kind: {type: string, enum: [image, video, audio]}
+      responses:
+        '204':
+          description: Saved to the scope collection.
+        '400':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
   /api/v1/media-assets:
     get:
       operationId: listMediaAssets
       security:
       - session: []
       parameters:
+      - in: query
+        name: collection
+        schema: {type: string, maxLength: 80}
       - in: query
         name: scopeId
         schema: {type: string}
@@ -5168,6 +5230,17 @@ paths:
             application/json:
               schema: {$ref: '#/components/schemas/AgentMediaTask'}
         '404': {$ref: '#/components/responses/Error'}
+  /api/v1/media-assets/uploads/{requestId}/parts:
+    delete:
+      operationId: cancelCanvasMediaUploadParts
+      summary: Remove only this caller's uncommitted upload parts
+      security: [{session: []}]
+      parameters:
+      - {name: requestId, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '204': {description: No incomplete upload remains for this caller.}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
   /api/v1/media-assets/uploads/{requestId}:
     get:
       operationId: getCanvasMediaUpload
@@ -5203,9 +5276,20 @@ paths:
               type: object
               required: [input, file]
               properties:
+                offset: {type: string, description: Byte offset for resumable video upload in 4 MiB parts.}
+                total: {type: string, description: Total video size in bytes.}
                 input: {type: string, description: JSON encoded MediaUploadInput, at most 4096 bytes}
                 file: {type: string, format: binary}
       responses:
+        '202':
+          description: Part stored for up to 30 minutes on this instance.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [nextOffset]
+                properties:
+                  nextOffset: {type: integer}
         '201':
           description: Archived owned media, including an identical retry
           content:
@@ -9633,6 +9717,7 @@ components:
         draftId: {type: string, format: uuid, description: Per-draft identity for repeated bound estimates.}
         agentPromptLength: {type: integer, minimum: 0, maximum: 32768}
         runLimit: {type: string}
+        canvasText: {type: boolean, description: Quote a single tool-free canvas text call with agentBudget.}
         agentBudget: {type: boolean, description: Return the standard Agent run inference budget ceiling for the personal scope. Prompt may be empty. Media tools are priced separately.}
         input: {$ref: '#/components/schemas/CreditQuoteInput'}
         referenceCount: {type: integer, minimum: 0}
@@ -11557,6 +11642,7 @@ components:
         imageCrew: {type: boolean, description: Enable director-led art and camera delegation for this canvas turn only.}
         budgetPreview: {type: string, maxLength: 64}
         runLimit: {type: string, pattern: '^[1-9][0-9]{0,15}$', description: Optional total Agent turn ceiling in millionths of a credit across inference and media. New ordinary Agent submissions use the saved account preference when omitted.}
+        canvasText: {type: boolean, description: A new canvas text or translation request without tools.}
         imageToolId: {type: string, enum: [reverse-prompt]}
         codeRequirement: {$ref: '#/components/schemas/AgentCodeRequirementInput'}
         imageRequirement: {$ref: '#/components/schemas/AgentImageRequirementInput'}
@@ -12561,6 +12647,7 @@ components:
       additionalProperties: false
       properties:
         videoTaskModes: {type: array, items: {type: string, enum: [reference, edit, extend]}}
+        supportsSeedanceDraft: {type: boolean}
         supportsAudioReference: {type: boolean}
         tags: {type: array, items: {type: string}}
         availability: {$ref: '#/components/schemas/PublicAvailability'}
@@ -12651,6 +12738,7 @@ components:
         maxImages: {type: integer, minimum: 0, maximum: 4}
         minVideos: {type: integer, minimum: 0, maximum: 1}
         videoTaskModes: {type: array, items: {type: string, enum: [reference, edit, extend]}}
+        supportsSeedanceDraft: {type: boolean}
         supportsAudioReference: {type: boolean}
         maxVideos: {type: integer, minimum: 0, maximum: 1}
         unavailableReason: {type: string}
@@ -14408,6 +14496,10 @@ components:
             - string
             - number
             - boolean
+        videoMode: {type: string, enum: [frames, reference, edit, draft, final]}
+        videoEffectId: {type: string, maxLength: 80}
+        draftAssetId: {type: string, format: uuid}
+        inputAudioAssetIds: {type: array, maxItems: 1, items: {type: string, format: uuid}}
         inputVideoAssetIds:
           type: array
           maxItems: 1
@@ -14718,6 +14810,7 @@ components:
         scopeId: {type: string}
         id: {type: string, format: uuid}
         contentType: {type: string, enum: [audio/mpeg, audio/wav]}
+        durationMs: {type: integer, minimum: 1}
         byteSize: {type: integer}
         width: {type: integer, const: 0}
         height: {type: integer, const: 0}
@@ -15375,6 +15468,7 @@ components:
           $ref: '#/components/schemas/DirectorVector3'
         backgroundColor:
           type: string
+        flatBackground: {type: boolean}
         panoramaRotation:
           type: number
         panoramaRadius:
@@ -16009,10 +16103,35 @@ components:
             name: {type: string, minLength: 1, maxLength: 64}
             colors: {type: array, minItems: 1, maxItems: 8, items: {type: string, pattern: '^#[0-9a-fA-F]{6}$'}}
             strength: {type: integer, minimum: 0, maximum: 100, description: Video grading intensity in percent}
+    CanvasAuthoring:
+      type: object
+      additionalProperties: false
+      properties:
+        instruction: {type: string, maxLength: 12000}
+        textModelId: {type: string, maxLength: 160}
+        mutedTaskId: {type: string, format: uuid}
+        videoMode: {type: string, enum: [auto, frames, reference, edit, draft, final]}
+        videoEffectId: {type: string, maxLength: 80}
+        videoCount: {type: integer, minimum: 1, maximum: 8}
+        timeline:
+          type: array
+          maxItems: 30
+          items:
+            type: object
+            additionalProperties: false
+            required: [assetId, start, end, mute]
+            properties:
+              assetId: {type: string, format: uuid}
+              audioId: {type: string, format: uuid}
+              start: {type: number, minimum: 0}
+              end: {type: number, minimum: 0.04}
+              mute: {type: boolean}
+        svg: {type: string, maxLength: 300000}
     CanvasNodeData:
       type: object
       additionalProperties: false
       properties:
+        authoring: {$ref: '#/components/schemas/CanvasAuthoring'}
         cinemaLook: {$ref: '#/components/schemas/CanvasCinemaLook'}
         scriptView: {$ref: '#/components/schemas/CanvasScriptView'}
         script: {$ref: '#/components/schemas/CanvasScriptDocument'}

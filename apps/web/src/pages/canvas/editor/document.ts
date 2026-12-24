@@ -15,6 +15,7 @@ export type CanvasNode = {
   size?: { width: number; height: number }
   zIndex?: number
   data: {
+    authoring?: SavedNode['data']['authoring']
     cinemaLook?: SavedNode['data']['cinemaLook']
     script?: SavedNode['data']['script']
     scriptView?: SavedNode['data']['scriptView']
@@ -57,7 +58,7 @@ export type CanvasDocument = { nodes: CanvasNode[]; edges: CanvasEdge[] }
 export function connectionSources(document: CanvasDocument, source: string): CanvasNode[] {
   const node = document.nodes.find((node) => node.id === source)
   if (!node) return []
-  if (node.type !== 'group') return [node]
+  if (!isContainer(node)) return [node]
   const byId = new Map(document.nodes.map((node) => [node.id, node]))
   return memberIds(node).flatMap((id) => {
     const member = byId.get(id)
@@ -70,7 +71,7 @@ export function connectionSources(document: CanvasDocument, source: string): Can
 }
 
 export function canConnect(document: CanvasDocument, source: string, target: string): boolean {
-  const group = document.nodes.find((node) => node.id === source && node.type === 'group')
+  const group = document.nodes.find((node) => node.id === source && isContainer(node))
   if (group) {
     if (memberIds(group).includes(target)) return false
     const sources = connectionSources(document, source)
@@ -84,15 +85,16 @@ export function canConnect(document: CanvasDocument, source: string, target: str
     }
     return added
   }
-  if (document.nodes.some((node) => node.id === source && isContainer(node))) return false
+  if (document.edges.length >= 4000) return false
   if (
     document.nodes.some((node) => node.id === source && node.type === 'audio') &&
-    document.nodes.find((node) => node.id === target)?.type !== 'script'
+    !['script', 'video'].includes(document.nodes.find((node) => node.id === target)?.type ?? '')
   )
     return false
   if (document.nodes.some((n) => n.id === source && !!n.data.layerComposition)) return false
   const sourceNode = document.nodes.find((n) => n.id === source)
   const targetDirector = document.nodes.find((n) => n.id === target)
+  if (sourceNode?.data.authoring?.videoEffectId && targetDirector?.type !== 'video') return false
   if (sourceNode?.type === 'script') return false
   if (
     targetDirector?.type === 'script' &&
@@ -112,7 +114,12 @@ export function canConnect(document: CanvasDocument, source: string, target: str
   const targetNode = document.nodes.find((n) => n.id === target)
   if (targetNode?.type === 'audio' && document.nodes.find((n) => n.id === source)?.type !== 'text')
     return false
-  if (!targetNode || !nodePolicies.get(targetNode.type).acceptsInput) return false
+  if (
+    !targetNode ||
+    (!nodePolicies.get(targetNode.type).acceptsInput &&
+      !(targetNode.type === 'text' && targetNode.data.authoring?.instruction !== undefined))
+  )
+    return false
   if (document.edges.some((e) => e.source === source && e.target === target)) return false
   const pending = [target]
   const visited = new Set<string>()
@@ -124,4 +131,29 @@ export function canConnect(document: CanvasDocument, source: string, target: str
     pending.push(...document.edges.filter((e) => e.source === current).map((e) => e.target))
   }
   return true
+}
+
+export function canAddConnected(
+  doc: CanvasDocument,
+  type: NodeKind,
+  source?: string,
+  target?: string,
+  ai = false,
+) {
+  if (doc.nodes.length >= 1000) return false
+  if (!source && !target) return true
+  const id = ':candidate'
+  const candidate: CanvasNode = {
+    id,
+    type,
+    name: '',
+    schemaVersion: 1,
+    position: { x: 0, y: 0 },
+    data: {
+      ...nodePolicies.get(type).createData(),
+      ...(ai && type === 'text' ? { authoring: { instruction: '' } } : {}),
+    },
+  }
+  const next = { nodes: [...doc.nodes, candidate], edges: doc.edges }
+  return (!source || canConnect(next, source, id)) && (!target || canConnect(next, id, target))
 }

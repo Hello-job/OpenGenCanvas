@@ -75,7 +75,7 @@ func nodeOK(n Node) bool {
 	if n.TaskID != "" && ((n.Type != "image" && n.Type != "video" && n.Type != "audio") || !validID(n.TaskID)) {
 		return false
 	}
-	if !validImageDraft(n) || !n.Data.CinemaLook.valid(n) {
+	if !authoringOK(n) || !validImageDraft(n) || !n.Data.CinemaLook.valid(n) {
 		return false
 	}
 	if doc := n.Data.LayerComposition; doc != nil && (n.Type != "image" || !LayerCompositionOK(doc)) {
@@ -185,10 +185,12 @@ func validEdgePorts(e Edge, source, target Node) (bool, bool) {
 	if target.Type == "director" && !panorama || source.Type == "director" && !derived {
 		return false, false
 	}
-	if source.Type == "audio" && !derived && target.Type != "script" || target.Type == "audio" && !derived && source.Type != "text" {
+	if source.Type == "audio" && !derived && target.Type != "script" && target.Type != "video" ||
+		target.Type == "audio" && !derived && source.Type != "text" {
 		return false, false
 	}
-	return (target.Type != "text" || analysis) && e.SourcePort == source.Type &&
+	aiText := target.Data.Authoring != nil && target.Data.Authoring.Instruction != nil
+	return (target.Type != "text" || analysis || aiText) && e.SourcePort == source.Type &&
 		(derived || analysis || panorama || e.TargetPort == role), panorama
 }
 
@@ -201,6 +203,49 @@ func generationOK(g *Generation) bool {
 			if !validID(id) || !parametersOK(p) {
 				return false
 			}
+		}
+	}
+
+	return true
+}
+
+func authoringOK(n Node) bool {
+	a := n.Data.Authoring
+	if a == nil {
+		return true
+	}
+	if !timelineOK(n.Type, a.Timeline) {
+		return false
+	}
+	if a.Instruction != nil && (n.Type != "text" || len([]rune(*a.Instruction)) > 12000) ||
+		a.TextModelID != "" && (a.Instruction == nil || len(a.TextModelID) > 160) ||
+		a.MutedTaskID != "" && (!validID(a.MutedTaskID) ||
+			(n.Type != "image" && n.Type != "audio" && n.Type != "video")) ||
+		a.VideoEffectID != "" && (n.Type != "text" || len(a.VideoEffectID) > 80) ||
+		a.SVG != "" && (n.Type != "image" || len(a.SVG) > 300000) ||
+		(a.VideoCount != 0 || a.VideoMode != "") && n.Type != "video" || a.VideoCount < 0 || a.VideoCount > 8 {
+		return false
+	}
+	switch a.VideoMode {
+	case "", "auto", "frames", "reference", "edit", "draft", "final":
+	default:
+		return false
+	}
+	return true
+}
+
+func timelineOK(kind string, clips []TimelineClip) bool {
+	// Clip IDs are editor metadata only. Reading a clip always requires an authorized canvas asset.
+	if len(clips) > 30 || len(clips) > 0 && kind != "video" {
+		return false
+	}
+	var duration float64
+	for _, clip := range clips {
+		duration += clip.End - clip.Start
+		if !validID(clip.AssetID) || clip.AudioID != "" && !validID(clip.AudioID) ||
+			!finite(clip.Start, 86400) || !finite(clip.End, 86400) ||
+			clip.Start < 0 || clip.End-clip.Start < 0.039999 || duration > 600.00001 {
+			return false
 		}
 	}
 

@@ -4,6 +4,7 @@ import {
   OutputContext,
 } from '@/pages/canvas/components/context'
 import { useInlineImageToolActive } from '@/pages/canvas/components/tools/workspace-context'
+import { NodeMediaActions } from './node-media-actions'
 import { NodeTitle } from './node-title'
 import { CanvasNodeLockBadge, CanvasNodeLockFrame } from './collaboration-status'
 import { memo, useContext, useRef, type ReactNode, type Ref } from 'react'
@@ -135,7 +136,8 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
         </div>
         <CanvasNodeLockBadge nodeId={node.id} />
       </div>
-      {acceptsInput && (
+      {(acceptsInput ||
+        (node.type === 'text' && node.data.authoring?.instruction !== undefined)) && (
         <CanvasConnectionHandle
           className={handleClassName}
           isConnectable={connectable}
@@ -173,8 +175,13 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
         <div className="h-full">{children}</div>
       </TiltCard>
       {controls}
+      {selected &&
+        single &&
+        !inlineGrid &&
+        ['image', 'video', 'audio'].includes(node.type) &&
+        !node.data.layerComposition && <NodeMediaActions node={node} />}
       <CanvasNodeLockFrame nodeId={node.id} />
-      {node.type !== 'audio' && node.type !== 'director' && node.type !== 'script' && (
+      {node.type !== 'director' && node.type !== 'script' && (
         <CanvasConnectionHandle
           className={handleClassName}
           type="source"
@@ -190,7 +197,7 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
           onClick={(event) => handleClick(event, 'source')}
         />
       )}
-      {(node.type === 'audio' || node.type === 'director') && (
+      {node.type === 'director' && (
         <Handle
           type="source"
           position={Position.Right}

@@ -3,6 +3,7 @@ package httpapitest
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
 	"encoding/json"
 	"image"
 	"image/png"
@@ -13,6 +14,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -88,12 +90,17 @@ func TestMediaUploadIntegration(t *testing.T) {
 	}
 	var frame bytes.Buffer
 	_ = png.Encode(&frame, image.NewRGBA(image.Rect(0, 0, 320, 180)))
-	upload := func(input assets.MediaUploadInput, data []byte, token string, csrf bool, want int) assets.Asset {
+	upload := func(
+		input assets.MediaUploadInput, data []byte, token string, csrf bool, want int, segment ...int) assets.Asset {
 		t.Helper()
 		var body bytes.Buffer
 		form := multipart.NewWriter(&body)
 		raw, _ := json.Marshal(input)
 		_ = form.WriteField("input", string(raw))
+		if len(segment) == 2 {
+			_ = form.WriteField("offset", strconv.Itoa(segment[0]))
+			_ = form.WriteField("total", strconv.Itoa(segment[1]))
+		}
 		file, _ := form.CreateFormFile("file", "media")
 		_, _ = file.Write(data)
 		_ = form.Close()
@@ -129,7 +136,54 @@ func TestMediaUploadIntegration(t *testing.T) {
 	bad.CanvasRevision++
 	upload(bad, video, user, true, 409)
 	upload(in, video[:20], user, true, 400)
-	original := upload(in, video, user, true, 201)
+	// Exercise real multipart upload, repeated parts and actor isolation with a padded MP4.
+	const part = 4 << 20
+	padding := make([]byte, part)
+	binary.BigEndian.PutUint32(padding, part)
+	copy(padding[4:], "free")
+	video = append(video, padding...)
+	cancelParts := func(token string) {
+		t.Helper()
+		req := httptest.NewRequest(
+			"DELETE", "/api/v1/media-assets/uploads/"+in.RequestID+"/parts",
+			strings.NewReader("{}"))
+		req.Header.Set("Origin", accounts.PublicURL)
+		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("Content-Type", "application/json")
+		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
+		out := httptest.NewRecorder()
+		r.ServeHTTP(out, req)
+		if out.Code != 204 {
+			t.Fatalf("cancel parts: %d", out.Code)
+		}
+	}
+	upload(in, video[:part], user, true, 202, 0, len(video))
+	cancelParts(user)
+	upload(in, video[part:], user, true, 409, part, len(video))
+	upload(in, video[:part], user, true, 202, 0, len(video))
+	upload(in, video[:part], user, true, 202, 0, len(video))
+	cancelParts(other)
+	upload(in, video[part:], other, true, 409, part, len(video))
+	original := upload(in, video[part:], user, true, 201, part, len(video))
+	if original.ByteSize != int64(len(video)) {
+		t.Fatal("truncated multipart video")
+	}
+	collection := assets.CollectionInput{ScopeID: original.ScopeID, Folder: "项目", Tags: []string{"片段"}}
+	if err = json.Unmarshal([]byte(`{"items":[{"kind":"video","id":"`+original.ID+`"}]}`), &collection); err != nil {
+		t.Fatal(err)
+	}
+	if err = service.Collect(ctx, "media-user", collection); err != nil {
+		t.Fatal(err)
+	}
+	if err = service.Collect(ctx, "media-other", collection); err == nil {
+		t.Fatal("cross-account collection write")
+	}
+	for _, key := range []string{"项目", "片段", "不存在"} {
+		page, err := service.List(ctx, "media-user", original.ScopeID, "video", "", key)
+		if err != nil || (len(page.Items) == 1) != (key != "不存在") {
+			t.Fatalf("collection filter %q: %d entries, %v", key, len(page.Items), err)
+		}
+	}
 	readReceipt := func(cookie, cid, rid string, status int) assets.Asset {
 		t.Helper()
 		req := httptest.NewRequest("GET", "/api/v1/media-assets/uploads/"+rid+"?canvasId="+cid, nil)
@@ -188,6 +242,9 @@ func TestMediaUploadIntegration(t *testing.T) {
 	derived.Purpose = "separate-audio"
 	derived.Kind = "audio"
 	sound := upload(derived, audio, user, true, 201)
+	if sound.DurationMS <= 0 {
+		t.Fatal("missing uploaded audio duration")
+	}
 	// All audio assets participate in the account's storage quota.
 	if e := platform.CheckStorage(db.ORM, "media-user", platform.ResourcePolicy{AssetCount: 4}, 1); e == nil {
 		t.Fatal("audio quota omitted")
@@ -230,6 +287,9 @@ func TestMediaUploadIntegration(t *testing.T) {
 		t.Fatal("media restore", err)
 	}
 	for _, node := range doc.Nodes {
+		if node.Type == "audio" && (node.Result == nil || node.Result.DurationMS != sound.DurationMS) {
+			t.Fatal("missing canvas audio duration")
+		}
 		if node.Result == nil || node.Result.URL == "" || node.Result.ID != node.Data.AssetID {
 			t.Fatal("missing authorized asset")
 		}

@@ -23,3 +23,25 @@ func imageToolInstructions(in Input) (string, error) {
 	}
 	return reverseInstruction, nil
 }
+
+// Canvas authoring uses ordinary chat permissions but may not schedule any tools or follow-up work.
+func validCanvasText(in Input) bool {
+	opts := in.MediaOptions
+	if !in.isConversation() || in.SessionID != "" || in.ExpectedRevision != 0 || in.SkillID != "" ||
+		in.ImageCrew || in.CodeRequirement != nil || in.ImageRequirement != nil ||
+		in.PluginIDs == nil || len(*in.PluginIDs) != 0 ||
+		opts == nil || opts.Context == nil || !validID(opts.Context.CanvasID) ||
+		opts.PermissionMode != "manual" || opts.SkillStyleID != "" || opts.Followup != nil ||
+		opts.Canvas != nil || opts.ReferenceImageID != "" ||
+		opts.Image != nil || opts.Video != nil || opts.ImageModels != nil || opts.AudioModels != nil ||
+		opts.VideoModels != nil ||
+		len(in.Parts) == 0 || in.Parts[0].Type != "text" {
+		return false
+	}
+	for _, part := range in.Parts[1:] {
+		if part.Type != "image" {
+			return false
+		}
+	}
+	return true
+}

@@ -87,8 +87,8 @@ active generation cannot be retried.
 `
 
 func executionSystemPrompt(snap snapshot, r Run) string {
-	if snap.ImageToolPrompt != "" {
-		return snap.ImageToolPrompt
+	if snap.ToolFreePrompt != "" {
+		return snap.ToolFreePrompt
 	}
 	if r.AgentID == "code" {
 		return codeAgentPrompt
@@ -278,6 +278,7 @@ type Artifact struct {
 func (Artifact) TableName() string { return "agent_artifacts" }
 
 type Input struct {
+	CanvasText        bool                   `json:"canvasText,omitempty"`
 	ImageCrew         bool                   `json:"imageCrew,omitempty"`
 	BudgetPreview     string                 `json:"budgetPreview,omitempty"`
 	RunLimit          string                 `json:"runLimit,omitempty"`
@@ -323,7 +324,7 @@ type snapshot struct {
 	Route                     storefront.RouteSelection
 	NewAPIReceipts            bool                  `json:"newApiReceipts"`
 	VideoReverse              *videoReverseSnapshot `json:"videoReverse,omitempty"`
-	ImageToolPrompt           string                `json:"imageToolPrompt,omitempty"`
+	ToolFreePrompt            string                `json:"imageToolPrompt,omitempty"` // Retain the existing image and video job key.
 	ImageRequirement          *imageRequirement     `json:"imageRequirement,omitempty"`
 	CodeRequirementID         string                `json:"codeRequirementId,omitempty"`
 	CodeRequirementHash       string                `json:"codeRequirementHash,omitempty"`

@@ -31,6 +31,7 @@ export function canvasEstimateRequest(
     prompt,
     inputAssetIds,
     inputVideoAssetIds,
+    inputAudioAssetIds,
     imageOperation,
   } = draft
   // The model fixes the audio mode. A library voice, operation or recipe needs fields
@@ -45,6 +46,7 @@ export function canvasEstimateRequest(
       prompt,
       inputAssetIds,
       inputVideoAssetIds,
+      ...(inputAudioAssetIds?.length ? { inputAudioAssetIds } : {}),
       action: imageOperation?.kind,
     },
     referenceCount: inputAssetIds.length,
@@ -188,14 +190,40 @@ export function imageInput(
   }
   const text: string[] = [],
     inputAssetIds: string[] = [],
-    inputVideoAssetIds: string[] = []
+    inputVideoAssetIds: string[] = [],
+    audioIds = new Set<string>()
+  const videoMode = node.data.authoring?.videoMode
+  let videoEffectId: string | undefined,
+    sourceDuration = 0
+  if (videoMode && videoMode !== 'auto' && !model.supportsSeedanceDraft)
+    throw new Error('请使用支持当前参考模式的 Seedance 2.5 模型或切换自动模式')
   for (const edge of [...document.edges]
     .filter((e) => e.target === id && !e.derived)
     .sort((a, b) => a.order - b.order)) {
     const source = document.nodes.find((n) => n.id === edge.source)
     if (source?.data.layerComposition) throw new Error('请先合成引用的分层图片')
     if (source?.data.imageStyle) continue
+    if (source?.type === 'audio' && node.type === 'video' && source.data.result) {
+      if (!model.supportsAudioReference) throw new Error('当前模型不支持参考音频')
+      const asset = source.data.result
+      if (asset.byteSize > (model.supportsSeedanceDraft ? 15 : 16) * 1024 * 1024)
+        throw new Error('参考音频超过模型大小限制')
+      if (
+        model.supportsSeedanceDraft &&
+        'durationMs' in asset &&
+        !!asset.durationMs &&
+        (asset.durationMs < 2000 || asset.durationMs > 30000)
+      )
+        throw new Error('参考音频需为 2–30 秒')
+      audioIds.add(asset.id)
+      if (audioIds.size > 1) throw new Error('最多连接一段参考音频')
+      continue
+    }
     if (source?.type === 'text') {
+      if (source.data.authoring?.videoEffectId) {
+        if (videoEffectId || node.type !== 'video') throw new Error('视频节点最多引用一个特效')
+        videoEffectId = source.data.authoring.videoEffectId
+      }
       if (source.data.text.trim()) text.push(source.data.text.trim())
     } else if (source?.type === 'image' && source.data.result)
       inputAssetIds.push(source.data.result.id)
@@ -203,9 +231,19 @@ export function imageInput(
       node.type === 'video' &&
       source?.type === 'video' &&
       source.data.result?.contentType === 'video/mp4'
-    )
+    ) {
       inputVideoAssetIds.push(source.data.result.id)
-    else throw new Error('引用节点尚无可用素材')
+      sourceDuration = source.data.result.durationMs ?? 0
+      if (
+        model.supportsSeedanceDraft &&
+        videoMode !== 'final' &&
+        (sourceDuration > 0 || videoMode === 'edit') &&
+        (sourceDuration < (videoMode === 'edit' ? 4000 : 2000) || sourceDuration > 30000)
+      )
+        throw new Error(
+          videoMode === 'edit' ? '视频编辑需要 4–30 秒的源视频' : '参考视频需为 2–30 秒',
+        )
+    } else throw new Error('引用节点尚无可用素材')
   }
   if (node.data.prompt.trim()) text.push(node.data.prompt.trim())
   text.push(...cinemaDirections(node.data.cinemaLook))
@@ -218,7 +256,29 @@ export function imageInput(
   if (unique.length > max)
     throw new Error(max === 0 ? '该模型不支持参考图' : `最多引用 ${max} 张图片`)
   if (unique.length < (model.minImages ?? 0)) throw new Error('该模型需要参考图')
-  const videos = [...new Set(inputVideoAssetIds)]
+  const distinct = [...new Set(inputVideoAssetIds)]
+  const videos = videoMode === 'final' ? [] : distinct
+  const { resolution, ratio, duration } = settings.parameters
+  if (
+    videoMode === 'frames' &&
+    (unique.length !== 2 || videos.length || audioIds.size || ratio !== 'adaptive')
+  )
+    throw new Error('首尾帧需要按顺序连接两张不同的图片，比例选自适应，不可混合音视频')
+  if (videoMode === 'reference' && !unique.length && !videos.length && !audioIds.size)
+    throw new Error('请连接图片、视频或音频')
+  if (
+    videoMode === 'edit' &&
+    (videos.length !== 1 || ratio !== 'adaptive' || duration !== Math.ceil(sourceDuration / 1000))
+  )
+    throw new Error('连接一个源视频，比例选择自适应，时长设为源视频向上取整的秒数')
+  if (videoMode === 'draft' && resolution !== '480p') throw new Error('样片分辨率必须为 480p')
+  if (
+    videoMode === 'final' &&
+    (distinct.length !== 1 ||
+      document.edges.filter((e) => e.target === id && !e.derived).length !== 1 ||
+      (resolution !== '1080p' && resolution !== '4k'))
+  )
+    throw new Error('仅连接一条已生成的样片，分辨率选择 1080p 或 4K')
   if (videos.length < (model.minVideos ?? 0)) throw new Error('该模型需要参考视频')
   if (!supportsVariant(model, settings.parameters, unique.length, videos.length))
     throw new Error('当前参数和参考素材组合暂无可用渠道')
@@ -231,6 +291,10 @@ export function imageInput(
         }
       : {}),
     ...recipeInput,
+    ...(videoMode && videoMode !== 'auto' ? { videoMode } : {}),
+    ...(videoMode === 'final' ? { draftAssetId: distinct[0] } : {}),
+    ...(videoEffectId ? { videoEffectId } : {}),
+    ...(audioIds.size ? { inputAudioAssetIds: [...audioIds] } : {}),
     ...(videos.length ? { inputVideoAssetIds: videos } : {}),
     nodeId: id,
     modelId: model.id,

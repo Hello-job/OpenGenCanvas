@@ -2,6 +2,7 @@ import { skipToken, useQuery } from '@tanstack/react-query'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useMemo, useState } from 'react'
+import { billing } from '@/i18n/messages/billing'
 import { estimateOutputs } from '@/services/api/media-estimates'
 import { formatCredits } from '@openmera/client/lib/credits/amount'
 import { deferredQuoteLabel } from '@openmera/client/lib/credits/execution'
@@ -102,13 +103,22 @@ export function useCanvasGenerationPrice(
     },
     editor.queryClient,
   )
-  const estimate = request && quote.data
+  const estimate = request && !quote.isError ? quote.data : undefined
+  const expiresAt = estimate?.expiresAt
+  useEffect(() => {
+    if (!expiresAt || !bindQuote) return
+    const remaining = Date.parse(expiresAt) - Date.now()
+    if (!Number.isFinite(remaining) || remaining <= 0) return
+    const timer = setTimeout(() => rotateRequest(crypto.randomUUID()), remaining)
+    return () => clearTimeout(timer)
+  }, [expiresAt, bindQuote])
   const total = formatCredits
+  const deferred = request && quote.isError ? deferredQuoteLabel(quote.error) : ''
   let cost =
     request && quote.isError
-      ? deferredQuoteLabel(quote.error) || '估价失败'
+      ? deferred || billing.estimateFailed
       : request && quote.isPending
-        ? '正在估价…'
+        ? billing.estimatePending
         : ''
   if (estimate) {
     const prefix = estimate.reserveOnly ? '最多预留' : estimate.imageOutput ? '图片输出约' : '预估'
@@ -122,11 +132,17 @@ export function useCanvasGenerationPrice(
     bindQuote && draft.input && scopeId && estimate?.quoteId
       ? { id: estimate.quoteId, expiresAt: estimate.expiresAt, scopeId, input: draft.input }
       : undefined
-  const waiting = enabled && scopeId && bindQuote && (!request || quote.isPending)
+  // Deferred metering is supported by the service. A transport failure cannot
+  // silently turn the same draft into a submission without a visible quote.
+  const failed = !!request && quote.isError && !deferred
+  const waiting = enabled && scopeId && !!draft.input && (!request || quote.isPending)
+  const problem = failed ? billing.estimateFailed : ''
   return {
     mediaRequestId,
     rotateRequest,
-    blocked: draft.blocked || (waiting ? '正在估价' : ''),
+    blocked: draft.blocked || problem || (waiting ? '正在估价' : ''),
+    retryQuote: failed ? () => void quote.refetch() : undefined,
+    deferred,
     cost,
     estimatedCredits,
     binding,

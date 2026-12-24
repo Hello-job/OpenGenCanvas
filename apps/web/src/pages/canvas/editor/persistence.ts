@@ -24,16 +24,20 @@ export function serializeCanvas(
   return {
     name: state.name.trim() || '未命名画布',
     viewport: { ...state.viewport },
-    nodes: state.nodes.map((n) => ({
-      id: n.id,
-      type: n.type,
-      schemaVersion: 1,
-      name: n.name,
-      position: { ...n.position },
-      size: nodePolicies.get(n.type).size(n, state.catalog),
-      zIndex: n.zIndex ?? 0,
-      ...nodePolicies.get(n.type).serialize(n, taskBindings[n.id]),
-    })),
+    nodes: state.nodes.map((n) => {
+      const saved = nodePolicies.get(n.type).serialize(n, taskBindings[n.id])
+      return {
+        id: n.id,
+        type: n.type,
+        schemaVersion: 1,
+        name: n.name,
+        position: { ...n.position },
+        size: nodePolicies.get(n.type).size(n, state.catalog),
+        zIndex: n.zIndex ?? 0,
+        ...saved,
+        ...(n.data.authoring ? { data: { ...saved.data, authoring: n.data.authoring } } : {}),
+      }
+    }),
     edges: state.edges.map((e) => {
       const source = byID.get(e.source)
       if (!source) throw new Error('连线来源节点不存在')
@@ -175,7 +179,10 @@ export function restoreCanvas(snapshot: CanvasSnapshot) {
       position: n.position,
       size: n.size,
       zIndex: n.zIndex,
-      data: nodePolicies.get(n.type).restore(n),
+      data: {
+        ...nodePolicies.get(n.type).restore(n),
+        ...(n.data.authoring ? { authoring: n.data.authoring } : {}),
+      },
     })),
     edges: snapshot.edges.map(({ id, source, target, order, targetPort }) => ({
       id,

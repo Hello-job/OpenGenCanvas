@@ -37,6 +37,7 @@ function AudioNode(props: NodeViewProps) {
   const asset =
     !writable &&
     task?.kind === 'audio' &&
+    task.id !== props.node.data.authoring?.mutedTaskId &&
     task.status === 'succeeded' &&
     !hasPinnedHistoryResult(props.node, task.id)
       ? ((props.node.data.outputSelection?.taskId === task.id

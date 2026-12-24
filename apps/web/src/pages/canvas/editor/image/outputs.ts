@@ -13,6 +13,7 @@ export function hasPinnedHistoryResult(node: CanvasNode, taskId: string) {
 }
 
 export function selectedImageResult(node: CanvasNode, task: ImageTask) {
+  if (node.data.authoring?.mutedTaskId === task.id) return undefined
   if (hasPinnedHistoryResult(node, task.id)) return node.data.result
   const selected = node.data.outputSelection
   if (selected?.taskId === task.id) {

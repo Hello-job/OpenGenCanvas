@@ -2,6 +2,7 @@ import { SelectionRegion } from './selection-region'
 import { SelectionToolbar } from './selection-toolbar'
 import { MEDIA_UPLOAD_ACCEPT } from '@/pages/canvas/editor/media/files'
 import { useCanvasMediaUpload } from '@/pages/canvas/hooks/use-canvas-media-upload'
+import { NodeUploadContext } from './node-media-actions'
 import { ImageUploadStatus } from './image-upload-status'
 import { useToolWorkspace } from './tools/workspace-context'
 import { toolRegistry } from './tools/builtins'
@@ -198,14 +199,32 @@ function CanvasSurface({
       hoveredEdge,
     ],
   )
-  const add = (type: NodeKind) => {
+  const add = (type: NodeKind, ai = false, workspace?: 'vector' | 'timeline') => {
     const position =
       menu?.creationPoint ??
       flow.screenToFlowPosition(
         menu ?? { x: window.innerWidth / 2 - 240, y: Math.max(70, (window.innerHeight - 540) / 2) },
       )
     try {
-      state.add(type, position, menu?.source, menu?.target, menu?.creationAnchor)
+      const created = state.add(
+        type,
+        position,
+        menu?.source,
+        menu?.target,
+        menu?.creationAnchor,
+        ai,
+      )
+      if (created && workspace === 'timeline') {
+        store.commands.renameNode(created, '视频剪辑')
+        openWorkspace('video.timeline', created)
+      }
+      if (created && workspace === 'vector') {
+        store.commands.renameNode(created, 'SVG 矢量图')
+        store.commands.setAuthoring(created, {
+          svg: '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect x="220" y="150" width="200" height="120" rx="24" fill="#5689f9"/></svg>',
+        })
+        openWorkspace('image.vector', created)
+      }
     } catch (error) {
       setNotice(error instanceof Error ? error.message : '操作失败')
       return
@@ -324,379 +343,400 @@ function CanvasSurface({
     }
   }
   return (
-    <OutputContext.Provider value={openOutput}>
-      {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- The focusable canvas root handles editor shortcuts; editing() excludes input controls. */}
-      <main
-        ref={root}
-        tabIndex={-1}
-        onFocusCapture={(event) => trackFocus(event.target)}
-        onBlurCapture={(event) => trackFocus(event.relatedTarget)}
-        className="canvas-workspace relative h-dvh w-full overflow-hidden focus:outline-none [&_.react-flow__node:focus-visible_.canvas-node]:border-ring"
-        onDragOver={(event) => {
-          if (!event.dataTransfer.types.includes('Files')) return
-          event.preventDefault()
-          event.dataTransfer.dropEffect = state.writable ? 'copy' : 'none'
-          setDraggingFiles(state.writable)
-        }}
-        onDragLeave={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node)) setDraggingFiles(false)
-        }}
-        onDrop={(event) => {
-          if (!event.dataTransfer.types.includes('Files')) return
-          event.preventDefault()
-          setDraggingFiles(false)
-          uploads.receive(Array.from(event.dataTransfer.files), {
-            x: event.clientX,
-            y: event.clientY,
-          })
-        }}
-        onPaste={(event) => {
-          if (!event.currentTarget.contains(event.target as Node) || editing(event.target)) return
-          event.preventDefault()
-          const point =
-            pointer.current.x || pointer.current.y
-              ? pointer.current
-              : { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-          const files = Array.from(event.clipboardData.files)
-          if (files.length) uploads.receive(files, point)
-          else pasteText(event.clipboardData.getData('text/plain'), point)
-        }}
-        onPointerMove={(event) => {
-          pointer.current = { x: event.clientX, y: event.clientY }
-        }}
-        onKeyDown={(event) => {
-          if (!event.currentTarget.contains(event.target as Node)) return
-          if (event.key === 'Escape') {
-            if (crew.meeting && !menu && !editing(event.target) && !event.nativeEvent.isComposing)
-              crew.dismiss()
-            connectionCanceled.current = true
-            flowStore.getState().cancelConnection()
-            close()
-            return
-          }
-          if (editing(event.target) || event.nativeEvent.isComposing) return
-          const command = event.metaKey || event.ctrlKey,
-            key = event.key.toLowerCase()
-          if (command && ['+', '=', '-', '0'].includes(key)) {
+    <NodeUploadContext.Provider
+      value={(node, file) =>
+        uploads.receive([file], { x: 0, y: 0 }, { id: node.id, expected: node.data.result?.id })
+      }
+    >
+      <OutputContext.Provider value={openOutput}>
+        {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- The focusable canvas root handles editor shortcuts; editing() excludes input controls. */}
+        <main
+          ref={root}
+          tabIndex={-1}
+          onFocusCapture={(event) => trackFocus(event.target)}
+          onBlurCapture={(event) => trackFocus(event.relatedTarget)}
+          className="canvas-workspace relative h-dvh w-full overflow-hidden focus:outline-none [&_.react-flow__node:focus-visible_.canvas-node]:border-ring"
+          onDragOver={(event) => {
+            if (!event.dataTransfer.types.includes('Files')) return
             event.preventDefault()
-            if (key === '0') void zoomActions.fitView()
-            else if (key === '-') void zoomActions.zoomOut()
-            else void zoomActions.zoomIn()
-          } else if (!command && !event.altKey && !event.shiftKey && (key === 'v' || key === 'h')) {
-            event.preventDefault()
-            changeNavigationTool(key === 'h' ? 'hand' : 'move')
-          } else if (command && key === 'a') {
-            event.preventDefault()
-            state.selectMany(
-              state.nodes
-                .filter(
-                  (node) =>
-                    !state.nodes.some((group) => group.data.storyboard?.slots.includes(node.id)),
-                )
-                .map((node) => node.id),
-            )
-          } else if (command && key === 'z') {
-            event.preventDefault()
-            executeTool(event.shiftKey ? 'redo' : 'undo')
-            close()
-          } else if (command && key === 'c' && state.selectedIds.length) {
-            event.preventDefault()
-            executeTool('copy', state.selectedIds[0])
-            close()
-          } else if (command && key === 'd' && state.selectedIds.length) {
-            event.preventDefault()
-            executeTool('duplicate', state.selectedIds[0])
-          } else if (key === 'delete' || key === 'backspace') {
-            event.preventDefault()
-            if (state.selectedIds.length) executeTool('delete', state.selectedIds[0])
-            else selectedEdges.forEach((id) => executeTool('delete-edge', undefined, id))
-            setSelectedEdges([])
-            close()
-          } else if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
-            event.preventDefault()
-            const node = state.nodes.find((n) => n.id === state.selectedId)
-            setMenu({
-              ...(node
-                ? flow.flowToScreenPosition({ x: node.position.x + 100, y: node.position.y + 80 })
-                : pointer.current),
-              kind: node ? 'node' : 'canvas',
-              id: node?.id,
-            })
-          }
-        }}
-        onDoubleClick={(event) => {
-          if ((event.target as HTMLElement).closest('.react-flow__pane'))
-            setMenu({ x: event.clientX, y: event.clientY, kind: 'add' })
-        }}
-      >
-        <ReactFlow<FlowNode>
-          proOptions={{ hideAttribution: true }}
-          nodes={nodes}
-          edges={edgesHidden ? [] : edges}
-          nodeTypes={nodeTypes}
-          edgeTypes={edgeTypes}
-          connectionLineComponent={FlowConnection}
-          connectOnClick={false}
-          elevateNodesOnSelect={false}
-          colorMode={theme}
-          minZoom={canvasMinZoom}
-          maxZoom={canvasMaxZoom}
-          snapToGrid={snapToGrid}
-          snapGrid={canvasGrid}
-          defaultViewport={state.viewport}
-          data-navigation-tool={navigationTool}
-          panOnScroll
-          panOnDrag={navigationTool === 'hand' ? [0, 1] : [1]}
-          selectionOnDrag={navigationTool === 'move'}
-          panActivationKeyCode="Space"
-          zoomOnScroll={false}
-          zoomOnPinch
-          zoomActivationKeyCode={['Control', 'Meta']}
-          selectionKeyCode={navigationTool === 'move' ? 'Shift' : null}
-          multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
-          nodesDraggable={state.writable && navigationTool === 'move'}
-          nodesConnectable={state.writable && navigationTool === 'move'}
-          elementsSelectable={navigationTool === 'move'}
-          onMoveEnd={(_, viewport) => state.setViewport(viewport)}
-          zoomOnDoubleClick={false}
-          deleteKeyCode={null}
-          onNodeDragStart={() => {
-            close()
-            store.commands.endHistory()
+            event.dataTransfer.dropEffect = state.writable ? 'copy' : 'none'
+            setDraggingFiles(state.writable)
           }}
-          onNodeDragStop={(_, _node, dragged) => finishDrag(dragged)}
-          onSelectionDragStart={() => {
-            close()
-            store.commands.endHistory()
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node)) setDraggingFiles(false)
           }}
-          onSelectionDragStop={(_, dragged) => finishDrag(dragged)}
-          onMoveStart={close}
-          onNodesChange={onNodesChange}
-          onEdgesChange={(changes) => {
-            for (const change of changes) {
-              if (change.type === 'remove') state.removeEdges([change.id])
-              if (change.type === 'select')
-                setSelectedEdges((ids) =>
-                  change.selected
-                    ? [...new Set([...ids, change.id])]
-                    : ids.filter((id) => id !== change.id),
-                )
-            }
-          }}
-          onNodeClick={() => {
-            setSelectedEdges([])
-            close()
-          }}
-          onNodeDoubleClick={(event, node) => {
-            if (node.type === 'text') return
-            if (editing(event.target) || (event.target as Element).closest('button')) return
-            state.select(node.id)
-            void flow.fitView({
-              nodes: [{ id: node.id }],
-              padding: 0.4,
-              maxZoom: 1,
-              duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
+          onDrop={(event) => {
+            if (!event.dataTransfer.types.includes('Files')) return
+            event.preventDefault()
+            setDraggingFiles(false)
+            uploads.receive(Array.from(event.dataTransfer.files), {
+              x: event.clientX,
+              y: event.clientY,
             })
           }}
-          onEdgeClick={() => {
-            state.select(null)
-            close()
+          onPaste={(event) => {
+            if (!event.currentTarget.contains(event.target as Node) || editing(event.target)) return
+            event.preventDefault()
+            const point =
+              pointer.current.x || pointer.current.y
+                ? pointer.current
+                : { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+            const files = Array.from(event.clipboardData.files)
+            if (files.length) uploads.receive(files, point)
+            else pasteText(event.clipboardData.getData('text/plain'), point)
           }}
-          onPaneClick={() => {
-            state.select(null)
-            close()
-            setSelectedEdges([])
-            root.current?.focus({ preventScroll: true })
+          onPointerMove={(event) => {
+            pointer.current = { x: event.clientX, y: event.clientY }
           }}
-          onPaneContextMenu={(event) => openMenu(event, 'canvas')}
-          onNodeContextMenu={(event, node) => openMenu(event, 'node', node.id)}
-          onEdgeContextMenu={(event, edge) => openMenu(event, 'edge', edge.id)}
-          onEdgeMouseEnter={(_, edge) => setHoveredEdge(edge.id)}
-          onEdgeMouseLeave={() => setHoveredEdge(null)}
-          onConnectStart={(event) => {
-            connectionCanceled.current = false
-            const point = 'touches' in event ? event.touches[0] : event
-            connectStart.current = { x: point.clientX, y: point.clientY }
-            close()
-          }}
-          onConnect={({ source, target }) => {
-            if (!connectionCanceled.current) state.connect(source, target)
-          }}
-          isValidConnection={({ source, target }) =>
-            state.writable && canConnect(state, source, target)
-          }
-          onConnectEnd={(event, connection) => {
-            if (connectionCanceled.current) return
-            const point = 'changedTouches' in event ? event.changedTouches[0] : event
-            if (
-              Math.hypot(
-                point.clientX - connectStart.current.x,
-                point.clientY - connectStart.current.y,
-              ) < 5
-            )
+          onKeyDown={(event) => {
+            if (!event.currentTarget.contains(event.target as Node)) return
+            if (event.key === 'Escape') {
+              if (crew.meeting && !menu && !editing(event.target) && !event.nativeEvent.isComposing)
+                crew.dismiss()
+              connectionCanceled.current = true
+              flowStore.getState().cancelConnection()
+              close()
               return
-            if (!connection.isValid && connection.fromNode) {
-              const position = flow.screenToFlowPosition(
-                { x: point.clientX, y: point.clientY },
-                { snapToGrid: false },
-              )
-              const hit = flow.getIntersectingNodes({ ...position, width: 1, height: 1 }).at(-1)
-              if (hit) {
-                const reverse = connection.fromHandle?.type === 'target'
-                const source = reverse ? hit.id : connection.fromNode.id
-                const target = reverse ? connection.fromNode.id : hit.id
-                if (store.read().writable && canConnect(store.read(), source, target))
-                  state.connect(source, target)
-                return
-              }
             }
-            if (!connection.isValid && !connection.toNode && connection.fromNode) {
+            if (editing(event.target) || event.nativeEvent.isComposing) return
+            const command = event.metaKey || event.ctrlKey,
+              key = event.key.toLowerCase()
+            if (command && ['+', '=', '-', '0'].includes(key)) {
+              event.preventDefault()
+              if (key === '0') void zoomActions.fitView()
+              else if (key === '-') void zoomActions.zoomOut()
+              else void zoomActions.zoomIn()
+            } else if (
+              !command &&
+              !event.altKey &&
+              !event.shiftKey &&
+              (key === 'v' || key === 'h')
+            ) {
+              event.preventDefault()
+              changeNavigationTool(key === 'h' ? 'hand' : 'move')
+            } else if (command && key === 'a') {
+              event.preventDefault()
+              state.selectMany(
+                state.nodes
+                  .filter(
+                    (node) =>
+                      !state.nodes.some((group) => group.data.storyboard?.slots.includes(node.id)),
+                  )
+                  .map((node) => node.id),
+              )
+            } else if (command && key === 'z') {
+              event.preventDefault()
+              executeTool(event.shiftKey ? 'redo' : 'undo')
+              close()
+            } else if (command && key === 'c' && state.selectedIds.length) {
+              event.preventDefault()
+              executeTool('copy', state.selectedIds[0])
+              close()
+            } else if (command && key === 'd' && state.selectedIds.length) {
+              event.preventDefault()
+              executeTool('duplicate', state.selectedIds[0])
+            } else if (key === 'delete' || key === 'backspace') {
+              event.preventDefault()
+              if (state.selectedIds.length) executeTool('delete', state.selectedIds[0])
+              else selectedEdges.forEach((id) => executeTool('delete-edge', undefined, id))
+              setSelectedEdges([])
+              close()
+            } else if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+              event.preventDefault()
+              const node = state.nodes.find((n) => n.id === state.selectedId)
               setMenu({
-                x: point.clientX,
-                y: point.clientY,
-                kind: 'add',
-                source:
-                  connection.fromHandle?.type === 'source' ? connection.fromNode.id : undefined,
-                target:
-                  connection.fromHandle?.type === 'target' ? connection.fromNode.id : undefined,
-                creationPoint: flow.screenToFlowPosition(
-                  { x: point.clientX, y: point.clientY },
-                  { snapToGrid: false },
-                ),
-                creationAnchor:
-                  connection.fromHandle?.type === 'target' ? 'right-center' : 'left-center',
+                ...(node
+                  ? flow.flowToScreenPosition({ x: node.position.x + 100, y: node.position.y + 80 })
+                  : pointer.current),
+                kind: node ? 'node' : 'canvas',
+                id: node?.id,
               })
             }
           }}
+          onDoubleClick={(event) => {
+            if ((event.target as HTMLElement).closest('.react-flow__pane'))
+              setMenu({ x: event.clientX, y: event.clientY, kind: 'add' })
+          }}
         >
-          <SelectionRegion />
-          <CanvasSharedCursors />
-          <SelectionToolbar key={state.selectedIds.join(':')} execute={executeTool} />
-          <Background gap={24} size={1} color="var(--color-canvas-dot)" />
-          {minimap && (
-            <MiniMap
-              position="bottom-left"
-              ariaLabel="画布小地图"
-              pannable
-              zoomable
-              bgColor="var(--color-surface-dim)"
-              nodeColor="var(--color-muted-foreground)"
-              nodeStrokeColor="var(--color-ring)"
-              maskColor="rgba(0, 0, 0, 0.5)"
-              className="!bottom-[150px] !left-4 !m-0 overflow-hidden rounded-2xl border border-line md:!bottom-[88px]"
-            />
-          )}
-        </ReactFlow>
-        {crew.visible && <CrewLayer {...crew} />}
-        {pendingPaths.length > 0 && (
-          <svg className="pointer-events-none absolute inset-0 z-[4] size-full" aria-hidden="true">
-            {pendingPaths.map(({ id, path }) => (
-              <FlowingPath key={id} path={path} active screenScale={flow.getZoom()} />
-            ))}
-          </svg>
-        )}
-        <input
-          ref={uploadInputRef}
-          type="file"
-          accept={MEDIA_UPLOAD_ACCEPT}
-          multiple
-          className="hidden"
-          aria-label="上传素材"
-          onChange={(event) => {
-            uploads.picked(Array.from(event.target.files ?? []))
-            event.target.value = ''
-          }}
-        />
-        {draggingFiles && (
-          <div className="pointer-events-none absolute inset-3 z-[74] grid place-items-center rounded-2xl border border-dashed border-contrast/50 bg-black/40 text-sm">
-            松开上传素材
-          </div>
-        )}
-        <ImageUploadStatus jobs={uploadJobs} retry={uploads.retry} dismiss={uploads.dismiss} />
-        <CanvasSaveControls crewVisible={crew.visible} toggleCrew={crew.toggleVisibility} />
-        <CanvasCollaborationPresence />
-        {scopeId?.startsWith('personal:') && <CanvasAgentConnectLauncher />}
-        <CanvasViewControls
-          canArrange={state.writable && state.nodes.length > 1}
-          arrange={() => {
-            store.commands.arrangeCanvas()
-            close()
-          }}
-          minimap={minimap}
-          toggleMinimap={() => setMinimap((value) => !value)}
-          edgesHidden={edgesHidden}
-          toggleEdges={() => {
-            setEdgesHidden((value) => !value)
-            setSelectedEdges([])
-            setHoveredEdge(null)
-            setFocusedEdge(null)
-            close()
-          }}
-          snapToGrid={snapToGrid}
-          toggleSnap={() => setSnapToGrid((value) => !value)}
-          mod={mod}
-        />
-        <CanvasToolbar
-          agentControl={
-            <ReferenceFocusContext.Provider
-              value={(id) => {
-                store.commands.select(id)
-                void flow.fitView({
-                  nodes: [{ id }],
-                  maxZoom: 1,
-                  padding: 0.4,
-                  duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
-                })
-              }}
-            >
-              <CanvasMeetingContext.Provider value={crew.visible ? crew : null}>
-                {agentControl}
-              </CanvasMeetingContext.Provider>
-            </ReferenceFocusContext.Provider>
-          }
-          addTrigger={addTrigger}
-          menuOpen={!!menu?.toolbar}
-          writable={state.writable}
-          canUndo={!!state.past.length}
-          canRedo={!!state.future.length}
-          mod={mod}
-          navigationTool={navigationTool}
-          changeNavigationTool={changeNavigationTool}
-          openToolbarMenu={openToolbarMenu}
-          leaveAddMenu={leaveAddMenu}
-          execute={executeTool}
-        />
-        {menu && (
-          <CanvasMenus
-            team={scopeId?.startsWith('team:')}
-            menu={menu}
-            writable={state.writable}
-            mod={mod}
-            close={close}
-            keepAddMenu={keepAddMenu}
-            leaveAddMenu={leaveAddMenu}
-            addTrigger={addTrigger}
-            showAddMenu={() => setMenu({ ...menu, kind: 'add' })}
-            toolContext={toolContext}
-            executeTool={executeTool}
-            add={add}
-            upload={() => {
-              uploads.pick(
-                menu.toolbar ? { x: window.innerWidth / 2, y: window.innerHeight / 2 } : menu,
-              )
+          <ReactFlow<FlowNode>
+            proOptions={{ hideAttribution: true }}
+            nodes={nodes}
+            edges={edgesHidden ? [] : edges}
+            nodeTypes={nodeTypes}
+            edgeTypes={edgeTypes}
+            connectionLineComponent={FlowConnection}
+            connectOnClick={false}
+            elevateNodesOnSelect={false}
+            colorMode={theme}
+            minZoom={canvasMinZoom}
+            maxZoom={canvasMaxZoom}
+            snapToGrid={snapToGrid}
+            snapGrid={canvasGrid}
+            defaultViewport={state.viewport}
+            data-navigation-tool={navigationTool}
+            panOnScroll
+            panOnDrag={navigationTool === 'hand' ? [0, 1] : [1]}
+            selectionOnDrag={navigationTool === 'move'}
+            panActivationKeyCode="Space"
+            zoomOnScroll={false}
+            zoomOnPinch
+            zoomActivationKeyCode={['Control', 'Meta']}
+            selectionKeyCode={navigationTool === 'move' ? 'Shift' : null}
+            multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
+            nodesDraggable={state.writable && navigationTool === 'move'}
+            nodesConnectable={state.writable && navigationTool === 'move'}
+            elementsSelectable={navigationTool === 'move'}
+            onMoveEnd={(_, viewport) => state.setViewport(viewport)}
+            zoomOnDoubleClick={false}
+            deleteKeyCode={null}
+            onNodeDragStart={() => {
+              close()
+              store.commands.endHistory()
+            }}
+            onNodeDragStop={(_, _node, dragged) => finishDrag(dragged)}
+            onSelectionDragStart={() => {
+              close()
+              store.commands.endHistory()
+            }}
+            onSelectionDragStop={(_, dragged) => finishDrag(dragged)}
+            onMoveStart={close}
+            onNodesChange={onNodesChange}
+            onEdgesChange={(changes) => {
+              for (const change of changes) {
+                if (change.type === 'remove') state.removeEdges([change.id])
+                if (change.type === 'select')
+                  setSelectedEdges((ids) =>
+                    change.selected
+                      ? [...new Set([...ids, change.id])]
+                      : ids.filter((id) => id !== change.id),
+                  )
+              }
+            }}
+            onNodeClick={() => {
+              setSelectedEdges([])
               close()
             }}
-          />
-        )}
-        {notice && (
-          <div
-            role="status"
-            className="absolute bottom-[88px] left-1/2 z-[75] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[var(--radius-navigation)] border border-line bg-surface-raised px-4 py-2.5 text-sm"
+            onNodeDoubleClick={(event, node) => {
+              if (node.type === 'text') return
+              if (editing(event.target) || (event.target as Element).closest('button')) return
+              state.select(node.id)
+              void flow.fitView({
+                nodes: [{ id: node.id }],
+                padding: 0.4,
+                maxZoom: 1,
+                duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
+              })
+            }}
+            onEdgeClick={() => {
+              state.select(null)
+              close()
+            }}
+            onPaneClick={() => {
+              state.select(null)
+              close()
+              setSelectedEdges([])
+              root.current?.focus({ preventScroll: true })
+            }}
+            onPaneContextMenu={(event) => openMenu(event, 'canvas')}
+            onNodeContextMenu={(event, node) => openMenu(event, 'node', node.id)}
+            onEdgeContextMenu={(event, edge) => openMenu(event, 'edge', edge.id)}
+            onEdgeMouseEnter={(_, edge) => setHoveredEdge(edge.id)}
+            onEdgeMouseLeave={() => setHoveredEdge(null)}
+            onConnectStart={(event) => {
+              connectionCanceled.current = false
+              const point = 'touches' in event ? event.touches[0] : event
+              connectStart.current = { x: point.clientX, y: point.clientY }
+              close()
+            }}
+            onConnect={({ source, target }) => {
+              if (!connectionCanceled.current) state.connect(source, target)
+            }}
+            isValidConnection={({ source, target }) =>
+              state.writable && canConnect(state, source, target)
+            }
+            onConnectEnd={(event, connection) => {
+              if (connectionCanceled.current) return
+              const point = 'changedTouches' in event ? event.changedTouches[0] : event
+              if (
+                Math.hypot(
+                  point.clientX - connectStart.current.x,
+                  point.clientY - connectStart.current.y,
+                ) < 5
+              )
+                return
+              if (!connection.isValid && connection.fromNode) {
+                const position = flow.screenToFlowPosition(
+                  { x: point.clientX, y: point.clientY },
+                  { snapToGrid: false },
+                )
+                const hit = flow.getIntersectingNodes({ ...position, width: 1, height: 1 }).at(-1)
+                if (hit) {
+                  const reverse = connection.fromHandle?.type === 'target'
+                  const source = reverse ? hit.id : connection.fromNode.id
+                  const target = reverse ? connection.fromNode.id : hit.id
+                  if (store.read().writable && canConnect(store.read(), source, target))
+                    state.connect(source, target)
+                  return
+                }
+              }
+              if (!connection.isValid && !connection.toNode && connection.fromNode) {
+                setMenu({
+                  x: point.clientX,
+                  y: point.clientY,
+                  kind: 'add',
+                  source:
+                    connection.fromHandle?.type === 'source' ? connection.fromNode.id : undefined,
+                  target:
+                    connection.fromHandle?.type === 'target' ? connection.fromNode.id : undefined,
+                  creationPoint: flow.screenToFlowPosition(
+                    { x: point.clientX, y: point.clientY },
+                    { snapToGrid: false },
+                  ),
+                  creationAnchor:
+                    connection.fromHandle?.type === 'target' ? 'right-center' : 'left-center',
+                })
+              }
+            }}
           >
-            {notice}
-          </div>
-        )}
-      </main>
-    </OutputContext.Provider>
+            <SelectionRegion />
+            <CanvasSharedCursors />
+            <SelectionToolbar key={state.selectedIds.join(':')} execute={executeTool} />
+            <Background gap={24} size={1} color="var(--color-canvas-dot)" />
+            {minimap && (
+              <MiniMap
+                position="bottom-left"
+                ariaLabel="画布小地图"
+                pannable
+                zoomable
+                bgColor="var(--color-surface-dim)"
+                nodeColor="var(--color-muted-foreground)"
+                nodeStrokeColor="var(--color-ring)"
+                maskColor="rgba(0, 0, 0, 0.5)"
+                className="!bottom-[150px] !left-4 !m-0 overflow-hidden rounded-2xl border border-line md:!bottom-[88px]"
+              />
+            )}
+          </ReactFlow>
+          {crew.visible && <CrewLayer {...crew} />}
+          {pendingPaths.length > 0 && (
+            <svg
+              className="pointer-events-none absolute inset-0 z-[4] size-full"
+              aria-hidden="true"
+            >
+              {pendingPaths.map(({ id, path }) => (
+                <FlowingPath key={id} path={path} active screenScale={flow.getZoom()} />
+              ))}
+            </svg>
+          )}
+          <input
+            ref={uploadInputRef}
+            type="file"
+            accept={MEDIA_UPLOAD_ACCEPT}
+            multiple
+            className="hidden"
+            aria-label="上传素材"
+            onChange={(event) => {
+              uploads.picked(Array.from(event.target.files ?? []))
+              event.target.value = ''
+            }}
+          />
+          {draggingFiles && (
+            <div className="pointer-events-none absolute inset-3 z-[74] grid place-items-center rounded-2xl border border-dashed border-contrast/50 bg-black/40 text-sm">
+              松开上传素材
+            </div>
+          )}
+          <ImageUploadStatus
+            pause={uploads.pause}
+            jobs={uploadJobs}
+            retry={uploads.retry}
+            dismiss={uploads.dismiss}
+          />
+          <CanvasSaveControls crewVisible={crew.visible} toggleCrew={crew.toggleVisibility} />
+          <CanvasCollaborationPresence />
+          {scopeId?.startsWith('personal:') && <CanvasAgentConnectLauncher />}
+          <CanvasViewControls
+            canArrange={state.writable && state.nodes.length > 1}
+            arrange={() => {
+              store.commands.arrangeCanvas()
+              close()
+            }}
+            minimap={minimap}
+            toggleMinimap={() => setMinimap((value) => !value)}
+            edgesHidden={edgesHidden}
+            toggleEdges={() => {
+              setEdgesHidden((value) => !value)
+              setSelectedEdges([])
+              setHoveredEdge(null)
+              setFocusedEdge(null)
+              close()
+            }}
+            snapToGrid={snapToGrid}
+            toggleSnap={() => setSnapToGrid((value) => !value)}
+            mod={mod}
+          />
+          <CanvasToolbar
+            agentControl={
+              <ReferenceFocusContext.Provider
+                value={(id) => {
+                  store.commands.select(id)
+                  void flow.fitView({
+                    nodes: [{ id }],
+                    maxZoom: 1,
+                    padding: 0.4,
+                    duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                      ? 0
+                      : 200,
+                  })
+                }}
+              >
+                <CanvasMeetingContext.Provider value={crew.visible ? crew : null}>
+                  {agentControl}
+                </CanvasMeetingContext.Provider>
+              </ReferenceFocusContext.Provider>
+            }
+            addTrigger={addTrigger}
+            menuOpen={!!menu?.toolbar}
+            writable={state.writable}
+            canUndo={!!state.past.length}
+            canRedo={!!state.future.length}
+            mod={mod}
+            navigationTool={navigationTool}
+            changeNavigationTool={changeNavigationTool}
+            openToolbarMenu={openToolbarMenu}
+            leaveAddMenu={leaveAddMenu}
+            execute={executeTool}
+          />
+          {menu && (
+            <CanvasMenus
+              team={scopeId?.startsWith('team:')}
+              menu={menu}
+              writable={state.writable}
+              mod={mod}
+              close={close}
+              keepAddMenu={keepAddMenu}
+              leaveAddMenu={leaveAddMenu}
+              addTrigger={addTrigger}
+              showAddMenu={() => setMenu({ ...menu, kind: 'add' })}
+              toolContext={toolContext}
+              executeTool={executeTool}
+              add={add}
+              upload={() => {
+                uploads.pick(
+                  menu.toolbar ? { x: window.innerWidth / 2, y: window.innerHeight / 2 } : menu,
+                )
+                close()
+              }}
+            />
+          )}
+          {notice && (
+            <div
+              role="status"
+              className="absolute bottom-[88px] left-1/2 z-[75] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[var(--radius-navigation)] border border-line bg-surface-raised px-4 py-2.5 text-sm"
+            >
+              {notice}
+            </div>
+          )}
+        </main>
+      </OutputContext.Provider>
+    </NodeUploadContext.Provider>
   )
 }

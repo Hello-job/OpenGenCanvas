@@ -15,7 +15,7 @@ export function promptReferences(document: CanvasDocument, target: string): Prom
     .sort((a, b) => a.order - b.order)
     .flatMap((edge) => {
       const node = byId.get(edge.source)
-      if (!node || (node.type !== 'image' && node.type !== 'video')) return []
+      if (!node || !node.data.result || (node.type !== 'image' && node.type !== 'video')) return []
       const kind = node.type
       const key = node.data.result?.id ?? node.id
       const index = assets[kind].get(key) ?? assets[kind].size + 1

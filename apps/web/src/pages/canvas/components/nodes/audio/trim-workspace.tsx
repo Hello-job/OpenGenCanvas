@@ -32,6 +32,7 @@ function AudioTrimPanel(props: ToolWorkspaceProps & { audio: HTMLAudioElement })
   const tool = useMediaEditTool(props, 'trim-audio'),
     audioRef = useRef(props.audio),
     panelRef = useRef<HTMLElement>(null)
+  const [length, setLength] = useState('')
   const [loop, setLoop] = useState(true)
   const preview = useTrimPreview(audioRef, loop)
   const waveform = useAudioWaveform(tool.asset, preview.duration, !tool.invalid)
@@ -43,7 +44,11 @@ function AudioTrimPanel(props: ToolWorkspaceProps & { audio: HTMLAudioElement })
       signal.throwIfAborted()
       if (!waveform?.buffer) throw new Error('音频尚未读取')
       return [
-        { kind: 'audio', label: '裁剪', blob: encodeAudioWAV(waveform.buffer, preview.range) },
+        {
+          kind: 'audio',
+          label: '裁剪',
+          blob: encodeAudioWAV(waveform.buffer, preview.range, length ? Number(length) : undefined),
+        },
       ]
     })
   return (
@@ -79,6 +84,18 @@ function AudioTrimPanel(props: ToolWorkspaceProps & { audio: HTMLAudioElement })
               </span>
             </div>
             <div className="flex items-center gap-1">
+              <input
+                type="number"
+                className="h-8 w-24 rounded-control bg-field px-2 text-sm"
+                min={0.1}
+                step={0.1}
+                max={600}
+                aria-label="导出秒数，超出选区时循环"
+                title="短于选区则截取，长于选区则循环"
+                placeholder="导出秒数"
+                value={length}
+                onChange={(e) => setLength(e.target.value)}
+              />
               <IconButton
                 aria-label="循环选区"
                 aria-pressed={loop}

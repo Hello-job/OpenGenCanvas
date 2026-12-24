@@ -104,7 +104,12 @@ export function createStoryboardCommands(host: GroupCommandHost) {
         .filter((id): id is string => !!id)
       change(removeNodes(value.state, removed), id)
     },
-    assignStorySlot(id: string, slot: number, imageId?: string) {
+    assignStorySlot(
+      id: string,
+      slot: number,
+      imageId?: string,
+      result?: CanvasNode['data']['result'],
+    ) {
       const value = get(id),
         grid = value?.node.data.storyboard
       if (
@@ -116,6 +121,8 @@ export function createStoryboardCommands(host: GroupCommandHost) {
         grid.slots[slot]
       )
         return
+      if (!imageId && value.state.nodes.length >= 1000) throw new Error('画布最多支持 1000 个节点')
+      if (result && !result.contentType.startsWith('image/')) throw new Error('请选择图片')
       const child = imageId
         ? value.state.nodes.find((n) => n.id === imageId)
         : {
@@ -124,7 +131,7 @@ export function createStoryboardCommands(host: GroupCommandHost) {
             schemaVersion: 1 as const,
             name: `分镜 ${slot + 1}`,
             position: { x: 0, y: 0 },
-            data: { text: '', prompt: '' },
+            data: { text: '', prompt: '', result },
           }
       if (
         !child ||

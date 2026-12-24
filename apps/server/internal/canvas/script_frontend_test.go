@@ -16,6 +16,7 @@ import (
 
 	"openmera.local/server/internal/auth"
 	"openmera.local/server/internal/database"
+	"openmera.local/server/internal/scope"
 )
 
 func TestScriptFrontendStateIntegration(t *testing.T) {
@@ -52,6 +53,7 @@ func TestScriptFrontendStateIntegration(t *testing.T) {
 	must(e)
 	for _, user := range []string{owner, other} {
 		must(db.ORM.Create(&auth.User{ID: user, Email: user + "@example.test", PasswordHash: password, Role: "user"}).Error)
+		must(scope.EnsurePersonal(db.ORM, user))
 	}
 	imageID, videoID, foreignID := uid(), uid(), uid()
 	for i, id := range []string{imageID, videoID, foreignID} {
@@ -62,7 +64,10 @@ func TestScriptFrontendStateIntegration(t *testing.T) {
 		if i == 2 {
 			user = other
 		}
-		must(db.ORM.Table(kind + "_assets").Create(map[string]any{"id": id, "user_id": user, "storage_key": id + "." + ext, "content_type": kind + "/" + ext, "byte_size": 128, "width": 64, "height": 64}).Error)
+		must(db.ORM.Table(kind + "_assets").Create(map[string]any{
+			"id": id, "user_id": user, "scope_id": scope.PersonalID(user),
+			"storage_key": id + "." + ext, "content_type": kind + "/" + ext,
+			"byte_size": 128, "width": 64, "height": 64}).Error)
 	}
 	service := New(db.ORM)
 	cid, page, sourceID := uid(), uid(), uid()
