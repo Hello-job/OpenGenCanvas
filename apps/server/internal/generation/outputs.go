@@ -189,6 +189,7 @@ func (s *Service) archiveImageOutputs(ctx context.Context, task Task, saved runt
 	if checkpoint.Version != 1 || len(checkpoint.Outputs) == 0 || len(checkpoint.Outputs) > 17 {
 		return storage.ErrInvalid
 	}
+	var canvasSize string
 	for i, item := range checkpoint.Outputs {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -202,6 +203,21 @@ func (s *Service) archiveImageOutputs(ctx context.Context, task Task, saved runt
 		}
 		if count == 1 {
 			continue
+		}
+		if saved.orderedLayers() && i > 0 {
+			// The base can have been archived by a previous worker before a retry.
+			if canvasSize == "" {
+				var base Asset
+				if err := s.DB.ORM.WithContext(ctx).Select("width", "height").
+					First(&base, "id=? AND task_id=?", outputID(task.ID, 0), task.ID).Error; err != nil {
+					return err
+				}
+				canvasSize = fmt.Sprintf("%dx%d", base.Width, base.Height)
+			}
+			if item.Size != "" && item.Size != canvasSize {
+				return storage.ErrInvalid
+			}
+			item.Size = canvasSize
 		}
 		data, err := s.imageOutputBytes(ctx, task, item.URL)
 		if err != nil {
@@ -311,7 +327,7 @@ func (s *Service) prepareImageOutput(ctx context.Context, task Task, saved runti
 	if int64(len(data)) > int64(p.Resource.GeneratedImageMB)*1024*1024 {
 		return storage.Object{}, platform.ErrQuota
 	}
-	if err := validateImageAlpha(saved.ImageOperation, item, info.MIME, data); err != nil {
+	if err := validateImageAlpha(saved, item, info.MIME, data); err != nil {
 		return storage.Object{}, err
 	}
 	// Operation expansion intentionally resizes the generated background before restoring the original.
@@ -343,21 +359,28 @@ func (s *Service) prepareImageOutput(ctx context.Context, task Task, saved runti
 	return s.Storage.PutImageOutput(ctx, task.StorageProfileID, id, data, saved.ImageOutput, limit)
 }
 
-func validateImageAlpha(op *imageOperationSnapshot, item apimart.ImageOutput, mime string, data []byte) error {
-	if op == nil {
+func validateImageAlpha(saved runtimeSnapshot, item apimart.ImageOutput, mime string, data []byte) error {
+	if saved.ImageOperation == nil {
 		return nil
 	}
-	kind := op.Input.Kind
+	kind := saved.ImageOperation.Input.Kind
+	needsOpaque := saved.orderedLayers() && item.Role == "base"
 	needsAlpha := (kind == "cutout" || kind == "layers") && item.Role == "foreground" || kind == "layer-redraw"
-	if !needsAlpha {
+	if !needsAlpha && !needsOpaque {
 		return nil
 	}
 	if mime != "image/png" {
 		return storage.ErrInvalid
 	}
 	decoded, _, err := image.Decode(bytes.NewReader(data))
-	if err != nil || !transparentContent(decoded) {
+	if err != nil || needsAlpha && !transparentContent(decoded) {
 		return storage.ErrInvalid
+	}
+	if needsOpaque {
+		img, ok := decoded.(interface{ Opaque() bool })
+		if !ok || !img.Opaque() {
+			return storage.ErrInvalid
+		}
 	}
 	return nil
 }

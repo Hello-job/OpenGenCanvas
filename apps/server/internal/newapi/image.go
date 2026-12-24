@@ -39,7 +39,8 @@ func (c *Client) GenerateImage(ctx context.Context, model, prompt string) (Image
 
 // Older frozen requests omit Background and keep the original provider defaults.
 type ImageOptions struct {
-	Size, Quality, Background string
+	Size, Quality, Background, OutputFormat string
+	UseMask                                 bool
 }
 
 func (o ImageOptions) fields(model, prompt string) map[string]string {
@@ -47,6 +48,9 @@ func (o ImageOptions) fields(model, prompt string) map[string]string {
 	if o.Background != "" {
 		fields["background"] = o.Background
 		fields["output_format"] = "png"
+		if o.OutputFormat == "jpeg" && o.Background != "transparent" {
+			fields["output_format"] = "jpeg"
+		}
 	}
 	return fields
 }
@@ -98,6 +102,12 @@ func (c *Client) EditOpenAIImage(
 			"Content-Disposition",
 			fmt.Sprintf(`form-data; name="image[]"; filename="reference-%d.%s"`, i+1, ext),
 		)
+		if options.UseMask && i == len(refs)-1 {
+			if len(refs) < 2 || ref.ContentType != "image/png" {
+				return invalid, errors.New("invalid image mask")
+			}
+			header.Set("Content-Disposition", `form-data; name="mask"; filename="mask.png"`)
+		}
 		header.Set("Content-Type", ref.ContentType)
 		part, err := form.CreatePart(header)
 		if err != nil {
@@ -142,6 +152,14 @@ func (c *Client) sendImage(
 	client.Timeout = 0
 	res, err := outbound.DoRecorded(req, "submit", client.Do)
 	if err != nil {
+		// These errors come from URL validation or the pinned dialer before any
+		// provider request can be written. Ambiguous transport failures stay held.
+		for _, cause := range []error{outbound.ErrDNS, outbound.ErrBlocked, outbound.ErrFakeIP} {
+			if errors.Is(err, cause) {
+				image.Rejected, image.ErrorCode = true, cause.Error()
+				return image, cause
+			}
+		}
 		var networkErr net.Error
 		if errors.As(err, &networkErr) && networkErr.Timeout() {
 			image.ErrorCode = "upstream_request_timeout"

@@ -66,6 +66,9 @@ func (s *Service) pollProtocol(ctx context.Context, task Task, saved runtimeSnap
 	if task.Kind == "video" {
 		return s.Upstream.PollVideo(ctx, conn, task.UpstreamTaskID)
 	}
+	if saved.orderedLayers() {
+		return s.Upstream.PollOrderedLayers(ctx, conn, task.UpstreamTaskID)
+	}
 	return s.Upstream.Poll(ctx, conn, task.UpstreamTaskID)
 }
 

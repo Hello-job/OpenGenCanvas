@@ -35,7 +35,7 @@ func (c *Client) PollVideo(ctx context.Context, conn models.RuntimeConnection, i
 	if conn.Provider == "metaso" {
 		return c.pollMetasoVideo(ctx, conn, id)
 	}
-	return c.poll(ctx, conn, id, true)
+	return c.poll(ctx, conn, id, videoResult)
 }
 func (c *Client) DownloadVideo(ctx context.Context, url string) ([]byte, error) {
 	return c.download(ctx, url, 256*1024*1024)

@@ -1,5 +1,8 @@
 import type { ExpandFrame } from '@/pages/canvas/editor/image/operations'
 
+const maxSide = 4096
+const maxArea = 4194304
+
 export type ImageSize = { width: number; height: number }
 export type ExpandCorner = 'tl' | 'tr' | 'bl' | 'br'
 export function validExpandFrame(frame: ExpandFrame, source: ImageSize) {
@@ -7,9 +10,9 @@ export function validExpandFrame(frame: ExpandFrame, source: ImageSize) {
     [frame.width, frame.height, frame.x, frame.y].every(Number.isInteger) &&
     frame.width >= 32 &&
     frame.height >= 32 &&
-    frame.width <= 4096 &&
-    frame.height <= 4096 &&
-    frame.width * frame.height <= 4194304 &&
+    frame.width <= maxSide &&
+    frame.height <= maxSide &&
+    frame.width * frame.height <= maxArea &&
     frame.x >= 0 &&
     frame.y >= 0 &&
     frame.x + source.width <= frame.width &&
@@ -20,8 +23,9 @@ export function validExpandFrame(frame: ExpandFrame, source: ImageSize) {
   )
 }
 export function initialExpandFrame(source: ImageSize): ExpandFrame {
-  const width = Math.min(4096, Math.round(source.width * 1.25))
-  const height = Math.min(4096, Math.round(source.height * 1.25))
+  const scale = Math.max(1, Math.min(1.25, Math.sqrt(maxArea / (source.width * source.height))))
+  const width = Math.min(maxSide, Math.floor(source.width * scale))
+  const height = Math.min(maxSide, Math.floor(source.height * scale))
   return {
     width,
     height,
@@ -70,6 +74,11 @@ export function expandAspect(frame: ExpandFrame, source: ImageSize, ratio: numbe
     height = frame.height
   if (width / height < ratio) width = Math.ceil(height * ratio)
   else height = Math.ceil(width / ratio)
+  // Fit the requested shape by reducing padding first. Never shrink the original.
+  if (width > maxSide || height > maxSide || width * height > maxArea) {
+    height = Math.floor(Math.min(maxSide, maxSide / ratio, Math.sqrt(maxArea / ratio)))
+    width = Math.floor(height * ratio)
+  }
   const next = {
     width,
     height,

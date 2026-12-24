@@ -155,6 +155,22 @@ func (s *Directory) TestConnection(ctx context.Context, id string, version int64
 }
 
 func ValidateParameters(m PublicModel, parameters map[string]any) error {
+	// Older compatible clients omit the two optional image controls. Their
+	// frozen protocol already defaults to PNG without a mask.
+	if len(parameters) < len(m.Fields) && m.Kind == "image" {
+		legacy := map[string]any{}
+		for k, v := range parameters {
+			legacy[k] = v
+		}
+		for _, field := range m.Fields {
+			if _, exists := legacy[field.Key]; !exists &&
+				(field.Key == "outputFormat" && field.Default == "png" ||
+					field.Key == "useMask" && field.Default == false) {
+				legacy[field.Key] = field.Default
+			}
+		}
+		parameters = legacy
+	}
 	if len(parameters) != len(m.Fields) {
 		return ErrInvalid
 	}
@@ -167,6 +183,9 @@ func ValidateParameters(m PublicModel, parameters map[string]any) error {
 			return ErrInvalid
 		}
 	}
+	if parameters["outputFormat"] == "jpeg" && parameters["background"] == "transparent" {
+		return ErrInvalid
+	}
 	if e := validateMediaCombination(Template{PublicModel: m}, parameters); e != nil {
 		return e
 	}
@@ -176,7 +195,7 @@ func ValidateParameters(m PublicModel, parameters map[string]any) error {
 func validParameter(field Field, value any) bool {
 	valid := false
 	if field.Kind == "choices" {
-		valid = slices.ContainsFunc(field.Options, func(option Option) bool {
+		valid = customImageSize(field, value) || slices.ContainsFunc(field.Options, func(option Option) bool {
 			return reflect.DeepEqual(value, option.Value)
 		})
 	} else if n, ok := value.(float64); ok && field.Min != nil && field.Max != nil && field.Step != nil {

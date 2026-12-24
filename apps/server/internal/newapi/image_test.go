@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	"openmera.local/server/internal/outbound"
 )
 
 func TestGatewayImageResponse(t *testing.T) {
@@ -127,5 +129,33 @@ func TestOpenAIEditReferenceOrder(t *testing.T) {
 	)
 	if err != nil || result.RequestID != "edit-ordered" || result.URL != "data:image/png;base64,YWJj" {
 		t.Fatal(result, err)
+	}
+}
+
+type imageTransportFailure struct{ cause error }
+
+func (f imageTransportFailure) RoundTrip(*http.Request) (*http.Response, error) { return nil, f.cause }
+
+func TestImageBeforeSendAndUnconfirmedFailures(t *testing.T) {
+	for _, tc := range []struct {
+		cause    error
+		rejected bool
+		code     string
+	}{
+		{outbound.ErrDNS, true, "outbound_dns_failed"},
+		{outbound.ErrBlocked, true, "outbound_address_blocked"},
+		{outbound.ErrFakeIP, true, "outbound_fake_ip"},
+		{io.ErrUnexpectedEOF, false, "submission_unconfirmed"},
+		{context.DeadlineExceeded, false, "upstream_request_timeout"},
+	} {
+		client, err := New("https://example.org", "fixture")
+		if err != nil {
+			t.Fatal(err)
+		}
+		client.http.Transport = imageTransportFailure{tc.cause}
+		result, err := client.GenerateImage(context.Background(), "model", "prompt")
+		if err == nil || result.Rejected != tc.rejected || result.ErrorCode != tc.code {
+			t.Errorf("%v: %+v, err=%v", tc.cause, result, err)
+		}
 	}
 }

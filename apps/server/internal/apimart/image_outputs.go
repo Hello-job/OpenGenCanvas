@@ -2,9 +2,11 @@ package apimart
 
 import (
 	"encoding/json"
-	"openmera.local/server/internal/outbound"
+	"slices"
 	"strings"
 	"unicode/utf8"
+
+	"openmera.local/server/internal/outbound"
 )
 
 type ImageOutput struct {
@@ -73,5 +75,28 @@ func imageOutputs(images []wireImage) ([]ImageOutput, error) {
 	if len(outputs) == 0 {
 		return nil, &Error{Code: "upstream_invalid_outputs"}
 	}
+	return outputs, nil
+}
+
+// Nano Banana 3 returns full-canvas PNGs in stacking order. Unlike Seedream,
+// it can put each layer in a separate image group without any layer metadata.
+func orderedLayerOutputs(images []wireImage) ([]ImageOutput, error) {
+	images = slices.Clone(images)
+	for i := range images {
+		images[i].LayerDecomposition = false
+	}
+	outputs, err := imageOutputs(images)
+	if err != nil {
+		return nil, err
+	}
+	if len(outputs) < 2 {
+		return nil, &Error{Code: "upstream_invalid_outputs"}
+	}
+	for i := range outputs {
+		outputs[i].Role = "foreground"
+		outputs[i].ZIndex = i
+		outputs[i].Bounds = nil
+	}
+	outputs[0].Role = "base"
 	return outputs, nil
 }

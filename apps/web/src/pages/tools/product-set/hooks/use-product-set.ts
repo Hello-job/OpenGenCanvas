@@ -6,7 +6,17 @@ import {
   ecommerceConfigurationIssue,
 } from '@openmera/client/lib/product-set/configuration'
 import { planProductSet } from '@/lib/product-set/services/product-set'
-import { quoteCredits } from '@openmera/client/services/api/credits'
+import { estimateCredits } from '@openmera/client/services/api/credits'
+import { combineEstimates } from '@/services/api/media-estimates'
+import { marketingToolMessages as copy } from '@/i18n/messages/marketing-tools'
+import { billing } from '@/i18n/messages/billing'
+import {
+  productReferenceIds,
+  replicaSelection,
+  replicaPrompt,
+  readReplicaPrompt,
+  type ReplicaPreset,
+} from '../utils/replica-presets'
 import { deferredQuoteLabel } from '@openmera/client/lib/credits/execution'
 import { useImageToolReferences } from '@/lib/media/hooks/use-image-tool-references'
 import { useImageToolSubmission } from '@/lib/image-tool'
@@ -26,6 +36,7 @@ export function useProductSet(
   scopeId: string,
   writable: boolean,
   tool: ProductTool = 'product-set',
+  preset?: ReplicaPreset,
 ) {
   const catalog = useQuery({
     queryKey: ['ecommerce-tool-models', userId],
@@ -38,8 +49,13 @@ export function useProductSet(
   const models = configuration?.model ? [configuration.model] : []
   const [settings, setSettings] = useState<GenerationSettings>()
   const [configurationVersion, setConfigurationVersion] = useState<number>()
-  const [prompt, setPrompt] = useState('')
-  const [selection, setSelection] = useState<ProductSetSelection>(() => productToolDefaults(tool))
+  const replica = tool === 'hot-seller-replicate' ? preset : undefined
+  const recipe = replica && copy.replicas[replica]
+  const [brief, setBrief] = useState('')
+  const prompt = replica ? replicaPrompt(replica, brief) : brief
+  const [selection, setSelection] = useState<ProductSetSelection>(() =>
+    replica ? replicaSelection(replica) : productToolDefaults(tool),
+  )
   const [debounced, setDebounced] = useState({ productSet: selection, prompt })
   const model = models.find((item) => item.id === settings?.modelId)
   const referenceLimit =
@@ -51,11 +67,17 @@ export function useProductSet(
         )
   const references = useImageToolReferences(scopeId, referenceLimit)
   const styleReference = useImageToolReferences(scopeId, 1)
-  const inputAssetIds = [
-    ...references.assets,
-    ...(tool === 'hot-seller-replicate' ? styleReference.assets : []),
-  ].map((asset) => asset.id)
-  const submission = useImageToolSubmission(userId, scopeId, tool)
+  const inputAssetIds = productReferenceIds(
+    references.assets,
+    tool === 'hot-seller-replicate' ? styleReference.assets[0] : undefined,
+  )
+  const submission = useImageToolSubmission(
+    userId,
+    scopeId,
+    tool,
+    replica ? 'marketing:' + replica : undefined,
+  )
+  const [mediaRequestId, rotateRequest] = useState(() => crypto.randomUUID())
   useEffect(() => {
     if (configuration?.available && configuration.model) {
       setSettings((previous) => previous ?? ecommerceSettings(configuration))
@@ -85,7 +107,8 @@ export function useProductSet(
     return () => clearTimeout(timer)
   }, [selection, prompt])
   const plan = useQuery({
-    queryKey: ['product-set-plan', userId, debounced],
+    queryKey: ['product-set-plan', userId, scopeId, debounced],
+    enabled: writable && !!configuration?.available,
     queryFn: ({ signal }) => planProductSet(debounced, signal),
     retry: false,
     staleTime: 30000,
@@ -104,9 +127,9 @@ export function useProductSet(
     configurationIssue ||
     (tool === 'hot-seller-replicate' &&
     styleReference.assets.some((style) => references.assets.some((asset) => asset.id === style.id))
-      ? '商品图与爆款参考图不能相同'
+      ? (recipe?.duplicate ?? '商品图与爆款参考图不能相同')
       : tool === 'hot-seller-replicate' && !styleReference.assets.length
-        ? '请添加爆款参考图'
+        ? (recipe?.missing ?? '请添加爆款参考图')
         : references.assets.length === 0
           ? '请添加商品原图'
           : imageToolIssue(
@@ -117,9 +140,21 @@ export function useProductSet(
                 (tool === 'hot-seller-replicate' ? styleReference.assets.length : 0),
             ))
   const disabled = !writable || catalog.isPending || catalog.isError || !configuration?.available
+  const quoteReady =
+    !disabled &&
+    !issue &&
+    current &&
+    !!settings &&
+    plan.isSuccess &&
+    !!plan.data.shots.length &&
+    !references.uploading &&
+    !styleReference.uploading &&
+    !references.failed.length &&
+    !styleReference.failed.length
   const quote = useQuery({
     queryKey: [
-      'product-set-quote',
+      'product-set-estimate',
+      mediaRequestId,
       userId,
       scopeId,
       settings,
@@ -127,42 +162,47 @@ export function useProductSet(
       configurationVersion,
       inputAssetIds,
     ],
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const quotes = await Promise.all(
-        plan.data!.shots.map((shot) =>
-          quoteCredits({
-            productTool: tool,
-            productToolVersion: configurationVersion,
-            scopeId,
-            modelId: settings!.modelId,
-            templateRevision: settings!.templateRevision,
-            prompt: shot.prompt,
-            parameters: settings!.parameters,
-            inputAssetIds,
-          }),
+        plan.data!.shots.map((shot, batchIndex) =>
+          estimateCredits(
+            {
+              mediaRequestId,
+              batchIndex,
+              referenceCount: inputAssetIds.length,
+              input: {
+                productTool: tool,
+                productToolVersion: configurationVersion,
+                scopeId,
+                modelId: settings!.modelId,
+                templateRevision: settings!.templateRevision,
+                prompt: shot.prompt,
+                parameters: settings!.parameters,
+                inputAssetIds,
+              },
+            },
+            signal,
+          ),
         ),
       )
-      return quotes.reduce((sum, value) => sum + BigInt(value.amount), 0n).toString()
+      return combineEstimates(quotes)
     },
-    enabled: !disabled && !issue && current && !!settings && !!plan.data,
+    enabled: quoteReady,
     retry: false,
     staleTime: 30000,
   })
-  const deferredCost = deferredQuoteLabel(quote.error)
-  const estimatedCredits = quote.data ? formatCredits(quote.data) : ''
+  const deferredCost = quoteReady ? deferredQuoteLabel(quote.error) : ''
+  const estimate = quoteReady ? quote.data : undefined
+  const estimatedCredits = estimate ? formatCredits(estimate.reserve ?? estimate.amount) : ''
   const canGenerate =
-    !disabled &&
-    !issue &&
-    current &&
-    plan.isSuccess &&
+    quoteReady &&
     submission.ready &&
     !submission.pending &&
     !submission.busy &&
-    !references.uploading &&
-    !references.failed.length &&
-    !styleReference.uploading &&
-    !styleReference.failed.length &&
     (quote.isSuccess || !!deferredCost)
+  function adoptPrompt(value: string) {
+    setBrief(replica ? readReplicaPrompt(replica, value) : value)
+  }
   function reuse(input: ImageToolReuse) {
     if (!writable || submission.busy || references.uploading || styleReference.uploading)
       throw new Error('当前暂时无法复用设置')
@@ -182,15 +222,18 @@ export function useProductSet(
     styleReference.replace(styleRefs)
     setSettings(restored)
     setConfigurationVersion(snapshot.configurationVersion ?? 0)
-    setPrompt(input.task.userPrompt ?? '')
-    setSelection(productSelectionFromTask(input.task))
+    adoptPrompt(input.task.userPrompt ?? '')
+    const restoredSelection = productSelectionFromTask(input.task)
+    delete restoredSelection.referenceAssetId
+    setSelection(restoredSelection)
   }
   function generate() {
     if (!canGenerate || !settings || !plan.data) return
+    rotateRequest(crypto.randomUUID())
     void submission.submit({
       productToolVersion: configurationVersion,
       scopeId,
-      requestId: crypto.randomUUID(),
+      requestId: mediaRequestId,
       count: plan.data.shots.length,
       modelId: settings.modelId,
       templateRevision: settings.templateRevision,
@@ -213,8 +256,11 @@ export function useProductSet(
     model,
     settings,
     setSettings,
-    prompt,
-    setPrompt,
+    replica,
+    recipe,
+    prompt: brief,
+    setPrompt: setBrief,
+    adoptPrompt,
     selection,
     setSelection,
     references,
@@ -223,19 +269,28 @@ export function useProductSet(
     issue,
     disabled,
     estimatedCredits,
-    deferredCost,
+    estimateDescription:
+      estimate?.reserve || estimate?.reserveOnly
+        ? copy.reserve(estimatedCredits)
+        : estimate?.estimated
+          ? copy.estimate(estimatedCredits)
+          : undefined,
+    configurationIssue,
+    deferredCost: deferredCost || (quoteReady && quote.isPending ? billing.estimatePending : ''),
+    retryEstimate:
+      quoteReady && quote.isError && !deferredCost ? () => void quote.refetch() : undefined,
     canGenerate,
     generate,
     reuse,
     busy: submission.busy || references.uploading || styleReference.uploading,
     error:
       catalog.error?.message ||
-      configurationIssue ||
       plan.error?.message ||
       submission.error ||
-      (!deferredCost ? quote.error?.message : '') ||
+      (quoteReady && !deferredCost ? quote.error?.message : '') ||
       '',
     reload: async () => {
+      if (plan.isError) void plan.refetch()
       const result = await catalog.refetch()
       const next = result.data?.tools.find((item) => item.tool === tool)
       if (!result.isError && next?.available && next.model) {

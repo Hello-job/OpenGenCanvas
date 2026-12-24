@@ -7,6 +7,7 @@ import (
 	"image"
 	"image/png"
 	"maps"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -18,9 +19,12 @@ import (
 type ImageAdaptationTarget struct {
 	Language string `json:"language,omitempty"`
 	Ratio    string `json:"ratio,omitempty"`
+	Size     string `json:"size,omitempty"`
 	Width    int    `json:"width,omitempty"`
 	Height   int    `json:"height,omitempty"`
 }
+
+var modelPixelSize = regexp.MustCompile(`^[1-9][0-9]{0,3}x[1-9][0-9]{0,3}$`)
 
 var translationLanguages = strings.Fields("中文 英文 日语 韩语 西班牙语（墨西哥） 德语 法语 葡萄牙语（巴西） 泰语 " +
 	"印尼语 越南语 马来语 阿拉伯语 西班牙语（西班牙） 葡萄牙语（葡萄牙）")
@@ -71,14 +75,16 @@ func validateImageTargets(input ImageToolInput) error {
 	seen := map[ImageAdaptationTarget]bool{}
 	for _, t := range c.Targets {
 		if c.TemplateID == "image-translate" {
-			if !slices.Contains(translationLanguages, t.Language) || t.Width != 0 || t.Height != 0 || t.Ratio != "" {
+			if !slices.Contains(translationLanguages, t.Language) ||
+				t.Width != 0 || t.Height != 0 || t.Ratio != "" || t.Size != "" {
 				return ErrInvalid
 			}
-		} else if !t.validSize() || t.Language != "" || t.Ratio == "" || len(t.Ratio) > 16 {
+		} else if !t.validSize() || t.Language != "" || (t.Ratio == "") == (t.Size == "") ||
+			len(t.Ratio) > 16 || (t.Size != "" && !modelPixelSize.MatchString(t.Size)) {
 			return ErrInvalid
 		}
-		// Identical dimensions are a single output, even if a caller supplies another model ratio.
-		t.Ratio = ""
+		// Deduplicate final dimensions independently of the model's input geometry.
+		t.Ratio, t.Size = "", ""
 		if seen[t] {
 			return ErrInvalid
 		}
@@ -111,7 +117,11 @@ func applyImageTarget(in Input, c *ImageCreationSelection, index int, raw string
 		if in.Parameters == nil {
 			in.Parameters = map[string]any{}
 		}
-		in.Parameters["ratio"] = t.Ratio
+		if t.Size != "" {
+			in.Parameters["size"] = t.Size
+		} else {
+			in.Parameters["ratio"] = t.Ratio
+		}
 		in.Prompt += fmt.Sprintf("\n目标尺寸：%d × %d", t.Width, t.Height)
 	}
 	return in, nil

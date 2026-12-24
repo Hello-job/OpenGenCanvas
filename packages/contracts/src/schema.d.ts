@@ -9123,12 +9123,14 @@ export interface components {
             assetId: string;
             preset?: string;
         };
-        /** @description One language for image translation, or final pixel dimensions and a supported model ratio for resizing. */
+        /** @description One language for image translation, or final pixel dimensions and exactly one supported model parameter (ratio or size) for resizing. */
         ImageAdaptationTarget: {
             language?: string;
             width?: number;
             height?: number;
             ratio?: string;
+            /** @description Model input size before the final crop and resize. */
+            size?: string;
         };
         ImageCreationSelection: {
             /**

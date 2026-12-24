@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { MarketingPresetForm } from './components/marketing-preset-form'
+import type { MarketingPreset } from './utils/marketing-presets'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, Clapperboard, ShoppingBag } from 'lucide-react'
@@ -25,13 +28,16 @@ export function CreativeStudioPage({
   scopeId: selectedScope,
   project,
   tool,
+  preset,
 }: {
   studio: 'marketing' | 'drama'
   user: User
   scopeId?: string
   project?: string
   tool?: ProductTool
+  preset?: MarketingPreset
 }) {
+  const [busy, setBusy] = useState(false)
   const scopeId = selectedScope ?? 'personal:' + user.id
   const navigate = useNavigate()
   const client = useQueryClient()
@@ -45,7 +51,7 @@ export function CreativeStudioPage({
   const recent = useQuery({
     queryKey: ['studio-projects', user.id, scopeId, studio],
     queryFn: ({ signal }) => listStudioProjects(scopeId, studio, signal),
-    enabled: !!scope && !project,
+    enabled: !!scope && !project && !preset,
     retry: false,
   })
   const doc = useQuery({
@@ -140,9 +146,9 @@ export function CreativeStudioPage({
     </section>
   )
   return (
-    <PlatformLayout user={user} scopeId={scopeId}>
+    <PlatformLayout user={user} scopeId={scopeId} scopeDisabled={busy}>
       <main
-        className={`mx-auto grid w-full max-w-[1500px] min-w-0 gap-8 px-4 pb-12 md:px-10 ${project ? 'pt-8' : studio === 'marketing' ? 'pt-10 md:pt-[114px]' : 'pt-12 md:pt-[122px]'}`}
+        className={`mx-auto grid w-full max-w-[1500px] min-w-0 gap-8 px-4 pb-12 md:px-10 ${project || preset ? 'pt-8' : studio === 'marketing' ? 'pt-10 md:pt-[114px]' : 'pt-12 md:pt-[122px]'}`}
       >
         {err ? (
           <div>
@@ -254,6 +260,15 @@ export function CreativeStudioPage({
               </>
             )}
           </>
+        ) : studio === 'marketing' && preset ? (
+          <MarketingPresetForm
+            key={preset + scopeId}
+            preset={preset}
+            userId={user.id}
+            scopeId={scopeId}
+            writable={scope.permissions.write && scope.resourcesAvailable}
+            onBusy={setBusy}
+          />
         ) : (
           <>
             <StudioProjectForm

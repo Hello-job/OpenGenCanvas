@@ -105,6 +105,8 @@ func sendGatewayImage(
 	options := newapi.ImageOptions{Size: size, Quality: quality}
 	if key := p.Parameters["background"]; key != "" {
 		options.Background, _ = params[key].(string)
+		options.OutputFormat, _ = params["outputFormat"].(string)
+		options.UseMask, _ = params["useMask"].(bool)
 	}
 	if len(refs) > 0 {
 		return client.EditOpenAIImage(ctx, task.UpstreamModel, prompt, options, refs)

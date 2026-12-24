@@ -1,5 +1,13 @@
 import { GridSplitTrigger } from './grid-split/trigger'
-import { FileText, Layers, Maximize, PenTool } from 'lucide-react'
+import {
+  FileText,
+  Layers,
+  Maximize,
+  PenTool,
+  SlidersHorizontal,
+  Scaling,
+  Brush,
+} from 'lucide-react'
 import {
   AnnotateIcon,
   MultiAngleIcon,
@@ -142,6 +150,25 @@ export const imageWorkspaces: readonly ToolWorkspaceDefinition[] = [
     Icon: PenTool,
     Component: lazy(() => import('../production/vector')),
   },
+  {
+    id: 'image.grade',
+    label: '图片调色与尺寸',
+    Icon: SlidersHorizontal,
+    Component: lazy(() => import('../production/raster').then((m) => ({ default: m.Grade }))),
+  },
+  {
+    id: 'image.upscale',
+    label: '超分辨率',
+    Icon: Scaling,
+    Component: lazy(() => import('../production/raster').then((m) => ({ default: m.Upscale }))),
+  },
+  {
+    id: 'image.makeup',
+    label: '妆容迁移',
+    Icon: Brush,
+    Component: lazy(() => import('../production/remix').then((m) => ({ default: m.Makeup }))),
+  },
+
   {
     id: 'image.reverse',
     label: '反推提示词',

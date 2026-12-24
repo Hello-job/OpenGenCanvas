@@ -19,6 +19,7 @@ type MediaProtocol struct {
 	VoiceCloning           bool              `json:"voiceCloning,omitempty"`
 	DefaultVoice           string            `json:"defaultVoice,omitempty"`
 	AudioMode              string            `json:"audioMode,omitempty"`
+	OrderedLayers          bool              `json:"orderedLayers,omitempty"`
 	ImageOperations        []string          `json:"imageOperations,omitempty"`
 	Path                   string            `json:"path"`
 	Parameters             map[string]string `json:"parameters"`

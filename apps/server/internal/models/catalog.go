@@ -116,8 +116,8 @@ var loadCatalog = sync.OnceValue(func() []Template {
 	result = append(result, metaso...)
 	result = append(result, viduAvatarTemplate())
 	result = append(result,
-		gptImage26Template("flare", "GPT Image 2.6 Flare", "openai-images-flare-v5"),
-		gptImage26Template("sunburst", "GPT Image 2.6 Sunburst", "openai-images-sunburst-v1"),
+		gptImage26Template("flare", "GPT Image 2.6 Flare", "openai-images-flare-v6"),
+		gptImage26Template("sunburst", "GPT Image 2.6 Sunburst", "openai-images-sunburst-v2"),
 	)
 	// Each canvas output is an individually metered task. Reviewed image models allow
 	// up to four tasks in a single canvas action, independently of the provider n field.

@@ -14016,12 +14016,13 @@ components:
     ImageAdaptationTarget:
       type: object
       additionalProperties: false
-      description: One language for image translation, or final pixel dimensions and a supported model ratio for resizing.
+      description: One language for image translation, or final pixel dimensions and exactly one supported model parameter (ratio or size) for resizing.
       properties:
         language: {type: string}
         width: {type: integer, minimum: 128, maximum: 4096}
         height: {type: integer, minimum: 128, maximum: 4096}
         ratio: {type: string, maxLength: 16}
+        size: {type: string, pattern: '^[1-9][0-9]{0,3}x[1-9][0-9]{0,3}$', description: Model input size before the final crop and resize.}
     ImageCreationSelection:
       type: object
       additionalProperties: false

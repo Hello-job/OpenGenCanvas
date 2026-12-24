@@ -31,6 +31,7 @@ func adminTemplate(t Template) Template {
 	t.CanGenerate = executable(t)
 	t.TokenMetering = t.ReportsTokens()
 	if t.Execution != nil {
+		t.ImageOperations = t.Execution.ImageOperations
 		t.MinImages = t.Execution.MinImages
 		t.MaxImages = t.Execution.MaxImages
 		t.MinVideos = t.Execution.MinVideos

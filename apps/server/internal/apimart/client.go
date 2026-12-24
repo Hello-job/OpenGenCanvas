@@ -241,10 +241,23 @@ type Task struct {
 	Usage            json.RawMessage
 }
 
+type resultKind uint8
+
+const (
+	imageResult resultKind = iota
+	videoResult
+	orderedLayerResult
+)
+
 func (c *Client) Poll(ctx context.Context, conn models.RuntimeConnection, id string) (Task, error) {
-	return c.poll(ctx, conn, id, false)
+	return c.poll(ctx, conn, id, imageResult)
 }
-func (c *Client) poll(ctx context.Context, conn models.RuntimeConnection, id string, video bool) (Task, error) {
+
+func (c *Client) PollOrderedLayers(ctx context.Context, conn models.RuntimeConnection, id string) (Task, error) {
+	return c.poll(ctx, conn, id, orderedLayerResult)
+}
+
+func (c *Client) poll(ctx context.Context, conn models.RuntimeConnection, id string, kind resultKind) (Task, error) {
 	if !taskID.MatchString(id) {
 		return Task{}, &Error{Code: "upstream_invalid_response"}
 	}
@@ -287,10 +300,14 @@ func (c *Client) poll(ctx context.Context, conn models.RuntimeConnection, id str
 			task.Bill = chargeBill("apimart_task_status", result.Data.Cost, result.Data.Credits)
 		}
 		task.Usage = result.Data.Usage
-		if video {
+		if kind == videoResult {
 			result.Data.Result.Images = result.Data.Result.Videos
 		}
-		outputs, err := imageOutputs(result.Data.Result.Images)
+		parse := imageOutputs
+		if kind == orderedLayerResult {
+			parse = orderedLayerOutputs
+		}
+		outputs, err := parse(result.Data.Result.Images)
 		if err != nil {
 			return task, err
 		}

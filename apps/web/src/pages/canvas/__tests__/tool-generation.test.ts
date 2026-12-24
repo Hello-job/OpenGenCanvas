@@ -1,3 +1,4 @@
+import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
 import { describe, expect, it, vi } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { builtinModels } from '@tests/fixtures/models'
@@ -5,8 +6,26 @@ import { APIError } from '@openmera/client/services/api/auth'
 import type { ImageAsset, ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
 import type { RepaintUploadInput } from '@/types/image-assets'
 import { createImageToolOperation } from '@/pages/canvas/editor/image/tool-generation'
+import { operationModels } from '@/pages/canvas/editor/image/operations'
 import { repaintSettings } from '@/pages/canvas/editor/image/repaint/settings'
 import { markedImagePrompt } from '@/pages/canvas/editor/image/recipes/catalog'
+
+it('offers only published actions and keeps ordinary image models out of decomposition', () => {
+  const seedream: ModelTemplate = {
+    ...builtinModels[0],
+    id: 'seedream',
+    imageOperations: ['layers', 'cutout', 'expand'],
+  }
+  const nano: ModelTemplate = {
+    ...builtinModels[1],
+    id: 'nano',
+    imageOperations: ['layers', 'cutout'],
+  }
+  const catalog = [...builtinModels, seedream, nano, { ...nano, canGenerate: false }]
+  for (const kind of ['cutout', 'layers'] as const)
+    expect(operationModels(catalog, kind).map((m) => m.id)).toEqual([seedream.id, nano.id])
+  expect(operationModels(catalog, 'expand').map((m) => m.id)).toEqual([seedream.id])
+})
 
 function setup() {
   const editor = createCanvasEditor(builtinModels)
