@@ -1,3 +1,10 @@
+import {
+  AdminRefresh,
+  AdminSearch,
+  AdminTablePanel,
+  AdminToolbar,
+} from '@/pages/admin/components/list-layout'
+import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -11,7 +18,7 @@ import {
 import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
 import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input, Textarea } from '@/components/ui/beui/input'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import { Table, TableBody, TableCell, TableHead, TableHeader } from '@/components/ui/table'
 import { AdminError } from '@/pages/admin/components/request-error'
@@ -36,9 +43,17 @@ async function download(kind: Parameters<typeof commerce.export>[0], filter: str
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 const tabs = { batches: '兑换批次', orders: '充值订单', codes: '兑换码', reports: '支付对账' }
-function Grid({ labels, rows }: { labels: string[]; rows: { id: string; cells: ReactNode[] }[] }) {
+function Grid({
+  label,
+  labels,
+  rows,
+}: {
+  label: string
+  labels: string[]
+  rows: { id: string; cells: ReactNode[] }[]
+}) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-admin-line">
+    <AdminTablePanel label={label} empty={!rows.length}>
       <Table>
         <TableHeader>
           <tr>
@@ -57,7 +72,7 @@ function Grid({ labels, rows }: { labels: string[]; rows: { id: string; cells: R
           ))}
         </TableBody>
       </Table>
-    </div>
+    </AdminTablePanel>
   )
 }
 export function CommerceAdmin({ userId }: { userId: string }) {
@@ -131,40 +146,43 @@ export function CommerceAdmin({ userId }: { userId: string }) {
   }
   const data = q.data
   return (
-    <div className="space-y-3 text-sm">
-      <div className="flex flex-wrap items-center gap-2">
-        {(Object.keys(tabs) as (keyof typeof tabs)[]).map((k) => (
-          <Button
-            key={k}
-            variant={tab === k ? 'secondary' : 'ghost'}
-            disabled={busy}
-            onClick={() => {
-              setTab(k)
-              setPage(0)
-              setError('')
-            }}
-          >
-            {tabs[k]}
-          </Button>
-        ))}
+    <>
+      <AdminToolbar>
+        <div className="admin-segments">
+          {(Object.keys(tabs) as (keyof typeof tabs)[]).map((k) => (
+            <Button
+              key={k}
+              variant="ghost"
+              size="sm"
+              aria-pressed={tab === k}
+              disabled={busy}
+              onClick={() => {
+                setTab(k)
+                setPage(0)
+                setError('')
+              }}
+            >
+              {tabs[k]}
+            </Button>
+          ))}
+        </div>
         <Button
+          variant="outline"
+          size="sm"
           className="ml-auto"
           disabled={busy || !settings.data || settings.isError || settings.isFetching}
           onClick={() => setEditing(settings.data!)}
         >
           充值设置
         </Button>
-        <Button
-          variant="ghost"
-          disabled={busy}
+        <AdminRefresh
+          disabled={busy || q.isFetching}
           onClick={() => {
             void q.refetch()
             void settings.refetch()
           }}
-        >
-          刷新
-        </Button>
-      </div>
+        />
+      </AdminToolbar>
       <AdminError
         error={q.error?.message || settings.error?.message || ''}
         retry={() => {
@@ -173,96 +191,105 @@ export function CommerceAdmin({ userId }: { userId: string }) {
         }}
       />
       {!details && !history && !refund && !issue && <FormError>{error}</FormError>}
-      {tab === 'orders' && (
-        <Input
-          className="max-w-sm"
-          aria-label="订单筛选"
-          placeholder="订单号、交易号或状态代码"
-          value={filter}
-          onChange={(e) => {
-            setPage(0)
-            setFilter(e.target.value)
-          }}
-        />
-      )}
-      {(tab === 'orders' || tab === 'reports') && (
-        <div className="flex flex-wrap gap-2">
-          {(tab === 'orders'
-            ? (['orders', 'refunds'] as const)
-            : (['reports', 'differences'] as const)
-          ).map((k) => (
-            <Button
-              key={k}
-              variant="secondary"
-              disabled={busy || q.isError || q.isFetching}
-              onClick={() => void run(() => download(k, filter))}
-            >
-              导出{{ orders: '订单', refunds: '退款', reports: '对账', differences: '差异' }[k]} CSV
-            </Button>
-          ))}
-        </div>
-      )}
-      {tab === 'codes' && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Input
-            className="max-w-sm"
-            aria-label="兑换批次筛选"
-            placeholder="批次编号"
-            value={batch}
-            onChange={(e) => {
-              setPage(0)
-              setBatch(e.target.value)
-            }}
-          />
-          <FormSelect
-            aria-label="兑换状态"
-            value={status}
-            onValueChange={(v) => {
-              setPage(0)
-              setStatus(v)
-            }}
-          >
-            <option value="any">全部状态</option>
-            <option value="available">可用</option>
-            <option value="used">已兑换</option>
-            <option value="expired">已过期</option>
-            <option value="disabled">已停用</option>
-          </FormSelect>
-          <Button
-            disabled={busy || q.isError}
-            onClick={() => {
-              setError('')
-              setIssue(true)
-            }}
-          >
-            生成兑换码
-          </Button>
-        </div>
-      )}
-      {tab === 'reports' && (
-        <div className="flex gap-2">
-          <Input
-            className="w-fit"
-            type="date"
-            aria-label="对账日期"
-            value={day}
-            onChange={(e) => setDay(e.target.value)}
-          />
-          <Button
-            disabled={busy || !day || q.isError}
-            onClick={() =>
-              void run(async () => {
-                await commerce.reconcile(day)
+      {tab !== 'batches' && (
+        <AdminToolbar>
+          {tab === 'orders' && (
+            <AdminSearch
+              aria-label="订单筛选"
+              placeholder="订单号、交易号或状态代码"
+              value={filter}
+              onChange={(e) => {
                 setPage(0)
-              })
-            }
-          >
-            拉取账单
-          </Button>
-        </div>
+                setFilter(e.target.value)
+              }}
+            />
+          )}
+          {(tab === 'orders' || tab === 'reports') && (
+            <div className="ms-auto flex flex-wrap gap-2">
+              {(tab === 'orders'
+                ? (['orders', 'refunds'] as const)
+                : (['reports', 'differences'] as const)
+              ).map((k) => (
+                <Button
+                  key={k}
+                  variant="secondary"
+                  disabled={busy || q.isError || q.isFetching}
+                  onClick={() => void run(() => download(k, filter))}
+                >
+                  导出{{ orders: '订单', refunds: '退款', reports: '对账', differences: '差异' }[k]}{' '}
+                  CSV
+                </Button>
+              ))}
+            </div>
+          )}
+          {tab === 'codes' && (
+            <div className="flex flex-wrap items-center gap-2">
+              <AdminSearch
+                aria-label="兑换批次筛选"
+                placeholder="批次编号"
+                value={batch}
+                onChange={(e) => {
+                  setPage(0)
+                  setBatch(e.target.value)
+                }}
+              />
+              <FormSelect
+                aria-label="兑换状态"
+                value={status}
+                onValueChange={(v) => {
+                  setPage(0)
+                  setStatus(v)
+                }}
+              >
+                <option value="any">全部状态</option>
+                <option value="available">可用</option>
+                <option value="used">已兑换</option>
+                <option value="expired">已过期</option>
+                <option value="disabled">已停用</option>
+              </FormSelect>
+              <Button
+                disabled={busy || q.isError}
+                onClick={() => {
+                  setError('')
+                  setIssue(true)
+                }}
+              >
+                生成兑换码
+              </Button>
+            </div>
+          )}
+          {tab === 'reports' && (
+            <div className="order-first flex flex-wrap gap-2">
+              <Input
+                wrapperClassName="w-fit"
+                type="date"
+                aria-label="对账日期"
+                value={day}
+                onChange={(e) => setDay(e.target.value)}
+              />
+              <Button
+                disabled={busy || !day || q.isError}
+                onClick={() =>
+                  void run(async () => {
+                    await commerce.reconcile(day)
+                    setPage(0)
+                  })
+                }
+              >
+                拉取账单
+              </Button>
+            </div>
+          )}
+        </AdminToolbar>
+      )}
+      {q.isPending && (
+        <AdminTablePanel label={tabs[tab]} loading>
+          {null}
+        </AdminTablePanel>
       )}
       {data?.tab === 'orders' && (
         <Grid
+          label={tabs[data.tab]}
           labels={[
             '订单 / 钱包',
             '渠道 / 交易号',
@@ -296,6 +323,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
               new Date(o.createdAt).toLocaleString(),
               <>
                 <Button
+                  size="sm"
                   variant="ghost"
                   disabled={busy || q.isError}
                   onClick={() => void run(() => commerce.query(o.id))}
@@ -303,6 +331,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
                   查单
                 </Button>
                 <Button
+                  size="sm"
                   variant="ghost"
                   disabled={busy || q.isError}
                   onClick={() => {
@@ -314,6 +343,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
                 </Button>
                 {o.status === 'pending' && (
                   <Button
+                    size="sm"
                     variant="ghost"
                     disabled={busy || q.isError}
                     onClick={() =>
@@ -327,6 +357,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
                 )}
                 {['paid', 'received'].includes(o.status) && (
                   <Button
+                    size="sm"
                     key="disable"
                     variant="ghost"
                     disabled={busy || q.isError}
@@ -345,6 +376,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
       )}
       {data?.tab === 'batches' && (
         <Grid
+          label={tabs[data.tab]}
           labels={['批次', '生成时间', '总数', '可用', '已兑换', '已停用', '操作']}
           rows={data.rows.map((b) => ({
             id: b.id,
@@ -357,6 +389,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
               b.disabled,
               <div className="flex gap-1" key="buttons">
                 <Button
+                  size="sm"
                   variant="ghost"
                   disabled={busy}
                   onClick={() => {
@@ -369,6 +402,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
                   查看
                 </Button>
                 <Button
+                  size="sm"
                   variant="ghost"
                   disabled={busy || q.isError || !b.available}
                   onClick={() =>
@@ -387,6 +421,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
       )}
       {data?.tab === 'codes' && (
         <Grid
+          label={tabs[data.tab]}
           labels={['尾号', '积分', '批次', '有效期', '状态', '兑换人 / 时间', '操作']}
           rows={data.rows.map((c) => {
             const status = c.operationId
@@ -403,7 +438,12 @@ export function CommerceAdmin({ userId }: { userId: string }) {
                 formatCredits(c.creditsMinor),
                 c.batchId,
                 c.expiresAt ? new Date(c.expiresAt).toLocaleString() : '长期',
-                status,
+                <StatusBadge
+                  key="status"
+                  tone={status === '可用' ? 'success' : status === '已兑换' ? 'info' : 'neutral'}
+                >
+                  {status}
+                </StatusBadge>,
                 c.redeemedBy && (
                   <div key="user">
                     {c.redeemedBy}
@@ -412,6 +452,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
                 ),
                 status === '可用' && (
                   <Button
+                    size="sm"
                     key="disable"
                     variant="ghost"
                     disabled={busy || q.isError}
@@ -432,6 +473,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
       )}
       {data?.tab === 'reports' && (
         <Grid
+          label={tabs[data.tab]}
           labels={['账单日', '渠道', '商户', '支付', '退款', '核对结果', '核对时间', '差异']}
           rows={data.rows.map((r) => ({
             id: r.id,
@@ -504,7 +546,6 @@ export function CommerceAdmin({ userId }: { userId: string }) {
           busy={busy}
           close={closeRefund}
           size="md"
-          className="h-auto"
         >
           <EditorBody className="space-y-3">
             <div>
@@ -551,13 +592,12 @@ export function CommerceAdmin({ userId }: { userId: string }) {
           busy={busy}
           close={closeIssue}
           size="md"
-          className="h-auto"
         >
           <EditorBody className="grid gap-3">
             {codes.length ? (
-              <textarea
+              <Textarea
                 readOnly
-                className="min-h-48 rounded-md bg-field p-3"
+                className="min-h-48"
                 aria-label="已生成兑换码"
                 value={codes.join('\n')}
               />
@@ -625,6 +665,6 @@ export function CommerceAdmin({ userId }: { userId: string }) {
           </EditorFooter>
         </EditorDialog>
       )}
-    </div>
+    </>
   )
 }

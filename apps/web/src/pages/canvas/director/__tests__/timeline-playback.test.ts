@@ -11,7 +11,7 @@ afterEach(() => {
 describe('director timeline playback', () => {
   it('uses the saved duration without cutting a longer animation short', () => {
     const project = createDefaultDirectorProject()
-    expect(getDirectorTimelineDuration(project)).toBe(5)
+    expect(getDirectorTimelineDuration(project)).toBe(6)
     project.timelineDuration = 2
     project.cameraTimeline = {
       tracks: [
@@ -27,7 +27,7 @@ describe('director timeline playback', () => {
   })
 
   it('wraps preview playback and finishes recording once with loop enabled', () => {
-    session.getState().open('timeline', createDefaultDirectorProject())
+    session.getState().open('timeline', { ...createDefaultDirectorProject(), timelineDuration: 5 })
     session.setState({ motionLoop: true, motionPlaying: true, motionProgress: 0.9 })
     session.getState().advanceMotion(1)
     expect(session.getState().motionProgress).toBeCloseTo(0.1)

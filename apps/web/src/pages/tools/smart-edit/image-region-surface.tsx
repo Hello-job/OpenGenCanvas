@@ -144,7 +144,7 @@ export function ImageRegionSurface({
                 orient="auto"
                 viewBox="0 0 5 5"
               >
-                <path d="M0 0L5 2.5L0 5Z" fill="#6bceff" />
+                <path d="M0 0L5 2.5L0 5Z" className="fill-media-guide" />
               </marker>
             </defs>
             {marks.map(
@@ -154,7 +154,7 @@ export function ImageRegionSurface({
                     key={i}
                     points={r.points.map((p) => p.x + ',' + p.y).join(' ')}
                     fill="none"
-                    stroke="#6bceff"
+                    className="stroke-media-guide"
                     strokeWidth=".8"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -171,7 +171,7 @@ export function ImageRegionSurface({
                 'pointer-events-none absolute',
                 (!r.kind || r.kind === 'mark') &&
                   'border border-dashed border-white/90 bg-black/10',
-                i === selected && 'border-sky-300',
+                i === selected && 'border-media-guide',
               )}
               style={{
                 left: r.x + '%',
@@ -185,7 +185,7 @@ export function ImageRegionSurface({
                   {r.instruction}
                 </span>
               )}
-              <span className="absolute top-0 right-0 grid size-5 place-items-center rounded-full bg-sky-700 text-sm text-white">
+              <span className="absolute top-0 right-0 grid size-5 place-items-center rounded-full bg-primary text-sm text-primary-foreground">
                 {i + 1}
               </span>
             </span>

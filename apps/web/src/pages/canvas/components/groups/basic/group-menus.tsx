@@ -40,13 +40,14 @@ export function GroupColorMenu({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           side="bottom"
           align="start"
           sideOffset={6}
           collisionPadding={12}
           aria-label="选择分组颜色"
           data-canvas-controls
-          className="z-[1200] rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-sm shadow-panel"
+          className="z-[1200] border border-border bg-popover p-3 text-sm shadow-panel"
         >
           <div className="mb-2 flex items-center justify-between gap-1">
             <Button

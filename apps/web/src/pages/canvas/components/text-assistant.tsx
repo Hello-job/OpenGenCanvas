@@ -5,6 +5,16 @@ import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import {
+  Select,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
+} from '@openmera/ui/components/ui/beui/select'
+import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Languages, WandSparkles } from 'lucide-react'
+import { IconButton } from '@openmera/ui/components/ui/button'
+import { TextInstruction } from './text-instruction'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import { PersistenceContext, useCanvasEditor, useCanvasNodeWritable } from './context'
 import type { CanvasNode } from '../editor/document'
@@ -17,6 +27,9 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
     save = useContext(PersistenceContext)
   const enabled = useCanvasNodeWritable(node.id)
   const personal = useStore(editor.session, (s) => !s.scopeId?.startsWith('team:'))
+  const video = node.type === 'video'
+  const t = canvasMessages.videoPrompt
+  const [polish, setPolish] = useState(false)
   const [expanded, setExpanded] = useState(false),
     [modelId, setModel] = useState(''),
     [error, setError] = useState(''),
@@ -57,19 +70,22 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
   const source = translationSource(original)
   function prepare(language?: string) {
     if (!model) return
-    const instruction = language
-      ? '翻译成' +
-        language +
-        '，只输出译文，逐字保留所有双中括号标记，每个标记仅出现一次。\n' +
-        source.text
-      : (node.data.authoring?.instruction ?? '')
+    const instruction =
+      language === 'optimize'
+        ? t.optimizeInstruction + source.text
+        : language
+          ? '翻译成' +
+            language +
+            '，只输出译文，逐字保留所有双中括号标记，每个标记仅出现一次。\n' +
+            source.text
+          : (node.data.authoring?.instruction ?? '')
     return prepareCanvasText(doc, language ? undefined : node.id, instruction, model)
   }
   const canQuote = personal && enabled && !!save?.userId && !!catalog.data?.available
   const generation = useTextQuote(save?.userId ?? '', canQuote && ai, prepare)
   // The two language names have the same length and the translation preserves reference tags.
   const translation = useTextQuote(save?.userId ?? '', canQuote && expanded && !!value.trim(), () =>
-    prepare('中文'),
+    prepare(polish ? 'optimize' : '中文'),
   )
   if (
     (text && !ai && !node.data.text.trim()) ||
@@ -151,51 +167,56 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
       setError(e instanceof Error ? e.message : '无法应用')
     }
   }
-  return (
+  const panel = (
     <div
       data-canvas-controls
       className={
         'nodrag nopan nowheel text-sm ' +
-        (text ? 'w-[350px] rounded-dialog border border-line bg-panel p-2 shadow-panel' : 'px-2')
+        (text ? 'w-[350px] rounded-dialog border border-line bg-panel p-2 shadow-panel' : 'min-w-0')
       }
     >
       {ai && (
-        <textarea
-          aria-label="AI 文本要求"
-          rows={2}
-          className="w-full resize-y rounded-control bg-field p-2"
-          placeholder="描述写作要求，可连接文本、图片或视频（取首尾帧）"
-          maxLength={12000}
-          value={node.data.authoring?.instruction}
-          onChange={(e) => editor.commands.setAuthoring(node.id, { instruction: e.target.value })}
+        <TextInstruction
+          key={node.id}
+          id={node.id}
+          value={node.data.authoring?.instruction ?? ''}
         />
       )}
       <div className="flex flex-wrap items-center gap-1">
         {(ai || expanded) && (
-          <select
-            aria-label="文本模型"
-            className="h-8 max-w-40 rounded-control bg-field px-1"
+          <Select
+            className="max-w-40"
             value={current ?? ''}
-            onChange={(e) =>
-              ai
-                ? editor.commands.setAuthoring(node.id, { textModelId: e.target.value })
-                : setModel(e.target.value)
+            disabled={busy || !models.length}
+            onValueChange={(value) =>
+              ai ? editor.commands.setAuthoring(node.id, { textModelId: value }) : setModel(value)
             }
           >
-            {!models.some((m) => m.id === current) && (
-              <option value={current}>
-                {catalog.isLoading ? '加载中…' : models.length ? '重新选择模型' : '无可用文本模型'}
-              </option>
-            )}
-            {models.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.name}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              aria-label={canvasMessages.textAssistant.model}
+              className="h-8 border-line bg-transparent text-soft hover:bg-accent"
+            >
+              <span className="truncate">
+                {model?.name ??
+                  (catalog.isLoading
+                    ? '加载中…'
+                    : models.length
+                      ? '重新选择模型'
+                      : '无可用文本模型')}
+              </span>
+            </SelectTrigger>
+            <SelectContent className="w-60">
+              {models.map((m) => (
+                <SelectItem key={m.id} value={m.id} label={m.name}>
+                  {m.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         )}
         {ai && (
           <Button
+            variant="brand"
             className="h-8 px-2"
             disabled={!canQuote || busy || !generation.preview || !!generation.blocker}
             onClick={() => void run()}
@@ -203,14 +224,15 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
             生成文本
           </Button>
         )}
-        {value.trim() && (
+        {video && !value.trim() && <span className="text-xs text-soft">{t.assistantEmpty}</span>}
+        {!video && value.trim() && (
           <Button className="h-8 px-2" variant="ghost" onClick={() => setExpanded(!expanded)}>
             {expanded ? '收起翻译' : '翻译'}
           </Button>
         )}
         {expanded &&
           !!value.trim() &&
-          ['中文', '英文'].map((lang) => (
+          (polish ? ['optimize'] : ['中文', '英文']).map((lang) => (
             <Button
               variant="ghost"
               key={lang}
@@ -218,7 +240,7 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
               disabled={!canQuote || busy || !translation.preview || !!translation.blocker}
               onClick={() => void run(lang)}
             >
-              转{lang}
+              {polish ? t.optimizeAction : '转' + lang}
             </Button>
           ))}
         {restore && (
@@ -239,7 +261,10 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
         <TextPrice budget={generation} action={canvasMessages.textAssistant.generate} />
       )}
       {canQuote && model && expanded && !!value.trim() && (
-        <TextPrice budget={translation} action={canvasMessages.textAssistant.translate} />
+        <TextPrice
+          budget={translation}
+          action={polish ? t.optimize : canvasMessages.textAssistant.translate}
+        />
       )}
       {preview && (
         <>
@@ -247,7 +272,7 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
             {renderPrompt(preview.parts, refs)}
           </div>
           <Button className="h-8" onClick={() => apply(preview.parts, preview.base)}>
-            {preview.ai ? '应用结果' : '应用译文'}
+            {preview.ai ? '应用结果' : polish ? t.optimized : '应用译文'}
           </Button>
           <Button className="h-8" variant="ghost" onClick={() => setPreview(undefined)}>
             放弃
@@ -256,6 +281,57 @@ export function TextAssistant({ node }: { node: CanvasNode }) {
       )}
       {error && <FormError>{error}</FormError>}
     </div>
+  )
+  if (!video) return panel
+  return (
+    <>
+      {[true, false].map((optimize) => {
+        const label = optimize ? t.optimize : canvasMessages.textAssistant.translate
+        return (
+          <Popover.Root
+            key={label}
+            open={expanded && polish === optimize}
+            onOpenChange={(open) => {
+              if (open) {
+                if (polish !== optimize) {
+                  setPreview(undefined)
+                  setError('')
+                }
+                setPolish(optimize)
+                setExpanded(true)
+              } else if (polish === optimize) setExpanded(false)
+            }}
+          >
+            <Popover.Trigger asChild>
+              <IconButton
+                aria-label={label}
+                disabled={busy && polish !== optimize}
+                className="size-8 data-[state=open]:bg-accent [&_svg]:size-4"
+              >
+                {optimize ? <WandSparkles /> : <Languages />}
+              </IconButton>
+            </Popover.Trigger>
+            <Popover.Portal>
+              <Popover.Content
+                cornerRadius="menu"
+                side="top"
+                align="end"
+                sideOffset={6}
+                collisionPadding={12}
+                updatePositionStrategy="always"
+                aria-label={label}
+                data-canvas-controls
+                className="nodrag nowheel nopan z-[1200] max-h-[min(400px,var(--radix-popover-content-available-height))] w-80 max-w-[calc(100vw-24px)] space-y-2 overflow-y-auto border border-border bg-popover p-3 text-sm shadow-panel"
+                onKeyDown={(e) => e.stopPropagation()}
+              >
+                <strong className="font-medium">{label}</strong>
+                {panel}
+              </Popover.Content>
+            </Popover.Portal>
+          </Popover.Root>
+        )
+      })}
+    </>
   )
 }
 

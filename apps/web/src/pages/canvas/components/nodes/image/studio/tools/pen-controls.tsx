@@ -77,11 +77,11 @@ export function PenControls({
       {penMousePos && !penDraft.closed && (
         <>
           <div
-            className="absolute inset-x-0 border-t border-dashed border-blue-500"
+            className="absolute inset-x-0 border-t border-dashed border-media-guide"
             style={{ top: penMousePos.y }}
           />
           <div
-            className="absolute inset-y-0 border-l border-dashed border-blue-500"
+            className="absolute inset-y-0 border-l border-dashed border-media-guide"
             style={{ left: penMousePos.x }}
           />
         </>
@@ -125,7 +125,7 @@ export function PenControls({
             aria-label={t('canvas.imageEditor.penAnchor', { index: index + 1 })}
             className={cn(
               'pointer-events-auto absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white shadow',
-              index === 0 && penHoverFirstAnchor ? 'bg-yellow-400' : 'bg-blue-400',
+              index === 0 && penHoverFirstAnchor ? 'bg-yellow-400' : 'bg-media-guide',
             )}
             style={{ left: anchor.x, top: anchor.y }}
             data-keep-cursor="true"

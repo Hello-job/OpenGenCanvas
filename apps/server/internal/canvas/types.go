@@ -222,6 +222,7 @@ type LeaseInput struct {
 	Takeover   bool   `json:"takeover"`
 }
 type Lease struct {
+	Revision      int64     `json:"revision"`
 	Collaboration bool      `json:"collaboration,omitempty"`
 	CanEdit       bool      `json:"canEdit"`
 	Editable      bool      `json:"editable"`
@@ -304,17 +305,6 @@ type edgeRow struct {
 }
 
 func (edgeRow) TableName() string { return "canvas_edges" }
-
-type leaseRow struct {
-	UserID            *string
-	MembershipVersion int64
-	CanvasID          string `gorm:"primaryKey"`
-	SessionID         *string
-	Generation        int64
-	ExpiresAt         time.Time
-}
-
-func (leaseRow) TableName() string { return "canvas_edit_leases" }
 
 type saveRow struct {
 	UserID      string

@@ -179,6 +179,7 @@ export function ImageRemix(props: ToolWorkspaceProps & { target?: number }) {
           </select>
           <span>{quote.data ?? (quote.isError ? quote.error.message : '估价中…')}</span>
           <Button
+            variant="brand"
             className="h-8"
             disabled={!execution || tool.dialog.busy || !quote.data}
             onClick={() =>

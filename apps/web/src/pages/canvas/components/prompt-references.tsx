@@ -1,4 +1,5 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
+import { canvasMessages } from '@/i18n/messages/canvas'
 import {
   DndContext,
   KeyboardSensor,
@@ -13,11 +14,12 @@ import {
   rectSortingStrategy,
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable'
-import { Video } from 'lucide-react'
+import { ArrowRightLeft, Video } from 'lucide-react'
+import { IconButton } from '@openmera/ui/components/ui/button'
 import { ReferenceTile } from '@/components/prompt/reference-tile'
 import type { PromptReference } from '@/pages/canvas/editor/prompt'
 import { cn } from '@openmera/ui/lib/utils'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 
 export function ReferenceThumbnail({
   reference,
@@ -77,7 +79,7 @@ export function PromptReferences({
   references,
   disabled,
   reorder,
-  addAction,
+  frames = false,
   ...actions
 }: {
   references: PromptReference[]
@@ -86,7 +88,7 @@ export function PromptReferences({
   insert: (id: string) => void
   remove: (id: string) => void
   focus: (id: string) => void
-  addAction?: ReactNode
+  frames?: boolean
 }) {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -96,7 +98,7 @@ export function PromptReferences({
     if (from < 0 || to < 0 || from === to || to >= references.length) return
     reorder(arrayMove(references, from, to).map((reference) => reference.node.id))
   }
-  if (!references.length && !addAction) return null
+  if (!references.length) return null
   return (
     <DndContext
       sensors={sensors}
@@ -127,12 +129,17 @@ export function PromptReferences({
         items={references.map((reference) => reference.node.id)}
         strategy={rectSortingStrategy}
       >
-        <div className="flex flex-wrap gap-2 px-2 pt-2 pb-1" role="group" aria-label="引用资源">
+        <div
+          className="nodrag nopan flex min-w-0 flex-wrap items-center gap-2"
+          role="group"
+          aria-label="引用资源"
+        >
           {references.map((reference, index) => (
             <ReferenceTile
               key={reference.node.id}
               id={reference.node.id}
               label={reference.label}
+              thumbnailClassName="size-12"
               preview={
                 reference.node.type === 'image' ? (
                   <CanvasPreviewImage
@@ -141,9 +148,15 @@ export function PromptReferences({
                     className="max-h-40 w-48 rounded-lg object-contain"
                   />
                 ) : (
-                  <span className="flex items-center gap-2 p-2">
-                    <Video className="size-3.5" />
-                    {reference.node.name}
+                  <span className="flex max-w-56 flex-col gap-1.5">
+                    <video
+                      className="max-h-48 w-full rounded-lg object-contain"
+                      src={reference.node.data.result?.url}
+                      muted
+                      playsInline
+                      preload="metadata"
+                    />
+                    <span className="truncate px-1 text-xs">{reference.node.name}</span>
                   </span>
                 )
               }
@@ -154,9 +167,27 @@ export function PromptReferences({
               {...actions}
             >
               <ReferenceThumbnail reference={reference} className="size-full rounded-none" />
+              {frames && references.length === 2 && reference.node.type === 'image' && (
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/65 py-0.5 text-center text-[10px] leading-3 text-white group-hover/reference:opacity-0">
+                  {index === 0
+                    ? canvasMessages.videoPrompt.firstFrame
+                    : canvasMessages.videoPrompt.lastFrame}
+                </span>
+              )}
             </ReferenceTile>
           ))}
-          {addAction}
+          {frames &&
+            references.length === 2 &&
+            references.every((ref) => ref.node.type === 'image') && (
+              <IconButton
+                aria-label={canvasMessages.videoPrompt.swapFrames}
+                disabled={disabled}
+                className="size-7 text-soft"
+                onClick={() => move(0, 1)}
+              >
+                <ArrowRightLeft />
+              </IconButton>
+            )}
         </div>
       </SortableContext>
     </DndContext>

@@ -13,7 +13,7 @@ import {
   EditorFooter,
   EditorBody,
 } from '@/pages/admin/components/editor-dialog'
-import { Input } from '@/components/ui/beui/input'
+import { Input, Textarea } from '@/components/ui/beui/input'
 import { PrimaryButton } from '@openmera/ui/components/ui/button'
 import { getRouteApi } from '@tanstack/react-router'
 import { useId, useState, type FormEvent } from 'react'
@@ -397,12 +397,12 @@ export function ModelEditor({
               <AdminDisclosure title={m.mapping}>
                 <AdminField>
                   规格对应上游型号（JSON）
-                  <textarea
+                  <Textarea
                     rows={5}
                     spellCheck={false}
                     value={draft.variants}
                     title={'示例 [{"when":{"resolution":"4K"},"upstreamModel":"model-4k"}]'}
-                    className="rounded-[var(--radius-control)] border border-line bg-field p-2 font-mono text-sm"
+                    className="font-mono"
                     onChange={(e) => setDraft({ ...draft, variants: e.target.value })}
                   />
                 </AdminField>
@@ -415,7 +415,7 @@ export function ModelEditor({
             )}
             {model && (
               <Checkbox
-                className="mb-6 min-h-8 [&_button]:size-3.5 [&_svg]:size-3.5"
+                className="mb-6 min-h-8"
                 label="启用模型"
                 checked={draft.enabled}
                 disabled={!!enableError && !draft.enabled}
@@ -494,7 +494,7 @@ export function ModelEditor({
         )}
       </EditorBody>
       {error && (
-        <div className="px-4 pb-3 sm:px-8">
+        <div className="px-(--admin-dialog-inset) pb-2">
           <FormError>{error}</FormError>
         </div>
       )}

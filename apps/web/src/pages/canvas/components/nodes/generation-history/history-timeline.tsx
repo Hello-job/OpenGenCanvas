@@ -78,7 +78,7 @@ export function HistoryTimeline({
               transition={transition}
               className={cn(
                 'h-1 w-12 shrink-0 origin-right rounded-full',
-                active ? 'bg-brand' : 'bg-foreground',
+                active ? 'bg-foreground' : 'bg-muted-foreground',
               )}
             />
           </Button>

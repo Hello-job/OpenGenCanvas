@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 import type { PilotInput } from '@/types/director'
-import { isEditablePilotTarget } from '@/pages/canvas/director/utils/pilot-input'
+import { isEditablePilotTarget } from '../utils/pilot-input'
 
 const PILOT_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE'])
 
@@ -35,7 +35,14 @@ export function usePilotInput(active: boolean, canvas: HTMLCanvasElement | null)
       inputRef.current.vertical = Number(pressed.has('KeyE')) - Number(pressed.has('KeyQ'))
     }
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || isEditablePilotTarget(event.target)) return
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        isEditablePilotTarget(event.target)
+      )
+        return
       if (PILOT_KEYS.has(event.code)) {
         event.preventDefault()
         pressed.add(event.code)
@@ -46,8 +53,13 @@ export function usePilotInput(active: boolean, canvas: HTMLCanvasElement | null)
       pressed.delete(event.code)
       syncMovement()
     }
-    const handleMouseMove = (event: MouseEvent) => {
-      if (document.pointerLockElement !== canvas) return
+    const startLook = (event: PointerEvent) => {
+      if (event.button !== 0 || !event.isPrimary) return
+      canvas.focus({ preventScroll: true })
+      canvas.setPointerCapture(event.pointerId)
+    }
+    const handlePointerMove = (event: PointerEvent) => {
+      if (!canvas.hasPointerCapture(event.pointerId)) return
       inputRef.current.lookX += event.movementX
       inputRef.current.lookY += event.movementY
     }
@@ -55,33 +67,37 @@ export function usePilotInput(active: boolean, canvas: HTMLCanvasElement | null)
       event.preventDefault()
       inputRef.current.zoom += event.deltaY
     }
-    const requestPointerLock = () => {
-      if (document.pointerLockElement !== canvas) {
-        void canvas.requestPointerLock()
-      }
-    }
     const clearMovement = () => {
       pressed.clear()
       syncMovement()
     }
 
-    window.addEventListener('keydown', handleKeyDown, true)
+    const previousTabIndex = canvas.getAttribute('tabindex')
+    canvas.setAttribute('tabindex', '0')
+    // 从缩略图进入时，原按钮已卸载，将键盘操作交给主视口。
+    if (
+      document.activeElement === document.body ||
+      document.activeElement?.closest('[data-director-stage-header]')
+    )
+      canvas.focus({ preventScroll: true })
+    canvas.addEventListener('keydown', handleKeyDown)
     window.addEventListener('keyup', handleKeyUp, true)
     window.addEventListener('blur', clearMovement)
-    window.addEventListener('mousemove', handleMouseMove)
-    canvas.addEventListener('click', requestPointerLock)
+    canvas.addEventListener('blur', clearMovement)
+    canvas.addEventListener('pointermove', handlePointerMove)
+    canvas.addEventListener('pointerdown', startLook)
     canvas.addEventListener('wheel', handleWheel, { passive: false })
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown, true)
+      if (previousTabIndex === null) canvas.removeAttribute('tabindex')
+      else canvas.setAttribute('tabindex', previousTabIndex)
+      canvas.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('keyup', handleKeyUp, true)
       window.removeEventListener('blur', clearMovement)
-      window.removeEventListener('mousemove', handleMouseMove)
-      canvas.removeEventListener('click', requestPointerLock)
+      canvas.removeEventListener('blur', clearMovement)
+      canvas.removeEventListener('pointermove', handlePointerMove)
+      canvas.removeEventListener('pointerdown', startLook)
       canvas.removeEventListener('wheel', handleWheel)
-      if (document.pointerLockElement === canvas) {
-        document.exitPointerLock()
-      }
     }
   }, [active, canvas])
 

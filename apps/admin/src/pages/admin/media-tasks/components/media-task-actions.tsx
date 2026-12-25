@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import { apiErrorMessage } from '@openmera/client/services/api/auth'
-import { Input } from '@/components/ui/beui/input'
+import { Input, Textarea } from '@/components/ui/beui/input'
 import { AdminField } from '@/pages/admin/components/form-fields'
 import {
   adminMediaTaskHistory,
@@ -84,8 +84,8 @@ export function MediaTaskActions({ initialTaskId = '' }: { initialTaskId?: strin
         <fieldset disabled={recover.isPending}>
           <AdminField>
             任务编号
-            <textarea
-              className="min-h-20 rounded-md border border-input bg-field px-3 py-2 text-sm"
+            <Textarea
+              className="min-h-20"
               value={draft}
               maxLength={2000}
               onChange={(e) => setDraft(e.target.value)}

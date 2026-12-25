@@ -10,6 +10,9 @@ type Schema = {
   type?: string
   enum?: unknown[]
   $ref?: string
+  minimum?: number
+  maximum?: number
+  exclusiveMinimum?: number
   minItems?: number
   maxItems?: number
   items?: Schema | boolean
@@ -31,7 +34,13 @@ function matches(value: unknown, schema: Schema, depth = 0): boolean {
     case 'string':
       return typeof value === 'string' && value.length <= 16384 && !value.includes('\0')
     case 'number':
-      return typeof value === 'number' && Number.isFinite(value)
+      return (
+        typeof value === 'number' &&
+        Number.isFinite(value) &&
+        (schema.minimum === undefined || value >= schema.minimum) &&
+        (schema.maximum === undefined || value <= schema.maximum) &&
+        (schema.exclusiveMinimum === undefined || value > schema.exclusiveMinimum)
+      )
     case 'boolean':
       return typeof value === 'boolean'
     case 'array':
@@ -67,7 +76,9 @@ export function readDirectorDocument(value: unknown): DirectorStoredDocument | n
     new TextEncoder().encode(JSON.stringify(value)).length > 120 * 1024
   )
     return null
-  return structuredClone(value) as DirectorStoredDocument
+  const document = value as DirectorStoredDocument
+  if (document.project.objects.some((o) => o.framing && o.kind !== 'camera')) return null
+  return structuredClone(document)
 }
 export function storedDirectorProject(project: DirectorDeskProject): DirectorStoredProject {
   const { panoramaUrl: _url, ...scene } = project.scene

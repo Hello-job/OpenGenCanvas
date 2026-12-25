@@ -115,6 +115,11 @@ describe('导演台路径绘制', () => {
     expect(path?.closed).toBe(true)
     expect(path?.lookAtTargetId).toBe(subject.id)
     expect(path?.points).toHaveLength(8)
-    expect(path?.points[0]?.position[0]).not.toBe(subject.position[0])
+    // The first point follows the current camera. Opposite points straddle the clicked center.
+    const first = path!.points[0]!.position
+    const opposite = path!.points[4]!.position
+    expect((first[0] + opposite[0]) / 2).toBeCloseTo(4)
+    expect((first[2] + opposite[2]) / 2).toBeCloseTo(-3)
+    expect(Math.hypot(first[0] - 4, first[2] + 3)).toBeGreaterThan(0)
   })
 })

@@ -36,6 +36,13 @@ export const callLogViews = {
 } as const
 
 export const callLogMessages = {
+  overview: '请求记录与性能概览',
+  moreFilters: '更多筛选',
+  period: '统计周期',
+  day: '近 24 小时',
+  week: '近 7 天',
+  custom: '自定义时间',
+  statsError: '调用统计读取失败',
   exportFailed: '导出失败',
   exportTooLarge: '请缩小导出范围（最多 10000 条）',
   view: '日志视图',

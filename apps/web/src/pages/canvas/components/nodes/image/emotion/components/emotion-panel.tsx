@@ -85,7 +85,7 @@ export function EmotionPanel({
             onCountChange={onCountChange}
           />
           <Button
-            variant="primary"
+            variant="brand"
             size="icon"
             disabled={disabled || generationDisabled}
             aria-label={t('canvas.emotion.generate')}

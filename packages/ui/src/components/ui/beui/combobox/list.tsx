@@ -163,7 +163,7 @@ export function ComboboxItem({
         context.select(value)
       }}
       className={cn(
-        'relative flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm transition-colors duration-150 outline-none motion-reduce:transition-none',
+        'relative flex w-full items-center gap-2 rounded-[var(--radius-control)] px-2 py-2 text-left text-sm transition-colors duration-150 outline-none motion-reduce:transition-none',
         active ? 'text-foreground' : 'text-muted-foreground',
         highlight === 'background' && active && 'bg-muted',
         context.reduce && 'transition-none',
@@ -176,7 +176,10 @@ export function ComboboxItem({
           aria-hidden
           data-combobox-highlight=""
           layoutId={context.activeLayoutId}
-          className={cn('absolute inset-0 -z-10 rounded-lg bg-muted', highlightClassName)}
+          className={cn(
+            'absolute inset-0 -z-10 rounded-[var(--radius-control)] bg-muted',
+            highlightClassName,
+          )}
           transition={context.reduce ? { duration: 0 } : SPRING_LAYOUT}
         />
       ) : null}

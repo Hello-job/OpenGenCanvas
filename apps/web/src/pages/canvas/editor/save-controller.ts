@@ -54,6 +54,7 @@ export class CanvasSaveController {
   private unsubscribe?: () => void
   private renewing = false
   private collaboration?: CanvasCollaborationClient
+  private channel?: BroadcastChannel
   private team = false
   private proof(): CanvasAccess {
     const access = this.access ?? { sessionId: '', generation: 0 }
@@ -229,7 +230,7 @@ export class CanvasSaveController {
         this.ready = true
         this.emit({
           mode: 'readonly',
-          message: doc.canvas.canEdit === false ? '当前空间为只读' : '此画布正在其他窗口或设备编辑',
+          message: doc.canvas.canEdit === false ? '当前空间为只读' : '编辑连接已断开，请重新连接',
         })
       }
       if (this.stopped) return
@@ -243,6 +244,16 @@ export class CanvasSaveController {
           this.changed()
       })
       this.heartbeat = setInterval(() => void this.renew(), 10000)
+      if (!this.team && typeof window !== 'undefined' && window.BroadcastChannel) {
+        try {
+          this.channel = new window.BroadcastChannel(this.pointer)
+          this.channel.onmessage = ({ data }) => {
+            if (typeof data === 'number' && data > this.revision) void this.renew()
+          }
+        } catch {
+          // Restricted browser contexts still refresh on focus and heartbeat.
+        }
+      }
       if (this.team) {
         this.collaboration = new CanvasCollaborationClient(
           this.store,
@@ -322,11 +333,16 @@ export class CanvasSaveController {
       this.changed()
       return
     }
-    if (this.team && candidate && !candidate.pending) {
+    if (
+      candidate &&
+      ((this.team && !candidate.pending) ||
+        (!this.team && !candidate.pending?.origin && candidate.revision < doc.canvas.revision))
+    ) {
       try {
         candidate = {
           ...candidate,
           local: mergeCollaboration(candidate.base, candidate.local, server),
+          pending: undefined,
           base: server,
           revision: doc.canvas.revision,
         }
@@ -421,9 +437,43 @@ export class CanvasSaveController {
       this.running = undefined
     }
   }
+  // A clean tab refreshes on notification or focus. A dirty tab rebases only
+  // after the server has definitely rejected its batch, never on a lost ACK.
+  private async refreshPersonal(rejected?: CanvasJournal['pending']) {
+    const epoch = this.epoch
+    const doc = await api.loadCanvas(this.canvasId)
+    if (
+      this.stopped ||
+      epoch !== this.epoch ||
+      !this.base ||
+      !this.store.read().writable ||
+      this.pending !== rejected ||
+      doc.canvas.revision <= this.revision ||
+      (!rejected && this.dirty)
+    )
+      return false
+    if (doc.canvas.canEdit === false) throw new APIError(403, 'forbidden')
+    const before = this.base
+    const remote = canvasSnapshot(doc)
+    let merged: CanvasSnapshot
+    try {
+      merged = mergeCollaboration(before, this.snapshot(), remote)
+    } catch {
+      // Keep the original rejected batch and draft for conflict recovery.
+      return false
+    }
+    // Each open page keeps its camera. Receiving a remote pan must not
+    // enqueue a write that restores this page's old viewport.
+    this.base = { ...remote, viewport: before.viewport }
+    this.revision = doc.canvas.revision
+    this.pending = undefined
+    this.store.commands.receiveRemote(merged, before, remote, new Set())
+    return true
+  }
   private async saveLoop() {
     const epoch = this.epoch
     let executing: CanvasJournal['pending']
+    let rebases = 0
     try {
       while (!this.stopped && this.store.read().writable && this.base && this.access) {
         if (!this.pending) {
@@ -489,7 +539,27 @@ export class CanvasSaveController {
         }
         if (epoch !== this.epoch || this.pending !== executing) return
         this.emit({ mode: 'saving', message: '' })
-        const response = await api.saveCanvas(this.canvasId, executing.batch)
+        let response
+        try {
+          response = await api.saveCanvas(this.canvasId, executing.batch)
+        } catch (error) {
+          if (
+            !this.team &&
+            !executing.origin &&
+            !executing.batch.scriptApply &&
+            error instanceof APIError &&
+            error.status === 409 &&
+            error.code === 'canvas_revision_changed' &&
+            rebases < 3 &&
+            (await this.refreshPersonal(executing))
+          ) {
+            rebases++
+            executing = undefined
+            continue
+          }
+          throw error
+        }
+        rebases = 0
         // A lease re-acquisition may have loaded a newer document while this response was in transit.
         if (epoch !== this.epoch || this.pending !== executing) return
         if (this.collaboration) {
@@ -513,8 +583,12 @@ export class CanvasSaveController {
             ]),
           )
         } else {
-          this.base = acknowledgeCanvas(this.base, response)
+          this.base = {
+            ...acknowledgeCanvas(this.base, response),
+            viewport: executing.batch.viewport ?? this.base.viewport,
+          }
           this.revision = response.canvas.revision
+          this.channel?.postMessage(this.revision)
         }
         this.pending = undefined
         this.firstDirty = 0
@@ -555,7 +629,7 @@ export class CanvasSaveController {
       throw e
     }
   }
-  async renew(takeover = false) {
+  async renew() {
     if (
       this.renewing ||
       !this.access ||
@@ -566,12 +640,7 @@ export class CanvasSaveController {
     this.renewing = true
     const previous = this.access
     try {
-      const lease = await api.claimCanvas(
-        this.canvasId,
-        previous.sessionId,
-        previous.generation,
-        takeover,
-      )
+      const lease = await api.claimCanvas(this.canvasId, previous.sessionId, previous.generation)
       if (this.stopped) return
       if (lease.collaboration && !this.team) {
         await this.writeJournal()
@@ -598,7 +667,7 @@ export class CanvasSaveController {
           message:
             this.store.session.getState().canEdit === false
               ? '当前空间为只读'
-              : '此画布正在其他窗口或设备编辑',
+              : '编辑连接已断开，请重新连接',
           hasRecovery: !!this.conflict || (!!this.source && this.source.key === this.key),
         })
         return
@@ -612,6 +681,13 @@ export class CanvasSaveController {
       ) {
         if (this.dirty && this.ready) this.source = this.journal()
         await this.loadEditable()
+      } else if (
+        !this.team &&
+        (lease.revision ?? 0) > this.revision &&
+        this.store.read().writable &&
+        !this.dirty
+      ) {
+        await this.refreshPersonal()
       }
     } catch (e) {
       if (this.dirty) {
@@ -733,7 +809,7 @@ export class CanvasSaveController {
       this.access.sessionId,
       this.access.generation,
     )
-    if (!lease.editable) throw new Error('此画布正在其他窗口或设备编辑')
+    if (!lease.editable) throw new Error('编辑连接已断开，请重新连接')
     this.access = { ...this.access, generation: lease.generation }
     const doc = await api.loadCanvas(this.canvasId)
     this.store.session.setState({ scopeId: doc.canvas.scopeId, canEdit: doc.canvas.canEdit })
@@ -803,6 +879,8 @@ export class CanvasSaveController {
     if (this.access) void api.releaseCanvas(this.canvasId, this.access).catch(() => {})
   }
   stop() {
+    this.channel?.close()
+    this.channel = undefined
     this.collaboration?.stop()
     this.stopped = true
     this.epoch++

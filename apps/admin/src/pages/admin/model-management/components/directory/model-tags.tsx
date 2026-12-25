@@ -4,7 +4,12 @@ import { useState } from 'react'
 import { Input } from '@/components/ui/beui/input'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { AdminField } from '@/pages/admin/components/form-fields'
-import { EditorCancel, EditorDialog } from '@/pages/admin/components/editor-dialog'
+import {
+  EditorBody,
+  EditorCancel,
+  EditorDialog,
+  EditorFooter,
+} from '@/pages/admin/components/editor-dialog'
 import { PrimaryButton } from '@openmera/ui/components/ui/button'
 import { modelSaveError } from '../../services/model-admin'
 import type { Published } from '../../types'
@@ -38,7 +43,7 @@ export function ModelTags({
       close={close}
     >
       <form
-        className="flex h-full flex-col gap-3 p-4 sm:p-8"
+        className="flex min-h-0 flex-1 flex-col"
         onSubmit={(event) => {
           event.preventDefault()
           if (busy || !dirty || failure || blocked) return
@@ -58,56 +63,58 @@ export function ModelTags({
           })
         }}
       >
-        <AdminField>
-          <span>标签（逗号分隔）</span>
-          <Input
-            value={value}
-            maxLength={200}
-            disabled={busy || blocked}
-            onChange={(event) => {
-              setFailure('')
-              setValue(event.target.value)
-            }}
-          />
-        </AdminField>
-        <AdminField>
-          <span>模型系列</span>
-          <FormSelect
-            aria-label="模型系列"
-            value={icon || 'auto'}
-            disabled={busy || blocked}
-            onValueChange={(next) => {
-              setFailure('')
-              setIcon(next === 'auto' ? '' : next)
-            }}
-          >
-            <option value="auto">自动识别</option>
-            {modelIconKeys.map((key) => (
-              <option value={key} key={key}>
-                {key}
-              </option>
-            ))}
-          </FormSelect>
-        </AdminField>
-        <AdminField>
-          <span>模型描述</span>
-          <Input
-            value={description}
-            maxLength={200}
-            disabled={busy || blocked}
-            onChange={(e) => {
-              setFailure('')
-              setDescription(e.target.value)
-            }}
-          />
-        </AdminField>
-        <AdminError error={failure} />
-        <footer className="mt-auto flex justify-end gap-2">
+        <EditorBody>
+          <AdminField>
+            <span>标签（逗号分隔）</span>
+            <Input
+              value={value}
+              maxLength={200}
+              disabled={busy || blocked}
+              onChange={(event) => {
+                setFailure('')
+                setValue(event.target.value)
+              }}
+            />
+          </AdminField>
+          <AdminField>
+            <span>模型系列</span>
+            <FormSelect
+              aria-label="模型系列"
+              value={icon || 'auto'}
+              disabled={busy || blocked}
+              onValueChange={(next) => {
+                setFailure('')
+                setIcon(next === 'auto' ? '' : next)
+              }}
+            >
+              <option value="auto">自动识别</option>
+              {modelIconKeys.map((key) => (
+                <option value={key} key={key}>
+                  {key}
+                </option>
+              ))}
+            </FormSelect>
+          </AdminField>
+          <AdminField>
+            <span>模型描述</span>
+            <Input
+              value={description}
+              maxLength={200}
+              disabled={busy || blocked}
+              onChange={(e) => {
+                setFailure('')
+                setDescription(e.target.value)
+              }}
+            />
+          </AdminField>
+          <AdminError error={failure} />
+        </EditorBody>
+        <EditorFooter>
           <EditorCancel disabled={busy} />
           <PrimaryButton type="submit" disabled={busy || !dirty || !!failure || blocked}>
             保存
           </PrimaryButton>
-        </footer>
+        </EditorFooter>
       </form>
     </EditorDialog>
   )

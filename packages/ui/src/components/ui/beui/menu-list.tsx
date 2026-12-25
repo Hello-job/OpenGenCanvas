@@ -13,7 +13,7 @@ export function MenuList({
     <SharedLayoutBg
       {...props}
       inset={0}
-      pillClassName={cn('rounded-lg bg-accent', pillClassName)}
+      pillClassName={cn('rounded-[var(--radius-control)] bg-accent', pillClassName)}
       className={cn(
         '[&_button:enabled:hover]:bg-transparent [&_label:hover]:bg-transparent',
         className,

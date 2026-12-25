@@ -24,11 +24,12 @@ export function TeamActionsMenu({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           align="end"
           sideOffset={6}
           collisionPadding={12}
           aria-label={label}
-          className="z-50 w-40 rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-foreground shadow-panel"
+          className="z-50 w-40 border border-border bg-popover p-2 text-foreground shadow-panel"
         >
           <MenuList>
             {actions.map((action) => (

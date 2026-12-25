@@ -96,14 +96,25 @@ func exerciseCanvasPersistence(t *testing.T, ctx context.Context, db *database.D
 	changed.Name = imagePtr("Changed replay")
 	request("POST", base+"/batch", changed, user, true, 409)
 	nextSession := "aaaaaaaa-0000-4000-8000-000000000006"
-	var blocked canvas.Lease
-	json.Unmarshal(request("POST", base+"/lease", canvas.LeaseInput{SessionID: nextSession}, user, true, 200), &blocked)
-	if blocked.Editable {
-		t.Fatal("second editor took lease")
+	var second canvas.Lease
+	json.Unmarshal(request("POST", base+"/lease", canvas.LeaseInput{SessionID: nextSession}, user, true, 200), &second)
+	if !second.Editable || second.Collaboration || second.Revision != 1 {
+		t.Fatal("new personal tab did not get an independent session")
 	}
-	json.Unmarshal(request("POST", base+"/lease", canvas.LeaseInput{SessionID: nextSession, Takeover: true}, user, true, 200), &lease)
-	if !lease.Editable || lease.Generation != 2 {
-		t.Fatal("takeover did not fence")
+	json.Unmarshal(request("POST", base+"/lease", canvas.LeaseInput{
+		SessionID:  session,
+		Generation: lease.Generation,
+	}, user, true, 200), &lease)
+	if !lease.Editable || lease.Generation != batch.Generation {
+		t.Fatal("opening a second tab interrupted the first")
+	}
+	json.Unmarshal(request("POST", base+"/lease", canvas.LeaseInput{
+		SessionID:  nextSession,
+		Generation: second.Generation,
+		Takeover:   true,
+	}, user, true, 200), &lease)
+	if !lease.Editable || lease.Generation != second.Generation {
+		t.Fatal("legacy takeover invalidated its own session")
 	}
 	// An acknowledged replay remains readable, but cannot mutate after takeover.
 	request("POST", base+"/batch", batch, user, true, 200)
@@ -225,7 +236,7 @@ func exerciseCanvasPersistence(t *testing.T, ctx context.Context, db *database.D
 	}
 	request("POST", base+"/lease/release", access, user, true, 204)
 	json.Unmarshal(request("POST", base+"/lease", canvas.LeaseInput{SessionID: session}, user, true, 200), &lease)
-	if !lease.Editable || lease.Generation != 3 {
+	if !lease.Editable || lease.Generation <= batch.Generation {
 		t.Fatal("released canvas not editable")
 	}
 	exerciseCanvasPromptReferences(t, ctx, db, service, images, model, finished)

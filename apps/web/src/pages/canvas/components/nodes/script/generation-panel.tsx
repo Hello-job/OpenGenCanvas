@@ -315,7 +315,8 @@ export function ScriptGenerationPanel({ controller: c }: { controller: ScriptNod
                       ? '请先核对当前任务'
                       : '生成脚本'
               }
-              className="size-9 rounded-[var(--radius-action)] bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active disabled:bg-secondary disabled:text-muted-foreground"
+              variant="brand"
+              className="size-9 rounded-[var(--radius-action)]"
               disabled={
                 c.locked ||
                 textModelChanged ||

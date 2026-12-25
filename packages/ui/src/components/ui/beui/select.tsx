@@ -438,10 +438,9 @@ export function SelectContent({
         ...surface,
         pointerEvents: open ? 'auto' : 'none',
       }}
-      // flush against the trigger, then separates into its own rounded pill;
-      // sits above or below depending on available space
+      // The panel opens flush with the trigger, then separates as it unfolds.
       className={cn(
-        'nodrag nowheel z-[1200] max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-24px)] min-w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-[var(--radius-dialog)] border border-border bg-popover text-sm font-normal text-popover-foreground shadow-dropdown',
+        'nodrag nowheel z-[1200] max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-24px)] min-w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-[var(--radius-menu)] border border-border bg-popover text-sm font-normal text-popover-foreground shadow-dropdown',
         className,
       )}
     >
@@ -528,7 +527,7 @@ export function SelectItem({
         data-listbox-id={value}
         onClick={() => ctx.select(value)}
         className={cn(
-          'relative flex min-h-8 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-normal transition-colors outline-none',
+          'relative flex min-h-8 w-full items-center justify-between gap-2 rounded-[var(--radius-control)] px-2.5 py-1.5 text-left text-sm font-normal transition-colors outline-none',
           selected
             ? 'bg-muted text-foreground'
             : 'text-muted-foreground hover:text-foreground focus-visible:text-foreground',

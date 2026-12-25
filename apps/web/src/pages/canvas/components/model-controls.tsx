@@ -19,10 +19,13 @@ import { Select, SelectTrigger, SelectContent } from '@openmera/ui/components/ui
 import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { ParameterControl } from '@/pages/canvas/components/parameter-control'
+import { TextAssistant } from './text-assistant'
 import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
 import { cn } from '@openmera/ui/lib/utils'
 import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { ChevronDown, SlidersHorizontal } from 'lucide-react'
+import { ChevronDown, PanelsTopLeft, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
+import { canvasMessages } from '@/i18n/messages/canvas'
+import { videoParameterFields } from '../editor/video/reference-mode'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import type { createCanvasEditor } from '@/pages/canvas/editor/editor'
 
@@ -38,6 +41,7 @@ export function ModelControls({
   disabled = false,
   portalZIndex,
   allowedModelIds,
+  modeControl,
   parameterSummarySuffix,
   parameterControls,
 }: {
@@ -51,6 +55,7 @@ export function ModelControls({
   disabled?: boolean
   portalZIndex?: number
   allowedModelIds?: string[]
+  modeControl?: ReactNode
   parameterSummarySuffix?: string
   parameterControls?: ReactNode
 }) {
@@ -98,8 +103,27 @@ export function ModelControls({
     else store.commands.setModel(node.id, target.id)
   }
   const { options, selectedLabel } = modelChoices(models, model)
+  const fields = selectableFields(model, settings?.parameters)
+  const video = modelKind === 'video'
+  const visibleFields =
+    video && model?.supportsSeedanceDraft
+      ? videoParameterFields(fields, node.data.authoring?.videoMode)
+      : fields
+  const audio = video ? settings?.parameters.audio : undefined
+  const sound = canvasMessages.promptControls
+  const summary =
+    model && settings
+      ? parameterSummary(model, settings).replace(/\badaptive\b/, sound.adaptive)
+      : undefined
+  const description = [summary, parameterSummarySuffix].filter(Boolean).join(' · ')
   return (
-    <div className="flex flex-wrap items-center gap-1 text-sm text-foreground" data-canvas-controls>
+    <div
+      className={cn(
+        'flex min-w-0 flex-wrap items-center gap-1 text-sm text-foreground',
+        modeControl && 'gap-0.5 min-[680px]:flex-nowrap',
+      )}
+      data-canvas-controls
+    >
       <Select
         value={model?.id ?? ''}
         disabled={!writable || disabled}
@@ -111,14 +135,17 @@ export function ModelControls({
             else store.commands.setModel(node.id, value)
           }
         }}
-        className="max-w-[min(240px,calc(100%_-_40px))]"
+        className={modeControl ? 'max-w-40 min-w-0 shrink' : 'max-w-[min(240px,calc(100%_-_40px))]'}
       >
         <SelectTrigger
           aria-label="选择模型"
-          className="h-8 border-0 bg-transparent text-foreground"
+          className={cn(
+            'h-8 border-0 bg-transparent text-foreground',
+            modeControl && 'gap-1 px-1.5',
+          )}
         >
           <ModelIcon model={model} />
-          <span className="truncate">
+          <span className="truncate" title={modeControl ? selectedLabel : undefined}>
             {selectedLabel || (settings ? '模型不可用' : '选择模型')}
           </span>
         </SelectTrigger>
@@ -131,9 +158,12 @@ export function ModelControls({
           )}
         </SelectContent>
       </Select>
+      {modeControl}
       {((model && settings) || parameterControls) && (
         <>
-          <span aria-hidden="true" className="mx-0.5 h-3 w-px shrink-0 bg-contrast/10" />
+          {!modeControl && (
+            <span aria-hidden="true" className="mx-0.5 h-3 w-px shrink-0 bg-contrast/10" />
+          )}
           <Popover.Root
             open={open === 'parameters'}
             onOpenChange={(value) => {
@@ -148,26 +178,44 @@ export function ModelControls({
                   size="sm"
                   pressScale={1}
                   className={cn(
-                    'group max-w-full min-w-0 flex-none gap-1 rounded-lg px-2 font-normal hover:bg-surface-hover data-[state=open]:bg-surface-hover [&>span]:truncate [&>svg]:shrink-0',
-                    issues.length ? 'text-warning' : 'text-soft',
+                    'group max-w-full min-w-0 gap-1.5 rounded-lg px-2 font-normal hover:bg-surface-hover data-[state=open]:bg-surface-hover [&>span]:truncate [&>svg]:shrink-0',
+                    modeControl
+                      ? 'shrink gap-1 px-1.5 text-[13px] text-foreground min-[680px]:min-w-32'
+                      : video
+                        ? 'shrink'
+                        : 'flex-none',
+                    issues.length ? 'text-warning' : !modeControl && 'text-soft',
                   )}
                   disabled={!writable || disabled}
                   aria-label="生成参数"
+                  title={modeControl ? description : undefined}
                 >
                   {typeof settings?.parameters.ratio === 'string' &&
                   /^\d+:\d+$/.test(settings.parameters.ratio) ? (
                     <RatioSymbol value={settings.parameters.ratio} />
+                  ) : modeControl ? (
+                    <PanelsTopLeft size={14} />
                   ) : (
                     <SlidersHorizontal size={14} />
                   )}
                   <span>
-                    {[
-                      model && settings && parameterSummary(model, settings),
-                      parameterSummarySuffix,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
+                    {modeControl
+                      ? description.split(' · ').map((part, index) => (
+                          <span
+                            key={index}
+                            className="ml-1.5 border-l border-contrast/15 pl-1.5 first:ml-0 first:border-0 first:pl-0"
+                          >
+                            {part.replace(/^(\d+)秒$/, '$1s').replace(/^(\d+)p$/, '$1P')}
+                          </span>
+                        ))
+                      : description}
                   </span>
+                  {typeof audio === 'boolean' &&
+                    (audio ? (
+                      <Volume2 size={15} aria-label={sound.audioOn} />
+                    ) : (
+                      <VolumeX size={15} aria-label={sound.audioOff} />
+                    ))}
                   <ChevronDown
                     size={14}
                     className="transition-transform duration-150 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
@@ -177,9 +225,16 @@ export function ModelControls({
             </Tooltip>
             <Popover.Portal>
               <Popover.Content
-                className="nodrag nowheel z-[90] flex max-h-[min(408px,var(--radix-popover-content-available-height))] w-[340px] max-w-[calc(100vw-24px)] flex-col gap-2 overflow-y-auto overscroll-contain rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-sm shadow-panel"
+                className={cn(
+                  'nodrag nowheel z-[90] flex w-[340px] max-w-[calc(100vw-24px)] flex-col gap-2 overflow-y-auto overscroll-contain rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-sm shadow-panel',
+                  modeControl && 'rounded-[var(--radius-menu)]',
+                  video
+                    ? 'max-h-[min(560px,var(--radix-popover-content-available-height))]'
+                    : 'max-h-[min(408px,var(--radix-popover-content-available-height))]',
+                )}
                 style={portalZIndex ? { zIndex: portalZIndex } : undefined}
-                side="bottom"
+                cornerRadius={modeControl ? 'menu' : undefined}
+                side={modeControl ? 'top' : 'bottom'}
                 align="start"
                 sideOffset={4}
                 collisionPadding={12}
@@ -209,8 +264,8 @@ export function ModelControls({
                     )}
                   </Alert>
                 )}
-                {parameterControls}
-                {selectableFields(model, settings?.parameters)
+                {!video && parameterControls}
+                {visibleFields
                   .filter(
                     (field) =>
                       !(model?.supportsVoiceLibrary && field.key === 'voice') &&
@@ -235,12 +290,20 @@ export function ModelControls({
                       onEnd={history.end}
                     />
                   ))}
+                {video && parameterControls}
               </Popover.Content>
             </Popover.Portal>
           </Popover.Root>
         </>
       )}
-      {children}
+      {modeControl ? (
+        <div className="ml-auto flex max-w-full shrink-0 flex-wrap items-center justify-end gap-0.5 min-[680px]:max-w-[46%]">
+          <TextAssistant node={node} />
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </div>
   )
 }

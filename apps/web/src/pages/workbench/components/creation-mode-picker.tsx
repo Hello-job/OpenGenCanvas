@@ -50,7 +50,7 @@ export function CreationModePicker({
           size="sm"
           aria-label={'创作类型：' + label}
           disabled={locked}
-          className="shrink-0 gap-1 rounded-lg px-2 text-brand"
+          className="shrink-0 gap-1 rounded-lg px-2 text-foreground"
         >
           <Icon className="size-3.5" />
           {label}

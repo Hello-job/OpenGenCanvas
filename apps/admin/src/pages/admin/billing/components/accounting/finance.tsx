@@ -275,7 +275,7 @@ export function Finance({ userId }: { userId: string }) {
     <>
       <Accounting report={q.data} />
       <form
-        className="mb-3 grid gap-2 sm:grid-cols-3 xl:grid-cols-5"
+        className="admin-toolbar mb-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-5"
         onSubmit={(e) => {
           e.preventDefault()
           setFilters(draft)
@@ -348,6 +348,7 @@ export function Finance({ userId }: { userId: string }) {
       <AdminError error={groups.error?.message ?? ''} />
       <AdminToolbar>
         <Button
+          variant="outline"
           size="sm"
           onClick={() => {
             setDaily(!daily)
@@ -358,6 +359,7 @@ export function Finance({ userId }: { userId: string }) {
           {daily ? '按渠道' : '每日趋势'}
         </Button>
         <Button
+          variant="outline"
           size="sm"
           disabled={!q.data || !!search || q.isError}
           onClick={() => q.data && exportReport(q.data, daily)}
@@ -393,7 +395,10 @@ export function Finance({ userId }: { userId: string }) {
       </AdminToolbar>
       <AdminError error={q.error?.message ?? ''} retry={() => void q.refetch()} />
       {q.data && (
-        <section aria-label="统计口径" className="mb-4 grid gap-1 text-sm tabular-nums">
+        <section
+          aria-label="统计口径"
+          className="mb-3 grid gap-2 rounded-menu border border-line bg-field p-3 text-xs text-soft tabular-nums"
+        >
           <div>
             筛选合计（不含本地搜索） · 实扣 {formatCredits(q.data.total.revenue)} 积分 · 待结算{' '}
             {q.data.total.pending} 单 · {billingMessages.unknownCost} {q.data.total.unknown} 单 ·

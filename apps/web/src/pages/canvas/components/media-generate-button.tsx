@@ -3,7 +3,7 @@ import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/component
 import { submitAndWait } from '../editor/groups/execution'
 import { useContext, useEffect, useState, useRef } from 'react'
 import { useStore } from 'zustand'
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, Zap } from 'lucide-react'
 import { ImageGenerationContext } from '@/pages/canvas/components/nodes/image/execution-context'
 import { IconButton } from '@openmera/ui/components/ui/button'
 import { useCanvasModels } from '@/pages/canvas/hooks/use-canvas-data'
@@ -13,7 +13,13 @@ import {
 } from '@/pages/canvas/hooks/use-canvas-image-data'
 import { isActiveTask } from '@/pages/canvas/editor/image/generation'
 
-export function MediaGenerateButton({ nodeId }: { nodeId: string }) {
+export function MediaGenerateButton({
+  nodeId,
+  video = false,
+}: {
+  nodeId: string
+  video?: boolean
+}) {
   const editor = useCanvasEditor()
   const writable = useCanvasNodeWritable(nodeId)
   const { catalog } = useCanvasModels(editor)
@@ -70,7 +76,7 @@ export function MediaGenerateButton({ nodeId }: { nodeId: string }) {
     }
   }
   return (
-    <div className="ml-auto flex items-center gap-2">
+    <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
       {index > 0 && (
         <button
           type="button"
@@ -82,22 +88,42 @@ export function MediaGenerateButton({ nodeId }: { nodeId: string }) {
         </button>
       )}
       {error && <span role="alert">{error}</span>}
-      <GenerationCredits
-        amount={estimatedCredits}
-        description={cost}
-        onRetry={retryQuote}
-        deferred={deferred}
-      />
+      {(!video || retryQuote || deferred) && (
+        <GenerationCredits
+          amount={estimatedCredits}
+          description={cost}
+          onRetry={retryQuote}
+          deferred={deferred}
+        />
+      )}
       <IconButton
-        className="size-8 rounded-[var(--radius-action)] bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active disabled:bg-accent disabled:text-muted-foreground"
+        variant="brand"
+        className={
+          video
+            ? 'h-8 w-auto min-w-12 gap-1 rounded-xl px-2.5 text-sm tabular-nums'
+            : 'size-8 rounded-[var(--radius-action)] disabled:bg-accent'
+        }
+        aria-description={video && cost ? cost : undefined}
+        aria-busy={video && running ? true : undefined}
         disabled={!writable || !generation || !!running || (!!blocked && !submission?.retryable)}
         aria-label={submission?.retryable ? '重试提交' : '生成'}
         title={
-          running ? '任务处理中' : submission?.retryable ? '使用原请求重试提交' : blocked || '生成'
+          running
+            ? '任务处理中'
+            : submission?.retryable
+              ? '使用原请求重试提交'
+              : blocked || (video && cost) || '生成'
         }
         onClick={() => void generate()}
       >
-        <ArrowUp size={14} />
+        {video ? (
+          <>
+            <Zap aria-hidden size={14} fill="currentColor" />
+            {estimatedCredits}
+          </>
+        ) : (
+          <ArrowUp size={14} />
+        )}
       </IconButton>
     </div>
   )

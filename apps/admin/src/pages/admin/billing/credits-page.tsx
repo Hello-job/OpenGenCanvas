@@ -100,11 +100,7 @@ export function CreditsAdmin({
           }}
         />
       )}
-      <div
-        role="group"
-        aria-label="积分运营视图"
-        className="mb-4 flex w-fit max-w-full flex-wrap gap-1 rounded-md bg-field p-1"
-      >
+      <div role="group" aria-label="积分运营视图" className="admin-segments mb-4">
         <Button
           variant={view === 'accounts' ? 'secondary' : 'ghost'}
           size="sm"
@@ -248,7 +244,9 @@ function AuditableOrders({ userId }: { userId: string }) {
   const [id, setId] = useState('')
   return (
     <>
-      <CreditExecutions userId={userId} scopeId="" admin active onAudit={setId} />
+      <div className="admin-credit-review min-w-0">
+        <CreditExecutions userId={userId} scopeId="" admin active onAudit={setId} />
+      </div>
       {id && <OrderLookup initial={id} close={() => setId('')} />}
     </>
   )

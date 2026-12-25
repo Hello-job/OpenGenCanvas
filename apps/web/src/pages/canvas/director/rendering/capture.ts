@@ -1,13 +1,13 @@
+import { loadPropAsset } from '../model-library/prop-loader'
+import { getDirectorPropModel } from '../model-library/prop-models'
 import { encodeCanvasFrames } from '@/lib/media/video/encode-frames'
 import { DIRECTOR_CAPTURE_FPS } from '@/pages/canvas/director/utils/camera-motion-timeline'
 import { getDirectorAspectRatioCrop } from '@/pages/canvas/director/utils/aspect-ratio-crop'
 import { loadDirectorModel } from '@/pages/canvas/director/model-library/generated-model'
 import { getDirectorAspectRatioValue } from '@/pages/canvas/director/utils/aspect-ratio'
-import {
-  getDirectorCameraLookAtRotation,
-  type DirectorCameraSnapshot,
-} from '@/pages/canvas/director/presets/camera-presets'
-import { getDirectorSceneCameraLookAtPosition } from '@/pages/canvas/director/utils/camera-look-at'
+import type { DirectorCameraSnapshot } from '../presets/camera-presets'
+import { cameraCrop, cameraViewportRatio, type CameraCrop } from '../utils/camera-framing'
+import { cameraToWorld, getDirectorCameraWorldTransform } from '../utils/camera-transform'
 import type { DirectorAspectRatio, DirectorDeskProject } from '@/types/director'
 
 export type DirectorVideoOptions = {
@@ -24,6 +24,7 @@ export type DirectorVideoFrame = {
   width: number
   height: number
   camera: DirectorCameraSnapshot
+  crop?: CameraCrop
   followTimeline: boolean
   timelineDuration: number
 }
@@ -46,35 +47,29 @@ export function directorVideoFrame(
   if (![24, 25, 30, 60, 120].includes(options.fps) || ![720, 1080].includes(options.resolution)) {
     throw new Error('导出尺寸或帧率无效')
   }
-  let camera = directorCamera
-  if (options.cameraId !== 'director') {
+  let camera = cameraToWorld(directorCamera, project.scene)
+  let crop: CameraCrop | undefined
+  const canvas = getDirectorViewportCanvas()
+  let ratio = getDirectorAspectRatioValue(options.aspectRatio)
+  if (options.cameraId !== 'director' && options.cameraId !== 'timeline') {
     const chosen = project.objects.find(
       (object) => object.id === options.cameraId && object.kind === 'camera',
     )
     if (!chosen) throw new Error('导出机位已删除')
-    camera = {
-      position: [...chosen.position],
-      rotation: getDirectorCameraLookAtRotation(
-        chosen.position,
-        getDirectorSceneCameraLookAtPosition(chosen, project.objects),
-        chosen.rotation[2],
-      ),
-      fov: chosen.fov ?? 50,
-    }
+    camera = getDirectorCameraWorldTransform(chosen, project)
+    crop = cameraCrop(cameraViewportRatio(canvas), ratio, chosen.framing)
+    ratio = crop.frame.width / crop.frame.height
   }
-  const canvas = getDirectorViewportCanvas()
-  const ratio =
-    options.aspectRatio === 'auto'
-      ? canvas.width / canvas.height
-      : getDirectorAspectRatioValue(options.aspectRatio)
+  ratio ??= canvas.width / canvas.height
   if (!ratio || !Number.isFinite(ratio) || ratio <= 0) throw new Error('画面比例无效')
   const short = options.resolution
   return {
+    crop,
     width: ratio >= 1 ? 2 * Math.round((short * ratio) / 2) : short,
     height: ratio >= 1 ? short : 2 * Math.round(short / ratio / 2),
     camera,
     cameraId: options.cameraId,
-    followTimeline: options.cameraId === project.activeCameraId,
+    followTimeline: options.cameraId === 'timeline',
     timelineDuration: duration,
   }
 }
@@ -93,8 +88,13 @@ export async function waitForDirectorVideoFrame(frame: DirectorVideoFrame, signa
 export async function waitForDirectorViewportFrame(project?: DirectorDeskProject | null) {
   await Promise.all(
     (project?.objects ?? [])
-      .filter((object) => object.kind === 'model' && object.visible !== false)
-      .map(loadDirectorModel),
+      .filter((object) => object.visible !== false)
+      .map((object) => {
+        if (object.kind === 'model') return loadDirectorModel(object)
+        if (object.kind !== 'cube') return
+        const prop = getDirectorPropModel(object.propModelId)
+        if (prop.glbUrl) return loadPropAsset(prop)
+      }),
   )
   return new Promise<void>((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()))

@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import {
   denominators,
   tokenRates,
@@ -43,10 +44,29 @@ export function PriceCurrencyField({
   )
 }
 
+export function PriceFormula({ formula, currency }: { formula: string; currency?: string }) {
+  return (
+    <details className="min-w-0">
+      <summary>
+        {meterMessages.title}
+        {currency && ' · ' + currency}
+      </summary>
+      <code className="mt-1 block rounded-control bg-field p-2 text-xs wrap-anywhere whitespace-pre-wrap text-soft">
+        {formula.split(/(?=[+*/,-])/).map((part, index) => (
+          <Fragment key={index}>
+            {index > 0 && <wbr />}
+            {part}
+          </Fragment>
+        ))}
+      </code>
+    </details>
+  )
+}
+
 export function PriceRateSummary({ rule, title }: { rule: CreditPriceRule; title?: string }) {
   const sale = rule.sale?.rates
   const price = rule.program ? (
-    meterMessages.title + ' · ' + rule.program.formula
+    <PriceFormula formula={rule.program.formula} />
   ) : sale ? (
     <MoneyRateSummary rates={sale} unit={rule.unit} />
   ) : rule.free ? (
@@ -64,9 +84,9 @@ export function PriceRateSummary({ rule, title }: { rule: CreditPriceRule; title
     } 积分 / ${denominators[rule.unit]}`
   )
   return (
-    <div className="grid gap-1">
+    <div className="grid min-w-0 gap-1">
       {title && <span className="text-muted-foreground">{title}</span>}
-      <span className="tabular-nums">{price}</span>
+      <div className="min-w-0 tabular-nums">{price}</div>
       {rule.items?.map(
         (item, index) =>
           item.saleRate && (

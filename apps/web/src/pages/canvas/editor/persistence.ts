@@ -1,3 +1,4 @@
+import { isTimelineNode, timelineNodeSize, timelineNodeData } from './video/timeline-node'
 import { remapMembers } from './groups/membership'
 import { remapPromptParts } from './prompt'
 import type {
@@ -26,6 +27,10 @@ export function serializeCanvas(
     viewport: { ...state.viewport },
     nodes: state.nodes.map((n) => {
       const saved = nodePolicies.get(n.type).serialize(n, taskBindings[n.id])
+      // The canvas API omits empty slices. Emit its canonical form to avoid
+      // a second save when an untouched editor is restored.
+      const authoring =
+        isTimelineNode(n) && !n.data.authoring?.timeline?.length ? {} : n.data.authoring
       return {
         id: n.id,
         type: n.type,
@@ -35,7 +40,7 @@ export function serializeCanvas(
         size: nodePolicies.get(n.type).size(n, state.catalog),
         zIndex: n.zIndex ?? 0,
         ...saved,
-        ...(n.data.authoring ? { data: { ...saved.data, authoring: n.data.authoring } } : {}),
+        ...(authoring ? { data: { ...saved.data, authoring } } : {}),
       }
     }),
     edges: state.edges.map((e) => {
@@ -182,6 +187,19 @@ export function restoreCanvas(snapshot: CanvasSnapshot) {
       data: {
         ...nodePolicies.get(n.type).restore(n),
         ...(n.data.authoring ? { authoring: n.data.authoring } : {}),
+        // An empty editor is a model-free video with explicit empty authoring
+        // and the editor's frame. Ordinary empty video nodes have no authoring.
+        ...(n.type === 'video' &&
+        n.data.authoring &&
+        !Object.keys(n.data.authoring).length &&
+        !n.data.generation &&
+        !n.data.assetId &&
+        !n.result &&
+        !n.data.prompt &&
+        n.size.width === timelineNodeSize.width &&
+        n.size.height === timelineNodeSize.height
+          ? timelineNodeData()
+          : {}),
       },
     })),
     edges: snapshot.edges.map(({ id, source, target, order, targetPort }) => ({

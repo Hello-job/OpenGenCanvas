@@ -1,46 +1,125 @@
 import { useState } from 'react'
-import { useStore } from 'zustand'
+import {
+  Check,
+  ChevronDown,
+  Frame,
+  Clapperboard,
+  Music2,
+  ScanLine,
+  Sparkles,
+  Video,
+} from 'lucide-react'
+import * as Popover from '@openmera/ui/components/ui/beui/popover'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
 import { FormError } from '@openmera/ui/components/ui/form-error'
+import { cn } from '@openmera/ui/lib/utils'
+import { canvasMessages } from '@/i18n/messages/canvas'
 import { useCanvasEditor, useCanvasNodeWritable } from '../../context'
 import { useCanvasModels } from '../../../hooks/use-canvas-data'
 import type { CanvasNode } from '../../../editor/document'
+import {
+  automaticVideoLabel,
+  suggestedVideoMode,
+  videoModeIssues,
+  type VideoMode,
+} from '../../../editor/video/reference-mode'
 import { NodeHistoryButton } from '../generation-history/node-history-button'
 
-const effects = [
-  [
-    'freeze',
-    '时间凝结',
-    '画面中的动作逐渐凝结，微小颗粒悬浮，镜头缓慢绕主体移动，保持主体外观一致。',
-  ],
-  ['ink', '水墨晕染', '主体轮廓由扩散的墨迹逐步显现，墨色浓淡自然过渡，保留原始构图。'],
-  ['miniature', '微缩移轴', '模拟移轴镜头，焦点沿主体移动，前后景明显虚化，呈现微缩模型质感。'],
-  ['dissolve', '粒子消散', '从主体边缘向内逐渐分解成细小粒子，粒子随风飘散，镜头固定。'],
-  ['speed', '速度渐变', '镜头逐渐加速跟随主体，在关键动作处平滑过渡至慢动作，再恢复正常速度。'],
-  ['film', '胶片漏光', '画面保留原有运动，边缘短暂出现暖色漏光和细微胶片颗粒，曝光平滑恢复。'],
-] as const
-type Mode = NonNullable<CanvasNode['data']['authoring']>['videoMode']
+const t = canvasMessages.videoPrompt
+const modes = Object.keys(t.modes) as VideoMode[]
 
-export function VideoOptions({ node }: { node: CanvasNode }) {
-  const editor = useCanvasEditor(),
-    writable = useCanvasNodeWritable(node.id),
-    { catalog } = useCanvasModels(editor)
-  const [error, setError] = useState('')
-  const settings = node.data.generation
-  const model = catalog.find((m) => m.id === settings?.modelId)
-  const doc = useStore(editor.document)
-  const inputs = doc.edges
-    .filter((e) => e.target === node.id && !e.derived)
-    .sort((a, b) => a.order - b.order)
-    .map((e) => doc.nodes.find((n) => n.id === e.source))
-  const video = inputs.find((n) => n?.type === 'video')
-  const audio = inputs.find((n) => n?.type === 'audio')
+type VideoProps = { node: CanvasNode; inputs: CanvasNode[] }
+const icons = {
+  auto: Video,
+  reference: Sparkles,
+  frames: Frame,
+  edit: ScanLine,
+  draft: Clapperboard,
+  final: Clapperboard,
+}
+
+export function VideoModePicker({ node, inputs }: VideoProps) {
+  const editor = useCanvasEditor()
+  const writable = useCanvasNodeWritable(node.id)
+  const { catalog } = useCanvasModels(editor)
+  const model = catalog.find((m) => m.id === node.data.generation?.modelId)
   const mode = node.data.authoring?.videoMode ?? 'auto'
-  const count = node.data.authoring?.videoCount ?? 1
-  function choose(value: Mode) {
+  const [open, setOpen] = useState(false)
+  const auto = automaticVideoLabel(inputs, model)
+  const label = mode === 'auto' ? auto : t.modes[mode]
+  const Icon = mode === 'auto' && auto === t.modes.reference ? Sparkles : icons[mode]
+  const available =
+    model?.supportsSeedanceDraft ||
+    mode !== 'auto' ||
+    catalog.some((m) => m.kind === 'video' && m.canGenerate && m.supportsSeedanceDraft)
+  const issue = videoModeIssues(inputs, model)[mode]
+  return (
+    <Popover.Root open={open && writable} onOpenChange={setOpen}>
+      <Popover.Trigger asChild>
+        <Button
+          variant="ghost"
+          size="sm"
+          pressScale={1}
+          disabled={!writable || !available}
+          aria-label={t.selectMode}
+          title={issue ?? t.modeHelp[mode]}
+          className={cn(
+            'group h-8 shrink-0 gap-1 rounded-lg px-1.5 text-sm font-normal hover:bg-surface-hover disabled:opacity-100 data-[state=open]:bg-surface-hover',
+            issue ? 'text-warning' : 'text-foreground',
+          )}
+        >
+          <Icon size={15} />
+          {label}
+          {available && (
+            <ChevronDown
+              size={12}
+              className="text-muted-foreground group-data-[state=open]:rotate-180"
+            />
+          )}
+        </Button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          cornerRadius="menu"
+          side="top"
+          align="start"
+          sideOffset={6}
+          collisionPadding={12}
+          updatePositionStrategy="always"
+          data-canvas-controls
+          aria-label={t.selectMode}
+          className="nodrag nowheel nopan z-[1200] max-h-[min(430px,var(--radix-popover-content-available-height))] w-72 max-w-[calc(100vw-24px)] overflow-y-auto border border-border bg-popover p-1.5 text-popover-foreground shadow-panel"
+          onKeyDown={(event) => event.stopPropagation()}
+        >
+          <VideoOptions node={node} inputs={inputs} onChoose={() => setOpen(false)} />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
+export function VideoOptions({ node, inputs, onChoose }: VideoProps & { onChoose?: () => void }) {
+  const editor = useCanvasEditor()
+  const writable = useCanvasNodeWritable(node.id)
+  const { catalog } = useCanvasModels(editor)
+  const model = catalog.find((m) => m.id === node.data.generation?.modelId)
+  const compatibleModel = catalog.find(
+    (m) => m.kind === 'video' && m.supportsSeedanceDraft && m.canGenerate,
+  )
+  const mode = node.data.authoring?.videoMode ?? 'auto'
+  const video = inputs.find((input) => input.type === 'video')
+  const issues = videoModeIssues(inputs, model)
+  const suggested = suggestedVideoMode(inputs, issues)
+  const automatic = automaticVideoLabel(inputs, model)
+  function choose(value: VideoMode) {
+    if (!writable || issues[value]) return
+    onChoose?.()
+    // Re-applying edit after replacing the source refreshes its fixed duration.
+    if (mode === value && value !== 'edit') return
     const token = editor.commands.beginHistory()
     try {
-      editor.commands.setAuthoring(node.id, { videoMode: value })
+      if (mode !== value) editor.commands.setAuthoring(node.id, { videoMode: value })
       const param = (key: string, v: string | number | boolean) =>
         editor.commands.setParameter(node.id, key, v)
       if (value === 'frames' || value === 'edit') param('ratio', 'adaptive')
@@ -53,132 +132,164 @@ export function VideoOptions({ node }: { node: CanvasNode }) {
           const v = video?.data.generation?.parameters[k]
           if (v !== undefined) param(k, v)
         }
-        if (!node.data.prompt)
-          editor.commands.edit(node.id, video?.data.prompt || '沿用样片生成成片')
+        if (!node.data.prompt) editor.commands.edit(node.id, video?.data.prompt || t.finalPrompt)
       }
     } finally {
       editor.commands.endHistory(token)
     }
   }
-  function effect(id: string) {
-    const item = effects.find((e) => e[0] === id)
-    if (!item) return
-    try {
-      if (inputs.some((n) => n?.data.authoring?.videoEffectId)) throw new Error('请先断开已有特效')
-      const source: CanvasNode = {
-        id: crypto.randomUUID(),
-        name: item[1] + ' · 视频特效',
-        type: 'text',
-        schemaVersion: 1,
-        position: { x: node.position.x - 420, y: node.position.y - 220 },
-        data: { text: item[2], prompt: '', authoring: { videoEffectId: id } },
-      }
-      editor.commands.insertGraph(
-        {
-          nodes: [source],
-          edges: [
-            {
-              id: crypto.randomUUID(),
-              source: source.id,
-              target: node.id,
-              order:
-                Math.max(-1, ...doc.edges.filter((e) => e.target === node.id).map((e) => e.order)) +
-                1,
-            },
-          ],
-        },
-        node.id,
-      )
-      setError('')
-    } catch (e) {
-      setError(e instanceof Error ? e.message : '特效添加失败')
-    }
-  }
+
   return (
-    <div className="px-2 text-sm">
-      <div className="flex flex-wrap items-center gap-1">
-        <select
-          aria-label="视频参考模式"
-          className="h-8 rounded-control bg-field px-2"
+    <div role="group" aria-label={t.modeLabel} className="nodrag nopan grid gap-0.5">
+      {modes
+        .filter(
+          (value) =>
+            compatibleModel || model?.supportsSeedanceDraft || value === 'auto' || value === mode,
+        )
+        .sort((a, b) => {
+          const rank = (key: VideoMode) => (key === 'auto' ? 0 : key === suggested ? 1 : 2)
+          return rank(a) - rank(b)
+        })
+        .map((value) => {
+          const issue =
+            value !== 'auto' && !model?.supportsSeedanceDraft && compatibleModel
+              ? t.selectModel(compatibleModel.name)
+              : issues[value]
+          const blocked = !writable || !!issue
+          const Icon = icons[value]
+          return (
+            <Tooltip key={value} content={issue ?? t.modeHelp[value]} delay={160}>
+              <Button
+                variant="ghost"
+                size="sm"
+                pressScale={1}
+                aria-pressed={mode === value}
+                aria-disabled={blocked}
+                aria-description={issue}
+                onClick={() => choose(value)}
+                className={cn(
+                  'h-9 w-full justify-start gap-2 rounded-[var(--radius-control)] px-2 text-sm font-normal hover:bg-surface-hover aria-pressed:bg-accent aria-pressed:text-foreground',
+                  blocked && 'cursor-not-allowed opacity-50',
+                )}
+              >
+                <Icon size={15} />
+                {value === 'auto' && onChoose && automatic !== t.modes.auto
+                  ? t.automatic(automatic)
+                  : t.modes[value]}
+                {onChoose && mode === 'auto' && suggested === 'edit' && value === suggested && (
+                  <span className="ml-auto text-xs text-soft">{t.suggested}</span>
+                )}
+                {mode === value && <Check size={14} className="ml-auto" />}
+              </Button>
+            </Tooltip>
+          )
+        })}
+    </div>
+  )
+}
+
+export function VideoModeStatus({ node, inputs }: VideoProps) {
+  const editor = useCanvasEditor()
+  const writable = useCanvasNodeWritable(node.id)
+  const { catalog } = useCanvasModels(editor)
+  const model = catalog.find((m) => m.id === node.data.generation?.modelId)
+  const [error, setError] = useState('')
+  const count = node.data.authoring?.videoCount ?? 1
+  const mode = node.data.authoring?.videoMode ?? 'auto'
+  const audio = inputs.find((input) => input.type === 'audio')
+  const issues = videoModeIssues(inputs, model)
+  if (
+    !issues[mode] &&
+    !audio &&
+    count === 1 &&
+    !error &&
+    mode !== 'final' &&
+    !(mode === 'draft' && node.data.result)
+  )
+    return null
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+      {count > 1 && <NodeHistoryButton nodeId={node.id} name={node.name} kind="video" />}
+      {model?.supportsSeedanceDraft && node.data.result && mode === 'draft' && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="h-6 px-2 text-xs"
           disabled={!writable}
-          value={mode}
-          onChange={(e) => choose(e.target.value as Mode)}
-        >
-          <option value="auto">自动参考</option>
-          {(model?.supportsSeedanceDraft || mode !== 'auto') && (
-            <>
-              <option value="frames">首尾帧</option>
-              <option value="reference">全能参考</option>
-              <option value="edit">视频编辑</option>
-              <option value="draft">480p 样片</option>
-              <option value="final">样片转成片</option>
-            </>
-          )}
-        </select>
-        <select
-          className="h-8 rounded-control bg-field px-2"
-          aria-label="视频特效库"
-          disabled={!writable || mode === 'final'}
-          value=""
-          onChange={(e) => effect(e.target.value)}
-        >
-          <option value="" disabled>
-            视频特效
-          </option>
-          {effects.map(([id, name]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label="视频候选数量"
-          className="h-8 rounded-control bg-field px-2"
-          disabled={!writable}
-          value={count}
-          onChange={(e) =>
-            editor.commands.setAuthoring(node.id, { videoCount: Number(e.target.value) })
-          }
-        >
-          {Array.from({ length: 8 }, (_, i) => (
-            <option key={i} value={i + 1}>
-              {i + 1} 条
-            </option>
-          ))}
-        </select>
-        {count > 1 && <NodeHistoryButton nodeId={node.id} name={node.name} kind="video" />}
-        {model?.supportsSeedanceDraft && node.data.result && mode === 'draft' && (
-          <Button
-            variant="ghost"
-            className="h-8 px-2"
-            disabled={!writable}
-            onClick={() => {
-              try {
-                const target = editor.commands.add(
-                  'video',
-                  { x: node.position.x + (node.size?.width ?? 400) + 120, y: node.position.y },
-                  node.id,
-                )
-                if (!target) return
-                editor.commands.setAuthoring(target, { videoMode: 'final' })
-                editor.commands.setParameter(target, 'resolution', '1080p')
-                editor.commands.edit(target, node.data.prompt || '沿用样片生成成片')
-              } catch (e) {
-                setError(e instanceof Error ? e.message : '创建成片节点失败')
+          onClick={() => {
+            try {
+              const target = editor.commands.add(
+                'video',
+                { x: node.position.x + (node.size?.width ?? 400) + 120, y: node.position.y },
+                node.id,
+              )
+              if (!target) return
+              editor.commands.setModel(target, model.id)
+              editor.commands.setAuthoring(target, { videoMode: 'final' })
+              editor.commands.setParameter(target, 'resolution', '1080p')
+              for (const key of ['duration', 'ratio', 'audio']) {
+                const value = node.data.generation?.parameters[key]
+                if (value !== undefined) editor.commands.setParameter(target, key, value)
               }
+              editor.commands.edit(target, node.data.prompt || t.finalPrompt)
+            } catch (e) {
+              setError(e instanceof Error ? e.message : t.finalFailed)
+            }
+          }}
+        >
+          {t.createFinal}
+        </Button>
+      )}
+      {issues[mode] ? (
+        <p role="status" className="text-warning">
+          {issues[mode]}
+        </p>
+      ) : (
+        mode === 'final' && (
+          <p>
+            {t.draftIssue}。{t.modeHelp.final}。
+          </p>
+        )
+      )}
+      {audio && (
+        <span className="inline-flex max-w-full items-center gap-1.5">
+          <Music2 size={13} />
+          <span className="truncate">
+            {t.audio} · {audio.name}
+          </span>
+        </span>
+      )}
+      {count > 1 && <p>{t.countHint}</p>}
+      {error && <FormError>{error}</FormError>}
+    </div>
+  )
+}
+
+export function VideoCountControl({ node }: { node: CanvasNode }) {
+  const editor = useCanvasEditor()
+  const writable = useCanvasNodeWritable(node.id)
+  const count = node.data.authoring?.videoCount ?? 1
+  return (
+    <div role="group" aria-label={t.countLabel} className="grid gap-2">
+      <span className="text-soft">{t.count}</span>
+      <div className="grid grid-cols-4 gap-2">
+        {Array.from({ length: 8 }, (_, index) => index + 1).map((n) => (
+          <Button
+            key={n}
+            variant="ghost"
+            size="sm"
+            pressScale={1}
+            className="border border-line px-1 font-normal text-soft hover:bg-surface-hover aria-pressed:border-selection aria-pressed:bg-accent aria-pressed:text-foreground"
+            disabled={!writable}
+            aria-pressed={n === count}
+            onClick={() => {
+              if (n !== count) editor.commands.setAuthoring(node.id, { videoCount: n })
             }}
           >
-            创建成片节点
+            {t.countValue(n)}
           </Button>
-        )}
+        ))}
       </div>
-      {mode === 'frames' && <p>按连线顺序分配首、尾帧，可拖动参考图调整。</p>}
-      {mode === 'final' && (
-        <p>仅连接 72 小时内的同渠道样片。沿用原提示词、比例、时长和声音，选择 1080p 或 4K。</p>
-      )}
-      {audio && <p>参考音频 · {audio.name}</p>}
-      {count > 1 && <p>逐条提交并计费，可在节点历史中选择候选。离开节点会停止后续提交。</p>}
-      {error && <FormError>{error}</FormError>}
     </div>
   )
 }

@@ -1,4 +1,3 @@
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { IconButton } from '@openmera/ui/components/ui/button'
 import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
@@ -29,7 +28,6 @@ export function CanvasSaveControls({
   crewVisible?: boolean
   toggleCrew?: () => void
 }) {
-  const confirmAction = useAppConfirmation()
   const { fromStudio, fromTool, node, category, ask, reverseJob } = useSearch({ strict: false })
   const { canvasId } = useParams({ strict: false })
   const returnToTool = Boolean(fromTool && node && canvasId)
@@ -44,8 +42,7 @@ export function CanvasSaveControls({
     name = useStore(store.document, (s) => s.name),
     writable = useStore(store.session, (s) => s.writable),
     scopeId = useStore(store.session, (s) => s.scopeId),
-    canEdit = useStore(store.session, (s) => s.canEdit),
-    collaboration = useStore(store.session, (s) => s.collaboration)
+    canEdit = useStore(store.session, (s) => s.canEdit)
   const navigate = useNavigate(),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false)
@@ -118,8 +115,8 @@ export function CanvasSaveControls({
           <Popover.Portal>
             <Popover.Content
               sideOffset={8}
-              cornerRadius={24}
-              className="z-[60] min-w-60 rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-sm [&_button]:h-8 [&_button]:rounded-[var(--radius-control)] [&_button]:px-2 [&_button]:py-1 [&_button:enabled:hover]:bg-contrast/5"
+              cornerRadius="menu"
+              className="z-[60] min-w-60 border border-border bg-popover p-2 text-sm [&_button]:h-8 [&_button]:rounded-[var(--radius-control)] [&_button]:px-2 [&_button]:py-1 [&_button:enabled:hover]:bg-contrast/5"
             >
               <MenuList
                 pillClassName="rounded-[var(--radius-control)]"
@@ -168,23 +165,9 @@ export function CanvasSaveControls({
               variant="ghost"
               size="sm"
               disabled={busy}
-              onClick={async () => {
-                if (collaboration) void controller.renew()
-                else if (await confirmAction('在此处编辑？另一个页面将停止保存。'))
-                  void controller.renew(true)
-              }}
+              onClick={() => void controller.renew()}
             >
-              {collaboration ? '重新连接' : '在此处编辑'}
-            </Button>
-          )}
-          {status.mode === 'readonly' && canEdit && !status.hasRecovery && (
-            <Button
-              variant="ghost"
-              size="sm"
-              disabled={busy || !canEdit}
-              onClick={() => void copy()}
-            >
-              复制画布
+              重新连接
             </Button>
           )}
           {status.hasRecovery && canEdit && (

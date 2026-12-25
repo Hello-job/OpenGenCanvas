@@ -4,7 +4,8 @@ import { useEffect, useId, useState } from 'react'
 import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
 import { Input } from '@openmera/ui/components/ui/input'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { InlineSlider } from '@/components/ui/beui/range-slider-inline'
+import { RangeSlider } from '@/components/ui/beui/range-slider'
+import { canvasMessages } from '@/i18n/messages/canvas'
 import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
 import { cn } from '@openmera/ui/lib/utils'
 import {
@@ -15,7 +16,7 @@ import {
   type ParameterValue,
 } from '@openmera/client/lib/models/parameters'
 
-function DurationNumber({
+function ParameterNumber({
   field,
   value,
   change,
@@ -32,16 +33,27 @@ function DurationNumber({
 }) {
   const [draft, setDraft] = useState(String(value ?? ''))
   useEffect(() => setDraft(String(value ?? '')), [value])
-  const invalid = draft === '' || !validValue(field, Number(draft))
+  const invalid = draft.trim() === '' || !validValue(field, Number(draft))
   return (
     <Tooltip content={invalid ? `${field.min}–${field.max}${field.unit}` : null}>
       <Input
         id={id}
-        type="number"
+        inputMode="decimal"
+        role="spinbutton"
+        aria-valuemin={field.min}
+        aria-valuemax={field.max}
+        aria-valuenow={invalid ? undefined : Number(draft)}
+        className="h-8 w-16 px-1.5 text-center tabular-nums"
         aria-invalid={invalid}
-        min={field.min}
-        max={field.max}
-        step={field.step}
+        onKeyDown={(event) => {
+          if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+          event.preventDefault()
+          const previous = typeof value === 'number' ? value : field.min
+          const next = Number(
+            (previous + (event.key === 'ArrowUp' ? field.step : -field.step)).toFixed(6),
+          )
+          if (validValue(field, next)) change(next)
+        }}
         value={draft}
         onFocus={() => onBegin()}
         onBlur={() => {
@@ -50,7 +62,7 @@ function DurationNumber({
         }}
         onChange={(event) => {
           setDraft(event.target.value)
-          if (event.target.value !== '' && validValue(field, Number(event.target.value)))
+          if (event.target.value.trim() !== '' && validValue(field, Number(event.target.value)))
             change(Number(event.target.value))
         }}
       />
@@ -86,25 +98,34 @@ export function ParameterControl({
           0,
           durationOptions.findIndex((option) => option.value === value),
         )
+    const format = (next: number) =>
+      range ? `${next}${field.unit}` : `${durationOptions[next]?.value ?? '—'}秒`
     return (
-      <div className="min-w-0">
+      <div
+        className="min-w-0 space-y-1.5"
+        onPointerDownCapture={() => onBegin()}
+        onPointerUp={() => onEnd()}
+        onPointerCancel={() => onEnd()}
+        onFocus={() => onBegin()}
+        onBlur={() => onEnd()}
+      >
         {invalid && <FieldError className="mb-2">{parameterLabel(field, value)} 不支持</FieldError>}
-        <InlineSlider
-          label={field.label}
+        <div className="flex items-center justify-between text-soft">
+          <span>{field.label}</span>
+          <span className="text-foreground tabular-nums">{format(current)}</span>
+        </div>
+        <RangeSlider
+          aria-label={field.label}
           value={current}
           min={range ? field.min : 0}
           max={range ? field.max : durationOptions.length - 1}
           step={range ? field.step : 1}
-          format={(next) =>
-            range ? `${next}${field.unit}` : `${durationOptions[next]?.label ?? '—'}秒`
-          }
+          formatValueText={format}
           onValueChange={(next) => {
             const duration = range ? next : durationOptions[next]?.value
             if (duration !== undefined && validValue(field, duration)) change(duration)
           }}
-          onBegin={onBegin}
-          onEnd={onEnd}
-          className="bg-surface-hover text-foreground"
+          className="bg-accent text-foreground"
         />
       </div>
     )
@@ -133,14 +154,25 @@ export function ParameterControl({
         )}
       </legend>
       {field.kind === 'choices' ? (
-        <div className={cn('grid gap-2', field.visual === 'ratio' ? 'grid-cols-5' : 'grid-cols-3')}>
+        <div
+          className={cn(
+            'grid gap-2',
+            field.visual === 'ratio'
+              ? 'grid-cols-5'
+              : field.options.length === 2
+                ? 'grid-cols-2'
+                : field.options.length === 4
+                  ? 'grid-cols-4'
+                  : 'grid-cols-3',
+          )}
+        >
           {field.options.map((option) => (
             <Button
               variant="ghost"
               size="sm"
               pressScale={1}
               className={cn(
-                'min-h-8 rounded-lg border border-line px-1 font-normal text-soft hover:bg-surface-hover aria-pressed:border-ring aria-pressed:bg-surface-hover aria-pressed:text-foreground',
+                'min-h-8 rounded-lg border border-line px-1 font-normal text-soft hover:bg-surface-hover aria-pressed:border-selection aria-pressed:bg-accent aria-pressed:text-foreground',
                 field.visual === 'ratio' && 'h-16 flex-col gap-1 py-3',
               )}
               key={String(option.value)}
@@ -152,30 +184,38 @@ export function ParameterControl({
               }}
             >
               {field.visual === 'ratio' && <RatioSymbol value={String(option.value)} />}
-              {parameterLabel(field, option.value)}
+              {option.value === 'adaptive'
+                ? canvasMessages.promptControls.adaptive
+                : parameterLabel(field, option.value)}
             </Button>
           ))}
         </div>
       ) : (
-        <div className="flex items-center gap-2.5 [&_input:focus-visible]:outline-1 [&_input:focus-visible]:outline-offset-2 [&_input:focus-visible]:outline-ring [&_input[type=number]]:w-[59px] [&_input[type=number]]:p-1.5 [&_input[type=number]]:text-center [&_input[type=range]]:w-0 [&_input[type=range]]:flex-1 [&_input[type=range]]:border-0 [&_input[type=range]]:p-0 [&_input[type=range]]:accent-[#ccc] [&>span]:text-soft">
-          <Input
-            type="range"
-            aria-label={field.label}
-            min={field.min}
-            max={field.max}
-            step={field.step}
-            value={typeof value === 'number' ? value : field.min}
-            onFocus={() => onBegin()}
-            onBlur={() => onEnd()}
-            onPointerDown={() => onBegin()}
+        <div className="flex items-center gap-2.5">
+          <div
+            className="min-w-0 flex-1"
+            onPointerDownCapture={() => onBegin()}
             onPointerUp={() => onEnd()}
             onPointerCancel={() => onEnd()}
-            onChange={(event) => change(Number(event.target.value))}
-          />
+            onFocus={() => onBegin()}
+            onBlur={() => onEnd()}
+          >
+            <RangeSlider
+              aria-label={field.label}
+              min={field.min}
+              max={field.max}
+              step={field.step}
+              value={typeof value === 'number' ? value : field.min}
+              formatValueText={(number) => number + field.unit}
+              onValueChange={(next) => {
+                if (validValue(field, next)) change(next)
+              }}
+            />
+          </div>
           <label htmlFor={id} className="sr-only">
             {field.label}数值
           </label>
-          <DurationNumber
+          <ParameterNumber
             id={id}
             field={field}
             value={value}

@@ -265,7 +265,7 @@ function TemplateEditor({
                   <img
                     src={templateCoverSrc(draft.previewUrl)}
                     alt={messages.templateCover}
-                    className="h-28 w-36 rounded-lg object-cover"
+                    className="rounded-admin-tile h-28 w-36 object-cover"
                   />
                 )}
                 <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-border px-3 focus-within:ring-1 focus-within:ring-ring">
@@ -361,7 +361,7 @@ function TemplateEditor({
                         <img
                           src={templateCoverSrc(revision.snapshot.previewUrl)}
                           alt=""
-                          className="h-10 w-12 rounded object-cover"
+                          className="rounded-admin-tile h-10 w-12 object-cover"
                         />
                       )}
                       <span className="flex-1">

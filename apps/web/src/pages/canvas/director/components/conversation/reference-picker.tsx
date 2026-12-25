@@ -149,6 +149,7 @@ export function DirectorReferencePicker({
         </Popover.Trigger>
         <Popover.Portal container={container}>
           <Popover.Content
+            cornerRadius="menu"
             side="top"
             align="start"
             sideOffset={6}

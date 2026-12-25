@@ -34,13 +34,15 @@ export function listUpstreamRequestReport(filter: CallReportFilter, signal: Abor
   })
 }
 
-export function getCallAnalytics(filter: CallLogFilter, signal: AbortSignal) {
-  return accountRequest<components['schemas']['CallAnalytics']>(
+export async function getCallAnalytics(filter: CallLogFilter, signal: AbortSignal) {
+  const result = await accountRequest<components['schemas']['CallAnalytics']>(
     withQuery('/analytics', filter),
     undefined,
     'GET',
     { signal },
   )
+  // Empty reporting periods can serialize the model breakdown as null.
+  return { ...result, models: result.models ?? [] }
 }
 
 function reference(row: CallLog) {

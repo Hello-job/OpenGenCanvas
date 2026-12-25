@@ -38,7 +38,7 @@ export function CanvasViewControls({
       data-canvas-agent-dock-obstacle
       role="group"
       aria-label="画布视图"
-      className="absolute bottom-20 left-4 flex h-10 items-center gap-1 rounded-[var(--radius-navigation)] border border-border bg-surface-dim px-1 min-[900px]:bottom-6"
+      className="absolute bottom-20 left-4 flex h-10 items-center gap-1 rounded-[var(--radius-navigation)] border border-border bg-surface-dim px-1 canvas-dock min-[900px]:bottom-6"
     >
       <IconButton
         aria-label="整理画布"
@@ -122,11 +122,11 @@ function CanvasZoomPicker({ mod }: { mod: string }) {
           side="top"
           align="start"
           sideOffset={8}
-          cornerRadius={24}
+          cornerRadius="menu"
           collisionPadding={12}
           aria-label="缩放选项"
           data-canvas-controls
-          className="z-[75] w-48 rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-sm text-foreground"
+          className="z-[75] w-48 border border-border bg-popover p-2 text-sm text-foreground canvas-dock-menu"
         >
           <form
             className="m-1"

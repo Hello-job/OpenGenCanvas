@@ -1,7 +1,8 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useRef } from 'react'
 
-import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
+import { useDirectorDeskSessionStore } from '../../store/director-session'
+import { getDirectorCameraLocalTransform } from '../../utils/camera-transform'
 
 const SNAPSHOT_INTERVAL_SECONDS = 0.15
 
@@ -22,13 +23,21 @@ export function DirectorViewSnapshotController() {
     ) {
       return
     }
+    const project = useDirectorDeskSessionStore.getState().project
+    if (!project) return
     lastSnapshotTimeRef.current = clock.elapsedTime
     const rotation = camera.rotation.clone().reorder('YXZ')
-    setDirectorViewSnapshot({
-      position: [camera.position.x, camera.position.y, camera.position.z],
-      rotation: [rotation.x, rotation.y, rotation.z],
-      fov: 'fov' in camera ? camera.fov : 45,
-    })
+    // 新机位保存在场景坐标中，避免创建“当前视角”机位时重复叠加场景变换。
+    setDirectorViewSnapshot(
+      getDirectorCameraLocalTransform(
+        {
+          position: camera.position.toArray(),
+          rotation: [rotation.x, rotation.y, rotation.z],
+          fov: 'fov' in camera ? camera.fov : 45,
+        },
+        project.scene,
+      ),
+    )
   })
 
   return null

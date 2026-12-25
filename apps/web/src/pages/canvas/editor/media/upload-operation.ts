@@ -1,3 +1,4 @@
+import type { CanvasNode } from '../document'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import type { UploadObserver } from '@/services/api/media-assets'
@@ -18,6 +19,7 @@ export function createMediaUploadOperation(
   ) => Promise<MediaAsset>,
   target?: { id: string; expected?: string },
   progress?: (percent: number) => void,
+  insertMedia?: (node: CanvasNode) => void,
 ) {
   const hydration = editor.read().hydration,
     id = target?.id ?? crypto.randomUUID()
@@ -59,7 +61,12 @@ export function createMediaUploadOperation(
       if (abort.signal.aborted) abort = new AbortController()
       try {
         check()
-        if (!inserted && !target && /\.(pdf|txt|md|json|csv|srt|vtt)$/i.test(file.name)) {
+        if (
+          !inserted &&
+          !target &&
+          !insertMedia &&
+          /\.(pdf|txt|md|json|csv|srt|vtt)$/i.test(file.name)
+        ) {
           const pdf = /\.pdf$/i.test(file.name)
           if (!file.size || (!pdf && file.size > 400000)) throw new Error('文本文件为空或过大')
           const text = pdf
@@ -103,8 +110,9 @@ export function createMediaUploadOperation(
           asset ??= await upload(input, bytes!, abort.signal, observer)
           check()
           if (target) editor.commands.replaceMedia(id, asset, target.expected)
-          else
-            editor.commands.insertNode({
+          else {
+            const insert = insertMedia ?? editor.commands.insertNode
+            insert({
               id,
               type: kind,
               schemaVersion: 1,
@@ -115,6 +123,7 @@ export function createMediaUploadOperation(
               position,
               data: { text: '', prompt: '', result: asset },
             })
+          }
           inserted = true
         }
         await persistence.flush()

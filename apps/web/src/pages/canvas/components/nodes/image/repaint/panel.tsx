@@ -9,7 +9,8 @@ import type {
   RepaintController,
   RepaintTool,
 } from '@/pages/canvas/hooks/use-image-repaint-controller'
-import { IconButton, PrimaryButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { IconButton } from '@openmera/ui/components/ui/button'
 import { cn } from '@openmera/ui/lib/utils'
 
 export function RepaintPanel({
@@ -180,8 +181,8 @@ export function RepaintPanel({
             )}
             <div className="mt-1.5 flex flex-wrap items-center justify-end gap-1">
               {controls}
-              <PrimaryButton
-                type="button"
+              <Button
+                variant="brand"
                 disabled={
                   busy || unavailable || !ready || (!frozen && editablePrompt && !prompt.trim())
                 }
@@ -190,7 +191,7 @@ export function RepaintPanel({
               >
                 {busy ? <Spinner aria-hidden /> : <ArrowUp className="size-3.5" />}
                 {submitLabel}
-              </PrimaryButton>
+              </Button>
             </div>
             {(error || drawingError) && <FormError>{error || drawingError}</FormError>}
           </div>

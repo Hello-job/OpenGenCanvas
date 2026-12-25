@@ -1,3 +1,4 @@
+import { isTimelineNode, timelineNodeSize } from '../video/timeline-node'
 import { previewSize } from '@openmera/client/lib/models/parameters'
 import type { NodePolicy } from './policy'
 import { readDraft, restoreDraft, serializeDraft, isRecord } from './draft-data'
@@ -12,12 +13,14 @@ export const videoPolicy: NodePolicy = {
   modelKind: 'video',
   acceptsInput: true,
   size: (node, catalog) =>
-    previewSize(
-      node.data.generation,
-      catalog,
-      node.data.result?.contentType === 'video/mp4' ? node.data.result : undefined,
-      node.size,
-    ),
+    isTimelineNode(node)
+      ? timelineNodeSize
+      : previewSize(
+          node.data.generation,
+          catalog,
+          node.data.result?.contentType === 'video/mp4' ? node.data.result : undefined,
+          node.size,
+        ),
   serialize: (node, taskId) => ({
     data: {
       ...serializeDraft(node).data,

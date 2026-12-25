@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
@@ -35,17 +36,22 @@ export function ToolMenu({
     undo: `${mod}Z`,
     redo: `⇧${mod}Z`,
   }
-  return toolRegistry.forPlacement(placement, context).map((tool) => (
-    <span key={tool.id} className="contents">
-      {((placement === 'node' && tool.id === 'copy') ||
-        (placement === 'canvas' && tool.id === 'undo')) && <MenuDivider />}
+  const compact = placement === 'canvas'
+  const tools = toolRegistry.forPlacement(placement, context)
+  // Paste follows the undo group on the canvas, but stays next to copy on nodes.
+  if (compact) tools.sort((a, b) => Number(a.id === 'paste') - Number(b.id === 'paste'))
+  return tools.map((tool) => (
+    <Fragment key={tool.id}>
+      {placement === 'node' && tool.id === 'copy' && <MenuDivider />}
+      {compact && (tool.id === 'undo' || tool.id === 'paste') && <MenuDivider compact />}
       <MenuItem
+        compact={compact}
         disabled={!toolRegistry.available(tool, context)}
         shortcut={tool.shortcut && shortcuts[tool.shortcut]}
         onClick={() => execute(tool.id)}
       >
         {tool.label}
       </MenuItem>
-    </span>
+    </Fragment>
   ))
 }

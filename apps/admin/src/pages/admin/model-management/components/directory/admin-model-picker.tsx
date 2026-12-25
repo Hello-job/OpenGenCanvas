@@ -4,6 +4,7 @@ import { Box } from 'lucide-react'
 import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
 import {
   Combobox,
+  ComboboxContent,
   ComboboxEmpty,
   ComboboxInput,
   ComboboxItem,
@@ -44,7 +45,7 @@ export function AdminModelPicker({
       onOpenChange={setOpen}
       className="relative"
     >
-      <ComboboxTrigger className="min-w-0 border-input bg-field">
+      <ComboboxTrigger className="admin-model-trigger min-w-0 border-input bg-popover">
         <span className="flex items-center gap-2">
           {selected && <ModelIcon model={selected} />}
           <ComboboxInput
@@ -57,37 +58,40 @@ export function AdminModelPicker({
           />
         </span>
       </ComboboxTrigger>
-      <div
-        hidden={!open}
-        className="absolute inset-x-0 top-full z-30 mt-1 rounded-[var(--radius-dialog)] border border-border bg-popover shadow-panel"
-      >
+      <ComboboxContent className="shadow-dropdown">
         {filterKinds && (
           <div className="px-2 pt-2">
             <ModelKindFilter value={kind} onChange={setKind} />
           </div>
         )}
-        <ComboboxList ariaLabel="模型">
-          {choices
-            .filter((item) => !kind || item.kind === kind)
-            .map((item) => (
-              <ComboboxItem
-                key={item.id}
-                value={item.id}
-                textValue={item.name}
-                keywords={item.upstreamModel ? [item.upstreamModel] : []}
-              >
-                <span className="flex min-w-0 items-center gap-2">
-                  <ModelIcon model={item} />
-                  <span className="truncate">{item.name}</span>
-                  {item.unavailable && <span className="shrink-0 text-warning">待适配</span>}
-                </span>
-              </ComboboxItem>
-            ))}
-          <ComboboxEmpty>
-            <Box className="mx-auto size-3.5" aria-label="无匹配模型" />
-          </ComboboxEmpty>
-        </ComboboxList>
-      </div>
+        {/* Keep native list scrolling inside the portal, away from the dialog's document scroll lock. */}
+        <div
+          onWheel={(event) => event.stopPropagation()}
+          onTouchMove={(event) => event.stopPropagation()}
+        >
+          <ComboboxList ariaLabel="模型">
+            {choices
+              .filter((item) => !kind || item.kind === kind)
+              .map((item) => (
+                <ComboboxItem
+                  key={item.id}
+                  value={item.id}
+                  textValue={item.name}
+                  keywords={item.upstreamModel ? [item.upstreamModel] : []}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <ModelIcon model={item} />
+                    <span className="truncate">{item.name}</span>
+                    {item.unavailable && <span className="shrink-0 text-warning">待适配</span>}
+                  </span>
+                </ComboboxItem>
+              ))}
+            <ComboboxEmpty>
+              <Box className="mx-auto size-3.5" aria-label="无匹配模型" />
+            </ComboboxEmpty>
+          </ComboboxList>
+        </div>
+      </ComboboxContent>
     </Combobox>
   )
 }

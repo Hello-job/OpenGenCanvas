@@ -5,12 +5,13 @@ import wasmURL from '@ffmpeg/core/wasm?url'
 import type { FFmpeg } from '@ffmpeg/ffmpeg'
 
 export async function withVideoEngine<T>(
-  source: string | Blob,
+  source: string | Blob | undefined,
   signal: AbortSignal,
   run: (engine: FFmpeg, signal: AbortSignal) => Promise<T>,
 ): Promise<T> {
   signal.throwIfAborted()
   const { FFmpeg } = await import('@ffmpeg/ffmpeg')
+  signal.throwIfAborted()
   const engine = new FFmpeg()
   const controller = new AbortController()
   const abort = () => {
@@ -21,20 +22,22 @@ export async function withVideoEngine<T>(
   const timeout = setTimeout(abort, 120_000)
   try {
     await engine.load({ coreURL, wasmURL }, { signal: controller.signal })
-    const blob =
-      typeof source === 'string'
-        ? await sessionFetch(source, {
-            signal: controller.signal,
-            credentials: 'same-origin',
-            cache: 'no-store',
-          }).then((r) => {
-            if (!r.ok) throw new Error('视频读取失败')
-            return r.blob()
-          })
-        : source
-    await engine.writeFile('input', new Uint8Array(await blob.arrayBuffer()), {
-      signal: controller.signal,
-    })
+    if (source !== undefined) {
+      const blob =
+        typeof source === 'string'
+          ? await sessionFetch(source, {
+              signal: controller.signal,
+              credentials: 'same-origin',
+              cache: 'no-store',
+            }).then((r) => {
+              if (!r.ok) throw new Error('视频读取失败')
+              return r.blob()
+            })
+          : source
+      await engine.writeFile('input', new Uint8Array(await blob.arrayBuffer()), {
+        signal: controller.signal,
+      })
+    }
     clearTimeout(timeout)
     return await run(engine, controller.signal)
   } finally {
@@ -79,4 +82,26 @@ export async function normalizeVideo(file: File, signal: AbortSignal): Promise<B
     if (typeof data === 'string' || !data.byteLength) throw new Error('视频导出为空')
     return new Blob([new Uint8Array(data)], { type: 'video/mp4' })
   })
+}
+
+export async function probeVideoAudioStream(ffmpeg: FFmpeg, signal: AbortSignal, input = 'input') {
+  let missingAudio = false
+  const inspect = ({ message }: { message: string }) => {
+    if (/Stream map .*matches no streams/i.test(message)) missingAudio = true
+  }
+  ffmpeg.on('log', inspect)
+  try {
+    // 现有 WASM 版本通过映射流探测音轨，零时长不会生成媒体文件。
+    const code = await ffmpeg.exec(
+      ['-hide_banner', '-i', input, '-map', '0:a:0', '-t', '0', '-c:a', 'copy', '-f', 'null', '-'],
+      30_000,
+      { signal },
+    )
+    signal.throwIfAborted()
+    if (code === 0) return true
+    if (missingAudio) return false
+    throw new Error('Audio inspection failed')
+  } finally {
+    ffmpeg.off('log', inspect)
+  }
 }

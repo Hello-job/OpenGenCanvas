@@ -1,3 +1,5 @@
+import { Pencil } from 'lucide-react'
+import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
 import { PlatformSalesEditor } from './platform-sales'
 import { SalesHistory } from '../accounting/accounting'
 import { APIError } from '@openmera/client/services/api/auth'
@@ -161,32 +163,29 @@ function GroupEditor({
               />
             </AdminField>
             <Rates value={g} change={(v) => set({ ...g, ...v })} />
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={g.allChannels}
-                onChange={(e) => set({ ...g, allChannels: e.target.checked, channels: [] })}
-              />
-              全部渠道
-            </label>
+            <Checkbox
+              className="min-h-8"
+              label="全部渠道"
+              checked={g.allChannels}
+              onCheckedChange={(checked) => set({ ...g, allChannels: checked, channels: [] })}
+            />
             {!g.allChannels && (
               <div className="grid gap-2">
                 {[...new Set([...channels.keys(), ...g.channels])].map((id) => (
-                  <label className="flex items-center gap-2" key={id}>
-                    <input
-                      type="checkbox"
-                      checked={g.channels.includes(id)}
-                      onChange={(e) =>
-                        set({
-                          ...g,
-                          channels: e.target.checked
-                            ? [...g.channels, id]
-                            : g.channels.filter((x) => x !== id),
-                        })
-                      }
-                    />
-                    {channels.get(id) ?? id}
-                  </label>
+                  <Checkbox
+                    key={id}
+                    className="min-h-8"
+                    label={channels.get(id) ?? id}
+                    checked={g.channels.includes(id)}
+                    onCheckedChange={(checked) =>
+                      set({
+                        ...g,
+                        channels: checked
+                          ? [...g.channels, id]
+                          : g.channels.filter((x) => x !== id),
+                      })
+                    }
+                  />
                 ))}
               </div>
             )}
@@ -306,6 +305,7 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
           新建销售组
         </Button>
         <Button
+          variant="outline"
           size="sm"
           disabled={disabled || !q.data}
           onClick={() => setPlatform(q.data?.platform ?? null)}
@@ -326,7 +326,9 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
           <TableHeader>
             <tr>
               {['销售组', '渠道', '组倍率', '模型定价', '操作'].map((x) => (
-                <TableHead key={x}>{x}</TableHead>
+                <TableHead key={x} className="last:w-20 last:text-right">
+                  {x}
+                </TableHead>
               ))}
             </tr>
           </TableHeader>
@@ -337,9 +339,15 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
                 <TableCell>{g.allChannels ? '全部' : g.channels.length}</TableCell>
                 <TableCell>{g.multiplierBps / 10000}×</TableCell>
                 <TableCell>{Object.keys(g.models).length}</TableCell>
-                <TableCell>
-                  <Button size="sm" disabled={disabled} onClick={() => setEdit(g)}>
-                    编辑
+                <TableCell className="text-right">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    aria-label={`编辑 ${g.name}`}
+                    disabled={disabled}
+                    onClick={() => setEdit(g)}
+                  >
+                    <Pencil className="size-3.5" aria-hidden />
                   </Button>
                 </TableCell>
               </tr>
@@ -347,7 +355,7 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
           </TableBody>
         </Table>
       </AdminTablePanel>
-      <AdminToolbar>
+      <AdminToolbar className="mt-3">
         <AdminSearch
           aria-label="搜索成员"
           placeholder="邮箱或用户 ID"
@@ -358,7 +366,12 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
           }}
         />
       </AdminToolbar>
-      <AdminTablePanel label="销售组成员" loading={q.isLoading}>
+      <AdminTablePanel
+        label="销售组成员"
+        loading={q.isLoading}
+        empty={q.data?.users.length === 0}
+        footer={<Pagination page={page} total={q.data?.total ?? 0} onChange={setPage} />}
+      >
         <Table>
           <TableHeader>
             <tr>
@@ -372,6 +385,7 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
                 <TableRowHeader>{u.email}</TableRowHeader>
                 <TableCell>
                   <FormSelect
+                    className="max-w-48"
                     aria-label={u.email + ' 的销售组'}
                     value={u.groupId}
                     disabled={disabled}
@@ -390,7 +404,6 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
             ))}
           </TableBody>
         </Table>
-        <Pagination page={page} total={q.data?.total ?? 0} onChange={setPage} />
       </AdminTablePanel>
       {platform && prices && (
         <PlatformSalesEditor

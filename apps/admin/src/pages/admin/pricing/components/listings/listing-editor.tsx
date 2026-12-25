@@ -27,7 +27,7 @@ import {
   type Strategy,
 } from '../../utils/listing'
 import { submitListings } from '../../services/listings'
-import { PriceRateSummary } from '../supplier-pricing/supplier-rate-fields'
+import { PriceFormula, PriceRateSummary } from '../supplier-pricing/supplier-rate-fields'
 import { priceScopeName } from '@/pages/admin/metering/components/price-rule-scope'
 
 type Schema = components['schemas']
@@ -39,10 +39,10 @@ export function PurchaseSummary({ item }: { item: CreditPriceModel }) {
   if (p.templateRevision !== item.model.revision) return t.invalidCost
   const tiers = sharedChatRate(item.model.kind, p.tiers) ? p.tiers.slice(0, 1) : p.tiers
   const rows = tiers.map((tier, index) => (
-    <div key={index} className="grid gap-1 tabular-nums">
+    <div key={index} className="grid min-w-0 gap-1 tabular-nums">
       {tiers.length > 1 && <span>{priceScopeName(tier, item.model)}</span>}
       {tier.program ? (
-        tier.program.formula + ' ' + tier.cost.currency
+        <PriceFormula formula={tier.program.formula} currency={tier.cost.currency} />
       ) : (
         <MoneyRateSummary unit={tier.unit} rates={tier.cost} />
       )}

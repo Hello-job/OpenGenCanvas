@@ -1,42 +1,117 @@
-import type { DirectorPropModelId } from '@/types/director'
+import type { DirectorPropModelId, DirectorVector3 } from '@/types/director'
+import catalog from './prop-catalog.json'
+
+const CLAY_COLOR = '#b7b7b7'
 
 export type DirectorPropModelDefinition = {
+  category: string
+  categoryLabel?: string
+  thumbnailUrl?: string
+  parts?: number
+  glbUrl?: string
   color: string
   id: DirectorPropModelId
   label: string
   spawnY: number
-  visualScale?: number
+  visualScale?: number | DirectorVector3
 }
 
-export const directorPropModels: readonly DirectorPropModelDefinition[] = [
+const builtins: readonly DirectorPropModelDefinition[] = [
   {
     id: 'cube',
-    label: '立方体',
-    color: '#f59e0b',
-    spawnY: 0.75,
-    visualScale: 0.64,
+    category: 'shapes',
+    label: '正方体',
+    color: CLAY_COLOR,
+    spawnY: 0.5,
   },
   {
-    id: 'sphere',
-    label: '球体',
-    color: '#38bdf8',
-    spawnY: 0.8,
-    visualScale: 0.64,
+    id: 'cone',
+    category: 'shapes',
+    label: '圆锥',
+    color: CLAY_COLOR,
+    spawnY: 0.55,
   },
   {
     id: 'cylinder',
+    category: 'shapes',
     label: '圆柱体',
-    color: '#a78bfa',
-    spawnY: 0.8,
-    visualScale: 0.64,
+    color: CLAY_COLOR,
+    spawnY: 0.5,
   },
-  { id: 'chair', label: '椅子', color: '#b77945', spawnY: 0 },
-  { id: 'table', label: '桌子', color: '#9a6b43', spawnY: 0 },
-  { id: 'sofa', label: '沙发', color: '#0ea5a4', spawnY: 0 },
-  { id: 'crate', label: '木箱', color: '#a16207', spawnY: 0 },
-  { id: 'floor-lamp', label: '落地灯', color: '#facc15', spawnY: 0 },
+  {
+    id: 'capsule',
+    category: 'shapes',
+    label: '胶囊体',
+    color: CLAY_COLOR,
+    spawnY: 0.75,
+  },
+  {
+    id: 'sphere',
+    category: 'shapes',
+    label: '球体',
+    color: CLAY_COLOR,
+    spawnY: 0.55,
+  },
+  {
+    id: 'chair',
+    category: 'furniture',
+    label: '椅子',
+    color: CLAY_COLOR,
+    spawnY: 0,
+    visualScale: 0.4,
+  },
+  {
+    id: 'table',
+    category: 'furniture',
+    label: '桌子',
+    color: CLAY_COLOR,
+    spawnY: 0,
+    visualScale: 0.5,
+  },
+  {
+    id: 'sofa',
+    category: 'furniture',
+    label: '沙发',
+    color: CLAY_COLOR,
+    spawnY: 0,
+    visualScale: [0.69, 0.5, 0.7],
+  },
+  {
+    id: 'crate',
+    category: 'decor',
+    label: '木箱',
+    color: CLAY_COLOR,
+    spawnY: 0,
+    visualScale: 0.5,
+  },
+  {
+    id: 'floor-lamp',
+    category: 'decor',
+    label: '落地灯',
+    color: CLAY_COLOR,
+    spawnY: 0,
+    visualScale: 0.62,
+  },
 ]
 
-export function getDirectorPropModel(modelId?: DirectorPropModelId) {
-  return directorPropModels.find((model) => model.id === modelId) ?? directorPropModels[0]
+// Only this shipped manifest supplies paths. A canvas stores just category/id.
+const library: DirectorPropModelDefinition[] = catalog.map(({ id, name, category, bytes }) => ({
+  id: id as DirectorPropModelId,
+  category: id.split('/')[0],
+  categoryLabel: category,
+  label: name,
+  glbUrl: '/director-assets/props/' + id + '.glb',
+  thumbnailUrl: '/director-assets/props/' + id + '.png',
+  parts: bytes > 100 * 1024 * 1024 ? 2 : 1,
+  spawnY: 0,
+  color: '#ffffff',
+}))
+export const directorPropModels: readonly DirectorPropModelDefinition[] = [
+  ...builtins.filter((m) => m.category === 'shapes'),
+  ...library,
+  ...builtins.filter((m) => m.category !== 'shapes'),
+]
+const byId = new Map(directorPropModels.map((m) => [m.id, m]))
+export function getDirectorPropModel(id?: DirectorPropModelId) {
+  return (id && byId.get(id)) || builtins[0]
 }

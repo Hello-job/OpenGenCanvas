@@ -1,3 +1,11 @@
+import {
+  Table,
+  TableHeader,
+  TableHead,
+  TableRowHeader,
+  TableBody,
+  TableCell,
+} from '@/components/ui/table'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import type { components } from '@openmera/contracts'
 import type { CreditPriceModel } from '@openmera/client/types/credits'
@@ -159,11 +167,7 @@ export function GatewayPriceEditor({
   return (
     <EditorDialog
       title={item.model.name + ' · 积分售价'}
-      className={
-        combinations.length && mode === 'gateway'
-          ? 'h-auto max-h-[90dvh] max-w-4xl'
-          : 'h-auto max-h-[90dvh] max-w-md'
-      }
+      size={combinations.length && mode === 'gateway' ? 'xl' : 'sm'}
       dirty={dirty}
       busy={busy}
       close={close}
@@ -227,33 +231,24 @@ export function GatewayPriceEditor({
                   />
                 </label>
                 {combinations.length > 0 && (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-sm" aria-label="规格预占积分">
-                      <thead>
-                        <tr className="border-b border-border text-left">
-                          <th scope="col" className="p-2">
-                            尺寸
-                          </th>
+                  <div className="min-w-0 overflow-x-auto rounded-menu border border-line">
+                    <Table aria-label="规格预占积分">
+                      <TableHeader>
+                        <tr>
+                          <TableHead>尺寸</TableHead>
                           {qualities.map(({ value, label }) => (
-                            <th key={String(value)} scope="col" className="p-2">
-                              {label}
-                            </th>
+                            <TableHead key={String(value)}>{label}</TableHead>
                           ))}
                         </tr>
-                      </thead>
-                      <tbody>
+                      </TableHeader>
+                      <TableBody>
                         {sizes.map(({ value, label }) => (
-                          <tr
-                            key={String(value)}
-                            className="border-b border-border last:border-b-0"
-                          >
-                            <th scope="row" className="p-2 text-left font-medium whitespace-nowrap">
-                              {label}
-                            </th>
+                          <tr key={String(value)}>
+                            <TableRowHeader>{label}</TableRowHeader>
                             {combinations
                               .filter(({ size }) => size === value)
                               .map(({ key, qualityLabel }) => (
-                                <td key={key} className="p-1">
+                                <TableCell key={key} className="p-1">
                                   <Input
                                     aria-label={label + ' · ' + qualityLabel + ' · 预占积分'}
                                     className="min-w-16"
@@ -263,12 +258,12 @@ export function GatewayPriceEditor({
                                     value={tiers[key] ?? ''}
                                     onChange={(e) => setTiers({ ...tiers, [key]: e.target.value })}
                                   />
-                                </td>
+                                </TableCell>
                               ))}
                           </tr>
                         ))}
-                      </tbody>
-                    </table>
+                      </TableBody>
+                    </Table>
                   </div>
                 )}
               </>

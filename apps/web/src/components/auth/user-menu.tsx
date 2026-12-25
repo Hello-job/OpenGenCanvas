@@ -66,6 +66,7 @@ export function UserMenu({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           onCloseAutoFocus={(event) => {
             if (managing.current) event.preventDefault()
           }}
@@ -74,7 +75,7 @@ export function UserMenu({
           sideOffset={8}
           collisionPadding={12}
           aria-label="个人菜单"
-          className="z-50 w-76 max-w-[calc(100vw-24px)] rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-foreground shadow-panel"
+          className="z-50 w-76 max-w-[calc(100vw-24px)] border border-border bg-popover p-3 text-foreground shadow-panel"
         >
           <div className="flex min-h-16 items-center gap-3 px-2 pb-3">
             <UserAvatar

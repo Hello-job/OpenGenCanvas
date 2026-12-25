@@ -1,153 +1,180 @@
-import { withVideoEngine } from '@/lib/media/video/engine'
-import { readMediaAssetBytes } from '@/services/api/media-assets'
+import type {
+  EditSource,
+  MediaClip,
+  VideoEditDocument,
+  VideoEditorSource,
+} from '@/components/video-editor/types'
+import { isMainClip, previewDuration } from '@/components/video-editor/utils/timeline'
+import type { CanvasDocument, CanvasNode } from '../document'
 import type { MediaAsset } from '@/types/media'
-export type Clip = {
-  id: string
-  asset: MediaAsset
-  voice?: MediaAsset
-  name: string
-  start: number
-  end: number
-  mute: boolean
+
+type Timeline = NonNullable<CanvasNode['data']['authoring']>['timeline']
+
+function timelineSource(asset: MediaAsset, label: string): VideoEditorSource {
+  const kind = asset.contentType.startsWith('image/')
+    ? 'image'
+    : asset.contentType === 'video/mp4'
+      ? 'video'
+      : 'audio'
+  return { id: asset.id, kind, url: asset.url, label }
 }
 
-export const isStill = (asset: MediaAsset) =>
-  ['image/png', 'image/jpeg', 'image/webp'].includes(asset.contentType)
-export function clipDuration(clip: Clip) {
-  const { asset, start, end } = clip
-  if (
-    (asset.contentType !== 'video/mp4' && !isStill(asset)) ||
-    (clip.voice && !clip.voice.contentType.startsWith('audio/')) ||
-    !Number.isFinite(start) ||
-    !Number.isFinite(end) ||
-    start < 0 ||
-    end - start < 0.04 ||
-    ('durationMs' in asset && asset.durationMs && end > asset.durationMs / 1000 + 0.02)
+// The order of incoming edges determines shot order. Other canvas media stay in the library.
+export function canvasTimeline(doc: CanvasDocument, id: string) {
+  return timelineFromInputs(
+    doc.nodes.find((n) => n.id === id),
+    timelineInputs(doc, id),
+    doc.nodes,
   )
-    throw new Error(clip.name + ' 的起止时间无效')
-  return end - start
 }
-export async function joinClips(
-  clips: Clip[],
-  signal: AbortSignal,
-  progress: (message: string) => void,
+
+export function timelineInputs(doc: CanvasDocument, id: string) {
+  const nodes = new Map(doc.nodes.map((n) => [n.id, n]))
+  return doc.edges
+    .filter((e) => e.target === id && !e.derived)
+    .sort((a, b) => a.order - b.order)
+    .flatMap((e) => nodes.get(e.source) ?? [])
+}
+
+export function timelineFromInputs(
+  current: CanvasNode | undefined,
+  linked: CanvasNode[],
+  candidates: CanvasNode[] = [],
 ) {
-  if (!clips.length) throw new Error('请添加视频或图片片段')
-  const total = clips.reduce((sum, clip) => sum + clipDuration(clip), 0)
-  if (total > 600 || clips.length > 30) throw new Error('本地剪辑最多 30 段，合计 10 分钟')
-  const { width, height } = clips[0].asset
-  const scale = Math.min(1920 / Math.max(width, height), 1)
-  const w = 2 * Math.max(1, Math.round((scale * width) / 2)),
-    h = 2 * Math.max(1, Math.round((scale * height) / 2))
-  return withVideoEngine(clips[0].asset.url, signal, async (engine, active) => {
-    const names: string[] = []
-    for (const [i, clip] of clips.entries()) {
-      active.throwIfAborted()
-      progress('处理片段 ' + (i + 1) + ' / ' + clips.length)
-      if (i)
-        await engine.writeFile('input', await readMediaAssetBytes(clip.asset), { signal: active })
-      let audio = false
-      const still = isStill(clip.asset)
-      const dub = !clip.mute && clip.voice
-      if (dub) await engine.writeFile('voice', await readMediaAssetBytes(dub), { signal: active })
-      if (!clip.mute && !still && !dub) {
-        const probe = await engine.ffprobe(
-          [
-            '-v',
-            'error',
-            '-select_streams',
-            'a:0',
-            '-show_entries',
-            'stream=codec_type',
-            '-of',
-            'csv=p=0',
-            'input',
-            '-o',
-            'tracks' + i,
-          ],
-          30000,
-          { signal: active },
-        )
-        if (probe !== 0) throw new Error('读取音轨失败')
-        audio =
-          String(await engine.readFile('tracks' + i, 'utf8', { signal: active })).trim() === 'audio'
-      }
-      const file = 'clip' + i + '.mp4'
-      const args = [
-        ...(still
-          ? ['-f', 'image2', '-pattern_type', 'none', '-loop', '1', '-framerate', '30']
-          : ['-ss', String(clip.start)]),
-        '-i',
-        'input',
-        ...(dub
-          ? ['-i', 'voice']
-          : !audio
-            ? ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
-            : []),
-        '-t',
-        String(clipDuration(clip)),
-        '-map',
-        '0:v:0',
-        '-map',
-        audio ? '0:a:0' : '1:a:0',
-        '-vf',
-        'scale=' +
-          w +
-          ':' +
-          h +
-          ':force_original_aspect_ratio=decrease,pad=' +
-          w +
-          ':' +
-          h +
-          ':(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30',
-        '-af',
-        'aresample=48000,apad',
-        '-ac',
-        '2',
-        '-ar',
-        '48000',
-        '-c:a',
-        'aac',
-        '-c:v',
-        'libx264',
-        '-crf',
-        '20',
-        '-preset',
-        'ultrafast',
-        '-pix_fmt',
-        'yuv420p',
-        file,
-      ]
-      if ((await engine.exec(args, 900000, { signal: active })) !== 0)
-        throw new Error('视频处理失败，请缩短片段')
-      names.push("file '" + file + "'")
-      await engine.deleteFile('input')
-      if (dub) await engine.deleteFile('voice')
-    }
-    progress('合并片段…')
-    await engine.writeFile('list.txt', new TextEncoder().encode(names.join('\n')))
+  const sources = new Map<string, EditSource>()
+  for (const node of [...linked, ...(current ? [current] : []), ...candidates]) {
+    const asset = node.data.result
+    if (!asset || sources.has(asset.id) || asset.contentType === 'image/svg+xml') continue
+    sources.set(asset.id, {
+      ...timelineSource(asset, node.name),
+      width: asset.width,
+      height: asset.height,
+      duration: 'durationMs' in asset && asset.durationMs ? asset.durationMs / 1000 : 0,
+    })
+  }
+  const connected = new Set(linked.map((n) => n.data.result?.id).filter((id) => id !== undefined))
+  const timeline = current?.data.authoring?.timeline
+  const { project, missing } = readTimeline(timeline, sources)
+  return {
+    sources: [...sources.values()],
+    connected,
+    own: current?.data.result?.id,
+    project,
+    missing,
+  }
+}
+
+function readTimeline(entries: Timeline, sources: Map<string, EditSource>) {
+  const project: VideoEditDocument = { version: 1, clips: [] }
+  let cursor = 0,
+    missing = false
+  for (const entry of entries ?? []) {
+    const source = sources.get(entry.assetId)
+    const voice = entry.audioId && sources.get(entry.audioId)
     if (
-      (await engine.exec(
-        [
-          '-f',
-          'concat',
-          '-safe',
-          '1',
-          '-i',
-          'list.txt',
-          '-c',
-          'copy',
-          '-movflags',
-          '+faststart',
-          'out.mp4',
-        ],
-        900000,
-        { signal: active },
-      )) !== 0
+      !source ||
+      source.kind === 'audio' ||
+      (entry.audioId && (!voice || voice.kind !== 'audio'))
+    ) {
+      missing = true
+      continue
+    }
+    const clip: MediaClip = {
+      id: crypto.randomUUID(),
+      kind: 'video',
+      source: { ...source, duration: Math.max(source.duration, entry.end) },
+      start: cursor,
+      in: entry.start,
+      out: entry.end,
+      muted: entry.mute || Boolean(voice),
+      speed: 1,
+      volume: 1,
+      fadeIn: 0,
+      fadeOut: 0,
+    }
+    project.clips.push(clip)
+    const length = entry.end - entry.start
+    if (voice)
+      project.clips.push({
+        ...clip,
+        id: crypto.randomUUID(),
+        kind: 'audio',
+        source: { ...voice, duration: voice.duration || length },
+        in: 0,
+        out: Math.min(length, voice.duration || length),
+        muted: entry.mute,
+      })
+    cursor += length
+  }
+  return { project, missing }
+}
+
+// Only send edits that the existing canvas timeline can represent without losing information.
+export function simpleTimeline(doc: VideoEditDocument, assets: ReadonlySet<string>): Timeline {
+  if (
+    !doc.clips.length ||
+    doc.clips.length > 60 ||
+    previewDuration(doc) > 600 ||
+    doc.aspectRatio ||
+    doc.resolution ||
+    doc.frameRate ||
+    doc.freeMain ||
+    doc.targetDuration ||
+    doc.colorClips?.length ||
+    doc.colorPresets?.length ||
+    Object.keys(doc.tracks ?? {}).length
+  )
+    return
+  const entries: NonNullable<Timeline> = []
+  const voices = new Map<number, MediaClip>()
+  const main: MediaClip[] = []
+  for (const clip of doc.clips) {
+    if (
+      clip.kind === 'text' ||
+      !assets.has(clip.source.id) ||
+      clip.speed !== 1 ||
+      clip.transition ||
+      clip.colorAdjustment ||
+      clip.transform ||
+      (clip.opacity ?? 1) !== 1 ||
+      clip.volume !== 1 ||
+      clip.fadeIn ||
+      clip.fadeOut ||
+      clip.gapBefore ||
+      clip.in < 0 ||
+      clip.out > 86400 ||
+      clip.out - clip.in < 0.039999
     )
-      throw new Error('合并视频失败')
-    const data = await engine.readFile('out.mp4', 'binary', { signal: active })
-    if (typeof data === 'string' || !data.byteLength) throw new Error('导出文件为空')
-    return new Blob([new Uint8Array(data)], { type: 'video/mp4' })
-  })
+      return
+    if (isMainClip(clip)) main.push(clip)
+    else if (clip.kind === 'audio' && clip.source.kind === 'audio' && !voices.has(clip.start))
+      voices.set(clip.start, clip)
+    else return
+  }
+  if (!main.length || main.length > 30) return
+  let cursor = 0
+  for (const clip of main) {
+    if (Math.abs(cursor - clip.start) > 1e-6) return
+    const length = clip.out - clip.in
+    const voice = voices.get(clip.start)
+    // The legacy audioId always replaces the original sound, from audio time zero.
+    if (voice) {
+      if (
+        !clip.muted ||
+        voice.in !== 0 ||
+        Math.abs(voice.out - Math.min(length, voice.source.duration)) > 1e-6
+      )
+        return
+      voices.delete(clip.start)
+    }
+    entries.push({
+      assetId: clip.source.id,
+      start: clip.in,
+      end: clip.out,
+      mute: voice?.muted ?? clip.muted,
+      ...(voice ? { audioId: voice.source.id } : {}),
+    })
+    cursor += length
+  }
+  return voices.size ? undefined : entries
 }

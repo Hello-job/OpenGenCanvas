@@ -32,7 +32,7 @@ function OptionLabel({ icon, children }: { icon?: ReactNode; children: ReactNode
       {icon && (
         <span
           aria-hidden="true"
-          className="flex size-3.5 shrink-0 items-center justify-center text-soft [&_img]:size-3.5 [&_svg]:size-3.5"
+          className="flex size-4 shrink-0 items-center justify-center text-soft [&_img]:size-4 [&_svg]:size-4"
         >
           {icon}
         </span>
@@ -79,7 +79,7 @@ export function FormSelect({
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? errorId : undefined}
           className={cn(
-            'h-10 rounded-lg border-line bg-field px-3 text-left focus-visible:ring-1 focus-visible:ring-foreground/30',
+            'rounded-admin-field h-(--admin-field-height) border-input bg-popover px-3 text-left',
             invalid && 'border-warning',
             className,
           )}

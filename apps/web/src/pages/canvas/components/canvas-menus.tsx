@@ -1,12 +1,9 @@
-import { useStore } from 'zustand'
-import { useCanvasEditor } from './context'
-import { canAddConnected } from '../editor/document'
 import type { RefObject } from 'react'
-import type { NodeKind } from '@/pages/canvas/editor/document'
+import { canvasMessages } from '@/i18n/messages/canvas'
 import type { ToolContext } from '@/pages/canvas/editor/tool-registry'
-import { CanvasMenu, MenuItem, MenuDivider, type MenuPosition } from './context-menu'
+import { CanvasMenu, MenuItem, type MenuPosition } from './context-menu'
 import { ToolMenu } from './tools/tool-menu'
-import { nodeRegistry } from './nodes/builtins'
+import { AddNodeMenu, type AddNode } from './add-node-menu'
 
 export function CanvasMenus({
   menu,
@@ -34,17 +31,17 @@ export function CanvasMenus({
   showAddMenu: () => void
   toolContext: (nodeId?: string, edgeId?: string) => ToolContext
   executeTool: (id: string, nodeId?: string, edgeId?: string) => void
-  add: (type: NodeKind, ai?: boolean, workspace?: 'vector' | 'timeline') => void
+  add: AddNode
   upload: () => void
 }) {
-  const doc = useStore(useCanvasEditor().document)
   return (
     <CanvasMenu
       key={`${menu.kind}:${menu.id ?? ''}:${menu.x}:${menu.y}`}
       menu={menu}
+      canvasActions={menu.kind === 'canvas'}
       label={
         menu.kind === 'add'
-          ? '添加节点'
+          ? canvasMessages.addMenu.title
           : menu.kind === 'node'
             ? '节点菜单'
             : menu.kind === 'edge'
@@ -67,11 +64,11 @@ export function CanvasMenus({
     >
       {menu.kind === 'canvas' && (
         <>
-          <MenuItem disabled={!writable} onClick={upload}>
-            上传
+          <MenuItem compact disabled={!writable} onClick={upload}>
+            {canvasMessages.addMenu.upload}
           </MenuItem>
-          <MenuItem disabled={!writable} onClick={() => showAddMenu()}>
-            添加节点
+          <MenuItem compact disabled={!writable} onClick={showAddMenu}>
+            {canvasMessages.addMenu.title}
           </MenuItem>
           <ToolMenu
             placement="canvas"
@@ -100,53 +97,15 @@ export function CanvasMenus({
         />
       )}
       {menu.kind === 'add' && (
-        <>
-          {!menu.source && !menu.target && (
-            <>
-              <MenuItem disabled={!writable} onClick={upload}>
-                上传
-              </MenuItem>
-              <MenuDivider />
-            </>
-          )}
-          <div className="px-2 py-1 text-sm text-muted-foreground">
-            {menu.source ? '引用该节点生成' : menu.target ? '添加参考节点' : '添加节点'}
-          </div>
-          {!menu.source && !menu.target && (
-            <MenuItem disabled={!writable} onClick={() => executeTool('canvas.add-image-editor')}>
-              图片编辑器
-            </MenuItem>
-          )}
-          {!menu.source && !menu.target && (
-            <MenuItem disabled={!writable} onClick={() => add('image', false, 'vector')}>
-              SVG 矢量编辑器
-            </MenuItem>
-          )}
-          {!menu.source && !menu.target && (
-            <MenuItem disabled={!writable} onClick={() => add('video', false, 'timeline')}>
-              视频剪辑器
-            </MenuItem>
-          )}
-          {!team && canAddConnected(doc, 'text', menu.source, menu.target, true) && (
-            <MenuItem disabled={!writable} onClick={() => add('text', true)}>
-              AI 文本
-            </MenuItem>
-          )}
-          {nodeRegistry.list
-            .filter(
-              (entry) =>
-                canAddConnected(doc, entry.type, menu.source, menu.target) &&
-                (!team || !['script', 'director'].includes(entry.type)),
-            )
-            .map(({ type, Icon, label }) => {
-              return (
-                <MenuItem disabled={!writable} key={type} onClick={() => add(type)}>
-                  <Icon size={14} />
-                  {label}
-                </MenuItem>
-              )
-            })}
-        </>
+        <AddNodeMenu
+          source={menu.source}
+          target={menu.target}
+          team={team}
+          writable={writable}
+          add={add}
+          imageEditor={() => executeTool('canvas.add-image-editor')}
+          upload={upload}
+        />
       )}
     </CanvasMenu>
   )

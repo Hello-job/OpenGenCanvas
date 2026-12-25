@@ -1,145 +1,110 @@
-/* Admin console tokens. Scoped only to admin roots.
- * Never alias --workspace-*, --user-*, or --skin-* from the product UI.
- * Light/dark follow the page theme class; product skins are ignored. */
-
-:is(
-  [data-admin-root],
-  body.admin-overlays,
-  .admin-drawer,
-  .admin-secondary-drawer,
-  .admin-modal-root,
-  .admin-channel-modal-root,
-  .admin-mobile-navigation-menu
-) {
-  --admin-font:
-    ui-sans-serif, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', system-ui,
-    sans-serif;
-  --admin-font-mono: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-  --admin-space: 8px;
-  --admin-radius-sm: 4px;
-  --admin-radius: 6px;
-  --admin-radius-lg: 8px;
-  --admin-control-h: 32px;
-  --admin-control-h-sm: 28px;
-  --admin-row-h: 36px;
-  --admin-row-padding: 4px;
-  --admin-head-h: 32px;
-  --admin-sidebar-width: 208px;
-  --admin-sidebar-collapsed: 64px;
-  --admin-motion: 120ms ease;
-  --admin-shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.16);
-
-  --admin-canvas: var(--color-background);
-  --admin-sidebar: var(--color-shell);
-  --admin-surface: #ffffff;
-  --admin-surface-2: #f5f5f5;
-  --admin-surface-3: #ececec;
-  --admin-text: #111111;
-  --admin-text-secondary: #525252;
-  --admin-text-muted: var(--color-muted-foreground);
-  --admin-text-placeholder: #a3a3a3;
-  --admin-border: rgba(17, 17, 17, 0.1);
-  --admin-border-strong: rgba(17, 17, 17, 0.16);
-  --admin-divider: rgba(17, 17, 17, 0.08);
-  --admin-row-border: rgba(17, 17, 17, 0.06);
-  --admin-row-hover: #f0f0f0;
-  --admin-nav-hover: rgba(17, 17, 17, 0.05);
-  --admin-nav-active: #ececec;
-  --admin-nav-active-border: transparent;
-  --admin-accent: var(--color-primary);
-  --admin-accent-fg: var(--color-primary-foreground);
-  --admin-focus: var(--color-ring);
-  --admin-status-success: var(--admin-accent);
-  --admin-status-warning: #b45309;
-  --admin-status-error: #dc2626;
-  --admin-status-info: var(--admin-text-secondary);
-  --admin-switch-on: var(--admin-accent);
-  --admin-chart-primary: var(--admin-accent);
-  --admin-chart-secondary: var(--admin-text-muted);
-  --admin-chart-warning: #b45309;
-  --admin-card-shadow: none;
-
-  /* Compatibility aliases used by existing admin-ui.css. Independent values, not workspace skins. */
-  --admin-layer-0: var(--admin-canvas);
-  --admin-layer-1: var(--admin-surface);
-  --admin-layer-2: var(--admin-surface-2);
-  --admin-layer-3: var(--admin-surface-3);
-  --admin-text-primary: var(--admin-text);
-  --admin-control-border: var(--admin-border-strong);
-  --admin-card-border: var(--admin-border);
-
-  /* Firewall: leftover product/skin variables must resolve to admin values inside this tree. */
-  --background: var(--admin-canvas);
-  --foreground: var(--admin-text);
-  --color-surface: var(--admin-surface);
-  --color-border: var(--admin-border);
-  --border: var(--admin-border);
-  --muted: var(--admin-surface-2);
-  --popover: var(--admin-surface);
-  --ring: var(--admin-focus);
-  --font-sans: var(--admin-font);
-  --workspace-content: var(--admin-canvas);
-  --workspace-surface: var(--admin-surface);
-  --workspace-navigation: var(--admin-sidebar);
-  --workspace-page: var(--admin-canvas);
-  --workspace-accent: var(--admin-accent);
-  --workspace-nav-active-bg: var(--admin-nav-active);
-  --workspace-sidebar-width: var(--admin-sidebar-width);
-  --skin-admin-layer-0: var(--admin-canvas);
-  --skin-admin-layer-1: var(--admin-surface);
-  --skin-admin-layer-2: var(--admin-surface-2);
-  --skin-admin-layer-3: var(--admin-surface-3);
-  --theme-admin-card-shadow: none;
-  --r-sm: var(--admin-radius-sm);
-  --r-md: var(--admin-radius);
-  --r-lg: var(--admin-radius-lg);
-  --r-xl: var(--admin-radius-lg);
-  --r-2xl: var(--admin-radius-lg);
-  --motion-instant: var(--admin-motion);
-  --motion-state: var(--admin-motion);
-  --motion-ease-out: ease;
-
-  color: var(--admin-text);
-  font-family: var(--admin-font);
-  font-size: 13px;
-  line-height: 1.45;
-  font-feature-settings:
-    'ss01' 0,
-    'cv11' 0;
+/* Only the admin entry imports this theme. Use the document color scheme so
+   portaled menus, dialogs and the mobile drawer inherit the same tokens. */
+@theme {
+  --color-admin-violet: #7c53f9;
+  --color-admin-emphasis: light-dark(#653dd3, #bbacff);
+  --color-admin-tint: light-dark(#f4f1ff, #251d42);
+  --color-admin-outline: light-dark(#cebfff, #625399);
+  --color-admin-success: light-dark(#007c5d, #45dbaa);
+  --color-admin-mint: light-dark(#e7fff9, #0f2a22);
+  --color-admin-blush: light-dark(#ffeff0, #361a20);
+  --color-admin-cream: light-dark(#fff8e7, #342815);
+  --color-admin-info: light-dark(#3657ac, #99baff);
+  --color-admin-ice: light-dark(#edf4ff, #1b2c4b);
+  --color-admin-track: light-dark(#efedf6, #312e3b);
+  --color-admin-shade: light-dark(#19162947, #0009);
+  --radius-admin-tile: 11px;
+  --radius-admin-field: 9px;
 }
 
-:root[data-theme='dark']
-  :is(
-    [data-admin-root],
-    .admin-drawer,
-    .admin-secondary-drawer,
-    .admin-modal-root,
-    .admin-channel-modal-root,
-    .admin-mobile-navigation-menu
-  ),
-:root[data-theme='dark'] body.admin-overlays {
-  --admin-surface: #1a1a1a;
-  --admin-surface-2: #242424;
-  --admin-surface-3: #2a2a2a;
-  --admin-text: #f5f5f5;
-  --admin-text-secondary: #c4c4c4;
-  --admin-text-placeholder: #737373;
-  --admin-border: rgba(245, 245, 245, 0.1);
-  --admin-border-strong: rgba(245, 245, 245, 0.16);
-  --admin-divider: rgba(245, 245, 245, 0.08);
-  --admin-row-border: rgba(245, 245, 245, 0.06);
-  --admin-row-hover: #1c1c1c;
-  --admin-nav-hover: rgba(245, 245, 245, 0.05);
-  --admin-nav-active: #222222;
-  --admin-nav-active-border: transparent;
-  --admin-status-warning: #fbbf24;
-  --admin-status-error: #f87171;
-  --admin-chart-warning: #fbbf24;
-  --admin-shadow-overlay: 0 22px 56px rgba(0, 0, 0, 0.48);
+:root {
+  --font-sans: 'Geist', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --text-sm: 13px;
+  --text-sm--line-height: 1.45;
+  --radius-control: 8px;
+  --radius-navigation: 9px;
+  --radius-menu: 12px;
+  --radius-action: 999px;
+  --radius-content: 16px;
+  --radius-dialog: 19px;
+  --admin-header: 61px;
+  --admin-sidebar: clamp(168px, 19vw, 208px);
+  --admin-rail: 58px;
+  --admin-gutter: clamp(13px, 1.8vw, 22px);
+  --admin-inset: 14px;
+  --admin-control: 32px;
+  --admin-field-height: 38px;
+  --admin-field-gap: 13px;
+  --admin-dialog-inset: clamp(16px, 3vw, 21px);
+  --admin-dialog-title: 17px;
+  --admin-dialog-sm: 440px;
+  --admin-dialog-md: 540px;
+  --admin-dialog-lg: 720px;
+  --admin-dialog-xl: 1024px;
+  --admin-menu-row: 34px;
+  --admin-focus-shadow: 0 0 0 3px var(--color-admin-tint);
+  --admin-control-shadow: 0 1px 2px #1612290a;
+  --shadow-panel: 0 18px 56px -12px light-dark(#19162938, #000a), 0 3px 12px #1612290d;
+  --shadow-dropdown: 0 9px 26px -6px light-dark(#19162924, #000b), 0 2px 5px #1612290a;
+  --admin-table-head: 39px;
+  --admin-row: 53px;
+  --admin-title: 19px;
+  --admin-icon: 18px;
+  --admin-icon-tint: 40%;
+
+  --color-shell: light-dark(#f5f5f5, #0b0b0b);
+  --color-background: var(--color-shell);
+  --color-workspace: var(--color-shell);
+  --color-sidebar: var(--color-shell);
+  --color-admin-bg: var(--color-shell);
+  --color-panel: light-dark(#fff, #101010);
+  --color-surface: var(--color-panel);
+  --color-admin-surface: var(--color-panel);
+  --color-card: var(--color-panel);
+  --color-popover: light-dark(#fff, #161616);
+  --color-surface-raised: var(--color-popover);
+  --color-field: light-dark(#fafafa, #0d0d0d);
+  --color-muted: light-dark(#f3f3f4, #242426);
+  --color-secondary: var(--color-muted);
+  --color-accent: light-dark(#f8f8fb, #1c1c20);
+  --color-surface-hover: var(--color-line);
+  --color-foreground: light-dark(#222, #ededed);
+  --color-secondary-foreground: var(--color-foreground);
+  --color-card-foreground: var(--color-foreground);
+  --color-popover-foreground: var(--color-foreground);
+  --color-accent-foreground: var(--color-foreground);
+  --color-soft: light-dark(#515762, #c7c7ce);
+  --color-muted-foreground: light-dark(#6a707c, #a7a7af);
+  --color-placeholder: light-dark(#737783, #9d9da7);
+  --color-border: light-dark(#e3e3e3, #303030);
+  --color-line: light-dark(#ededed, #262626);
+  --color-admin-line: var(--color-line);
+  --color-input: var(--color-border);
+  --color-border-strong: light-dark(#cbccd1, #55555b);
+  --color-nav-active: light-dark(#ececed, #232323);
+  --admin-nav-border: light-dark(#dfe1e6, #393939);
+  --admin-nav-icon: light-dark(#505460, #c6c7d0);
+  --admin-nav-selected: light-dark(#6942df, #bbacff);
+  --color-ring: var(--color-admin-violet);
+  --color-selection: var(--color-admin-outline);
+  --color-error: light-dark(#bd3846, #ff9ea5);
+  --color-destructive: var(--color-error);
+  --color-warning: light-dark(#93610e, #ffc767);
+  --color-primary: light-dark(#222, #d4d4d4);
+  --color-primary-hover: light-dark(#303030, #ebebeb);
+  --color-primary-active: light-dark(#111, #c5c5c5);
+  --color-primary-foreground: var(--color-panel);
+  --admin-action-fill: linear-gradient(light-dark(#686868, #f5f5f5), var(--color-primary));
+  --admin-action-shadow: 0 5px 8px -2px #0003, inset 0 1px 1px #ffffff47, inset 0 -1px 1px #0002;
+  --admin-segment-shadow: 0 1px 4px #17122114, inset 0 0 0 1px #8881;
+  accent-color: var(--color-ring);
 }
 
-[data-admin-root][data-admin-density='comfortable'] {
-  --admin-row-h: 44px;
-  --admin-row-padding: 8px;
-  --admin-head-h: 36px;
+@media (width < 695px) {
+  :root {
+    --admin-header: 52px;
+    --admin-inset: 8px;
+    --admin-rail: 52px;
+    --admin-control: 38px;
+  }
 }

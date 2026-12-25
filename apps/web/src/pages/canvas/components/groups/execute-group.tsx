@@ -213,6 +213,7 @@ export function ExecuteGroup({ id }: { id: string }) {
           </span>
           {message && <span role="status">{message}</span>}
           <Button
+            variant={busy ? 'primary' : 'brand'}
             className="h-8"
             disabled={
               !busy &&

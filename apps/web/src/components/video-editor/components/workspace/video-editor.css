@@ -1,0 +1,173 @@
+.video-editor {
+  --edit-text-track: #30374e;
+  --edit-subtitle-track: #4b4030;
+  --edit-audio-track: #303030;
+  --edit-waveform: #9d9d9d;
+}
+
+.video-editor .edit-clip {
+  --clip-border: 1px;
+  --clip-inner-radius: calc(var(--radius-control) - var(--clip-border));
+  border: var(--clip-border) solid transparent;
+  border-radius: var(--radius-control);
+}
+/* 只裁切画面和音频图形，保留边框外的裁剪手柄热区与音量提示。 */
+.video-editor .edit-clip-content,
+.video-editor .edit-clip-audio .edit-audio-graphics {
+  border-radius: var(--clip-inner-radius);
+}
+.video-editor .edit-clip-video .edit-audio-graphics {
+  border-radius: 0 0 var(--clip-inner-radius) var(--clip-inner-radius);
+}
+.video-editor .edit-clip-video {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+}
+.video-editor .edit-clip-text {
+  background: var(--edit-text-track);
+}
+.video-editor .edit-clip-subtitle {
+  background: var(--edit-subtitle-track);
+}
+.video-editor .edit-clip-audio {
+  background: var(--edit-audio-track);
+}
+.video-editor .edit-clip-audio-mint {
+  --edit-audio-track: #1c362d;
+  --edit-waveform: #89cda9;
+}
+.video-editor .edit-clip-audio-blue {
+  --edit-audio-track: #293452;
+  --edit-waveform: #95b1ee;
+}
+.video-editor .edit-clip-audio-peach {
+  --edit-audio-track: #48332c;
+  --edit-waveform: #e6ab91;
+}
+.video-editor .edit-clip-audio-lilac {
+  --edit-audio-track: #392e4a;
+  --edit-waveform: #c1a6ea;
+}
+.video-editor .edit-clip-audio-aqua {
+  --edit-audio-track: #1e383e;
+  --edit-waveform: #88c9d4;
+}
+.video-editor .edit-clip-audio-sand {
+  --edit-audio-track: #403925;
+  --edit-waveform: #d9c28a;
+}
+/* 中线连续，边缘保留细纹，持续强音也能看清波形与片段的边界。 */
+.video-editor .edit-clip-audio .edit-waveform {
+  mask-image:
+    linear-gradient(transparent 30%, black 48% 52%, transparent 70%),
+    linear-gradient(90deg, black 50%, rgb(0 0 0 / 45%) 50%);
+  mask-size:
+    100% 100%,
+    2px 100%;
+}
+.video-editor .edit-clip canvas {
+  color: var(--edit-waveform);
+}
+.video-editor .edit-clip canvas + canvas {
+  color: color-mix(in srgb, var(--edit-waveform), white 12%);
+}
+.video-editor .edit-clip-selected {
+  --edit-gain-opacity: 0.25;
+  border-color: var(--color-foreground);
+}
+.video-editor .edit-trim-handle {
+  z-index: 1;
+}
+/* 播放头停在切点时，选中音频的白色裁剪手柄仍需接收拖动。 */
+.video-editor .edit-clip-audio.edit-clip-selected .edit-trim-handle {
+  z-index: 6;
+}
+.video-editor .edit-trim-handle:hover {
+  background: transparent;
+}
+.video-editor .edit-preview-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.video-editor[data-window-preview] {
+  visibility: hidden;
+}
+.video-editor[data-window-preview] .edit-preview-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1610;
+  visibility: visible;
+}
+.video-editor[data-window-preview] .edit-preview-stage,
+.video-editor .edit-preview-stage:fullscreen {
+  padding: 0;
+  background: black;
+}
+
+.video-editor[data-window-preview] .edit-preview-stage [role='toolbar'],
+.video-editor .edit-preview-stage:fullscreen [role='toolbar'],
+.video-editor[data-window-preview] .edit-selection-layers,
+.video-editor .edit-preview-stage:fullscreen .edit-selection-layers {
+  display: none;
+}
+.video-editor .edit-fullscreen-controls {
+  --edge: clamp(1rem, 3vw, 2rem);
+  padding-inline: max(var(--edge), env(safe-area-inset-left))
+    max(var(--edge), env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.video-editor .edit-fullscreen-controls button {
+  color: white;
+}
+.video-editor .edit-fullscreen-controls button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.video-editor .edit-preview-stage:has(.edit-fullscreen-controls[data-idle]) {
+  cursor: none;
+}
+.video-editor .edit-compact-number > div[aria-hidden='true'] {
+  padding-inline: 8px;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.video-editor .edit-compact-number > [data-slider-value] {
+  right: 8px;
+  max-width: 70%;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .video-editor .edit-workspace {
+    flex-direction: row;
+  }
+  .video-editor .edit-workspace > aside {
+    flex: 0 0 min(50%, 18rem);
+  }
+  .video-editor .edit-timeline-panel {
+    min-height: 8rem;
+  }
+}
+
+.video-editor [data-moving-clips] {
+  cursor: grabbing;
+}
+/* 松手时位移已写入片段起点，立即清除让位动画，避免重复偏移。 */
+.video-editor [data-edit-timeline]:not([data-moving-clips]) .edit-clip,
+.video-editor [data-edit-timeline]:not([data-moving-clips]) [data-color-clip] {
+  transition-property: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .video-editor [data-moving-clips] .edit-clip:not([data-clip-moving]),
+  .video-editor [data-moving-clips] [data-color-clip] {
+    transition: transform 120ms ease-out;
+  }
+}
+.video-editor[data-clip-ghost] .edit-clip {
+  border: 2px solid var(--color-foreground);
+}
+.video-editor[data-clip-ghost][data-drop-allowed='false'] .edit-clip {
+  border-color: var(--color-error);
+  opacity: 0.65;
+}

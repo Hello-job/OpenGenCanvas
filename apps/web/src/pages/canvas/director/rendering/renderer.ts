@@ -9,3 +9,6 @@ export function rendererTexture(texture: Texture) {
 export function rendererCursor(renderer: WebGLRenderer, cursor: string) {
   renderer.domElement.style.cursor = cursor
 }
+export function rendererZoom(camera: Camera & { zoom: number }, value: number) {
+  camera.zoom = value
+}

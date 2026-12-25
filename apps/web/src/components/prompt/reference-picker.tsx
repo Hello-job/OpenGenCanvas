@@ -1,5 +1,13 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { ChevronLeft, ChevronRight, ImageIcon, Search, Upload, Video } from 'lucide-react'
+import {
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
+import { Check, ChevronLeft, ChevronRight, ImageIcon, Search, Upload, Video } from 'lucide-react'
 import * as Popover from '@openmera/ui/components/ui/beui/popover'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
@@ -36,6 +44,7 @@ export function ReferencePicker({
   onUpload,
   onSelect,
   onClose,
+  selectionFooter,
 }: {
   open: boolean
   anchor: VirtualAnchor
@@ -49,6 +58,7 @@ export function ReferencePicker({
   label?: string
   className?: string
   onUpload?: () => void
+  selectionFooter?: ReactNode
   onSelect: (id: string) => void
   onClose: (restoreFocus: boolean) => void
 }) {
@@ -204,6 +214,9 @@ export function ReferencePicker({
             <span className="truncate" title={item.label}>
               {item.label}
             </span>
+            {selectionFooter && item.referenced && (
+              <Check className="ml-auto size-3.5 shrink-0 text-foreground" />
+            )}
           </Button>
         </Tooltip>
       ))}
@@ -276,6 +289,7 @@ export function ReferencePicker({
       <Popover.Portal>
         <Popover.Content
           ref={surface}
+          cornerRadius={selectionFooter ? 'menu' : undefined}
           side={composer ? 'top' : 'bottom'}
           align="start"
           sideOffset={composer ? 8 : 6}
@@ -334,7 +348,8 @@ export function ReferencePicker({
               <p className="px-3 py-1 text-sm text-soft">已引用</p>
             )}
             {rows(rootItems, 'root')}
-            {limit && !composer && (
+            {selectionFooter}
+            {limit && (!composer || selectionFooter) && (
               <div
                 aria-label="模型引用上限"
                 className="shrink-0 border-t border-line px-3 py-2 text-sm text-soft"

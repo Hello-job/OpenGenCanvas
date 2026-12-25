@@ -1,402 +1,248 @@
-/* Admin chrome: one layout language for every admin page.
- * Loaded after admin-ui.css so these rules win over per-page leftovers. */
-
-[data-admin-root] {
-  background: var(--admin-canvas);
-  color: var(--admin-text);
+body {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+  font-variant-numeric: tabular-nums;
 }
 
-[data-admin-root] *,
-[data-admin-root] *::before,
-[data-admin-root] *::after {
-  box-sizing: border-box;
-}
-
-[data-admin-root] .admin-shell {
-  position: relative;
-  background: var(--admin-canvas);
-}
-
-[data-admin-root] .admin-sidebar {
-  width: var(--admin-sidebar-width);
-  flex-basis: var(--admin-sidebar-width);
-  background: var(--admin-sidebar);
-  border-right: 0;
-  box-shadow: none;
-  border-radius: 0 !important;
-}
-
-[data-admin-root] .admin-sidebar.is-collapsed {
-  width: var(--admin-sidebar-collapsed);
-  flex-basis: var(--admin-sidebar-collapsed);
-}
-
-[data-admin-root] .admin-sidebar-identity {
-  display: flex;
-  min-height: 54px;
-  align-items: center;
-  padding: 8px 8px 0;
-}
-
-[data-admin-root] .admin-sidebar-identity > span {
-  display: block;
-  width: 100%;
-}
-
-[data-admin-root] .admin-sidebar-brand-button {
-  display: flex;
-  min-width: 0;
-  min-height: 38px;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-admin-root] .admin-sidebar-brand-button:hover,
-[data-admin-root] .admin-sidebar-brand-button:focus-visible {
-  background: var(--admin-nav-hover);
-}
-
-[data-admin-root] .admin-sidebar-brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--admin-radius);
-  box-shadow: none !important;
-}
-
-[data-admin-root] .admin-sidebar-brand-title {
-  color: var(--admin-text);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 16px;
-}
-
-[data-admin-root] .admin-sidebar-brand-version {
-  color: var(--admin-text-muted);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 14px;
-}
-
-[data-admin-root] .admin-sidebar-nav {
-  padding: 8px 8px 16px;
-}
-
-[data-admin-root] .admin-nav-group + .admin-nav-group {
-  margin-top: 16px;
-}
-
-/* 展开态侧栏：分组为可折叠的一级，入口为二级；分组之间靠标题行分隔，不再额外留白。 */
-[data-admin-root] .admin-sidebar-nav.is-tree .admin-nav-group + .admin-nav-group {
-  margin-top: 4px;
-}
-
-[data-admin-root] .admin-nav-group-toggle {
-  display: flex;
-  width: 100%;
-  min-height: 28px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--admin-text-muted);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition:
-    color var(--admin-motion),
-    background-color var(--admin-motion);
-}
-
-[data-admin-root] .admin-nav-group-toggle:hover {
-  background: var(--admin-nav-hover);
-  color: var(--admin-text-secondary);
-}
-
-[data-admin-root] .admin-nav-group.is-current .admin-nav-group-toggle {
-  color: var(--admin-text-secondary);
-}
-
-[data-admin-root] .admin-nav-group-toggle:focus-visible {
-  outline: 2px solid var(--admin-focus);
-  outline-offset: 1px;
-}
-
-[data-admin-root] .admin-nav-group-chevron {
-  flex: 0 0 auto;
-  transition: transform var(--admin-motion);
-}
-
-[data-admin-root] .admin-nav-group-chevron.is-collapsed {
-  transform: rotate(-90deg);
-}
-
-[data-admin-root] .admin-sidebar-nav.is-tree .admin-nav-group-items {
-  margin-top: 2px;
-  margin-bottom: 4px;
-}
-
-[data-admin-root] .admin-page-location-section.is-link:hover {
-  text-decoration: underline;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-admin-root] .admin-nav-group-chevron,
-  [data-admin-root] .admin-nav-group-toggle {
-    transition: none;
+/* Preserve the native scroll area and the shared theme's thumb dimensions. */
+@media (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    /* The shared model picker hides both standard and WebKit scrollbars. */
+    [data-combobox-content] [role='listbox'] {
+      scrollbar-width: auto;
+    }
+    [data-combobox-content] [role='listbox']::-webkit-scrollbar {
+      display: block;
+    }
+    :not([data-admin-scrollbar])::-webkit-scrollbar-thumb {
+      background: transparent;
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    [data-combobox-content] [role='listbox'] {
+      scrollbar-width: thin;
+    }
+    :not([data-admin-scrollbar]) {
+      scrollbar-color: transparent transparent;
+    }
   }
 }
 
-[data-admin-root] .admin-nav-group-label,
-[data-admin-root] .admin-nav-group-label span {
-  display: block;
-  margin: 0 0 8px;
-  padding: 0 8px;
-  color: var(--admin-text-muted) !important;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 16px;
-  text-transform: none;
-}
-
-[data-admin-root] .admin-nav-group-label::before,
-[data-admin-root] .admin-nav-group-label::after {
-  content: none !important;
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-  min-width: 0 !important;
-  flex: 0 !important;
-  border: 0 !important;
-  background: none !important;
-}
-
-[data-admin-root] .admin-nav-group-items,
-[data-admin-root] .admin-nav-group-items:not(.is-collapsed) {
+.admin-sidebar {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-left: 0 !important;
-  padding-left: 0 !important;
-  border: 0 !important;
-  border-left: 0 !important;
+  width: var(--admin-sidebar);
+}
+.admin-sidebar[data-collapsed='true'] {
+  width: var(--admin-rail);
+}
+@media (width < 481px) {
+  .admin-sidebar {
+    display: none;
+  }
 }
 
-[data-admin-root] .admin-nav-collapsed-separator {
-  display: none;
-}
-
-[data-admin-root] .admin-nav-link {
-  position: relative;
+.admin-nav-link {
   display: flex;
-  min-height: 34px;
   align-items: center;
-  gap: 8px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 8px;
-  color: var(--admin-text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 16px;
-  text-decoration: none;
-  transition:
-    background-color var(--admin-motion),
-    color var(--admin-motion);
-}
-
-[data-admin-root] .admin-nav-link.is-collapsed {
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
+  gap: 9px;
   width: 100%;
-  min-width: 0;
-  min-height: 52px;
-  margin-inline: 0;
-  padding: 4px 0;
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-navigation);
+  color: var(--color-soft);
+  font-weight: 400;
+}
+.admin-nav-link.is-collapsed {
+  justify-content: center;
+  padding-inline: 0;
+  --admin-icon: 20px;
+}
+.admin-navigation-icon {
+  flex: none;
+  width: var(--admin-icon);
+  height: var(--admin-icon);
+  color: var(--admin-nav-icon);
+}
+.admin-icon-tint {
+  opacity: var(--admin-icon-tint);
+}
+.admin-nav-link:hover {
+  color: var(--color-foreground);
+  background: var(--color-line);
+  --admin-nav-icon: currentColor;
+}
+.admin-nav-link[aria-current='page'] {
+  --admin-nav-icon: var(--admin-nav-selected);
+  --admin-icon-tint: 48%;
+  color: var(--color-foreground);
+  background: var(--color-nav-active);
+  border-color: var(--admin-nav-border);
+  font-weight: 550;
 }
 
-/* 折叠态与用户端侧栏一致：图标下方显示两字名称，完整名称仍由 Tooltip 和 aria-label 提供。 */
-[data-admin-root] .admin-nav-short-label {
-  display: block;
-  max-width: 100%;
-  overflow: hidden;
-  color: var(--admin-text-muted);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.1;
+.admin-page-header {
+  margin-inline: calc(-1 * var(--admin-gutter));
+  padding: 17px var(--admin-gutter);
+  border-bottom: 1px solid var(--color-line);
+}
+.admin-page-title {
+  font-size: var(--admin-title);
+  font-weight: 600;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+}
+:is(button, a).bg-primary:not([role]):not(:disabled) {
+  background-image: var(--admin-action-fill);
+  box-shadow: var(--admin-action-shadow);
+}
+:is(button, a).bg-primary:not([role]):not(:disabled):hover {
+  filter: brightness(1.1);
+}
+:is(button, a).bg-primary:not([role]):not(:disabled):active {
+  filter: brightness(0.94);
+}
+.admin-credit-review > div:first-child button,
+:is(.admin-page-header, .admin-toolbar) :is(button, a).inline-flex,
+:is(.admin-page-header, .admin-toolbar)
+  :is(button.primary-button, button[aria-haspopup='listbox']) {
+  height: var(--admin-control);
+  padding-block: 0;
+  font-size: var(--text-xs);
   white-space: nowrap;
 }
-
-[data-admin-root] .admin-nav-link:hover .admin-nav-short-label,
-[data-admin-root] .admin-nav-link.is-active .admin-nav-short-label {
-  color: var(--admin-text);
+.admin-toolbar input {
+  height: calc(var(--admin-control) - 2px);
+  font-size: var(--text-xs);
 }
-
-[data-admin-root] .admin-nav-group-items > span,
-[data-admin-root] .admin-sidebar-footer-row > span {
-  display: block;
-  width: 100%;
-}
-
-[data-admin-root] .admin-nav-link:hover {
-  background: var(--admin-nav-hover);
-  color: var(--admin-text);
-}
-
-[data-admin-root] .admin-nav-link.is-active {
-  background: var(--admin-nav-active);
-  border: 0;
-  box-shadow: none;
-  color: var(--admin-text);
-  font-weight: 500;
-}
-
-[data-admin-root] .admin-nav-link.is-active::before,
-[data-admin-root] .admin-sidebar.is-collapsed .admin-nav-link.is-active::before {
-  content: none !important;
-  display: none !important;
-}
-
-[data-admin-root] .admin-nav-link svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  color: currentColor;
-  stroke-width: 1.75;
-}
-
-[data-admin-root] .admin-sidebar.is-collapsed .admin-nav-link svg {
-  width: 18px;
-  height: 18px;
-}
-
-[data-admin-root] .admin-nav-link:focus-visible,
-[data-admin-root] .admin-icon-button:focus-visible,
-[data-admin-root] .admin-sidebar-collapse-toggle:focus-visible {
-  outline: 2px solid var(--admin-focus);
-  outline-offset: 1px;
-}
-
-[data-admin-root] .admin-sidebar-footer {
+.admin-segments {
   display: flex;
-  flex-direction: column;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  padding: 8px 12px 12px;
-  border-top: 0;
-  background: var(--admin-sidebar);
+  gap: 1px;
+  padding: 3px;
+  border-radius: var(--radius-navigation);
+  background: var(--color-shell);
 }
-
-[data-admin-root] .admin-sidebar-footer.is-collapsed {
-  padding-inline: 8px;
-}
-
-[data-admin-root] .admin-sidebar-footer-row {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 4px;
-}
-
-[data-admin-root] .admin-sidebar-footer .admin-nav-link {
-  flex: 1 1 auto;
-}
-
-[data-admin-root] .admin-sidebar-collapse-toggle {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-  place-items: center;
+.admin-segments > button[aria-pressed] {
+  height: calc(var(--admin-control) - 6px);
+  padding: 0 9px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--admin-text-secondary);
+  color: var(--color-muted-foreground);
+  font-size: var(--text-xs);
+}
+.admin-segments > button:hover {
+  color: var(--color-foreground);
+}
+.admin-segments > button[aria-pressed='true'] {
+  background: var(--color-popover);
+  color: var(--color-foreground);
+  box-shadow: var(--admin-segment-shadow);
 }
 
-[data-admin-root] .admin-sidebar-collapse-toggle:hover {
-  background: var(--admin-nav-hover);
-  color: var(--admin-text);
-}
-
-[data-admin-root] .admin-sidebar-collapse-toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-[data-admin-root] .admin-sidebar-collapse-toggle.is-collapsed {
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-}
-
-[data-admin-root] .admin-page-root,
-[data-admin-root] .admin-page-root > div {
-  height: 100%;
-  min-height: 0;
-  background: var(--admin-canvas);
-}
-
-[data-admin-root] .admin-page-frame {
-  display: flex;
-  height: 100%;
-  min-height: 0;
-  flex-direction: column;
-  padding: 16px 20px 16px;
-}
-
-[data-admin-root] .admin-page-frame-scrollable {
-  overflow: auto;
-}
-
-[data-admin-root] .admin-page-header {
-  min-height: 48px;
-  gap: 12px !important;
-  margin-bottom: 12px;
-  padding-bottom: 0;
+.admin-page-header:has(+ .admin-table-panel) {
   border-bottom: 0;
+  margin-bottom: 0;
 }
-
-[data-admin-root] .admin-page-location {
-  display: flex;
-  min-width: 0;
-  align-items: baseline;
+/* CreditExecutions is also used in the workspace. Keep its compact layout local. */
+.admin-credit-review > div:first-child {
   gap: 8px;
+  margin-bottom: 12px;
 }
-
-[data-admin-root] .admin-page-location-section {
-  color: var(--admin-text-muted);
-  font-size: 12px;
-  font-weight: 500;
-  text-decoration: none;
+.admin-credit-review > [role='region'] table {
+  font-size: 12.5px;
+  color: var(--color-soft);
 }
-
-[data-admin-root] a.admin-page-location-section:hover {
-  color: var(--admin-text);
+.admin-credit-review > [role='region'] table th {
+  height: var(--admin-table-head);
+  color: var(--color-muted-foreground);
+  font-size: var(--text-xs);
 }
-
-[data-admin-root] .admin-page-location-separator {
-  color: var(--admin-text-placeholder);
+.admin-credit-review > [role='region'] table td {
+  height: var(--admin-row);
 }
-
-[data-admin-root] .admin-page-title {
-  color: var(--admin-text);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 24px;
+/* Full-width lists share the main panel edge. Nested tables retain their frame. */
+.admin-page-frame > :is(.admin-table-panel, .admin-credit-review) > [role='region'] {
+  margin-inline: calc(-1 * var(--admin-gutter));
+  border-inline: none;
+  border-block-color: var(--color-line);
+  border-radius: 0;
+}
+.admin-page-frame
+  > :is(.admin-table-panel, .admin-credit-review)
+  > [role='region']
+  tr
+  > :first-child {
+  padding-inline-start: var(--admin-gutter);
+}
+.admin-page-frame
+  > :is(.admin-table-panel, .admin-credit-review)
+  > [role='region']
+  tr
+  > :last-child {
+  padding-inline-end: var(--admin-gutter);
+}
+@media (width < 640px) {
+  .admin-page-header {
+    padding-block: 14px;
+  }
+  .admin-toolbar > .admin-segments {
+    width: 100%;
+  }
+  .admin-toolbar > .admin-segments > button[aria-pressed] {
+    flex: 1 0 auto;
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .admin-table-panel tr > :is(td, th) {
+    padding-inline: 6px;
+  }
+  .admin-table-panel table:not(.admin-stacked-table) tr > :is(td, th):first-child {
+    max-width: 50vw;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
+/* Routing and pricing keep the row actions on screen alongside the model. */
+@media (width < 48rem) {
+  .admin-stacked-table,
+  .admin-stacked-table > tbody {
+    display: block;
+    white-space: normal;
+  }
+  .admin-stacked-table > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 8px var(--admin-gutter);
+  }
+  .admin-stacked-table > tbody > tr + tr {
+    border-top: 1px solid var(--color-line);
+  }
+  .admin-page-frame
+    > .admin-table-panel
+    > [role='region']
+    .admin-stacked-table
+    tbody
+    tr
+    > :is(td, th) {
+    position: static;
+    min-width: 0;
+    height: auto;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .admin-nav-link {
+    transition:
+      color 120ms ease,
+      background-color 120ms ease;
+  }
 }

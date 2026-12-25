@@ -55,14 +55,19 @@ export function ImageEditor({ node }: { node: CanvasNode }) {
     >
       {(expanded, windowAction, cinemaAction) => (
         <>
-          {windowAction && (
-            <div className="mb-1 flex justify-end gap-1">
-              {cinemaAction}
-              {windowAction}
-            </div>
-          )}
-          {!node.data.imageOperation && !node.data.repaint && <ImageReferences node={node} />}
           <PromptInput
+            tools={
+              !node.data.imageOperation && !node.data.repaint && <ImageReferences node={node} />
+            }
+            referenceActions={
+              windowAction && (
+                <>
+                  {cinemaAction}
+                  {windowAction}
+                </>
+              )
+            }
+            toolsOpen={hasCinemaToolbar && !cinemaAction}
             prefix={
               node.data.imageRecipe && node.data.imageRecipe.id !== 'custom' ? (
                 <ImageRecipeChip node={node} />

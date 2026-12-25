@@ -18,7 +18,7 @@ import {
 export function AdminToolbar({ className, ...props }: ComponentProps<'search'>) {
   return (
     <search
-      className={cn('mb-3 flex shrink-0 flex-wrap items-center gap-2', className)}
+      className={cn('admin-toolbar mb-3 flex shrink-0 flex-wrap items-center gap-2', className)}
       {...props}
     />
   )
@@ -57,8 +57,12 @@ export function AdminSettingsTable({
 
 export function AdminSearch(props: ComponentProps<'input'>) {
   return (
-    <div className="w-full min-w-0 sm:w-64">
-      <Input {...props} leftIcon={<Search />} className="h-[34px] py-2 pr-3 pl-9 text-sm" />
+    <div className="min-w-0 max-sm:flex-[1_1_8rem] sm:w-52">
+      <Input
+        {...props}
+        leftIcon={<Search />}
+        className="h-[calc(var(--admin-control)-2px)] pr-3 pl-9 text-xs"
+      />
     </div>
   )
 }
@@ -90,7 +94,7 @@ export function AdminTablePanel({
   icon?: LucideIcon
 }) {
   return (
-    <div className="flex min-w-0 shrink-0 flex-col gap-2">
+    <div className="admin-table-panel flex min-w-0 shrink-0 flex-col">
       <TableScrollRegion label={label}>
         {children}
         {(empty || loading) && (
@@ -98,7 +102,10 @@ export function AdminTablePanel({
             {loading ? (
               <Spinner aria-label={messages.loadingRecords} />
             ) : (
-              <Icon className="size-3.5" aria-label={messages.noRecords} />
+              <span className="flex flex-col items-center gap-2 text-xs">
+                <Icon className="size-5" aria-hidden />
+                {messages.noRecords}
+              </span>
             )}
           </div>
         )}

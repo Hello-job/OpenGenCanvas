@@ -198,7 +198,7 @@ export function ProcessingWorkspace({
             loading={busy}
             disabled={invalid || !settings}
             onClick={() => void submit()}
-            className="size-8 rounded-full bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active disabled:bg-secondary disabled:text-muted-foreground"
+            className="size-8 rounded-full"
           />
         )}
         {operation.frozen && !busy && (

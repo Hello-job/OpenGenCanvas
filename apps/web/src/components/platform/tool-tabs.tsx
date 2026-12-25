@@ -45,9 +45,10 @@ export function ToolTabs({ active }: { active: 'image' | 'video' }) {
         </Popover.Trigger>
         <Popover.Portal>
           <Popover.Content
+            cornerRadius="menu"
             align="end"
             sideOffset={8}
-            className="z-50 w-44 rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-sm shadow-panel"
+            className="z-50 w-44 border border-border bg-popover p-2 text-sm shadow-panel"
           >
             <Link
               to="/ai-tools"

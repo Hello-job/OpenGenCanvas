@@ -140,7 +140,7 @@ export function LayerPanel({
                             dragOverLayerId === el.id &&
                               draggingLayerId &&
                               draggingLayerId !== el.id &&
-                              'border-blue-400',
+                              'border-selection',
                           )}
                         >
                           {layerThumbs[el.id] ? (

@@ -1,3 +1,4 @@
+import { getDirectorSceneCameraRotation } from '../utils/camera-transform'
 import { editDirectorObject, propertyTime } from '@/pages/canvas/director/utils/property-animation'
 import type { DirectorVideoFrame } from '@/pages/canvas/director/rendering/capture'
 import { createId } from '@/pages/canvas/director/scene/id'
@@ -59,7 +60,11 @@ import {
   createDirectorCameraPresetPath,
 } from '@/pages/canvas/director/utils/camera-path-creation'
 import { getDirectorTimelineDuration } from '@/pages/canvas/director/utils/camera-motion-timeline'
-import { getDirectorCharacterMotionRange } from '@/pages/canvas/director/utils/character-motion-timeline'
+import { normalizeCharacterMotionPath, sampleCharacterRoute } from '../utils/character-route'
+import {
+  getDirectorCharacterMotionProgress,
+  getDirectorCharacterMotionRange,
+} from '@/pages/canvas/director/utils/character-motion-timeline'
 import type { DirectorCameraMotionPresetId } from '@/pages/canvas/director/presets/camera-motion-presets'
 import {
   DEFAULT_DIRECTOR_CAMERA_LOOK_AT_POSITION,
@@ -89,7 +94,19 @@ type DirectorCharacterPathDraft = {
 type DirectorCameraPathHandle = 'look-at' | 'pivot'
 export type DirectorCharacterInspectorTab = 'properties' | 'pose' | 'action'
 
+type CameraViewPatch = Partial<
+  Pick<
+    DirectorSceneObject,
+    'position' | 'rotation' | 'fov' | 'framing' | 'lookAtTargetId' | 'lookAtPosition'
+  >
+>
+
 type DirectorDeskSessionState = {
+  cameraViewDraft: CameraViewPatch | null
+  previewCameraEdit: (id: string, patch: CameraViewPatch) => void
+  resetCameraView: () => void
+  saveCameraView: () => void
+
   editable: boolean
   history: DirectorHistory
   setHistoryGesture: (active: boolean) => void
@@ -143,7 +160,7 @@ type DirectorDeskSessionState = {
   removeCameraShot: (shotId: string) => void
   duplicateObject: (objectId: string) => string | null
   removeObject: (objectId: string) => void
-  setActiveCamera: (cameraId: string) => void
+  setActiveCamera: (cameraId: string, keepSelection?: boolean) => void
   selectRoutePoint: (pointId: string | null) => void
   selectCharacterPath: (characterId: string | null) => void
   setTimelineOpen: (open: boolean) => void
@@ -224,6 +241,7 @@ const closedSession = {
   cameraPathDraft: null,
   characterPathDraft: null,
   viewMode: 'director' as const,
+  cameraViewDraft: null,
   transformMode: 'translate' as const,
   motionPlaying: false,
   motionProgress: 0,
@@ -284,6 +302,7 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
     gestureStart = null
     rawSet({
       project,
+      cameraViewDraft: null,
       history:
         direction === 'undo'
           ? {
@@ -376,7 +395,39 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
           transformMode: 'translate',
         }
       }),
-    setViewMode: (viewMode) => set({ viewMode }),
+    setViewMode: (viewMode) =>
+      set((state) => (state.viewMode === viewMode ? state : { viewMode, cameraViewDraft: null })),
+    previewCameraEdit: (id, patch) =>
+      set((state) =>
+        state.editable &&
+        !state.videoExporting &&
+        state.viewMode === 'camera' &&
+        state.project?.activeCameraId === id
+          ? { cameraViewDraft: { ...state.cameraViewDraft, ...patch } }
+          : state,
+      ),
+    resetCameraView: () => set({ cameraViewDraft: null }),
+    saveCameraView: () =>
+      set((state) => {
+        const { project, cameraViewDraft } = state
+        if (!project || !cameraViewDraft) return state
+        const time = propertyTime(
+          state.motionProgress * getDirectorTimelineDuration(project),
+          project.timelineFps ?? 30,
+        )
+        return {
+          project: {
+            ...project,
+            objects: project.objects.map((object) =>
+              object.id === project.activeCameraId
+                ? editDirectorObject(object, cameraViewDraft, time)
+                : object,
+            ),
+          },
+          cameraViewDraft: null,
+          dirty: true,
+        }
+      }),
     setTransformMode: (transformMode) => set({ transformMode }),
     setAspectRatio: (aspectRatio) =>
       set((state) =>
@@ -538,12 +589,25 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
           state.project.objects.find(
             (object) => object.id === state.selectedObjectId && object.kind === 'character',
           ) ?? state.project.objects.find((object) => object.kind === 'character')
+        const focusPath =
+          focusObject?.motionPath?.keyframes.length && presetId !== 'current-view'
+            ? normalizeCharacterMotionPath(focusObject.motionPath, focusObject)
+            : null
+        const project = state.project
+        const time = state.motionProgress * getDirectorTimelineDuration(project)
+        const fallback = project.timelineDuration ?? 6
+        const pose = focusPath
+          ? sampleCharacterRoute(
+              focusPath,
+              getDirectorCharacterMotionProgress(focusPath, time, fallback),
+              getDirectorCharacterMotionRange(focusPath, fallback).duration,
+            )
+          : null
         const preset = resolveDirectorCameraPreset(
           presetId,
-          focusObject?.position ?? [0, 0, 0],
+          pose ?? focusObject,
           state.directorViewSnapshot,
         )
-        const lookAtTarget = presetId === 'current-view' ? undefined : focusObject
         nextId = createId('camera')
         const object: DirectorSceneObject = {
           id: nextId,
@@ -554,10 +618,7 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
           scale: [1, 1, 1],
           color: '#60a5fa',
           fov: preset.fov,
-          lookAtTargetId: lookAtTarget?.id,
-          lookAtPosition: lookAtTarget
-            ? undefined
-            : getDirectorCameraForwardTarget(preset.position, preset.rotation),
+          lookAtPosition: getDirectorCameraForwardTarget(preset.position, preset.rotation),
         }
         return {
           project: {
@@ -596,6 +657,7 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
           scale: [1, 1, 1],
           color: model.color,
           propModelId: model.id,
+          ...(!model.glbUrl && { propModelVersion: 2 as const }),
         }
         return {
           project: {
@@ -681,7 +743,8 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
         const cameras = state.project.objects.filter((object) => object.kind === 'camera')
         if (target.kind === 'camera' && cameras.length <= 1) return state
         const removedTargetPosition = getDirectorObjectLookAtPosition(target)
-        const objects = state.project.objects
+        const originalObjects = state.project.objects
+        const objects = originalObjects
           .filter((object) => object.id !== objectId)
           .map((object) =>
             object.kind === 'camera' && object.lookAtTargetId === objectId
@@ -689,6 +752,7 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
                   ...object,
                   lookAtTargetId: undefined,
                   lookAtPosition: removedTargetPosition,
+                  rotation: getDirectorSceneCameraRotation(object, originalObjects),
                 }
               : object,
           )
@@ -723,7 +787,7 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
           dirty: true,
         }
       }),
-    setActiveCamera: (cameraId) =>
+    setActiveCamera: (cameraId, keepSelection = false) =>
       set((state) => {
         if (
           !state.project?.objects.some(
@@ -732,8 +796,16 @@ export const useDirectorDeskSessionStore = create<DirectorDeskSessionState>((raw
         ) {
           return state
         }
+        const project = { ...state.project, activeCameraId: cameraId }
+        if (keepSelection || state.viewMode === 'camera')
+          return {
+            project,
+            dirty: true,
+            cameraViewDraft:
+              cameraId === state.project.activeCameraId ? state.cameraViewDraft : null,
+          }
         return {
-          project: { ...state.project, activeCameraId: cameraId },
+          project,
           selectedObjectId: cameraId,
           selectedCrowdId: null,
           selectedRoutePointId: null,

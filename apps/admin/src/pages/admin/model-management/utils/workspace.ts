@@ -3,13 +3,28 @@ import type { Connection, ConnectionPreset } from '../types'
 
 export type ModelWorkspaceSearch = {
   connection?: string
+  model?: string
 }
 
 export function modelWorkspaceSearch(search: Record<string, unknown>): ModelWorkspaceSearch {
-  return { connection: typeof search.connection === 'string' ? search.connection : undefined }
+  return {
+    connection: typeof search.connection === 'string' ? search.connection : undefined,
+    model: typeof search.model === 'string' ? search.model : undefined,
+  }
 }
 
 export type UpdateModelWorkspace = (patch: Partial<ModelWorkspaceSearch>, replace?: boolean) => void
+
+// Preserve the complete server order, independent of table filters and pagination.
+export function groupModelsByChannel<T extends { connectionId: string }>(models: readonly T[]) {
+  const groups = new Map<string, T[]>()
+  for (const model of models) {
+    const group = groups.get(model.connectionId)
+    if (group) group.push(model)
+    else groups.set(model.connectionId, [model])
+  }
+  return groups
+}
 
 export function connectionPreset(
   connection: Pick<Connection, 'provider' | 'baseUrl'>,

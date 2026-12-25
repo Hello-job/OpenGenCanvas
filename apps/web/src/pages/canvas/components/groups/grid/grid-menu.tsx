@@ -75,11 +75,12 @@ export function GridMenu({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           side="bottom"
           align="start"
           sideOffset={8}
           collisionPadding={12}
-          className="z-[1200] w-52 rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-sm shadow-panel"
+          className="z-[1200] w-52 border border-border bg-popover p-2 text-sm shadow-panel"
         >
           <MenuList>
             {[2, 3, 4, 5].map((size) => (
@@ -127,6 +128,7 @@ export function GridMenu({
               </Popover.Trigger>
               <Popover.Portal>
                 <Popover.Content
+                  cornerRadius="menu"
                   side="right"
                   align="start"
                   sideOffset={6}
@@ -147,7 +149,7 @@ export function GridMenu({
                       customTrigger.current?.focus()
                     }
                   }}
-                  className="z-[1201] rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-sm shadow-panel"
+                  className="z-[1201] border border-border bg-popover p-3 text-sm shadow-panel"
                 >
                   <div className="mb-2 font-normal">自定义宫格</div>
                   <div className="grid grid-cols-5 gap-1">

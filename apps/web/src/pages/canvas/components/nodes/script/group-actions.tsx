@@ -238,7 +238,7 @@ export function ScriptGroupActions({ node }: { node: CanvasNode }) {
           <span>
             <Button
               size="sm"
-              variant="ghost"
+              variant="brand"
               disabled={!writable || !execution || !pending.length}
               onClick={() => void run()}
             >

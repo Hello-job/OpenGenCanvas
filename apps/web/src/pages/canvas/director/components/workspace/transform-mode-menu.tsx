@@ -54,7 +54,7 @@ export function DirectorTransformModeMenu() {
         side="top"
         align="start"
         sideOffset={10}
-        className="w-44 rounded-2xl border-contrast/12 bg-surface-dim/98 p-1.5"
+        className="w-44 border-contrast/12 bg-surface-dim/98 p-1.5"
       >
         {transformItems.map(({ mode, label, shortcut, Icon }) => (
           <DropdownMenuItem

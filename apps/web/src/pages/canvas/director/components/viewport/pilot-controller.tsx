@@ -1,14 +1,12 @@
-import { rendererFov } from '@/pages/canvas/director/rendering/renderer'
+import { rendererFov } from '../../rendering/renderer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useRef } from 'react'
 
 import type { DirectorSceneObject } from '@/types/director'
-import { usePilotInput } from '@/pages/canvas/director/hooks/use-pilot-input'
-import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
-import {
-  clampPilotDelta,
-  getPilotCameraLookAtPatch,
-} from '@/pages/canvas/director/utils/pilot-input'
+import { usePilotInput } from '../../hooks/use-pilot-input'
+import { useDirectorDeskSessionStore } from '../../store/director-session'
+import { clampPilotDelta, getPilotCameraLookAtPatch } from '../../utils/pilot-input'
+import { getDirectorCameraLocalTransform } from '../../utils/camera-transform'
 
 const MOVE_SPEED = 5
 const LOOK_SPEED = 0.0022
@@ -22,18 +20,17 @@ export function PilotController({ active, cameraObject }: PilotControllerProps) 
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
   const inputRef = usePilotInput(active, canvas)
-  const updateObject = useDirectorDeskSessionStore((state) => state.updateObject)
+  const previewCameraEdit = useDirectorDeskSessionStore((state) => state.previewCameraEdit)
   const forwardRef = useRef(camera.position.clone())
   const rightRef = useRef(camera.position.clone())
-  const lastCommitRef = useRef(0)
 
-  useFrame(({ clock }, delta) => {
+  useFrame((_, delta) => {
     if (!active || !cameraObject) return
     const input = inputRef.current
     const frameDelta = clampPilotDelta(delta)
     const hasMovement = input.moveX !== 0 || input.moveY !== 0 || input.vertical !== 0
     const hasLook = input.lookX !== 0 || input.lookY !== 0
-    const hasZoom = input.zoom !== 0
+    if (!hasMovement && !hasLook && input.zoom === 0) return
 
     camera.rotation.set(
       Math.min(
@@ -61,18 +58,22 @@ export function PilotController({ active, cameraObject }: PilotControllerProps) 
       input.zoom = 0
     }
 
-    const elapsed = clock.elapsedTime * 1000
-    if ((hasMovement || hasLook || hasZoom) && elapsed - lastCommitRef.current > 120) {
-      lastCommitRef.current = elapsed
-      const position = [camera.position.x, camera.position.y, camera.position.z] as const
-      const rotation = [camera.rotation.x, camera.rotation.y, camera.rotation.z] as const
-      updateObject(cameraObject.id, {
-        position: [...position],
-        rotation: [...rotation],
-        fov: 'fov' in camera ? camera.fov : cameraObject.fov,
-        ...getPilotCameraLookAtPatch(hasLook, [...position], [...rotation]),
-      })
-    }
+    const project = useDirectorDeskSessionStore.getState().project
+    if (!project) return
+    const { position, rotation, fov } = getDirectorCameraLocalTransform(
+      {
+        position: camera.position.toArray(),
+        rotation: [camera.rotation.x, camera.rotation.y, camera.rotation.z],
+        fov: 'fov' in camera ? camera.fov : (cameraObject.fov ?? 50),
+      },
+      project.scene,
+    )
+    previewCameraEdit(cameraObject.id, {
+      position,
+      rotation,
+      fov,
+      ...getPilotCameraLookAtPatch(hasLook, position, rotation),
+    })
   })
 
   return null

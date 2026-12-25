@@ -162,6 +162,7 @@ export function BatchGenerateButton({ node }: { node: CanvasNode }) {
           deferred={deferred}
         />
         <Button
+          variant="brand"
           disabled={!writable || busy || !!blocked}
           title={blocked || '生成 ' + node.data.imageBatch?.count + ' 张'}
           onClick={() => void submit()}

@@ -15122,6 +15122,156 @@ components:
       - sofa
       - crate
       - floor-lamp
+      - cone
+      - capsule
+      - music/7670925368076
+      - music/7670925402636
+      - music/7671690301964
+      - music/7671690305292
+      - decor/7670833184524
+      - decor/7670925406988
+      - decor/7670833223180
+      - decor/7670833235468
+      - decor/7671690307340
+      - decor/7670925460492
+      - decor/7670833261324
+      - decor/7670925464332
+      - decor/7670833264396
+      - furniture/7670925374220
+      - furniture/7670833201164
+      - furniture/7670925399308
+      - furniture/7670833213452
+      - furniture/7670833216012
+      - furniture/7671690300172
+      - furniture/7671777846540
+      - furniture/7670925410572
+      - furniture/7670833225228
+      - furniture/7670925413132
+      - furniture/7670925429004
+      - furniture/7671690304012
+      - furniture/7670925432844
+      - furniture/7670833242380
+      - furniture/7670925435916
+      - furniture/7670925442572
+      - furniture/7671777853452
+      - furniture/7670833250572
+      - furniture/7670925451788
+      - furniture/7670833252620
+      - furniture/7670833273612
+      - furniture/7671777862668
+      - sports/7670833186572
+      - sports/7670925419788
+      - sports/7670925422860
+      - sports/7671777859596
+      - sports/7670833267468
+      - architecture/7671777842188
+      - architecture/7670833188620
+      - architecture/7670925377292
+      - architecture/7670925385996
+      - architecture/7670925462284
+      - architecture/7670925470476
+      - architecture/7670925471756
+      - kitchen/7671690294796
+      - kitchen/7670833190668
+      - kitchen/7670925383436
+      - kitchen/7670925389068
+      - kitchen/7670925416716
+      - kitchen/7670833233420
+      - kitchen/7670925425932
+      - kitchen/7670833237516
+      - kitchen/7671690309388
+      - kitchen/7670833248524
+      - kitchen/7671690312716
+      - tools/7670925380364
+      - tools/7670925397260
+      - tools/7670833229324
+      - tools/7671777857036
+      - tools/7670925468428
+      - tools/7671690315788
+      - daily/7670833192716
+      - daily/7670833210380
+      - daily/7670833231372
+      - daily/7670925439500
+      - daily/7670833258764
+      - storage/7670833194764
+      - storage/7670833219084
+      - storage/7670925404428
+      - storage/7671777849100
+      - storage/7670833240332
+      - storage/7670833244428
+      - storage/7670925454860
+      - storage/7670833254668
+      - storage/7670925457932
+      - wearable/7671690298124
+      - wearable/7670833197580
+      - wearable/7671777845260
+      - wearable/7670833227276
+      - wearable/7670925445644
+      - electronics/7670925393164
+      - electronics/7670925391116
+      - electronics/7670833204236
+      - electronics/7670925395212
+      - electronics/7670833207308
+      - electronics/7670925466380
+      - food/7670833221132
+      - food/7671777850892
+      - food/7670833246476
+      - food/7670925448716
+      - food/7670833256716
+      - food/7670833270540
+      - textured_pet/7671777864716
+      - textured_pet/7670833277196
+      - textured_pet/7670925474316
+      - textured_pet/7717504512780
+      - textured_pet/7670833307660
+      - textured_pet/7717504513292
+      - textured_pet/7717504513804
+      - textured_pet/7670833308172
+      - textured_pet/7670833309196
+      - textured_pet/7670833308684
+      - textured_pet/7717504514316
+      - textured_prop/7717504514828
+      - textured_prop/7717504515340
+      - textured_prop/7670833309708
+      - textured_prop/7670833312268
+      - textured_prop/7670833310220
+      - textured_prop/7717504515852
+      - textured_prop/7670833310732
+      - textured_prop/7717504516364
+      - textured_prop/7670833311244
+      - textured_prop/7717504516876
+      - textured_prop/7670833311756
+      - textured_prop/7717504517388
+      - textured_prop/7717504517900
+      - textured_prop/7670833312780
+      - textured_prop/7717504518412
+      - textured_prop/7717504518924
+      - textured_prop/7670833313292
+      - textured_prop/7717504519436
+      - textured_prop/7670833313804
+      - textured_prop/7670833314316
+      - textured_prop/7670833314828
+      - textured_prop/7717504520460
+      - textured_prop/7717504519948
+      - textured_scene/7670833315340
+      - textured_scene/7717504520972
+      - textured_scene/7670833315852
+      - textured_scene/7670833316364
+      - textured_scene/7717504521484
+      - textured_scene/7717504521996
+      - textured_scene/7670833316876
+      - textured_scene/7717504522508
+      - textured_scene/7670833317388
+      - textured_scene/7717504523020
+      - textured_scene/7717504523532
+      - textured_scene/7670833317900
+      - textured_scene/7670833318412
+      - textured_scene/7717504524044
+      - textured_scene/7670833318924
+      - textured_scene/7670833319436
+      - textured_scene/7717504525068
+      - textured_scene/7717504524556
+      - textured_scene/7670833319948
     DirectorCharacterModelId:
       type: string
       enum:
@@ -15403,6 +15553,15 @@ components:
         scaleY: {$ref: '#/components/schemas/DirectorPropertyTrack'}
         scaleZ: {$ref: '#/components/schemas/DirectorPropertyTrack'}
         fov: {$ref: '#/components/schemas/DirectorPropertyTrack'}
+    DirectorCameraFraming:
+      type: object
+      additionalProperties: false
+      required: [centerX, centerY, scale]
+      properties:
+        centerX: {type: number, minimum: 0, maximum: 1}
+        centerY: {type: number, minimum: 0, maximum: 1}
+        scale: {type: number, exclusiveMinimum: 0, maximum: 1}
+        aspect: {type: number, exclusiveMinimum: 0}
     DirectorSceneObject:
       type: object
       additionalProperties: false
@@ -15428,6 +15587,8 @@ components:
           type: string
         fov:
           type: number
+        framing:
+          $ref: '#/components/schemas/DirectorCameraFraming'
         lookAtTargetId:
           type: string
         lookAtPosition:
@@ -15450,6 +15611,7 @@ components:
         modelProjectId: {type: string, format: uuid}
         propModelId:
           $ref: '#/components/schemas/DirectorPropModelId'
+        propModelVersion: {type: integer, enum: [2]}
       required:
       - id
       - kind
@@ -15470,6 +15632,7 @@ components:
         backgroundColor:
           type: string
         flatBackground: {type: boolean}
+        cameraRigsVisible: {type: boolean}
         panoramaRotation:
           type: number
         panoramaRadius:
@@ -16336,6 +16499,9 @@ components:
       type: object
       additionalProperties: false
       properties:
+        revision:
+          type: integer
+          description: Latest saved canvas revision when this page opened or renewed its session.
         canEdit:
           type: boolean
         editable:
@@ -16362,6 +16528,8 @@ components:
           type: integer
         takeover:
           type: boolean
+          deprecated: true
+          description: Explicitly expire other personal sessions for legacy clients. Omit for independent tabs.
       required:
       - sessionId
     CanvasAccess:

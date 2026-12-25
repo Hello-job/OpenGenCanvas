@@ -8,7 +8,7 @@ import {
   type Report,
 } from '@openmera/client/services/api/commerce'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@/components/ui/beui/input'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
 import {

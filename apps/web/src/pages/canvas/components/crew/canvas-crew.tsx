@@ -129,7 +129,7 @@ export function MeetingButton({
       type="button"
       size="sm"
       variant={meeting ? 'primary' : 'secondary'}
-      className="h-10 shrink-0 rounded-[var(--radius-navigation)] px-3 max-[380px]:px-2 max-[360px]:absolute max-[360px]:right-0 max-[360px]:bottom-14"
+      className="h-10 shrink-0 rounded-[var(--radius-navigation)] px-3 canvas-dock max-[380px]:px-2 max-[360px]:absolute max-[360px]:right-0 max-[360px]:bottom-14"
       aria-pressed={meeting}
       onClick={toggleMeeting}
       onKeyDown={(event) => {

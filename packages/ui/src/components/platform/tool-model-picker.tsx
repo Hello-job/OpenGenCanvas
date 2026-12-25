@@ -62,7 +62,7 @@ export function ToolModelPicker({
       </ComboboxTrigger>
       <ComboboxContent
         className={cn(
-          'z-50 w-[min(320px,calc(100vw-24px))] rounded-[var(--radius-dialog)] border border-border bg-popover text-sm',
+          'z-50 w-[min(320px,calc(100vw-24px))] border border-border bg-popover text-sm',
           contentClassName,
         )}
       >

@@ -1,11 +1,11 @@
 import {
   Accessibility,
-  Armchair,
-  Box,
+  Bot,
+  Shapes,
   Camera,
   Focus,
   Footprints,
-  List,
+  ListTree,
   Search,
   UserRound,
   UsersRound,
@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import { useState } from 'react'
+import { canvasMessages } from '@/i18n/messages/canvas'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { Input } from '@openmera/ui/components/ui/input'
 import { DirectorCrowdForm } from '@/pages/canvas/director/components/character/character-crowd-menu-content'
@@ -21,18 +22,21 @@ import { DirectorImportedLibrary } from '@/pages/canvas/director/components/scen
 import { DirectorSceneTree } from '@/pages/canvas/director/components/scene/scene-tree'
 import { BODY_TYPE_OPTIONS } from '@/pages/canvas/director/procedural-character/body-types'
 import { directorCharacterActions } from '@/pages/canvas/director/model-library/character-actions'
-import { directorCharacterPoses } from '@/pages/canvas/director/model-library/character-models'
-import { directorPropModels } from '@/pages/canvas/director/model-library/prop-models'
+import {
+  directorCharacterPoses,
+  directorSelectableCharacterModels,
+} from '@/pages/canvas/director/model-library/character-models'
+import { DirectorPropAssetMenu } from '../scene/prop-asset-menu'
 import { directorCameraPresets } from '@/pages/canvas/director/presets/camera-presets'
 import { DIRECTOR_CAMERA_MOTION_PRESETS } from '@/pages/canvas/director/presets/camera-motion-presets'
 import { useDirectorDeskSessionStore as session } from '@/pages/canvas/director/store/director-session'
 
 const sections = [
-  { title: '对象', icon: List },
-  { title: '角色', group: '搭建', icon: UserRound },
-  { title: '道具', icon: Box },
-  { title: '镜头', group: '机位', icon: Camera },
-  { title: '动作', group: '动作', icon: Accessibility },
+  { title: '对象', icon: ListTree },
+  { title: '角色', icon: UserRound },
+  { title: '道具', icon: Shapes },
+  { title: '镜头', icon: Camera },
+  { title: '动作', icon: Accessibility },
 ] as const
 export type DirectorResourceSection = (typeof sections)[number]['title']
 
@@ -58,7 +62,7 @@ function ResourceCatalog({
     镜头: ['机位', '运镜'],
     动作: ['动作', '静态姿势'],
     角色: ['全部预设', '我的'],
-    道具: ['全部预设', '我的'],
+    道具: [canvasMessages.directorDesk.preset, canvasMessages.directorDesk.personal],
   }[section]
 
   function catalogChoices() {
@@ -71,15 +75,18 @@ function ResourceCatalog({
             thumb: 'body-' + bodyType,
             action: () => session.getState().addCharacter('ue4-mannequin', bodyType),
           })),
+          ...directorSelectableCharacterModels
+            .filter((model) => model.id !== 'ue4-mannequin')
+            .map((model) => ({
+              label: model.label,
+              thumb: '',
+              icon: Bot,
+              action: () => session.getState().addCharacter(model.id),
+            })),
           { label: '群众', icon: UsersRound, action: () => setCrowd(true), thumb: '' },
         ]
       case '道具':
-        return directorPropModels.map(({ id, label }) => ({
-          label,
-          icon: Armchair,
-          thumb: 'prop-' + id,
-          action: () => session.getState().addProp(id),
-        }))
+        return []
       case '镜头':
         if (secondary)
           return DIRECTOR_CAMERA_MOTION_PRESETS.map(({ id, label }) => ({
@@ -136,7 +143,10 @@ function ResourceCatalog({
     }
   }
   return (
-    <section className="flex h-full min-h-0 flex-col gap-3 p-3" aria-label={section + '库'}>
+    <section
+      className="flex h-full min-h-0 flex-col gap-3 p-3 [&>header]:shrink-0"
+      aria-label={section + '库'}
+    >
       <header className="flex items-center justify-between">
         <strong>{section}</strong>
         <Button size="icon" variant="ghost" aria-label={'收起' + section} onClick={onClose}>
@@ -166,6 +176,8 @@ function ResourceCatalog({
           </div>
           {secondary && (section === '角色' || section === '道具') ? (
             <DirectorImportedLibrary key={section} kind={section} onClose={onClose} />
+          ) : section === '道具' ? (
+            <DirectorPropAssetMenu onClose={onClose} />
           ) : (
             <>
               <label className="relative">
@@ -189,7 +201,10 @@ function ResourceCatalog({
                       title={label}
                       aria-label={label}
                       className="h-auto min-w-0 flex-col gap-1 rounded-lg bg-contrast/4 px-1 py-2"
-                      onClick={action}
+                      onClick={() => {
+                        action()
+                        if (section === '角色' && label !== '群众') onClose()
+                      }}
                     >
                       {thumb ? (
                         <img
@@ -242,19 +257,17 @@ export function DirectorResourceRail({
       >
         {sections.map((item) => (
           <div key={item.title} className="flex flex-col items-center">
-            {'group' in item && (
-              <span className="py-1 text-sm text-muted-foreground">{item.group}</span>
-            )}
+            {item.title === '角色' && <div className="my-1 h-px w-6 bg-line" />}
             <Button
               size="icon"
               variant="ghost"
               aria-label={item.title}
               title={item.title}
               aria-expanded={panel === item.title}
-              className="aria-expanded:bg-accent"
+              className="size-9 text-muted-foreground aria-expanded:bg-accent aria-expanded:text-contrast"
               onClick={() => setPanel(panel === item.title ? null : item.title)}
             >
-              <item.icon className="size-3.5" />
+              <item.icon className="size-4" />
             </Button>
           </div>
         ))}
@@ -262,7 +275,7 @@ export function DirectorResourceRail({
       {panel && (
         <div
           data-director-resource-panel
-          className="absolute top-24 bottom-2 left-14 z-30 flex w-[300px] max-w-[calc(100%-4rem)] flex-col self-center overflow-hidden rounded-2xl border border-border bg-panel shadow-panel sm:left-16 md:top-[52px]"
+          className="absolute top-24 bottom-3 left-14 z-30 flex w-[320px] max-w-[calc(100%-4rem)] flex-col overflow-hidden rounded-2xl border border-border bg-panel shadow-panel sm:left-16 md:top-14"
         >
           {panel === '对象' ? (
             <DirectorSceneTree />

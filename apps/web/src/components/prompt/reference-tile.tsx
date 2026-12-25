@@ -25,6 +25,7 @@ export function ReferenceTile({
   move,
   focus,
   compact = false,
+  thumbnailClassName,
 }: {
   id: string
   label: string
@@ -38,6 +39,7 @@ export function ReferenceTile({
   move: (from: number, to: number) => void
   focus?: (id: string) => void
   compact?: boolean
+  thumbnailClassName?: string
 }) {
   const reduce = useReducedMotion()
   const [menu, setMenu] = useState(false)
@@ -95,6 +97,7 @@ export function ReferenceTile({
           className={cn(
             'relative block touch-none overflow-hidden rounded-lg bg-contrast/5 p-0 text-soft hover:bg-contrast/10',
             compact ? 'size-12' : 'size-14 border border-line',
+            thumbnailClassName,
           )}
         >
           {children}

@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/pages/admin/components/status-badge'
 import {
   AdminToolbar,
   AdminSearch,
@@ -96,20 +97,22 @@ export function EcommerceToolsPage() {
                     <TableRowHeader>{name}</TableRowHeader>
                     <TableCell>
                       <span className="flex items-center gap-2">
-                        {model && <ModelIcon model={model} />}
+                        {model && <ModelIcon className="size-5" model={model} />}
                         {row.modelName || '未配置'}
                       </span>
                     </TableCell>
                     <TableCell>
-                      {!row.modelId
-                        ? '未配置'
-                        : !row.enabled
-                          ? '已停用'
-                          : !model
-                            ? '模型不可用'
-                            : model.revision !== row.templateRevision
-                              ? '模型已更新'
-                              : '已启用'}
+                      {!row.modelId ? (
+                        <StatusBadge tone="neutral">未配置</StatusBadge>
+                      ) : !row.enabled ? (
+                        <StatusBadge tone="neutral">已停用</StatusBadge>
+                      ) : !model ? (
+                        <StatusBadge tone="error">模型不可用</StatusBadge>
+                      ) : model.revision !== row.templateRevision ? (
+                        <StatusBadge tone="warning">模型已更新</StatusBadge>
+                      ) : (
+                        <StatusBadge tone="success">已启用</StatusBadge>
+                      )}
                     </TableCell>
                     <TableCell>{row.version}</TableCell>
                     <TableCell className="text-right">

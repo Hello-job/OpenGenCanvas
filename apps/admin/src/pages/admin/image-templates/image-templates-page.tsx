@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { imageTemplateMessages as messages } from '@/i18n/messages/image-templates'
 import {
   AdminToolbar,
@@ -110,7 +111,7 @@ export function ImageTemplatesPage() {
                         <img
                           src={templateCoverSrc(row.draft.previewUrl)}
                           alt=""
-                          className="h-12 w-14 rounded object-cover"
+                          className="rounded-admin-tile h-12 w-14 object-cover"
                         />
                       )}
                       <span className="max-w-[min(12rem,40vw)] truncate" title={row.draft.name}>
@@ -125,7 +126,13 @@ export function ImageTemplatesPage() {
                     {productTools.find((tool) => tool.id === row.draft.productTool)?.name ??
                       messages.imageGeneration}
                   </TableCell>
-                  <TableCell>{statusLabel(row)}</TableCell>
+                  <TableCell>
+                    <StatusBadge
+                      tone={!row.published ? 'warning' : row.enabled ? 'success' : 'neutral'}
+                    >
+                      {statusLabel(row)}
+                    </StatusBadge>
+                  </TableCell>
                   <TableCell>{row.sortOrder}</TableCell>
                   <TableCell>{row.version}</TableCell>
                   <TableCell className="text-right">

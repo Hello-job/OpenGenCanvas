@@ -62,7 +62,11 @@ function Scene({ document }: { document: DirectorStoredDocument }) {
                   ) : item.kind === 'model' ? (
                     <DirectorGeneratedModel object={item} />
                   ) : (
-                    <DirectorPropModel color={item.color ?? '#8b8175'} modelId={item.propModelId} />
+                    <DirectorPropModel
+                      color={item.color ?? '#8b8175'}
+                      modelId={item.propModelId}
+                      legacy={item.propModelVersion !== 2}
+                    />
                   )}
                 </group>
               ))}

@@ -344,6 +344,7 @@ export function ScriptAssetBatch({
                 }
               >
                 <Button
+                  variant="brand"
                   size="sm"
                   disabled={locked || !selected.length || !canGenerate}
                   onClick={() => void output(true)}

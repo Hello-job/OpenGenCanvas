@@ -1,3 +1,4 @@
+import { videoReferences as videoMessages } from '@/i18n/messages/video-references'
 import type { components } from '@openmera/contracts'
 import { canConnect, type CanvasDocument, type CanvasNode } from './document'
 import { removeEdges } from './commands'
@@ -93,6 +94,22 @@ export function referenceIssue(
   const sameKind = refs.filter((ref) => ref.node.type === source.type)
   if (!existing && sameKind.some((ref) => ref.node.data.result?.id === source.data.result?.id))
     return '此素材已引用'
+  if (!existing && model.kind === 'video') {
+    const mode = document.nodes.find((n) => n.id === target)?.data.authoring?.videoMode
+    if (mode === 'final' || (mode === 'frames' && source.type !== 'image'))
+      return videoMessages.blocked
+    if (mode === 'frames' && sameKind.length >= 2) return videoMessages.framesFull
+    if (mode === 'edit' && source.type === 'video' && sameKind.length) return videoMessages.editFull
+    if (
+      source.type === 'video' &&
+      source.data.result.contentType === 'video/mp4' &&
+      model.supportsSeedanceDraft
+    ) {
+      const ms = source.data.result.durationMs
+      if (ms && (ms < (mode === 'edit' ? 4000 : 2000) || ms > 30000))
+        return videoMessages.invalidVideo
+    }
+  }
   const max = (source.type === 'image' ? model.maxImages : model.maxVideos) ?? 0
   if (max === 0 || (source.type === 'video' && model.kind !== 'video')) return '模型不支持此类素材'
   if (

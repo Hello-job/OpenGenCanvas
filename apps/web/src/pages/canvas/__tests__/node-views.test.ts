@@ -95,8 +95,31 @@ describe('independent image and video views', () => {
     expect(imageHtml).toMatch(/<section(?![^>]*style=)/)
     expect(imageHtml).toContain('aria-label="生成"')
     expect(videoHtml).toContain('视频节点编辑器')
-    for (const name of ['影片设置', '摄影机', '调色板', '灯光', '运镜']) {
+    expect(videoHtml).toContain('aria-label="添加引用资源"')
+    expect(videoHtml).not.toContain('视频特效库')
+    for (const label of [
+      '上传',
+      '画布参考',
+      '标记',
+      '角色库',
+      '预设提示词',
+      '更多',
+      '选择视频参考模式',
+      '优化提示词',
+      '翻译',
+    ]) {
+      expect(videoHtml).toContain(label)
+    }
+    expect(videoHtml.match(/<button[^>]*aria-label="生成参数"/g)).toHaveLength(1)
+    expect(videoHtml).not.toContain('aria-label="调整生成参数"')
+    expect(videoHtml).not.toContain('aria-label="视频参考模式"')
+    expect(imageHtml).not.toContain('选择视频参考模式')
+    expect(videoHtml).toContain('aria-label="收起导演工具箱"')
+    expect(imageHtml).toContain('aria-label="展开导演工具箱"')
+    for (const name of ['风格', '配色', '构图', '节奏', '相机']) {
       expect(videoHtml).toContain('aria-label="' + name + '"')
+    }
+    for (const name of ['构图', '节奏']) {
       expect(imageHtml).not.toContain('aria-label="' + name + '"')
     }
     expect(videoHtml).toMatch(/<button[^>]*disabled=""[^>]*aria-label="生成"/)

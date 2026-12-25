@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
 import {
   AdminToolbar,
@@ -116,7 +117,7 @@ export function CreativeSkillsAdmin() {
                     <SkillCover
                       url={skill.coverUrl}
                       name={skill.name}
-                      className="w-14 shrink-0 rounded [&_svg]:size-3.5"
+                      className="rounded-admin-tile w-14 shrink-0 [&_svg]:size-3.5"
                     />
                     <span className="max-w-[min(16rem,40vw)] truncate" title={skill.name}>
                       {skill.name}
@@ -124,7 +125,9 @@ export function CreativeSkillsAdmin() {
                   </span>
                 </TableRowHeader>
                 <TableCell>{skillCategoryLabel(skill.category)}</TableCell>
-                <TableCell>{skill.featured ? '是' : '—'}</TableCell>
+                <TableCell>
+                  {skill.featured ? <StatusBadge tone="accent">是</StatusBadge> : '—'}
+                </TableCell>
                 <TableCell className="text-right">
                   <Button
                     variant="ghost"
@@ -212,7 +215,7 @@ function SkillEditor({
         className="flex min-h-0 flex-1 flex-col"
       >
         <EditorBody>
-          <SkillCover url={draft.coverUrl} name={skill.name} className="mb-4 rounded-lg" />
+          <SkillCover url={draft.coverUrl} name={skill.name} className="rounded-admin-tile mb-4" />
           <AdminField htmlFor="skill-cover">
             封面地址
             <Tooltip content="公开 HTTPS 图片或内置封面路径，不含查询参数；留空显示占位图。">

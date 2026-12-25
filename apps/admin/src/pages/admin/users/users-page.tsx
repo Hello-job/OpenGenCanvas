@@ -8,7 +8,17 @@ import {
   TableHeader,
   TableRowHeader,
 } from '@/components/ui/table'
-import { AdminTablePanel, AdminRefresh } from '@/pages/admin/components/list-layout'
+import { adminMessages } from '@/i18n/messages/admin'
+import { FormSelect } from '@/components/ui/form-select'
+import { roleOptionIcon } from '@/pages/admin/components/option-icons'
+import { StatusBadge } from '@/pages/admin/components/status-badge'
+import { SegmentedFilter } from '@/pages/admin/components/segmented-filter'
+import {
+  AdminTablePanel,
+  AdminToolbar,
+  AdminSearch,
+  AdminRefresh,
+} from '@/pages/admin/components/list-layout'
 import { AdminCreditAccount } from '@/pages/admin/billing/components/accounting/credit-account'
 import { AdminActions } from '@/pages/admin/components/actions-menu'
 import { NewUserEditor, UserRoleEditor } from './components/user-editor'
@@ -54,6 +64,20 @@ export function UsersAdmin({ self }: { self: User }) {
     retry: false,
     refetchOnWindowFocus: 'always',
   })
+  const [keyword, setKeyword] = useState('')
+  const [role, setRole] = useState('')
+  const [status, setStatus] = useState<'all' | 'normal' | 'disabled'>('all')
+  const t = adminMessages.userList
+  const pageUsers = users.data?.users ?? []
+  const matching = pageUsers.filter(
+    (row) =>
+      (!role || row.role === role) &&
+      row.email.toLowerCase().includes(keyword.trim().toLowerCase()),
+  )
+  const disabledCount = matching.filter((row) => row.disabled).length
+  const rows = matching.filter(
+    (row) => status === 'all' || row.disabled === (status === 'disabled'),
+  )
   const writable = !!users.data && !users.isError && !users.isFetching && !busy
   const staleRole =
     editing !== null &&
@@ -100,7 +124,13 @@ export function UsersAdmin({ self }: { self: User }) {
     )
   return (
     <>
-      <AdminHeading title="用户">
+      <AdminHeading
+        title="用户"
+        summary={
+          users.data &&
+          t.summary(pageUsers.length, pageUsers.filter((row) => row.role === 'admin').length)
+        }
+      >
         <AdminRefresh disabled={busy || users.isFetching} onClick={() => void users.refetch()} />
         <PrimaryButton
           type="button"
@@ -146,10 +176,40 @@ export function UsersAdmin({ self }: { self: User }) {
           </Button>
         </section>
       )}
+      <AdminToolbar>
+        <SegmentedFilter
+          label={t.status}
+          value={status}
+          onChange={setStatus}
+          options={[
+            { value: 'all', label: t.all, count: matching.length },
+            { value: 'normal', label: t.normal, count: matching.length - disabledCount },
+            { value: 'disabled', label: t.disabled, count: disabledCount },
+          ]}
+        />
+        <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
+          <AdminSearch
+            aria-label={t.search}
+            placeholder={t.search}
+            value={keyword}
+            onChange={(event) => setKeyword(event.target.value)}
+          />
+          <FormSelect
+            aria-label={t.role}
+            value={role}
+            onValueChange={setRole}
+            renderOptionIcon={roleOptionIcon}
+          >
+            <option value="">{t.allRoles}</option>
+            <option value="admin">{t.admin}</option>
+            <option value="user">{t.user}</option>
+          </FormSelect>
+        </div>
+      </AdminToolbar>
       <AdminTablePanel
         label="用户列表"
         loading={users.isPending}
-        empty={!users.data?.users.length && !users.isError}
+        empty={!rows.length && !users.isError}
         icon={Users}
         footer={
           <Pagination
@@ -166,11 +226,12 @@ export function UsersAdmin({ self }: { self: User }) {
               <TableHead>邮箱</TableHead>
               <TableHead>角色</TableHead>
               <TableHead>状态</TableHead>
+              <TableHead>{t.created}</TableHead>
               <TableHead className="w-36 text-right">操作</TableHead>
             </tr>
           </TableHeader>
           <TableBody>
-            {users.data?.users.map((user) => (
+            {rows.map((user) => (
               <tr key={user.id}>
                 <TableRowHeader>
                   <span className="flex items-center gap-2.5">
@@ -185,8 +246,23 @@ export function UsersAdmin({ self }: { self: User }) {
                     </span>
                   </span>
                 </TableRowHeader>
-                <TableCell>{user.role === 'admin' ? '管理员' : '普通用户'}</TableCell>
-                <TableCell>{user.disabled ? '已禁用' : '正常'}</TableCell>
+                <TableCell>
+                  {user.role === 'admin' ? (
+                    <StatusBadge tone="accent">{t.admin}</StatusBadge>
+                  ) : (
+                    t.user
+                  )}
+                </TableCell>
+                <TableCell>
+                  <StatusBadge tone={user.disabled ? 'error' : 'success'}>
+                    {user.disabled ? t.disabled : t.normal}
+                  </StatusBadge>
+                </TableCell>
+                <TableCell>
+                  <time dateTime={user.createdAt}>
+                    {new Date(user.createdAt).toLocaleDateString('zh-CN')}
+                  </time>
+                </TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-1">
                     <Button

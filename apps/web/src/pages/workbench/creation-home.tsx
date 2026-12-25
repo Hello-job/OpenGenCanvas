@@ -151,7 +151,7 @@ export function CreationHome({
               to="/workbench"
               search={{ scopeId: scopeSearch, mode: requested }}
               aria-current="page"
-              className="grid h-full flex-1 place-items-center rounded-full bg-[#f9f9f9] bg-[radial-gradient(ellipse_at_25%_50%,#ffe4d1,transparent_46%),radial-gradient(ellipse_at_68%_50%,#b0eefb,transparent_55%)] font-medium text-[#161616]"
+              className="grid h-full flex-1 place-items-center rounded-full bg-primary font-medium text-primary-foreground"
             >
               生成
             </Link>

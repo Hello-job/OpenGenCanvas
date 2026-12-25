@@ -7,7 +7,7 @@ import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
 import type { DirectorGenerationController } from '@/pages/canvas/director/hooks/use-director-generation'
 
 export const directorMenuClass =
-  'z-[1400] max-h-[min(24rem,65dvh)] w-64 overflow-y-auto rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-sm text-foreground shadow-panel'
+  'z-[1400] max-h-[min(24rem,65dvh)] w-64 overflow-y-auto border border-border bg-popover p-2 text-sm text-foreground shadow-panel'
 
 export function DirectorConversationHeader({
   controller: c,
@@ -44,6 +44,7 @@ export function DirectorConversationHeader({
         </Popover.Trigger>
         <Popover.Portal container={container}>
           <Popover.Content
+            cornerRadius="menu"
             align="start"
             sideOffset={4}
             aria-label="对话记录"
@@ -86,6 +87,7 @@ export function DirectorConversationHeader({
         </Popover.Trigger>
         <Popover.Portal container={container}>
           <Popover.Content
+            cornerRadius="menu"
             align="end"
             sideOffset={4}
             aria-label="对话设置"

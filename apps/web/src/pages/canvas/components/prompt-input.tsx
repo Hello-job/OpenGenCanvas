@@ -10,7 +10,7 @@ import { Decoration, DecorationSet } from '@tiptap/pm/view'
 import { createPortal } from 'react-dom'
 import type { ReactNode } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
+import { promptStarterKit } from '../editor/prompt-starter-kit'
 import Mention from '@tiptap/extension-mention'
 import Placeholder from '@tiptap/extension-placeholder'
 import { exitSuggestion } from '@tiptap/suggestion'
@@ -26,7 +26,17 @@ import { fromPromptContent, toPromptContent } from '@/pages/canvas/editor/prompt
 import { cn } from '@openmera/ui/lib/utils'
 import { PromptReferences } from './prompt-references'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Plus } from 'lucide-react'
+import { MousePointerSquareDashed } from 'lucide-react'
+import { CanvasReferenceTargets } from './nodes/video/references/canvas-targets'
+import { VideoReferenceTools } from './nodes/video/references/tools'
+import { VideoPromptActions } from './nodes/video/prompt-actions'
+import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import {
+  Select,
+  SelectTrigger,
+  SelectContent,
+  SelectItem,
+} from '@openmera/ui/components/ui/beui/select'
 import { canvasMessages } from '@/i18n/messages/canvas'
 
 export function PromptInput({
@@ -36,6 +46,8 @@ export function PromptInput({
   toolsOpen = false,
   prefix,
   referenceActions,
+  tools,
+  beforeReferences,
 }: {
   node: CanvasNode
   placeholder: string
@@ -43,6 +55,8 @@ export function PromptInput({
   toolsOpen?: boolean
   prefix?: ReactNode
   referenceActions?: ReactNode
+  tools?: ReactNode
+  beforeReferences?: ReactNode
 }) {
   const store = useCanvasEditor()
   const flow = useReactFlow()
@@ -73,25 +87,7 @@ export function PromptInput({
     shouldRerenderOnTransaction: false,
     editable: writable,
     extensions: [
-      StarterKit.configure({
-        blockquote: false,
-        bold: false,
-        bulletList: false,
-        code: false,
-        codeBlock: false,
-        dropcursor: false,
-        gapcursor: false,
-        heading: false,
-        horizontalRule: false,
-        italic: false,
-        link: false,
-        listItem: false,
-        listKeymap: false,
-        orderedList: false,
-        strike: false,
-        underline: false,
-        undoRedo: false,
-      }),
+      promptStarterKit,
       Placeholder.configure({ placeholder }),
       Extension.create({
         name: 'canvasHistory',
@@ -186,7 +182,7 @@ export function PromptInput({
         'aria-label': '提示词',
         'aria-multiline': 'true',
         class:
-          'nodrag nowheel w-full border-0 bg-transparent px-2 pt-1 pb-10 text-sm leading-[1.65] text-foreground outline-none focus:shadow-none focus:outline-none focus-visible:outline-none [&_p]:m-0',
+          'nodrag nowheel w-full border-0 bg-transparent px-0 pt-0.5 pb-4 text-sm leading-[1.65] text-foreground outline-none focus:shadow-none focus:outline-none focus-visible:outline-none [&_p]:m-0',
       },
     },
     onFocus: history.begin,
@@ -279,7 +275,7 @@ export function PromptInput({
     () => (addOpen ? (addButton.current?.getBoundingClientRect() ?? null) : referenceAnchor()),
     [addOpen, referenceAnchor],
   )
-  const insert = (id: string) => {
+  const insert = (id: string, annotation = '') => {
     if (!editor || !writable) return
     if (referenceUnavailable) {
       setError(referenceUnavailable)
@@ -297,7 +293,7 @@ export function PromptInput({
       .focus()
       .insertContentAt(range, [
         { type: 'mention', attrs: { id } },
-        { type: 'text', text: ' ' },
+        { type: 'text', text: annotation ? ' ' + annotation + ' ' : ' ' },
       ])
       .run()
     setPicker(null)
@@ -321,105 +317,150 @@ export function PromptInput({
       duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
     })
   }
-  const candidates = document.nodes.filter(
-    (source) =>
-      !referenceUnavailable &&
-      source.id !== node.id &&
-      source.data.result &&
-      ((source.type === 'image' && (model?.maxImages ?? 0) > 0) ||
-        (source.type === 'video' && model?.kind === 'video' && (model.maxVideos ?? 0) > 0)),
-  )
-  const referencedIds = new Set(references.map((reference) => reference.node.id))
-  const referenceRow = (
-    <PromptReferences
-      references={references}
-      disabled={!writable}
-      insert={insert}
-      remove={remove}
-      focus={focus}
-      reorder={(ids) => store.commands.reorderReferences(node.id, ids)}
-      addAction={
-        referenceActions && (
-          <Button
-            ref={addButton}
-            variant="ghost"
-            type="button"
-            aria-label={canvasMessages.addPromptReference}
-            aria-expanded={addOpen}
-            aria-haspopup="dialog"
-            disabled={!writable || !editor}
-            className="size-14 shrink-0 rounded-control border border-line bg-contrast/5 p-0 text-soft hover:bg-surface-hover"
-            onClick={() => {
-              if (!editor) return
-              exitSuggestion(editor.view)
-              setPicker(null)
-              setQuery('')
-              setAddOpen(!addOpen)
-            }}
-          >
-            <Plus className="size-3.5" aria-hidden />
-          </Button>
+  const candidates =
+    !picker && !addOpen
+      ? []
+      : document.nodes.filter(
+          (source) =>
+            !referenceUnavailable &&
+            source.id !== node.id &&
+            source.data.result &&
+            ((source.type === 'image' && (model?.maxImages ?? 0) > 0) ||
+              (source.type === 'video' && model?.kind === 'video' && (model.maxVideos ?? 0) > 0)),
         )
-      }
-    />
+  const referencedIds = new Set(references.map((reference) => reference.node.id))
+  const choices = candidates.map((source) => ({
+    id: source.id,
+    label: source.name,
+    kind: source.type as 'image' | 'video',
+    thumbnail: source.type === 'image' ? source.data.result?.url : undefined,
+    referenced: referencedIds.has(source.id),
+    keywords: references.find((ref) => ref.node.id === source.id)?.label,
+    issue: referenceIssue(document, node.id, source, model),
+  }))
+  const toggleReference = (id: string) => {
+    const choice = choices.find((item) => item.id === id)
+    if (!choice || choice.issue || !store.canEditNode(node.id)) return
+    if (choice.referenced) remove(id)
+    else store.commands.connect(id, node.id)
+    setError('')
+  }
+  const t = canvasMessages.promptControls
+  const hasReferences = references.length > 0
+  const video = node.type === 'video'
+  const insertText = (value: string) => {
+    if (editor && writable)
+      editor.chain().focus().insertContent({ type: 'text', text: value }).run()
+  }
+  const identify = () => {
+    if (!editor || !writable) return
+    const parts = recognizeReferences(fromPromptContent(editor.getJSON()), references)
+    if (!parts) {
+      setError(canvasMessages.videoPrompt.noMatch)
+      return
+    }
+    store.commands.editPrompt(node.id, parts)
+    setError('')
+  }
+  const addAction = video && (
+    <Tooltip content={hasReferences ? canvasMessages.addPromptReference : null}>
+      <Button
+        ref={addButton}
+        variant="ghost"
+        size="sm"
+        aria-label={canvasMessages.addPromptReference}
+        aria-expanded={addOpen}
+        aria-haspopup="dialog"
+        disabled={!writable || !editor}
+        className="h-6 shrink-0 gap-1 rounded-lg bg-contrast/5 px-2 text-xs font-normal text-soft hover:bg-surface-hover aria-expanded:bg-accent"
+        onClick={() => {
+          if (!editor) return
+          exitSuggestion(editor.view)
+          setPicker(null)
+          setQuery('')
+          setAddOpen(!addOpen)
+        }}
+      >
+        <MousePointerSquareDashed className="size-3.5" aria-hidden />
+        {canvasMessages.videoPrompt.canvasReference}
+      </Button>
+    </Tooltip>
   )
   return (
     <>
-      <div className="flex flex-wrap items-center gap-1">
-        {node.type === 'audio' &&
-          node.data.audio?.mode === 'tts' &&
-          model?.fields.some((f) => f.key === 'pitch') &&
-          writable && (
-            <select
-              aria-label="插入停顿或语气词"
-              className="h-8 rounded-control bg-field px-2"
-              value=""
-              onChange={(e) =>
-                editor?.chain().focus().insertContent({ type: 'text', text: e.target.value }).run()
-              }
-            >
-              <option disabled value="">
-                插入停顿或语气词
-              </option>
-              {[
-                ['<#0.25#>', '停顿 0.25 秒'],
-                ['<#0.5#>', '停顿 0.5 秒'],
-                ['<#1#>', '停顿 1 秒'],
-                ['<#2#>', '停顿 2 秒'],
-                ['(laughs)', '笑声'],
-                ['(chuckle)', '轻笑'],
-                ['(sighs)', '叹气'],
-                ['(breath)', '呼吸'],
-                ['(gasps)', '惊叹'],
-                ['(coughs)', '咳嗽'],
-              ].map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
+      <div className="flex min-w-0 items-start justify-between gap-1 has-[>div:only-child:empty]:hidden">
+        <div
+          className={cn(
+            'flex min-w-0 flex-1 flex-wrap items-center gap-1.5 empty:hidden',
+            video && 'gap-1',
           )}
-        <TextAssistant node={node} />
-        {writable && references.length > 0 && (
-          <Button
-            variant="ghost"
-            className="h-8 px-2 text-sm"
-            title="用 Tab 识别已连接的编号、名称或文件名"
-            onClick={() => {
-              if (!editor) return
-              const parts = recognizeReferences(fromPromptContent(editor.getJSON()), references)
-              if (!parts) {
-                setError('未找到可识别的编号或唯一名称')
-                return
-              }
-              store.commands.editPrompt(node.id, parts)
-              setError('')
-            }}
-          >
-            识别引用 · Tab
-          </Button>
+        >
+          {tools}
+          {video && (
+            <>
+              <VideoReferenceTools
+                node={node}
+                canvasAction={addAction}
+                disabled={!writable || !editor}
+                insertMark={insert}
+              />
+              <VideoPromptActions
+                node={node}
+                insertText={insertText}
+                disabled={!writable || !editor}
+                canIdentify={hasReferences}
+                identify={identify}
+              />
+            </>
+          )}
+          {node.type === 'audio' &&
+            node.data.audio?.mode === 'tts' &&
+            model?.fields.some((f) => f.key === 'pitch') &&
+            writable && (
+              <Select
+                value=""
+                disabled={!editor}
+                onValueChange={(value) =>
+                  editor?.chain().focus().insertContent({ type: 'text', text: value }).run()
+                }
+              >
+                <SelectTrigger
+                  aria-label={t.pause}
+                  className="h-8 border-line bg-transparent text-soft hover:bg-accent"
+                >
+                  {t.pause}
+                </SelectTrigger>
+                <SelectContent className="w-44">
+                  {t.pauses.map(([value, label]) => (
+                    <SelectItem key={value} label={label} value={value}>
+                      {label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          {!video && <TextAssistant node={node} />}
+          {!video && writable && hasReferences && (
+            <Tooltip content={t.identifyHint}>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-7 gap-1.5 px-1.5 text-xs"
+                onClick={identify}
+              >
+                {t.identify}
+                <kbd className="rounded border border-line px-1 font-sans text-[10px] leading-4">
+                  Tab
+                </kbd>
+              </Button>
+            </Tooltip>
+          )}
+        </div>
+        {referenceActions && (
+          <div className="ml-auto flex shrink-0 items-center gap-1">{referenceActions}</div>
         )}
       </div>
+      {beforeReferences}
       <InlineReferencePreview
         editor={editor}
         items={references.map((ref) => ({
@@ -430,24 +471,27 @@ export function PromptInput({
         }))}
         focus={focus}
       />
-      {referenceActions ? (
-        <div className="flex min-w-0 items-start justify-between">
-          {referenceRow}
-          <div className="flex shrink-0 items-center gap-1 pr-1">{referenceActions}</div>
-        </div>
-      ) : (
-        referenceRow
-      )}
+      <PromptReferences
+        references={references}
+        disabled={!writable}
+        insert={insert}
+        remove={remove}
+        focus={focus}
+        reorder={(ids) => store.commands.reorderReferences(node.id, ids)}
+        frames={node.data.authoring?.videoMode === 'frames'}
+      />
       {prefix && prefixHost && createPortal(prefix, prefixHost)}
       <EditorContent
         editor={editor}
         className={cn(
-          'overflow-y-auto [&_.tiptap]:min-h-full',
-          expanded ? 'h-[min(50dvh,430px)]' : 'h-32',
+          'min-w-0 overflow-y-auto overscroll-contain [&_.tiptap]:min-h-full',
+          expanded ? 'h-[min(50dvh,430px)]' : 'h-24',
           node.type === 'video' &&
             !expanded &&
             'motion-safe:transition-[height] motion-safe:duration-[220ms] motion-safe:ease-out',
-          toolsOpen && !expanded && 'h-[clamp(3rem,50dvh-17.5rem,8rem)]',
+          toolsOpen &&
+            !expanded &&
+            (video ? 'h-[clamp(3rem,50dvh-17.5rem,4.5rem)]' : 'h-[clamp(3rem,50dvh-17.5rem,8rem)]'),
           toolsOpen && expanded && 'max-h-[max(3rem,100dvh-19rem)]',
           !hasPrefix &&
             '[&_p.is-editor-empty:first-child]:before:pointer-events-none [&_p.is-editor-empty:first-child]:before:float-left [&_p.is-editor-empty:first-child]:before:h-0 [&_p.is-editor-empty:first-child]:before:text-placeholder [&_p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]',
@@ -458,7 +502,11 @@ export function PromptInput({
         anchor={pickerAnchor}
         layout={addOpen ? 'composer' : 'caret'}
         label={addOpen ? canvasMessages.addPromptReference : undefined}
-        className={addOpen ? 'w-56 border border-border shadow-panel' : undefined}
+        className={
+          addOpen
+            ? 'w-64 rounded-[var(--radius-menu)] border border-border shadow-panel'
+            : undefined
+        }
         query={query}
         onQueryChange={setQuery}
         onClose={(restore) => {
@@ -472,16 +520,21 @@ export function PromptInput({
             }
           }
         }}
-        onSelect={insert}
-        items={candidates.map((source) => ({
-          id: source.id,
-          label: source.name,
-          kind: source.type as 'image' | 'video',
-          thumbnail: source.type === 'image' ? source.data.result?.url : undefined,
-          referenced: referencedIds.has(source.id),
-          keywords: references.find((ref) => ref.node.id === source.id)?.label,
-          issue: referenceIssue(document, node.id, source, model),
-        }))}
+        onSelect={addOpen ? toggleReference : insert}
+        items={choices}
+        selectionFooter={
+          addOpen && (
+            <CanvasReferenceTargets
+              items={choices}
+              expanded={expanded}
+              toggle={toggleReference}
+              close={() => {
+                setAddOpen(false)
+                addButton.current?.focus()
+              }}
+            />
+          )
+        }
         kinds={
           referenceUnavailable
             ? []
@@ -500,7 +553,15 @@ export function PromptInput({
             ? undefined
             : (['image', 'video'] as const)
                 .flatMap((kind) => {
-                  const max = (kind === 'image' ? model?.maxImages : model?.maxVideos) ?? 0
+                  const mode = node.data.authoring?.videoMode
+                  const max =
+                    mode === 'frames'
+                      ? kind === 'image'
+                        ? 2
+                        : 0
+                      : mode === 'edit' && kind === 'video'
+                        ? 1
+                        : ((kind === 'image' ? model?.maxImages : model?.maxVideos) ?? 0)
                   const count = new Set(
                     references
                       .filter((ref) => ref.node.type === kind)

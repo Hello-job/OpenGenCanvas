@@ -12,15 +12,20 @@ export function PrimaryButton({ className, type = 'submit', ...props }: ButtonPr
 export function IconButton({
   className,
   title,
+  variant = 'ghost',
   tooltipDisabled = false,
   ...props
 }: ButtonProps & { tooltipDisabled?: boolean }) {
   return (
     <Tooltip content={tooltipDisabled ? null : (title ?? props['aria-label'])} side="top">
       <Button
-        variant="ghost"
+        variant={variant}
         size="icon"
-        className={cn('size-9 shrink-0 rounded-lg text-foreground [&_svg]:size-3.5', className)}
+        className={cn(
+          'size-9 shrink-0 rounded-lg [&_svg]:size-3.5',
+          variant === 'ghost' && 'text-foreground',
+          className,
+        )}
         {...props}
       />
     </Tooltip>

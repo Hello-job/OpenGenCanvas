@@ -156,7 +156,7 @@ LibTV 已观察到独立 connectionId、起终节点与 handle，以及 connecti
 | canvases | id、owner_id、name、revision、viewport_x/y/zoom、创建/更新时间；不再有权威整图 document JSONB |
 | canvas_nodes | id、canvas_id、type、schema_version、name、position_x/y、width/height、z_index、data JSONB、last_task_id、创建/更新时间 |
 | canvas_edges | 独立连线记录；字段见上节 |
-| canvas_edit_leases | 已确定的单编辑会话资格、租约期限与 fencing generation |
+| canvas_collaboration_sessions | 每个页面独立的编辑会话、用户、代次和到期时间 |
 | canvas_save_requests | canvas_id、request_id、请求摘要、已提交结果；与该次变更同事务保存，用于响应丢失后安全重试 |
 | image_tasks | canvas_id、历史 node_id、user_id、模型/模板修订、冻结输入、请求幂等键、状态；首期单图输出 |
 | image_assets | user_id、MIME、宽高、字节数、存储位置与对象 key；视频扩展后置 |
@@ -181,7 +181,7 @@ JSONB 不等于允许任意结构：按 type + schema_version 校验字段类型
 | 加载画布 | `GET /api/v1/canvases/{id}` | canvas 元数据、viewport、nodes、edges；锁定同一画布一致性读取 |
 | 批量保存 | `POST /api/v1/canvases/{id}/batch` | requestId、baseRevision、sessionId、generation、nodes/edges 增删改，可选 name/viewport |
 | 核对保存 | `GET /api/v1/canvases/{id}/save-requests/{requestId}` | 已提交原响应；未提交 404 |
-| 获取/续租/接管 | `POST /api/v1/canvases/{id}/lease` | sessionId、generation、takeover；只读不授予新代次 |
+| 获取或续期 | `POST /api/v1/canvases/{id}/lease` | sessionId、generation。返回当前权限和 revision，各标签单独续期 |
 | 尽力释放 | `POST /api/v1/canvases/{id}/lease/release` | sessionId、generation；旧代次释放无效 |
 | 创建图片任务 | `POST /api/v1/image-tasks` | 原生成输入加 canvasId、canvasRevision、sessionId、leaseGeneration；Go 解析服务器图并核对输入 |
 | 查询任务 | `GET /api/v1/image-tasks` | 最近 50 条或指定任务 ID 批量查询 |
@@ -237,7 +237,7 @@ Worker 只更新任务、输出和素材，不改写节点 data。节点运行�
 首期单结果自动显示在仍存在、仍绑定该最新任务的节点，保留用户当前提示词和参数，成功后经普通保存批次提交 assetId。较早任务不能覆盖较新任务，Worker 不会重建已删除节点。编辑过的输入留作下一次生成，结果继续表示最近一次已提交任务；不会因为修改提示词而隐藏本次结果。
 离开页面后任务照常完成；重新进入时查询运行记录并显示可用结果。未自动应用的结果仍在历史中，可以选择“使用此结果”；不能为了刷新恢复绕过编辑资格修改节点。
 
-IndexedDB 保存基础 revision、恢复快照、未确认变更及在途 requestId/请求体。刷新后先核对在途请求是否已经成功，再恢复尚未确认的修改；只在基础版本匹配时继续提交。版本不匹配则保留恢复副本，不直接覆盖服务器。只读与主动接管沿用架构文档，接管后旧页面保留未同步草稿。
+IndexedDB 保存基础 revision、恢复快照、未确认变更及在途 requestId 和请求体。刷新后先核对在途请求是否已提交，再恢复草稿。个人画布多标签编辑详见[保存与恢复策略](architecture.md#个人画布自动保存与多标签策略)。
 
 ## 8. 已确定的首期节点交互
 
@@ -266,9 +266,9 @@ IndexedDB 保存基础 revision、恢复快照、未确认变更及在途 reques
 
 ## 9. 自动保存实现边界
 
-500ms 防抖、连续修改最多约 2 秒，串行提交差异；在途响应只确认基础版本，后续编辑留到下一批。网络失败复用完全相同的 requestId/请求体，约 3 秒后再试。409/423 停止写入并保留本地草稿，提供草稿副本或服务器版本，不自动合并。
+500ms 防抖、连续修改最多约 2 秒，串行提交差异；在途响应只确认基础版本，后续编辑留到下一批。网络失败复用完全相同的 requestId/请求体，约 3 秒后再试。个人画布的普通保存收到版本冲突后拉取新版本，合并独立修改并生成新批次。无法合并或会话失效时停止写入，保留本地草稿。
 
-IndexedDB 按用户/画布/页面 UUID 保存基础版本、当前快照、在途批次及请求 ID；sessionStorage 只记录当前标签的恢复指针。清理草稿使用本地递增序号，不能删除保存响应到达期间新增的输入。刷新使用新页面身份，先核对在途批次已提交结果，再比较版本；后台租约为 45 秒、10 秒续租。只读/接管属于单人编辑保护，不是多人实时协作。
+IndexedDB 按用户/画布/页面 UUID 保存基础版本、当前快照、在途批次及请求 ID；sessionStorage 只记录当前标签的恢复指针。清理草稿使用本地递增序号，不能删除保存响应到达期间新增的输入。刷新使用新页面身份，先核对在途批次已提交结果，再比较版本；后台租约为 45 秒、10 秒续租。切回标签或续期时检查已保存版本。关闭标签只释放当前页面的会话。
 
 视口与名称随画布保存；撤销历史、选中状态和展开弹层不跨刷新恢复。工作台打开 `/canvas/{id}`，`/canvas` 打开最近画布，没有时创建。列表当前仅最近 100 项，分页、删除画布、上传、S3 与视频执行不在本轮范围。
 

@@ -7,7 +7,7 @@ export function AdminError({ error, retry }: { error: string; retry?: () => void
   if (!error) return null
   if (!retry) return <ErrorToast message={error} />
   return (
-    <Alert className="mb-4 flex items-center justify-between gap-4">
+    <Alert className="bg-admin-cream mb-3 flex flex-wrap items-center justify-between gap-2 rounded-menu px-3 py-2 text-xs">
       {error}
       <Button variant="ghost" size="sm" onClick={retry}>
         {messages.retry}

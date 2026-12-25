@@ -22,9 +22,13 @@ export function prepareImageToolCanvas(scopeId: string, name: string, asset: Ima
 }
 
 export function prepareVideoReverseCanvas(scopeId: string, asset: VideoAsset) {
+  return prepareVideoToolCanvas(scopeId, '提示词反推', asset)
+}
+
+export function prepareVideoToolCanvas(scopeId: string, name: string, asset: VideoAsset) {
   return prepareToolCanvas(
     scopeId,
-    '提示词反推',
+    name,
     {
       id: crypto.randomUUID(),
       type: 'video',

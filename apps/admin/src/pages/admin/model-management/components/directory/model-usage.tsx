@@ -23,10 +23,11 @@ export function ModelUsage({ scope, model }: { scope: ModelAdminScope; model: Pu
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           align="end"
           sideOffset={6}
           aria-label="适用入口"
-          className="z-50 w-48 rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-sm shadow-panel"
+          className="z-50 w-48 border border-border bg-popover p-3 text-sm shadow-dropdown"
         >
           {query.isPending ? (
             <span role="status">正在载入…</span>

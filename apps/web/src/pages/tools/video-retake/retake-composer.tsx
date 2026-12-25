@@ -255,7 +255,8 @@ export function RetakeComposer({
             <GenerationCredits amount={estimatedCredits} description={cost} />
             <IconButton
               aria-label="提交重拍"
-              className="rounded-full bg-primary text-primary-foreground disabled:bg-secondary"
+              variant="brand"
+              className="rounded-full"
               disabled={!allowed}
               onClick={() => {
                 if (allowed && quoteInput)

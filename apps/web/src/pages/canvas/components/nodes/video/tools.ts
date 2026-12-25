@@ -1,3 +1,5 @@
+import { timelineWorkspaceTarget } from '../../../editor/video/timeline-media'
+import { isTimelineNode } from '../../../editor/video/timeline-node'
 import { lazy } from 'react'
 import { Film, Scissors, Camera, Split, Maximize } from 'lucide-react'
 import type { ToolWorkspaceDefinition } from '@/pages/canvas/components/tools/workspace-context'
@@ -6,6 +8,7 @@ import { VideoFrameTrigger } from './frame-trigger'
 export const videoWorkspaces: readonly ToolWorkspaceDefinition[] = [
   {
     id: 'video.timeline',
+    resolveTarget: timelineWorkspaceTarget,
     label: '视频剪辑',
     Icon: Film,
     Component: lazy(() => import('../production/timeline')),
@@ -44,10 +47,15 @@ export const videoTools: readonly ToolDefinition[] = [
     placements: ['node'],
     nodeTypes: ['video'],
     mutates: !tool.readOnly,
-    disabled: ({ editor, nodeId, openWorkspace }) =>
-      !openWorkspace ||
-      editor.read().nodes.find((node) => node.id === nodeId)?.data.result?.contentType !==
-        'video/mp4',
+    disabled: ({ editor, nodeId, openWorkspace }) => {
+      const node = editor.read().nodes.find((n) => n.id === nodeId)
+      return (
+        !openWorkspace ||
+        (isTimelineNode(node)
+          ? tool.id !== 'video.timeline'
+          : node?.data.result?.contentType !== 'video/mp4')
+      )
+    },
     run: ({ nodeId, openWorkspace }) => {
       if (nodeId) openWorkspace?.(tool.id, nodeId)
     },

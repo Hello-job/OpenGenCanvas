@@ -139,7 +139,7 @@ export function ComboboxContent({
         } as CSSProperties
       }
       className={cn(
-        'fixed z-[9999] w-(--combobox-trigger-width) overflow-hidden rounded-[var(--radius-dialog)] border border-border bg-popover text-popover-foreground will-change-[height,transform] outline-none',
+        'fixed z-[9999] w-(--combobox-trigger-width) overflow-hidden rounded-[var(--radius-menu)] border border-border bg-popover text-popover-foreground will-change-[height,transform] outline-none',
         className,
       )}
     >

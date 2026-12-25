@@ -240,6 +240,7 @@ export function DirectorSceneInspector() {
         {[
           ['角色标签', 'labelsVisible'],
           ['网格显示', 'gridVisible'],
+          ['机位模型', 'cameraRigsVisible'],
           ['地面', 'groundVisible'],
         ].map(([label, key]) => (
           <label key={key} className="flex items-center justify-between py-3">

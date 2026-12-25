@@ -4,6 +4,7 @@ import {
   findImageShortcut,
   type ImageShortcut,
 } from '@openmera/client/lib/tool-catalog'
+import { findUtility, type CatalogUtility } from '@/pages/tools/catalog/catalog-entries'
 import { createFileRoute } from '@tanstack/react-router'
 import { requireUser } from '@/lib/auth'
 import { ToolCatalogPage } from '@/pages/tools/catalog/tool-catalog-page'
@@ -13,6 +14,7 @@ export const Route = createFileRoute('/ai-tools')({
     s: Record<string, unknown>,
   ): ReturnType<typeof catalogSearch> & {
     tool?: ImageShortcut['id']
+    utility?: CatalogUtility
     job?: string
     mixed?: true
     result?: string
@@ -23,7 +25,8 @@ export const Route = createFileRoute('/ai-tools')({
     mixed: s.tool === 'studio' && s.mixed === true ? true : undefined,
     result: shortcutResourceId(s.result),
     node: shortcutResourceId(s.node),
-    tool: findImageShortcut(s.tool)?.id,
+    utility: findUtility(s.utility),
+    tool: findUtility(s.utility) ? undefined : findImageShortcut(s.tool)?.id,
   }),
   beforeLoad: ({ location }) => requireUser(false, location.pathname + location.searchStr),
   component: Page,
@@ -31,13 +34,14 @@ export const Route = createFileRoute('/ai-tools')({
 
 function Page() {
   const { user } = Route.useRouteContext()
-  const { scopeId, category, tool, mixed, job, result, node } = Route.useSearch()
+  const { scopeId, category, tool, utility, mixed, job, result, node } = Route.useSearch()
   return (
     <ToolCatalogPage
       key={scopeId ?? `personal:${user.id}`}
       user={user}
       scopeId={scopeId}
       category={category}
+      utility={utility}
       job={job}
       mixed={mixed}
       shortcut={findImageShortcut(tool)}

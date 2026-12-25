@@ -34,6 +34,9 @@ export function connectNodes(
         id: crypto.randomUUID(),
         source,
         target,
+        ...(document.nodes.some((n) => n.id === source && n.type === 'director') && {
+          derived: true,
+        }),
         order:
           Math.max(
             -1,

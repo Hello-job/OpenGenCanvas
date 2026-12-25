@@ -197,7 +197,6 @@ export function ChannelDiscovery({
         <EditorDialog
           title={`${connection.name} · ${discovered.length} 个模型`}
           size="lg"
-          className="h-auto max-h-[80dvh]"
           dirty={selection.size > 0}
           busy={admin.busy}
           close={() => setOpen(false)}
