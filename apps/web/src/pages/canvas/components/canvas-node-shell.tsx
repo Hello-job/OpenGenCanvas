@@ -193,7 +193,7 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
         single &&
         !inlineGrid &&
         (mediaEditor ? (
-          <MediaPromptToolbar id={node.id}>
+          <MediaPromptToolbar id={node.id} video={node.type === 'video'}>
             <Editor node={node} />
           </MediaPromptToolbar>
         ) : (

@@ -1,6 +1,7 @@
 import { GenerationCredits } from '@/components/credits/generation-credits'
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
 import { submitAndWait } from '../editor/groups/execution'
+import { videoGenerationCount } from '../editor/video/generation-count'
 import { useContext, useEffect, useState, useRef } from 'react'
 import { useStore } from 'zustand'
 import { ArrowUp, Zap } from 'lucide-react'
@@ -26,9 +27,8 @@ export function MediaGenerateButton({
   const generation = useContext(ImageGenerationContext)
   const task = useImageNodeTask(editor, nodeId)
   const submission = useStore(editor.images.state, (s) => s.submissions[nodeId])
-  const count = useStore(
-    editor.document,
-    (s) => s.nodes.find((n) => n.id === nodeId)?.data.authoring?.videoCount ?? 1,
+  const count = useStore(editor.document, (s) =>
+    videoGenerationCount(s.nodes.find((n) => n.id === nodeId)?.data.authoring?.videoCount),
   )
   const stop = useRef(false)
   const [index, setIndex] = useState(0),

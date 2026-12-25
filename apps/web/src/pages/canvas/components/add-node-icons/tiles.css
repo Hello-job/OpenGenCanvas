@@ -1,0 +1,39 @@
+.add-node-icon {
+  --tile: color-mix(in srgb, var(--color-canvas-menu), var(--color-contrast) 8%);
+  background-color: var(--tile);
+  background-image: linear-gradient(155deg, #ffffff12, transparent 90%);
+  box-shadow:
+    inset 0 1px 0 #ffffff0a,
+    var(--shadow-control);
+}
+
+.add-node-icon > span {
+  background-color: color-mix(in srgb, var(--color-muted-foreground), var(--color-soft));
+}
+
+.add-node-item [data-context-menu-highlight] {
+  pointer-events: none;
+  background-color: transparent;
+}
+
+.add-node-item:focus:hover,
+[data-pointing='false'] .add-node-item:focus-visible {
+  [data-context-menu-highlight] {
+    background-color: color-mix(in srgb, var(--color-contrast) 7%, transparent);
+  }
+
+  .add-node-icon {
+    background-color: color-mix(in srgb, var(--tile), currentColor 23%);
+  }
+
+  .add-node-icon > span {
+    background-color: color-mix(in srgb, var(--color-foreground), currentColor 32%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .add-node-icon,
+  .add-node-icon > span {
+    transition: background-color 150ms ease-out;
+  }
+}

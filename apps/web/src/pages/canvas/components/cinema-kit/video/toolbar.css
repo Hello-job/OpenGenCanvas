@@ -1,0 +1,181 @@
+.video-pocket-swatches {
+  transform-origin: 9px 10px;
+}
+
+.video-pocket-slate {
+  transform-origin: 21px 10px;
+}
+
+.video-pocket-lens {
+  transform-origin: 14px 7.8px;
+}
+
+.video-pocket-arrow {
+  transform-origin: 15px 16.6px;
+}
+
+.video-toolbar-toggle[aria-expanded='false'] .video-pocket {
+  transform: translateY(-2px);
+}
+
+.video-toolbar-toggle[aria-expanded='false'] .video-pocket-swatches {
+  transform: translate(3.9px, 8.3px) rotate(24deg) scale(0.77);
+}
+
+.video-toolbar-toggle[aria-expanded='false'] .video-pocket-slate {
+  transform: translate(-3px, 8.4px) rotate(-24deg) scale(0.73);
+}
+
+.video-toolbar-toggle[aria-expanded='false'] .video-pocket-lens {
+  transform: translate(1px, 7.8px) rotate(40deg) scale(0.66);
+}
+
+.video-toolbar-toggle[aria-expanded='false'] .video-pocket-arrow {
+  transform: scaleY(-1);
+}
+
+.video-toolbar-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.2;
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  filter: saturate(1.24);
+}
+
+.video-toolbar-light[data-open='false'] {
+  opacity: 0;
+}
+
+/* Keep the wave at the same height in the compact and expanded editors. */
+.video-toolbar-light [data-floor-layer='color'] {
+  bottom: clamp(-185px, -28cqw, -170px);
+  height: clamp(334px, 55cqw, 363px);
+}
+
+.video-toolbar-light [data-floor-layer='light'] {
+  bottom: clamp(-152px, -23cqw, -140px);
+  height: clamp(280px, 46cqw, 304px);
+}
+
+.video-toolbar-light [data-floor-drift] {
+  transform: translate(3cqw, -0.5cqw) scale(1.018, 1.025);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .video-pocket,
+  .video-pocket > g,
+  .video-pocket-arrow {
+    transition: transform 210ms cubic-bezier(0.21, 0.86, 0.29, 1);
+  }
+  .video-toolbar-light {
+    transition: opacity 210ms ease-out;
+  }
+  .video-toolbar-light[data-open='true'] [data-floor-drift] {
+    animation: video-toolbar-drift 19s ease-in-out infinite;
+  }
+  .video-toolbar-light[data-open='true'] [data-floor-layer='light'] [data-floor-drift] {
+    animation-duration: 24s;
+    animation-delay: -2.2s;
+  }
+  .video-toolbar-core {
+    transition: transform 420ms ease-out;
+  }
+}
+
+@keyframes video-toolbar-drift {
+  48% {
+    transform: translate(-4.5cqw, 0.2cqw) scale(0.975, 0.985);
+  }
+}
+
+.video-toolbar .reel-trigger {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 90%, var(--color-contrast) 5%);
+  box-shadow: inset 0 1px var(--color-line);
+}
+
+.video-toolbar .reel-trigger:hover,
+.video-toolbar .reel-trigger[data-state='open'] {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 86%, var(--color-contrast) 10%);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.video-toolbar .reel-trigger[data-state='open'] {
+  box-shadow: inset 0 0 0 1px var(--color-selection);
+}
+
+.video-toolbar-dial {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 31px;
+  pointer-events: none;
+}
+
+.video-toolbar-dial > * {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+}
+
+.video-toolbar-bezel,
+.video-toolbar-core {
+  background: url('./toolbar-dials.webp') var(--dial-x) 50.25% / 513% auto no-repeat;
+}
+
+.video-toolbar-dial[data-dial='style'] {
+  --dial-x: 1.48%;
+}
+.video-toolbar-dial[data-dial='palette'] {
+  --dial-x: 25.73%;
+}
+.video-toolbar-dial[data-dial='composition'] {
+  --dial-x: 49.98%;
+}
+.video-toolbar-dial[data-dial='pace'] {
+  --dial-x: 74.15%;
+}
+.video-toolbar-dial[data-dial='camera'] {
+  --dial-x: 98.4%;
+}
+
+.video-toolbar-face {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-toolbar-dial[data-dial='composition'] .video-toolbar-face {
+  background: radial-gradient(circle at top, #38404a, #0f141a 88%);
+}
+
+.video-toolbar-core {
+  flex: 1;
+  /* The artwork's inner disc occupies roughly three quarters of each sprite. */
+  scale: 1.34;
+}
+
+.video-toolbar-glint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #bcf8ff 0 6%, #35aaff99 17%, #065aff38 31%, transparent 52%);
+  mix-blend-mode: screen;
+}
+
+@container (max-width: 632px) {
+  .video-toolbar-dial {
+    width: 31px;
+  }
+}
+
+@container (max-width: 573px) {
+  .video-toolbar-dial {
+    height: 26px;
+    transform: scale(0.84);
+  }
+}

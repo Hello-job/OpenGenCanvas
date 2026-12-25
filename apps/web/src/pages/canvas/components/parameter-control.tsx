@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from 'react'
 import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
 import { Input } from '@openmera/ui/components/ui/input'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { RangeSlider } from '@/components/ui/beui/range-slider'
+import { RangeSlider, type RangeSliderProps } from '@/components/ui/beui/range-slider'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
 import { cn } from '@openmera/ui/lib/utils'
@@ -69,18 +69,66 @@ function ParameterNumber({
     </Tooltip>
   )
 }
+
+type SliderInteraction = {
+  onBegin: () => void
+  onEnd: () => void
+  compactSlider?: boolean
+}
+
+export function ParameterSlider({
+  label,
+  value,
+  formatValueText,
+  onBegin,
+  onEnd,
+  compactSlider,
+  error,
+  ...slider
+}: SliderInteraction &
+  Pick<RangeSliderProps, 'min' | 'max' | 'step' | 'disabled' | 'aria-label' | 'onValueChange'> & {
+    label: string
+    value: number
+    formatValueText: (value: number) => string
+    error?: string
+  }) {
+  return (
+    <div
+      className={cn('min-w-0', compactSlider ? 'space-y-1' : 'space-y-1.5')}
+      onPointerDownCapture={onBegin}
+      onPointerUp={onEnd}
+      onPointerCancel={onEnd}
+      onFocus={onBegin}
+      onBlur={onEnd}
+    >
+      {error && <FieldError className="mb-2">{error}</FieldError>}
+      <div className="flex items-center justify-between text-soft">
+        <span>{label}</span>
+        <span className="text-foreground tabular-nums">{formatValueText(value)}</span>
+      </div>
+      <RangeSlider
+        aria-label={label}
+        {...slider}
+        value={value}
+        formatValueText={formatValueText}
+        className={cn('bg-accent text-foreground', compactSlider && 'h-8')}
+        thumbClassName={compactSlider ? 'h-5' : undefined}
+      />
+    </div>
+  )
+}
+
 export function ParameterControl({
   field,
   value,
   change,
   onBegin,
   onEnd,
-}: {
+  compactSlider,
+}: SliderInteraction & {
   field: ParameterField
   value: ParameterValue | undefined
   change: (value: ParameterValue) => void
-  onBegin: () => void
-  onEnd: () => void
 }) {
   const id = useId(),
     invalid = !validValue(field, value)
@@ -101,33 +149,22 @@ export function ParameterControl({
     const format = (next: number) =>
       range ? `${next}${field.unit}` : `${durationOptions[next]?.value ?? '—'}秒`
     return (
-      <div
-        className="min-w-0 space-y-1.5"
-        onPointerDownCapture={() => onBegin()}
-        onPointerUp={() => onEnd()}
-        onPointerCancel={() => onEnd()}
-        onFocus={() => onBegin()}
-        onBlur={() => onEnd()}
-      >
-        {invalid && <FieldError className="mb-2">{parameterLabel(field, value)} 不支持</FieldError>}
-        <div className="flex items-center justify-between text-soft">
-          <span>{field.label}</span>
-          <span className="text-foreground tabular-nums">{format(current)}</span>
-        </div>
-        <RangeSlider
-          aria-label={field.label}
-          value={current}
-          min={range ? field.min : 0}
-          max={range ? field.max : durationOptions.length - 1}
-          step={range ? field.step : 1}
-          formatValueText={format}
-          onValueChange={(next) => {
-            const duration = range ? next : durationOptions[next]?.value
-            if (duration !== undefined && validValue(field, duration)) change(duration)
-          }}
-          className="bg-accent text-foreground"
-        />
-      </div>
+      <ParameterSlider
+        label={field.label}
+        value={current}
+        min={range ? field.min : 0}
+        max={range ? field.max : durationOptions.length - 1}
+        step={range ? field.step : 1}
+        formatValueText={format}
+        compactSlider={compactSlider}
+        onBegin={onBegin}
+        onEnd={onEnd}
+        error={invalid ? `${parameterLabel(field, value)} 不支持` : undefined}
+        onValueChange={(next) => {
+          const duration = range ? next : durationOptions[next]?.value
+          if (duration !== undefined && validValue(field, duration)) change(duration)
+        }}
+      />
     )
   }
   const sizeOptions = imageSizeOptions(field)

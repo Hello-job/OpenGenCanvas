@@ -16,8 +16,16 @@ const guides: Record<string, [string, number, number]> = {
   depth: ['M0 0L78 42L160 0M0 90L78 42L160 90', 78, 42],
   space: ['M0 70H160', 125, 62],
 }
-export function GuideIcon({ id }: { id: string }) {
+export function GuideIcon({ id, dial = false }: { id: string; dial?: boolean }) {
   const [lines, x, y] = guides[id]
+  if (dial) {
+    return (
+      <svg viewBox="0 0 160 90" preserveAspectRatio="none" className="size-full" aria-hidden>
+        <path d={lines} stroke="#fffa" vectorEffect="non-scaling-stroke" fill="none" />
+        <ellipse cx={x} cy={y} rx="14" ry="8" fill="#ff982f" stroke="#411b00" strokeWidth="2" />
+      </svg>
+    )
+  }
   return (
     <svg viewBox="0 0 160 90" className="size-full bg-[#372d55]" aria-hidden>
       <path d="M0 45L24 22L58 54L95 29L160 50V90H0Z" fill="#645284" />

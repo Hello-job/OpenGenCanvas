@@ -146,6 +146,7 @@ export function ReferencePicker({
     setBranch(null)
   }
   const keyDown = (event: KeyboardEvent) => {
+    if (selectionFooter && event.target !== input.current) return
     if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
     if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
       event.preventDefault()
@@ -167,14 +168,14 @@ export function ReferencePicker({
     } else if (event.key === 'ArrowLeft' && branch) {
       event.preventDefault()
       back()
-    } else if (event.key === 'Tab') onClose(false)
+    } else if (event.key === 'Tab' && !selectionFooter) onClose(false)
   }
   const rows = (choices: ReferenceChoice[], scope: string) => (
     <div
       role="listbox"
       id={`${id}-${scope}`}
       aria-label={scope === 'root' ? '引用资源' : labels[scope as Branch]}
-      className="min-h-0 overflow-y-auto p-1"
+      className={cn('min-h-0 overflow-y-auto py-1', !selectionFooter && 'px-1')}
     >
       {choices.map((item) => (
         <Tooltip key={item.id} content={item.issue} side="right">
@@ -316,10 +317,10 @@ export function ReferencePicker({
           )}
         >
           <div className="flex max-h-[min(400px,var(--radix-popover-content-available-height))] flex-col">
-            <div className="relative m-1.5 shrink-0">
+            <div className={cn('relative shrink-0', !selectionFooter && 'm-1.5')}>
               <Search
                 className={cn(
-                  'pointer-events-none absolute top-2.5 size-3.5 text-soft',
+                  'pointer-events-none absolute top-1/2 size-3.5 -translate-y-1/2 text-soft',
                   composer ? 'right-2.5' : 'left-2.5',
                 )}
               />
@@ -341,6 +342,7 @@ export function ReferencePicker({
                 className={cn(
                   'h-9 w-full rounded-lg bg-transparent py-0 text-sm focus-visible:outline-none',
                   composer ? 'border-0 pr-8 pl-2 placeholder:text-foreground' : 'pl-8',
+                  selectionFooter && 'h-8 placeholder:text-muted-foreground',
                 )}
               />
             </div>
@@ -348,13 +350,21 @@ export function ReferencePicker({
               <p className="px-3 py-1 text-sm text-soft">已引用</p>
             )}
             {rows(rootItems, 'root')}
-            {selectionFooter}
-            {limit && (!composer || selectionFooter) && (
+            {(selectionFooter || (limit && !composer)) && (
               <div
-                aria-label="模型引用上限"
-                className="shrink-0 border-t border-line px-3 py-2 text-sm text-soft"
+                className={cn(
+                  'shrink-0 border-t border-line text-soft',
+                  selectionFooter
+                    ? 'flex items-center gap-2 pt-2 pl-2 text-xs'
+                    : 'px-3 py-2 text-sm',
+                )}
               >
-                {limit}
+                {limit && (
+                  <span role="status" aria-label="模型引用上限" className="tabular-nums">
+                    {limit}
+                  </span>
+                )}
+                {selectionFooter}
               </div>
             )}
           </div>

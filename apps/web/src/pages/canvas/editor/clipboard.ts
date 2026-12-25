@@ -3,6 +3,7 @@ import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
 import { safeVectorSource } from './image/svg-source'
 import { isRecord } from './nodes/draft-data'
 import { nodePolicies } from './nodes/builtins'
+import { videoGenerationCount } from './video/generation-count'
 
 export function parseClipboardNode(text: string, catalog: ModelTemplate[] = []): CanvasNode | null {
   if (text.length > 200_000) return null
@@ -81,7 +82,7 @@ export function parseClipboardNode(text: string, catalog: ModelTemplate[] = []):
           videoCount >= 1 &&
           videoCount <= 8
         )
-          settings.videoCount = videoCount
+          settings.videoCount = videoGenerationCount(videoCount)
       } else if (n.type === 'image' && typeof a.svg === 'string' && a.svg.length <= 105000) {
         settings.svg = safeVectorSource(a.svg)
       }

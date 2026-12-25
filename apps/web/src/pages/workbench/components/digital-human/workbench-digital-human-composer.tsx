@@ -1,6 +1,6 @@
 import { GenerationCredits } from '@/components/credits/generation-credits'
 import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowUp, AudioLines, FolderOpen, Plus, Upload, Speech } from 'lucide-react'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
@@ -39,7 +39,6 @@ type Props = {
   active: boolean
   onBusyChange: (busy: boolean) => void
   onDirtyChange: (dirty: boolean) => void
-  modePicker: ReactNode
 }
 type Dialog = 'characters' | 'images' | 'voices' | 'audios'
 export function WorkbenchDigitalHumanComposer({
@@ -49,7 +48,6 @@ export function WorkbenchDigitalHumanComposer({
   active,
   onBusyChange,
   onDirtyChange,
-  modePicker,
 }: Props) {
   const catalog = useQuery({
     queryKey: ['digital-human-options', userId],
@@ -221,7 +219,7 @@ export function WorkbenchDigitalHumanComposer({
     <>
       <div className="flex min-h-[158px] min-w-0 flex-col justify-between gap-4 rounded-3xl border border-line bg-[#1c1c1c] p-4 text-sm focus-within:border-border-strong light:bg-field">
         <div className="flex min-w-0 flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-3">
-          <div className="flex shrink-0 gap-6 px-2 py-1.5">
+          <div className="flex shrink-0 gap-6 px-2 py-1">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -315,7 +313,6 @@ export function WorkbenchDigitalHumanComposer({
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1 sm:gap-2">
-          {modePicker}
           <div className="max-w-44 min-w-0">
             <ToolModelPicker
               compact

@@ -97,11 +97,11 @@ describe('independent image and video views', () => {
     expect(videoHtml).toContain('视频节点编辑器')
     expect(videoHtml).toContain('aria-label="添加引用资源"')
     expect(videoHtml).not.toContain('视频特效库')
+    expect(videoHtml).not.toContain('角色库')
     for (const label of [
       '上传',
       '画布参考',
       '标记',
-      '角色库',
       '预设提示词',
       '更多',
       '选择视频参考模式',

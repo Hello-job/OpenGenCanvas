@@ -1,5 +1,6 @@
 import { NodeToolbar, Position, useStore } from '@xyflow/react'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { cn } from '@openmera/ui/lib/utils'
 
 // React Flow positions the toolbar below the node without measuring its content.
 // Flip above the node when possible, leaving room for its own action bar.
@@ -20,7 +21,15 @@ export function promptOffset(
   return `${x}px ${y - below}px`
 }
 
-export function MediaPromptToolbar({ id, children }: { id: string; children: ReactNode }) {
+export function MediaPromptToolbar({
+  id,
+  video,
+  children,
+}: {
+  id: string
+  video: boolean
+  children: ReactNode
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const [panelHeight, setPanelHeight] = useState(0)
   useLayoutEffect(() => {
@@ -51,7 +60,12 @@ export function MediaPromptToolbar({ id, children }: { id: string; children: Rea
     >
       <div
         ref={ref}
-        className="nodrag nopan nowheel max-h-[calc(100dvh-156px)] overflow-y-auto overscroll-contain rounded-[var(--radius-content)] shadow-panel"
+        className={cn(
+          'nodrag nopan nowheel shadow-panel',
+          video
+            ? 'rounded-dialog'
+            : 'max-h-[calc(100dvh-156px)] overflow-y-auto overscroll-contain rounded-[var(--radius-content)]',
+        )}
       >
         {children}
       </div>

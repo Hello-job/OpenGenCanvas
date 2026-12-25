@@ -16,8 +16,10 @@ import { FormError } from '@openmera/ui/components/ui/form-error'
 import { cn } from '@openmera/ui/lib/utils'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { useCanvasEditor, useCanvasNodeWritable } from '../../context'
-import { useCanvasModels } from '../../../hooks/use-canvas-data'
+import { ParameterSlider } from '../../parameter-control'
+import { useCanvasHistory, useCanvasModels } from '../../../hooks/use-canvas-data'
 import type { CanvasNode } from '../../../editor/document'
+import { MAX_VIDEO_COUNT, videoGenerationCount } from '../../../editor/video/generation-count'
 import {
   automaticVideoLabel,
   suggestedVideoMode,
@@ -194,7 +196,7 @@ export function VideoModeStatus({ node, inputs }: VideoProps) {
   const { catalog } = useCanvasModels(editor)
   const model = catalog.find((m) => m.id === node.data.generation?.modelId)
   const [error, setError] = useState('')
-  const count = node.data.authoring?.videoCount ?? 1
+  const count = videoGenerationCount(node.data.authoring?.videoCount)
   const mode = node.data.authoring?.videoMode ?? 'auto'
   const audio = inputs.find((input) => input.type === 'audio')
   const issues = videoModeIssues(inputs, model)
@@ -268,28 +270,24 @@ export function VideoModeStatus({ node, inputs }: VideoProps) {
 export function VideoCountControl({ node }: { node: CanvasNode }) {
   const editor = useCanvasEditor()
   const writable = useCanvasNodeWritable(node.id)
-  const count = node.data.authoring?.videoCount ?? 1
+  const history = useCanvasHistory(editor)
+  const count = videoGenerationCount(node.data.authoring?.videoCount)
   return (
-    <div role="group" aria-label={t.countLabel} className="grid gap-2">
-      <span className="text-soft">{t.count}</span>
-      <div className="grid grid-cols-4 gap-2">
-        {Array.from({ length: 8 }, (_, index) => index + 1).map((n) => (
-          <Button
-            key={n}
-            variant="ghost"
-            size="sm"
-            pressScale={1}
-            className="border border-line px-1 font-normal text-soft hover:bg-surface-hover aria-pressed:border-selection aria-pressed:bg-accent aria-pressed:text-foreground"
-            disabled={!writable}
-            aria-pressed={n === count}
-            onClick={() => {
-              if (n !== count) editor.commands.setAuthoring(node.id, { videoCount: n })
-            }}
-          >
-            {t.countValue(n)}
-          </Button>
-        ))}
-      </div>
-    </div>
+    <ParameterSlider
+      label={t.count}
+      aria-label={t.countLabel}
+      value={count}
+      min={1}
+      max={MAX_VIDEO_COUNT}
+      step={1}
+      formatValueText={t.countValue}
+      compactSlider
+      disabled={!writable}
+      onBegin={history.begin}
+      onEnd={history.end}
+      onValueChange={(next) => {
+        if (next !== count) editor.commands.setAuthoring(node.id, { videoCount: next })
+      }}
+    />
   )
 }

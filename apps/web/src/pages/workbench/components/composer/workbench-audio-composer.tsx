@@ -1,5 +1,5 @@
 import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { SlidersHorizontal } from 'lucide-react'
 import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
@@ -30,7 +30,6 @@ export function WorkbenchAudioComposer({
   mode,
   scopeId,
   writable,
-  modePicker,
   active = true,
   onBusyChange,
   onDirtyChange,
@@ -39,7 +38,6 @@ export function WorkbenchAudioComposer({
   mode: 'music' | 'audio'
   scopeId: string
   writable: boolean
-  modePicker: ReactNode
   active?: boolean
   onBusyChange?: (value: boolean) => void
   onDirtyChange?: (value: boolean) => void
@@ -157,7 +155,6 @@ export function WorkbenchAudioComposer({
         }}
       />
       <div className="flex min-w-0 flex-wrap items-center gap-1 self-end">
-        {modePicker}
         {mode === 'audio' && (
           <Select
             value={audioMode}
@@ -216,7 +213,7 @@ export function WorkbenchAudioComposer({
             </Popover.Portal>
           </Popover.Root>
         )}
-        <div className="ml-auto max-w-44 min-w-0">
+        <div className="max-w-44 min-w-0">
           <ToolModelPicker
             kind="audio"
             models={models}
@@ -228,7 +225,8 @@ export function WorkbenchAudioComposer({
         </div>
         <Button
           size="sm"
-          variant="generate"
+          variant="brand"
+          className="ml-auto h-9 px-4"
           disabled={locked || !prompt.trim()}
           onClick={() => void openCanvas()}
         >
