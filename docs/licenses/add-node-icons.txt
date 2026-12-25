@@ -1,0 +1,41 @@
+图标用于 apps/web/src/pages/canvas/components/add-node-icons/ 的本地 SVG 遮罩。
+
+MingCute Design · https://github.com/Richard9394/MingCute
+来源 @iconify-json/mingcute 1.2.10，保留原始图形路径，封装为独立 SVG。
+许可 Apache-2.0，全文见 apps/web/public/third-party/mediapipe-Apache-2.0.txt。
+  text.svg  text-fill
+  ai.svg  sparkles-fill
+  script.svg  paper-fill
+  video.svg  play-fill
+  director.svg  box-3-fill
+  audio.svg  voice-fill
+  timeline.svg  clapperboard-fill
+  image-editor.svg  pencil-fill
+  vector.svg  pen-fill
+  upload.svg  upload-2-fill
+
+Phosphor Icons · https://github.com/phosphor-icons/phosphor-core
+来源 @phosphor-icons/core 2.1.1
+  image.svg  mountains-fill
+
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

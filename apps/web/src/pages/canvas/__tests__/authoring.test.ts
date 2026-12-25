@@ -113,6 +113,7 @@ describe('canvas authoring', () => {
       videoCount: 3,
       videoMode: 'frames',
     })
+    expect(parse('video', { videoCount: 8 })).toEqual({ videoCount: 4 })
     expect(parse('video', { videoCount: 30, videoMode: 'invalid' })).toBeUndefined()
     expect(parse('text', { videoEffectId: 'ink' })).toEqual({ videoEffectId: 'ink' })
   })

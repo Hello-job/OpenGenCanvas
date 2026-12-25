@@ -5,6 +5,8 @@ import { useStore } from 'zustand'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
 import { EditorContext } from '../components/context'
+import { MediaGenerateButton } from '../components/media-generate-button'
+import { ImageGenerationContext } from '../components/nodes/image/execution-context'
 import { PromptEditorFrame } from '../components/prompt-editor-frame'
 import { promptOffset } from '../components/media-prompt-toolbar'
 import {
@@ -123,6 +125,13 @@ afterEach(async () => {
   vi.unstubAllGlobals()
 })
 async function mount(inputs: CanvasNode[] = [], models = [seed, standard]) {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  )
   const editor = createCanvasEditor(models)
   const id = editor.commands.add('video', { x: 400, y: 0 })!
   editor.document.setState((state) => ({
@@ -155,6 +164,12 @@ function button(label: string) {
   return el
 }
 const click = async (label: string) => act(async () => button(label).click())
+const countSlider = () =>
+  host.querySelector<HTMLElement>('[role="slider"][aria-label="视频候选数量"]')!
+const adjustCount = async (key: string) =>
+  act(async () => {
+    countSlider().dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }))
+  })
 
 it('keeps unavailable modes focusable and explains missing inputs without changing the document', async () => {
   const { editor, current } = await mount()
@@ -224,14 +239,82 @@ it('sets source duration, preserves candidate count, and returns to auto for a d
     'resolution',
     'audio',
   ])
-  await click('8 条')
-  expect(current().data.authoring?.videoCount).toBe(8)
+  expect(countSlider().getAttribute('aria-valuemin')).toBe('1')
+  expect(countSlider().getAttribute('aria-valuemax')).toBe('4')
+  expect(countSlider().getAttribute('aria-valuetext')).toBe('1 条')
+  await adjustCount('ArrowRight')
+  expect(current().data.authoring?.videoCount).toBe(2)
+  await adjustCount('End')
+  await adjustCount('ArrowRight')
+  expect(countSlider().getAttribute('aria-valuetext')).toBe('4 条')
   await act(async () => editor.commands.setModel(id, standard.id))
-  expect(current().data.authoring).toMatchObject({ videoMode: 'auto', videoCount: 8 })
+  expect(current().data.authoring).toMatchObject({ videoMode: 'auto', videoCount: 4 })
   expect(button('视频编辑').getAttribute('aria-description')).toContain('Seedance 2.5')
   await act(async () => editor.session.setState({ writable: false }))
-  await click('1 条')
+  expect(countSlider().getAttribute('aria-disabled')).toBe('true')
+  await adjustCount('Home')
+  expect(current().data.authoring?.videoCount).toBe(4)
+})
+it('caps legacy counts without rewriting the original node and undoes a drag in one step', async () => {
+  const { editor, id, current } = await mount()
+  await act(async () => editor.commands.setAuthoring(id, { videoCount: 8 }))
+  expect(countSlider().getAttribute('aria-valuetext')).toBe('4 条')
   expect(current().data.authoring?.videoCount).toBe(8)
+  const track = countSlider().closest<HTMLElement>('[data-slot="range-slider"]')!
+  track.getBoundingClientRect = () => new DOMRect(0, 0, 300, 32)
+  for (const [type, clientX] of [
+    ['pointerdown', 200],
+    ['pointermove', 100],
+    ['pointerup', 100],
+  ] as const) {
+    await act(async () => {
+      track.dispatchEvent(new MouseEvent(type, { clientX, bubbles: true }))
+    })
+  }
+  expect(current().data.authoring?.videoCount).toBe(2)
+  await act(async () => editor.commands.undo())
+  expect(current().data.authoring?.videoCount).toBe(8)
+  expect(countSlider().getAttribute('aria-valuenow')).toBe('4')
+})
+it('submits only four candidates for a legacy eight-video draft', async () => {
+  const editor = createCanvasEditor([seed])
+  const id = editor.commands.add('video', { x: 0, y: 0 })!
+  editor.commands.edit(id, '落日')
+  editor.commands.setAuthoring(id, { videoCount: 8 })
+  const submit = vi.fn<(nodeId: string) => Promise<void>>(async (nodeId) => {
+    const result = media(crypto.randomUUID(), 5000).data.result
+    if (result?.contentType !== 'video/mp4') throw Error('Missing video')
+    editor.images.acceptTask(nodeId, {
+      id: crypto.randomUUID(),
+      requestId: crypto.randomUUID(),
+      nodeId,
+      kind: 'video',
+      modelId: seed.id,
+      modelName: seed.name,
+      templateRevision: seed.revision,
+      prompt: '落日',
+      parameters: {},
+      inputAssetIds: [],
+      status: 'succeeded',
+      progress: 100,
+      errorCode: '',
+      createdAt: result.createdAt,
+      updatedAt: result.createdAt,
+      result,
+    })
+  })
+  await act(async () =>
+    root.render(
+      <EditorContext.Provider value={editor}>
+        <ImageGenerationContext.Provider value={{ submit, refresh: () => {}, error: '' }}>
+          <MediaGenerateButton nodeId={id} video />
+        </ImageGenerationContext.Provider>
+      </EditorContext.Provider>,
+    ),
+  )
+  await act(async () => host.querySelector<HTMLButtonElement>('button[aria-label="生成"]')!.click())
+  expect(submit).toHaveBeenCalledTimes(4)
+  expect(host.querySelector('[role="alert"]')).toBeNull()
 })
 it('omits modes absent from the whole catalog and rejects duplicates or invalid media', async () => {
   await mount([], [standard])

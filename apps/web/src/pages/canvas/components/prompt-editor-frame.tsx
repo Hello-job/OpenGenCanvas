@@ -4,6 +4,7 @@ import * as Dialog from '@openmera/ui/components/ui/dialog'
 import { ChevronDown, Clapperboard, Maximize2, X } from 'lucide-react'
 import { cn } from '@openmera/ui/lib/utils'
 import { motion, useReducedMotion } from 'motion/react'
+import { VideoToolbarLight, VideoToolbarToggleIcon } from './cinema-kit/video/toolbar-art'
 
 const editorSurface =
   'flex min-w-0 flex-col gap-3 rounded-[var(--radius-content)] border border-contrast/10 bg-canvas-prompt p-3 text-sm shadow-panel focus-within:border-border-strong'
@@ -31,24 +32,26 @@ function MediaPromptEditor({
   const [showTools, setShowTools] = useState(video)
   const reduceMotion = useReducedMotion()
   const controlsId = useId()
-  const expandRef = useRef<HTMLButtonElement>(null)
-  const collapseRef = useRef<HTMLButtonElement>(null)
+  const promptToggleRef = useRef<HTMLButtonElement>(null)
+  const toolbarToggleRef = useRef<HTMLButtonElement>(null)
   const moveFocus = useRef(false)
 
   useLayoutEffect(() => {
     if (moveFocus.current) {
-      const toggle = showTools ? collapseRef : expandRef
+      const toggle = showTools && !video ? toolbarToggleRef : promptToggleRef
       toggle.current?.focus({ preventScroll: true })
       moveFocus.current = false
     }
-  }, [showTools])
+  }, [showTools, video])
 
   function renderToggle(close: boolean) {
     return (
       <IconButton
-        ref={close ? collapseRef : expandRef}
+        ref={close && !video ? toolbarToggleRef : promptToggleRef}
         className={cn(
-          video ? 'size-6 text-soft' : 'size-8 text-soft',
+          video
+            ? 'video-toolbar-toggle relative h-6 w-[34px] px-[3px] py-px before:absolute before:-inset-1 [&_svg]:size-full'
+            : 'size-8 text-soft',
           close && (video ? 'bg-contrast/10 text-foreground' : 'h-11 bg-field'),
         )}
         aria-label={close ? '收起导演工具箱' : '展开导演工具箱'}
@@ -59,33 +62,44 @@ function MediaPromptEditor({
           setShowTools(!close)
         }}
       >
-        {close && !video ? <ChevronDown aria-hidden /> : <Clapperboard aria-hidden />}
+        {video ? (
+          <VideoToolbarToggleIcon />
+        ) : close ? (
+          <ChevronDown aria-hidden />
+        ) : (
+          <Clapperboard aria-hidden />
+        )}
       </IconButton>
     )
   }
 
   return (
     <div
-      className={
+      className={cn(
         video
-          ? 'rounded-dialog bg-surface-raised px-1 pb-1'
-          : 'rounded-[var(--radius-content)] bg-background'
-      }
+          ? 'overflow-y-auto overscroll-contain rounded-dialog bg-surface-raised pb-1'
+          : 'rounded-[var(--radius-content)] bg-background',
+        video && (fullscreen ? 'max-h-[calc(100dvh-32px)]' : 'max-h-[calc(100dvh-156px)]'),
+      )}
     >
       <motion.div
         id={controlsId}
         inert={!showTools}
         initial={false}
         animate={{ height: showTools ? 'auto' : 0 }}
-        transition={{ duration: reduceMotion ? 0 : 0.22, ease: 'easeOut' }}
-        className="overflow-hidden"
+        transition={{
+          duration: reduceMotion ? 0 : video ? 0.21 : 0.22,
+          ease: video ? [0.21, 0.86, 0.29, 1] : 'easeOut',
+        }}
+        className={cn('overflow-hidden', video && 'relative isolate')}
       >
-        <div className={cn('flex min-w-0 items-center gap-2', video ? 'px-1 py-2' : 'p-2')}>
+        {video && <VideoToolbarLight open={showTools} />}
+        <div className="flex min-w-0 items-center gap-2 p-2">
           {toolbar}
           {!video && renderToggle(true)}
         </div>
       </motion.div>
-      <div data-prompt-editor-surface className={editorSurface}>
+      <div data-prompt-editor-surface className={cn(editorSurface, video && 'mx-1')}>
         {children(
           fullscreen,
           windowAction,
@@ -167,7 +181,8 @@ export function PromptEditorFrame({
           <Dialog.Content
             className={cn(
               'fixed top-1/2 left-1/2 z-[81] w-[min(800px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2',
-              'max-h-[calc(100dvh-32px)] overflow-y-auto overscroll-contain rounded-[var(--radius-content)]',
+              !video &&
+                'max-h-[calc(100dvh-32px)] overflow-y-auto overscroll-contain rounded-[var(--radius-content)]',
               !toolbar && editorSurface,
             )}
             aria-describedby={undefined}

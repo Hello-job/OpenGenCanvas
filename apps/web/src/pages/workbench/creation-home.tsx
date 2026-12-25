@@ -1,22 +1,23 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useBlocker, useNavigate } from '@tanstack/react-router'
+import { useBlocker, useNavigate } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { ChevronRight } from 'lucide-react'
 import type { CreativeSkill } from '@openmera/client/types/agent'
 import { listScopes } from '@openmera/client/services/api/teams'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { FormError } from '@openmera/ui/components/ui/form-error'
-import { CreationModePicker } from './components/creation-mode-picker'
+import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { CreationStage } from './components/creation-stage'
+import { CreationShortcuts } from './components/creation-shortcuts'
 import { PlatformLayout } from '@/layouts/platform-layout'
 import type { User } from '@/lib/auth'
-import { type CreationMode } from '@/lib/workbench/modes'
-import { AgentOrb } from '@/pages/agent/components/workspace/agent-orb'
+import type { CreationMode } from '@/lib/workbench/modes'
 import { getCreativeSkills, useStartAgentProject } from '@/pages/agent'
-import { projectMessages } from '@/i18n/messages/projects'
+import { workbenchMediaMessages as messages } from '@/i18n/messages/workbench-media'
 import { CreationDiscovery } from './components/creation-discovery'
 import { WorkbenchMediaComposer } from './components/composer/workbench-media-composer'
 import { WorkbenchDigitalHumanComposer } from './components/digital-human/workbench-digital-human-composer'
 import { WorkbenchAudioComposer } from './components/composer/workbench-audio-composer'
+
 const AgentWorkspace = lazy(() =>
   import('@/pages/agent/components/workspace/agent-workspace').then((m) => ({
     default: m.AgentWorkspace,
@@ -50,10 +51,6 @@ export function CreationHome({
     retry: false,
   })
   const skills = catalog.data?.skills ?? []
-  const suggestions = skills
-    .filter((s) => s.featured)
-    .concat(skills.filter((s) => !s.featured))
-    .slice(0, 6)
   const [skillRequest, setSkillRequest] = useState<{ skill: CreativeSkill }>()
   const [locked, setLocked] = useState(false)
   const [dirty, setDirty] = useState(false)
@@ -126,143 +123,95 @@ export function CreationHome({
     setSkillRequest({ skill })
     composer.current?.scrollIntoView({ block: 'center' })
   }
-  const picker = (
-    <CreationModePicker
-      mode={mode}
-      scopeId={scopeId}
-      personal={personal}
-      locked={locked}
-      onChange={switchMode}
-    />
-  )
   return (
     <PlatformLayout user={user} scopeId={scopeId} scopeDisabled={locked}>
-      <main className="mx-auto w-full max-w-[1760px] px-4 pt-10 text-sm md:px-10 md:pt-[116px]">
-        <header className="mx-auto grid justify-items-center gap-5">
-          <div className="flex min-h-12 items-center justify-center gap-3">
-            <AgentOrb size={40} />
-            <h1 className="font-semibold">你好，今天想要创作什么？</h1>
-          </div>
-          <nav
-            aria-label="创作视图"
-            className="flex h-10 w-64 items-center rounded-full bg-field p-0.5 sm:w-80"
+      <main className="mx-auto w-full max-w-[1600px] px-3 text-sm sm:px-5 md:px-8 md:pt-6">
+        <div ref={composer}>
+          <CreationStage
+            mode={mode}
+            personal={personal}
+            locked={locked || !scope || scopes.isError}
+            onChange={switchMode}
+            shortcuts={
+              personal &&
+              scope && (
+                <CreationShortcuts
+                  skills={skills}
+                  scopeId={scopeSearch}
+                  busy={locked || !writable}
+                  onSkill={selectSkill}
+                />
+              )
+            }
           >
-            <Link
-              to="/workbench"
-              search={{ scopeId: scopeSearch, mode: requested }}
-              aria-current="page"
-              className="grid h-full flex-1 place-items-center rounded-full bg-primary font-medium text-primary-foreground"
-            >
-              生成
-            </Link>
-            <Link
-              to="/canvas"
-              search={{ scopeId: scopeSearch }}
-              className="grid h-full flex-1 place-items-center rounded-full hover:bg-accent"
-            >
-              {projectMessages.projects}
-            </Link>
-          </nav>
-        </header>
-        <div ref={composer} className="mx-auto mt-6 w-full max-w-[1010px] min-w-0 md:mt-9">
-          {scopes.isPending ? (
-            <div role="status">读取中…</div>
-          ) : scopes.isError || !scope ? (
-            <>
-              <FormError>{scopes.error?.message ?? '空间不存在或无权访问'}</FormError>
-              <Button variant="ghost" onClick={() => void scopes.refetch()}>
-                重新读取
-              </Button>
-            </>
-          ) : (
-            <div key={mode}>
-              {mode === 'agent' ? (
-                <Suspense
-                  fallback={<div className="h-[158px]" role="status" aria-label="读取 Agent 中" />}
-                >
-                  <AgentWorkspace
-                    userId={user.id}
-                    onSessionChange={changeSession}
-                    onStartProject={startProject}
-                    home
-                    homeReadOnly={!writable}
-                    visible
-                    homeModePicker={picker}
-                    homeSkillRequest={skillRequest}
-                    onHomeBusyChange={setLocked}
-                    onHomeDirtyChange={setDirty}
-                  />
-                </Suspense>
-              ) : mode === 'image' || mode === 'video' ? (
-                <WorkbenchMediaComposer
-                  kind={mode}
-                  userId={user.id}
-                  scopeId={scopeId}
-                  writable={writable}
-                  active
-                  onBusyChange={setLocked}
-                  onDirtyChange={setDirty}
-                  modePicker={picker}
-                />
-              ) : mode === 'digitalHuman' ? (
-                <WorkbenchDigitalHumanComposer
-                  userId={user.id}
-                  scopeId={scopeId}
-                  writable={writable}
-                  active
-                  onBusyChange={setLocked}
-                  onDirtyChange={setDirty}
-                  modePicker={picker}
-                />
-              ) : (
-                <WorkbenchAudioComposer
-                  mode={mode}
-                  scopeId={scopeId}
-                  writable={writable}
-                  active
-                  onBusyChange={setLocked}
-                  onDirtyChange={setDirty}
-                  modePicker={picker}
-                  onOpenCanvas={openCanvas}
-                />
-              )}
-            </div>
-          )}
-        </div>
-        {personal && scope && (
-          <div
-            className="mx-auto mt-4 flex w-fit max-w-full [scrollbar-width:none] items-center gap-2 overflow-x-auto"
-            role="group"
-            aria-label="快捷技能"
-          >
-            {suggestions.map((s) => (
-              <Button
-                size="sm"
-                variant="secondary"
-                key={s.id}
-                disabled={locked || !writable}
-                className="h-9 max-w-44 shrink-0 gap-1 rounded-full border-0 bg-card px-4"
-                onClick={() => void selectSkill(s)}
+            {scopes.isPending ? (
+              <div className="grid min-h-[158px] place-items-center">
+                <Spinner aria-label={messages.loading} />
+              </div>
+            ) : scopes.isError || !scope ? (
+              <div className="grid min-h-[158px] place-items-center">
+                <FormError>{scopes.error?.message ?? messages.unavailableScope}</FormError>
+                <Button variant="secondary" onClick={() => void scopes.refetch()}>
+                  {messages.retry}
+                </Button>
+              </div>
+            ) : mode === 'agent' ? (
+              <Suspense
+                fallback={
+                  <div className="grid min-h-[158px] place-items-center">
+                    <Spinner aria-label={messages.loadingAgent} />
+                  </div>
+                }
               >
-                <span aria-hidden>/</span>
-                <span className="truncate">{s.name}</span>
-              </Button>
-            ))}
-            <Link
-              to="/explore"
-              search={{ scopeId: scopeSearch }}
-              className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-card px-4 hover:bg-field"
-            >
-              更多技能
-              <ChevronRight className="size-3.5" />
-            </Link>
-          </div>
-        )}
+                <AgentWorkspace
+                  userId={user.id}
+                  onSessionChange={changeSession}
+                  onStartProject={startProject}
+                  home
+                  homeReadOnly={!writable}
+                  visible
+                  homeSkillRequest={skillRequest}
+                  onHomeBusyChange={setLocked}
+                  onHomeDirtyChange={setDirty}
+                />
+              </Suspense>
+            ) : mode === 'image' || mode === 'video' ? (
+              <WorkbenchMediaComposer
+                kind={mode}
+                userId={user.id}
+                scopeId={scopeId}
+                writable={writable}
+                active
+                onBusyChange={setLocked}
+                onDirtyChange={setDirty}
+              />
+            ) : mode === 'digitalHuman' ? (
+              <WorkbenchDigitalHumanComposer
+                userId={user.id}
+                scopeId={scopeId}
+                writable={writable}
+                active
+                onBusyChange={setLocked}
+                onDirtyChange={setDirty}
+              />
+            ) : (
+              <WorkbenchAudioComposer
+                mode={mode}
+                scopeId={scopeId}
+                writable={writable}
+                active
+                onBusyChange={setLocked}
+                onDirtyChange={setDirty}
+                onOpenCanvas={openCanvas}
+              />
+            )}
+          </CreationStage>
+        </div>
         {catalog.isError && (
           <>
             <FormError>{catalog.error.message}</FormError>
             <Button variant="ghost" onClick={() => void catalog.refetch()}>
-              重新读取技能
+              {messages.retrySkills}
             </Button>
           </>
         )}

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { creationModes, type CreationMode } from '@/lib/workbench/modes'
+import { workbenchMediaMessages } from '@/i18n/messages/workbench-media'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,7 +49,7 @@ export function CreationModePicker({
           type="button"
           variant="ghost"
           size="sm"
-          aria-label={'创作类型：' + label}
+          aria-label={workbenchMediaMessages.creationType + '：' + label}
           disabled={locked}
           className="shrink-0 gap-1 rounded-lg px-2 text-foreground"
         >
@@ -57,7 +58,7 @@ export function CreationModePicker({
           <ChevronDown className="size-3.5" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent aria-label="创作类型">
+      <DropdownMenuContent aria-label={workbenchMediaMessages.creationType}>
         {creationModes
           .filter((key) => key !== 'agent' || personal)
           .map((key) => {
@@ -76,7 +77,7 @@ export function CreationModePicker({
             search={{ scopeId, workflow: 'remake', remakeMode: 'motion' }}
           >
             <Clapperboard className="size-3.5" />
-            动作模仿
+            {workbenchMediaMessages.motionImitation}
           </Link>
         </DropdownMenuItem>
       </DropdownMenuContent>

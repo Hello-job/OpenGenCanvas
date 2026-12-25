@@ -1,0 +1,28 @@
+.creation-horizon {
+  /* Fade into the workspace above the tabs and keep the light below the input. */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 0 0 / 4%) 24%,
+    rgb(0 0 0 / 12%) 42%,
+    rgb(0 0 0 / 32%) 66%,
+    rgb(0 0 0 / 64%) 86%,
+    black
+  );
+  background-image:
+    linear-gradient(to top, rgb(255 255 255 / 72%), transparent 14%),
+    radial-gradient(ellipse 65% 55% at 50% 108%, rgb(255 255 255 / 30%), transparent);
+}
+
+.creation-horizon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 18%) 1px, transparent 1px),
+    linear-gradient(to top, rgb(255 255 255 / 18%) 1px, transparent 1px);
+  background-position: center bottom;
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to top, black, transparent 44%);
+}

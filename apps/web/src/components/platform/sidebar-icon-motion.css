@@ -11,7 +11,7 @@
 
   /* Animate only the moving parts where the outline should stay anchored. */
   :where(
-    [data-sidebar-icon='create'],
+    [data-sidebar-icon='folder'] > path:last-child,
     [data-sidebar-icon='assets'],
     [data-sidebar-icon='stage'],
     [data-sidebar-icon='shopping-bag'],
@@ -30,13 +30,14 @@
       var(--sidebar-icon-delay, 0ms);
   }
 
-  [data-sidebar-icon='create'] {
-    --sidebar-icon-pose: rotate(52deg) scale(1.16);
+  [data-sidebar-icon='folder'] > path:last-child {
+    --sidebar-icon-pose: translateY(1px) scaleY(0.82);
+    transform-origin: bottom;
   }
 
-  [data-sidebar-part='needle'] {
-    --sidebar-icon-pose: rotate(46deg);
-    --sidebar-icon-return: rotate(-9deg);
+  [data-sidebar-part='skill-diamond'] {
+    --sidebar-icon-pose: rotate(45deg) scale(1.08);
+    --sidebar-icon-return: rotate(-6deg);
   }
 
   [data-sidebar-part='canvas-grid'] {

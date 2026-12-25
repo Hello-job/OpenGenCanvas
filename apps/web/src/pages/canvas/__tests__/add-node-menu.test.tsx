@@ -141,6 +141,38 @@ it('applies the dock corners only to the toolbar entry of the shared node picker
   expect(item('图片')).toBeTruthy()
 })
 
+it('keeps a distinct decorative icon for every action and moves one highlight with focus', async () => {
+  await mount('add')
+  const masks = entries().map((button) => {
+    const tile = button.querySelector('.add-node-icon')
+    expect(tile?.getAttribute('aria-hidden')).toBe('true')
+    return tile?.querySelector('span')?.style.maskImage
+  })
+  expect(masks.every(Boolean)).toBe(true)
+  expect(new Set(masks).size).toBe(entries().length)
+
+  const menu = item('图片').closest('[role="menu"]')!
+  const highlighted = () =>
+    entries().filter((row) => row.querySelector('[data-context-menu-highlight]'))
+  const point = async (name: string) =>
+    act(async () => {
+      item(name).dispatchEvent(new MouseEvent('pointermove', { bubbles: true }))
+    })
+  expect(highlighted()).toEqual([])
+  await point('图片')
+  expect(highlighted()).toEqual([item('图片')])
+  await act(async () => {
+    item('图片').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+  })
+  expect(document.activeElement).toBe(item('视频'))
+  expect(highlighted()).toEqual([item('视频')])
+  expect(menu.getAttribute('data-pointing')).toBe('false')
+  await point('音频')
+  expect(highlighted()).toEqual([item('音频')])
+  expect(menu.getAttribute('data-pointing')).toBe('true')
+  expect(add).not.toHaveBeenCalled()
+})
+
 it('shows only the original creation actions and upload, with one direct script action', async () => {
   const { execute } = await mount('add')
   const panel = document.querySelector('[role="menu"][aria-label="添加节点"]')!

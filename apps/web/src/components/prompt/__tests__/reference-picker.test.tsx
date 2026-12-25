@@ -37,7 +37,7 @@ const items: ReferenceChoice[] = [
   { id: 'side', label: '侧面.png', kind: 'image', referenced: true },
 ]
 
-function Harness() {
+function Harness({ picking = false } = {}) {
   const [query, setQuery] = useState('')
   return (
     <ReferencePicker
@@ -51,7 +51,9 @@ function Harness() {
       empty="没有匹配图片"
       onSelect={select}
       onClose={() => {}}
-      onUpload={upload}
+      onUpload={picking ? undefined : upload}
+      limit={picking ? '图片 1/2' : undefined}
+      selectionFooter={picking && <button type="button">完成</button>}
     />
   )
 }
@@ -112,6 +114,19 @@ it('makes upload reachable by keyboard without selecting a resource or submittin
   await key('End')
   await key('Enter')
   expect(upload).toHaveBeenCalledOnce()
+  expect(select).not.toHaveBeenCalled()
+})
+
+it('keeps the live limit next to Done and leaves its Enter key to the button', async () => {
+  await act(async () => root.render(<Harness picking />))
+  const limit = host.querySelector('[aria-label="模型引用上限"]')!
+  expect(limit.textContent).toBe('图片 1/2')
+  const done = limit.parentElement!.querySelector('button')!
+  expect(done.textContent).toBe('完成')
+  await act(async () => {
+    done.focus()
+    done.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+  })
   expect(select).not.toHaveBeenCalled()
 })
 

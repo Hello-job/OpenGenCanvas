@@ -9,66 +9,19 @@ import { StylePicker } from '../style-picker'
 import { MotionPicker } from '../motion-picker'
 import { FilmPicker } from './shooting'
 import { Viewfinder } from './viewfinder/viewfinder'
-import { matchesPalette, type Page } from './viewfinder/looks'
+import type { Page } from './viewfinder/looks'
 import { videoGuidanceMessages as g } from '@/i18n/messages/video-guidance'
-import { mediaRoot, videoPalettes } from './previews'
-import { GuidancePicker, GuideIcon } from './guidance-picker'
+import { videoPalettes } from './previews'
+import { GuidancePicker } from './guidance-picker'
+import { VideoToolbarDial } from './toolbar-art'
 import { catalog, compositionFor, setComposition, type Category } from './guidance'
 
 type Slot = keyof typeof g.titles
-
-function SlotIcon({ kind }: { kind: Slot }) {
-  if (kind === 'palette')
-    return (
-      <svg viewBox="0 0 36 28" className="size-full bg-linear-to-b from-[#353535] to-[#141414]">
-        <circle cx="14" cy="16" r="5" fill="#41b63b" opacity=".6" />
-        <circle cx="21" cy="16" r="5" fill="#4044d1" opacity=".6" />
-        <circle cx="18" cy="11" r="5" fill="#d14545" opacity=".6" />
-      </svg>
-    )
-  if (kind === 'camera')
-    return (
-      <img
-        src={mediaRoot + 'camera-settings-still.svg'}
-        alt=""
-        className="size-full object-contain"
-      />
-    )
-  const color = kind === 'style' ? '#a4a3a0' : kind === 'composition' ? '#6c52a5' : '#a7963f'
-  return (
-    <svg viewBox="0 0 36 28" className="size-full bg-[#1b1b1b]">
-      <rect x="2.5" y="2.5" width="31" height="23" rx="4" fill={color} />
-      <g fill="#232124" stroke="#232124" strokeLinejoin="round">
-        {kind === 'composition' ? (
-          <>
-            <path d="M3 8H8V12H3ZM11 3V8H28V3M22 20V25H28V20" stroke="none" />
-            <path
-              d="M7 12L4 24M7 12L11 25M7 12L7 25M29 4V25M29 8H24"
-              fill="none"
-              strokeWidth="1.4"
-            />
-            <path d="M11 10H22V18H11Z" fill="none" stroke={color} strokeWidth="3" />
-            <path d="M11 12V10H14M20 10H22V12M11 16V18H14M20 18H22V16" fill="none" />
-          </>
-        ) : (
-          <g transform={kind === 'pace' ? 'rotate(17 18 14)' : undefined}>
-            <path d="M13 11H24V18H13ZM12 12L8 10V18L12 16ZM24 13L27 11V15H24Z" />
-            <path d="M14 20H23M18 19L15 25M19 19L22 25M19 18V25" strokeWidth="1.8" fill="none" />
-            <circle cx="17" cy="8" r="2.7" />
-            <circle cx="23" cy="8" r="2.7" />
-            {kind === 'pace' && <path d="M2 13H6M1 16H6M27 18H35M28 21H34" strokeWidth="1.5" />}
-          </g>
-        )}
-      </g>
-    </svg>
-  )
-}
 
 export function VideoCinemaToolbar({ node, disabled }: { node: CanvasNode; disabled: boolean }) {
   const editor = useCanvasEditor()
   const { video = {}, palette, style } = node.data.cinemaLook ?? {}
   const camera = cameraFields.map((k) => video[k]).filter(Boolean)
-  const paletteCover = videoPalettes.find((p) => matchesPalette(palette, p))?.cover
   function update(change: CinemaVideo, look: Omit<CinemaLook, 'video'> = {}) {
     const current = editor.read().nodes.find((n) => n.id === node.id)?.data.cinemaLook
     const next = { ...current?.video, ...change }
@@ -153,47 +106,43 @@ export function VideoCinemaToolbar({ node, disabled }: { node: CanvasNode; disab
           ]
             .filter(Boolean)
             .join(', ')
-    const cover =
-      kind === 'palette' ? paletteCover : option && 'cover' in option ? option.cover : undefined
+    const displayValue = kind === 'camera' && video.camera ? g.cameraBodies[video.camera] : value
     return (
       <Button
         variant="ghost"
         disabled={disabled}
-        className="reel-trigger h-12 min-w-0 justify-start gap-2 rounded-content bg-contrast/5 px-2 text-xs text-muted-foreground hover:bg-contrast/10 max-[520px]:justify-center max-[520px]:gap-1 max-[520px]:px-1"
+        className="reel-trigger h-12 min-w-0 justify-start gap-[5px] rounded-[var(--radius-content)] pr-[5px] pl-[7px] text-left text-xs font-medium text-muted-foreground @max-[633px]:gap-1 @max-[633px]:pr-[3px] @max-[633px]:pl-[5px] @max-[574px]:flex-col @max-[574px]:justify-center @max-[574px]:gap-0.5 @max-[574px]:px-0 @max-[574px]:text-[11px]"
         aria-label={value ? title + '：' + value : title}
         title={value || title}
       >
-        <span
-          className="relative flex h-7 w-9 shrink-0 overflow-hidden rounded-control bg-background/70 max-[520px]:hidden"
-          aria-hidden
-        >
-          {cover ? (
-            <img src={cover} className="size-full object-cover" alt="" />
-          ) : kind === 'composition' && option ? (
-            <GuideIcon id={option.id} />
-          ) : (
-            <SlotIcon kind={kind} />
-          )}
-          {kind === 'palette' && palette && (
-            <span
-              className="absolute inset-x-0 bottom-0 flex"
-              style={{ height: cover ? '25%' : '100%' }}
-            >
-              {palette.colors.map((color, i) => (
-                <span key={i} className="flex-1" style={{ backgroundColor: color }} />
-              ))}
+        <VideoToolbarDial
+          kind={kind}
+          selected={!!value}
+          option={option}
+          video={video}
+          palette={palette}
+        />
+        {value ? (
+          <span className="flex max-w-full min-w-0 flex-col gap-px">
+            <span className="text-[11px]/[14px] font-normal text-soft @max-[574px]:hidden">
+              {title}
             </span>
-          )}
-        </span>
-        <span className="flex min-w-0 flex-col items-start">
+            <span className="truncate text-xs/[17px] text-foreground @max-[633px]:text-[11px] @max-[574px]:leading-[14px] @max-[301px]:tracking-[-0.05em]">
+              {displayValue}
+            </span>
+          </span>
+        ) : (
           <span>{title}</span>
-          {value && <span className="max-w-full truncate text-foreground">{value}</span>}
-        </span>
+        )}
       </Button>
     )
   }
   return (
-    <div role="group" aria-label={m.toolbar} className="grid min-w-0 flex-1 grid-cols-5 gap-1.5">
+    <div
+      role="group"
+      aria-label={m.toolbar}
+      className="video-toolbar @container grid min-w-0 flex-1 grid-cols-5 gap-1.5 max-[614px]:gap-1"
+    >
       {(Object.keys(catalog) as Category[]).map((kind) => (
         <CinemaDialog key={kind} title={g.titles[kind]} trigger={trigger(kind)}>
           {(close) => (

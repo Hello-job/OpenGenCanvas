@@ -1,11 +1,17 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { Clapperboard, PanelLeftClose, PanelLeftOpen, ShoppingBag, SquarePen } from 'lucide-react'
+import {
+  Clapperboard,
+  FolderOpen,
+  MessageSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
+  ShoppingBag,
+} from 'lucide-react'
 import {
   AssetsIcon,
-  CanvasIcon,
-  ExploreIcon,
+  CreateIcon,
+  SkillIcon,
   ToolsIcon,
-  WorkbenchIcon,
   StageIcon,
 } from '@openmera/ui/components/icons/product-icons'
 import { BrandLogo } from '@openmera/ui/components/brand-logo'
@@ -26,17 +32,17 @@ import type { User } from '@/lib/auth'
 import './sidebar-icon-motion.css'
 
 const mainLinks = [
-  { to: '/workbench', label: projectMessages.newCreation, icon: WorkbenchIcon, motion: 'create' },
-  { to: '/canvas', label: projectMessages.projects, icon: CanvasIcon, motion: 'canvas' },
-  { to: '/explore', label: '探索', icon: ExploreIcon, motion: 'explore' },
+  { to: '/workbench', label: projectMessages.newCreation, icon: CreateIcon, motion: 'compose' },
+  { to: '/canvas', label: projectMessages.projects, icon: FolderOpen, motion: 'folder' },
+  { to: '/explore', label: projectMessages.skills, icon: SkillIcon, motion: 'skill' },
   { to: '/ai-tools', label: 'AI 工具', icon: ToolsIcon, motion: 'tools' },
   { to: '/assets', label: '资产库', icon: AssetsIcon, motion: 'assets' },
 ] as const
 const quickConversation = {
   to: '/agent',
   label: projectMessages.quickConversation,
-  icon: SquarePen,
-  motion: 'compose',
+  icon: MessageSquare,
+  motion: 'message',
 } as const
 const studioLinks = [
   { to: '/drama-studio', label: '短剧工作室', icon: Clapperboard, motion: 'clapperboard' },
@@ -76,6 +82,7 @@ export function PlatformSidebar({
     motion,
   }: (typeof mainLinks)[number] | (typeof studioLinks)[number] | typeof quickConversation) {
     const active = pathname === to || (to === '/ai-tools' && pathname.startsWith('/tools/'))
+    const currentView = active && (to === '/workbench' || to === '/canvas')
     return (
       <Tooltip key={to} content={collapsed ? label : null} side="right">
         <Link
@@ -86,8 +93,21 @@ export function PlatformSidebar({
           activeOptions={{ includeSearch: false }}
           activeProps={{ 'aria-current': 'page' }}
           onClick={afterNav}
-          className={cn(row, 'aria-[current=page]:bg-nav-active aria-[current=page]:font-medium')}
+          className={cn(
+            row,
+            active && 'bg-nav-active font-medium',
+            currentView && 'relative bg-workspace inset-ring inset-ring-selection',
+          )}
         >
+          {currentView && (
+            <span
+              aria-hidden
+              className={cn(
+                'absolute h-5 w-0.5 rounded-full bg-foreground shadow-[0_0_12px_3px_var(--color-border-strong)]',
+                collapsed ? '-left-4' : '-left-3',
+              )}
+            />
+          )}
           <span className="grid size-6 shrink-0 place-items-center">
             <Icon className="size-3.5" data-sidebar-icon={motion} aria-hidden />
           </span>
@@ -147,7 +167,7 @@ export function PlatformSidebar({
             onCreateTeam={onCreateTeam}
           />
         )}
-        <div className="min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto">
+        <div className="-mx-3 min-h-0 flex-1 [scrollbar-width:none] overflow-y-auto px-3">
           <nav aria-label="平台导航" className="grid gap-2">
             <div className="grid gap-1">{mainLinks.map(renderLink)}</div>
             <div className="relative grid gap-1 pt-2 before:absolute before:inset-x-2 before:top-0 before:border-t before:border-line">

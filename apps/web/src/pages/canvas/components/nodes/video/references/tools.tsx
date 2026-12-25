@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { MapPin, Plus, Smile, X } from 'lucide-react'
+import { MapPin, Plus, X } from 'lucide-react'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { IconButton } from '@openmera/ui/components/ui/button'
 import * as Dialog from '@openmera/ui/components/ui/dialog'
@@ -15,12 +15,9 @@ import { useCanvasModels } from '@/pages/canvas/hooks/use-canvas-data'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { validateMediaFile } from '@/pages/canvas/editor/media/files'
 import { createMediaUploadOperation } from '@/pages/canvas/editor/media/upload-operation'
-import { referenceIssue } from '@/pages/canvas/editor/prompt'
 import { uploadCanvasMedia } from '@/services/api/media-assets'
-import type { MediaAsset } from '@/types/media'
 import { attachReference, referenceCapacity } from './attach'
 import { ReferenceMark, type InsertMark } from './mark'
-import { CharacterPicker } from './characters'
 
 type Props = {
   node: CanvasNode
@@ -36,7 +33,7 @@ export function VideoReferenceTools({ node, canvasAction, insertMark, disabled }
   const writable = useCanvasNodeWritable(node.id)
   const persistence = useContext(PersistenceContext)
   const model = getModel(node.data.generation?.modelId, useCanvasModels(editor).catalog)
-  const [panel, setPanel] = useState<'characters' | 'mark'>()
+  const [markOpen, setMarkOpen] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const input = useRef<HTMLInputElement>(null)
@@ -58,15 +55,14 @@ export function VideoReferenceTools({ node, canvasAction, insertMark, disabled }
     .filter(Boolean)
     .join(',')
 
-  async function run(task: (signal: AbortSignal) => Promise<void>) {
-    if (locked || pending.current) return
+  async function uploadFiles(files: File[]) {
+    if (locked || pending.current || !files.length) return
     const abort = new AbortController()
     pending.current = abort
     setBusy(true)
     setError('')
     try {
-      await task(abort.signal)
-      if (!abort.signal.aborted) setPanel(undefined)
+      for (const file of files) await upload(file, abort.signal)
     } catch (cause) {
       if (!abort.signal.aborted) setError(cause instanceof Error ? cause.message : t.failed)
     } finally {
@@ -98,39 +94,6 @@ export function VideoReferenceTools({ node, canvasAction, insertMark, disabled }
       op.dispose()
     }
   }
-  async function character(
-    name: string,
-    url: string,
-    asset: MediaAsset | undefined,
-    signal: AbortSignal,
-  ) {
-    const { state, model: current } = referenceCapacity(editor, node.id, 'image')
-    if (asset) {
-      const source = state.nodes.find(
-        (n) => n.type === 'image' && !n.data.layerComposition && n.data.result?.id === asset.id,
-      )
-      if (source) {
-        const issue = referenceIssue(state, node.id, source, current)
-        if (issue) throw new Error(issue)
-        editor.commands.connect(source.id, node.id)
-      } else {
-        attachReference(editor, node.id, {
-          id: crypto.randomUUID(),
-          type: 'image',
-          schemaVersion: 1,
-          name,
-          position: node.position,
-          data: { text: '', prompt: '', result: asset },
-        })
-      }
-      return
-    }
-    const response = await fetch(url, { signal, credentials: 'same-origin' })
-    if (!response.ok) throw new Error(t.failed)
-    const blob = await response.blob()
-    if (editor.read().hydration !== state.hydration) throw new Error(t.unavailable)
-    await upload(new File([blob], name + '.webp', { type: blob.type }), signal)
-  }
 
   return (
     <>
@@ -150,20 +113,10 @@ export function VideoReferenceTools({ node, canvasAction, insertMark, disabled }
         size="sm"
         className={buttonClass}
         disabled={locked || !model?.maxImages}
-        onClick={() => setPanel('mark')}
+        onClick={() => setMarkOpen(true)}
       >
         <MapPin size={13} />
         {t.mark}
-      </Button>
-      <Button
-        variant="ghost"
-        size="sm"
-        className={buttonClass}
-        disabled={locked || !model?.maxImages}
-        onClick={() => setPanel('characters')}
-      >
-        <Smile size={13} />
-        {t.characters}
       </Button>
       <input
         hidden
@@ -174,19 +127,12 @@ export function VideoReferenceTools({ node, canvasAction, insertMark, disabled }
         onChange={(e) => {
           const files = Array.from(e.currentTarget.files ?? [])
           e.currentTarget.value = ''
-          void run(async (signal) => {
-            for (const file of files) await upload(file, signal)
-          })
+          void uploadFiles(files)
         }}
       />
       <FormError>{error}</FormError>
-      {panel && (
-        <Dialog.Root
-          open
-          onOpenChange={(open) => {
-            if (!open) setPanel(undefined)
-          }}
-        >
+      {markOpen && (
+        <Dialog.Root open onOpenChange={setMarkOpen}>
           <Dialog.Portal>
             <Dialog.Overlay className="z-[1500] bg-black/60" />
             <Dialog.Content
@@ -196,32 +142,23 @@ export function VideoReferenceTools({ node, canvasAction, insertMark, disabled }
               onKeyDown={(e) => e.stopPropagation()}
             >
               <header className="flex items-center justify-between">
-                <Dialog.Title>{t[panel]}</Dialog.Title>
+                <Dialog.Title>{t.mark}</Dialog.Title>
                 <Dialog.Close asChild>
                   <IconButton size="icon" variant="ghost" aria-label={t.close}>
                     <X size={16} />
                   </IconButton>
                 </Dialog.Close>
               </header>
-              {panel === 'mark' ? (
-                <ReferenceMark
-                  node={node}
-                  model={model}
-                  disabled={locked}
-                  insertMark={(id, value) => {
-                    if (!editor.canEditNode(node.id)) return
-                    insertMark(id, value)
-                    setPanel(undefined)
-                  }}
-                />
-              ) : (
-                <CharacterPicker
-                  disabled={locked}
-                  choose={(name, url, asset) =>
-                    void run((signal) => character(name, url, asset, signal))
-                  }
-                />
-              )}
+              <ReferenceMark
+                node={node}
+                model={model}
+                disabled={locked}
+                insertMark={(id, value) => {
+                  if (!editor.canEditNode(node.id)) return
+                  insertMark(id, value)
+                  setMarkOpen(false)
+                }}
+              />
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>

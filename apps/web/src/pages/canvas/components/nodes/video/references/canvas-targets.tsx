@@ -79,12 +79,14 @@ export function CanvasReferenceTargets({
           })}
         </ViewportPortal>
       )}
-      <div className="flex shrink-0 items-center gap-2 border-t border-line px-2 py-2 text-xs text-soft">
-        <span>{expanded ? t.pickListHint : t.pickHint}</span>
-        <Button className="h-7 shrink-0 px-2 text-xs" variant="secondary" size="sm" onClick={close}>
-          {t.done}
-        </Button>
-      </div>
+      <Button
+        className="ml-auto shrink-0 px-3 text-xs"
+        variant="secondary"
+        size="sm"
+        onClick={close}
+      >
+        {t.done}
+      </Button>
     </>
   )
 }

@@ -279,6 +279,7 @@ export function ModelControls({
                     <ParameterControl
                       key={`${model?.id}:${field.key}`}
                       field={field}
+                      compactSlider={!!modeControl}
                       value={settings?.parameters[field.key]}
                       change={(value) => {
                         if (writable && !disabled) {

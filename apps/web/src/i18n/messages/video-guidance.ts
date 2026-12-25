@@ -1,5 +1,6 @@
 export const videoGuidanceMessages = {
   titles: { style: '风格', palette: '配色', composition: '构图', pace: '节奏', camera: '相机' },
+  cameraBodies: { Modern: 'Modern', '35mm Film': '35mm', '8mm Film': '8mm', 'DV Camcorder': 'DV' },
   paces: {
     Chaotic: '快速跳切',
     Dynamic: '动感剪辑',

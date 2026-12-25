@@ -349,6 +349,8 @@ export function ContextMenuContent({
   const [origin, setOrigin] = useState<MenuPoint>({ x: 0, y: 0 })
   const [size, setSize] = useState({ width: 0, height: 0, radius: 0 })
   const [morphReady, setMorphReady] = useState(false)
+  // Pointer moves focus the row programmatically and can inherit :focus-visible from a keypress.
+  const [pointing, setPointing] = useState(false)
   const typeahead = useRef('')
   const typeaheadTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -446,6 +448,7 @@ export function ContextMenuContent({
   }
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    setPointing(false)
     // Menu navigation must not reach the canvas's V/H/delete shortcuts.
     event.stopPropagation()
     if (event.key === 'Escape') {
@@ -511,6 +514,7 @@ export function ContextMenuContent({
         id={context.menuId}
         role="menu"
         aria-label={ariaLabel}
+        data-pointing={pointing}
         data-morph-ready={morphReady ? 'true' : 'false'}
         tabIndex={-1}
         initial={false}
@@ -540,6 +544,9 @@ export function ContextMenuContent({
                 }
         }
         onKeyDown={onKeyDown}
+        onPointerMove={(event) => {
+          if (!pointing && event.pointerType !== 'touch') setPointing(true)
+        }}
         onPointerEnter={onPointerEnter}
         onPointerLeave={onPointerLeave}
         onBlur={onBlur}
@@ -627,6 +634,7 @@ function ContextMenuItemBase({
     >
       {active && animatedHighlight ? (
         <motion.span
+          data-context-menu-highlight=""
           layoutId={`${context.menuId}-active`}
           className={cn(
             'absolute inset-0 -z-10 rounded-[inherit]',

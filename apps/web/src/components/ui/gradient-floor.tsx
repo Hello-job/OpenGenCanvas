@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type Ref } from 'react'
 import { gradientFloorPalettes, type GradientFloorPalette } from '@/constants/gradient-floor'
 import { cn } from '@openmera/ui/lib/utils'
 
@@ -31,11 +31,9 @@ export function GradientFloor({
   duration?: number
   className?: string
 }) {
-  const id = `floor-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   const root = useRef<HTMLDivElement>(null)
   const colorPath = useRef<SVGPathElement>(null)
   const lightPath = useRef<SVGPathElement>(null)
-  const colors = gradientFloorPalettes[palette]
 
   useEffect(() => {
     const element = root.current
@@ -100,7 +98,31 @@ export function GradientFloor({
       )}
       style={{ opacity: 0 }}
     >
-      <div className="absolute -bottom-[28cqw] -left-[25cqw] h-[55cqw] w-[150cqw]">
+      <GradientFloorLayers palette={palette} colorPath={colorPath} lightPath={lightPath} />
+    </div>
+  )
+}
+
+/** Shared artwork. The host controls the lifetime and motion of the two layers. */
+export function GradientFloorLayers({
+  palette = 'original',
+  phase = 0,
+  colorPath,
+  lightPath,
+}: {
+  palette?: GradientFloorPalette
+  phase?: number
+  colorPath?: Ref<SVGPathElement>
+  lightPath?: Ref<SVGPathElement>
+}) {
+  const id = `floor-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
+  const colors = gradientFloorPalettes[palette]
+  return (
+    <>
+      <div
+        data-floor-layer="color"
+        className="absolute -bottom-[28cqw] -left-[25cqw] h-[55cqw] w-[150cqw]"
+      >
         <div data-floor-drift className="absolute inset-0 origin-[50%_70%]">
           <svg
             aria-hidden="true"
@@ -122,11 +144,14 @@ export function GradientFloor({
                 <stop offset="0.68" stopColor={colors[2]} />
               </linearGradient>
             </defs>
-            <path ref={colorPath} d={wave(0, false)} fill={`url(#${id})`} />
+            <path ref={colorPath} d={wave(phase, false)} fill={`url(#${id})`} />
           </svg>
         </div>
       </div>
-      <div className="absolute -bottom-[23cqw] -left-[14cqw] h-[46cqw] w-[128cqw] mix-blend-plus-lighter">
+      <div
+        data-floor-layer="light"
+        className="absolute -bottom-[23cqw] -left-[14cqw] h-[46cqw] w-[128cqw] mix-blend-plus-lighter"
+      >
         <div data-floor-drift className="absolute inset-0 origin-[50%_70%]">
           <svg
             aria-hidden="true"
@@ -134,10 +159,10 @@ export function GradientFloor({
             preserveAspectRatio="none"
             className="block size-1/4 origin-top-left scale-[4] overflow-visible blur-[1.35cqw]"
           >
-            <path ref={lightPath} d={wave(0, true)} fill="#fff" fillOpacity="0.4" />
+            <path ref={lightPath} d={wave(phase, true)} fill="#fff" fillOpacity="0.4" />
           </svg>
         </div>
       </div>
-    </div>
+    </>
   )
 }

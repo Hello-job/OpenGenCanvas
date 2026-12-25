@@ -1,6 +1,7 @@
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { videoInputs } from '../../../editor/video/reference-mode'
+import { videoGenerationCount } from '../../../editor/video/generation-count'
 import { VideoModePicker, VideoModeStatus, VideoCountControl } from './video-options'
 import { CinemaToolbar } from '@/pages/canvas/components/cinema-kit/toolbar'
 import { MediaGenerateButton } from '@/pages/canvas/components/media-generate-button'
@@ -46,7 +47,7 @@ export function VideoEditor({ node }: { node: CanvasNode }) {
             expanded={expanded}
             modeControl={<VideoModePicker node={node} inputs={inputs} />}
             parameterSummarySuffix={canvasMessages.videoPrompt.countSummary(
-              node.data.authoring?.videoCount ?? 1,
+              videoGenerationCount(node.data.authoring?.videoCount),
             )}
             parameterControls={<VideoCountControl node={node} />}
           >

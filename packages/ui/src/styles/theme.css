@@ -38,6 +38,13 @@
   --color-brand-hover: #9048ff;
   --color-brand-active: #7128e6;
   --color-brand-foreground: #fff;
+  /* Tints for the creation area behind the workbench composer. */
+  --color-creation-agent: #18b89d;
+  --color-creation-image: #8353f5;
+  --color-creation-video: #427ff4;
+  --color-creation-avatar: #e85d76;
+  --color-creation-music: #ea903d;
+  --color-creation-audio: #1eaace;
   /* Guides sit over the same media pixels in either theme. */
   --color-media-guide: #808080;
   --color-primary-foreground: #1a1a1a;

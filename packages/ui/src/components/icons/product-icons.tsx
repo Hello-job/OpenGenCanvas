@@ -199,7 +199,7 @@ export const ModelIcon = createProductIcon(
 export const SkillIcon = createProductIcon(
   'SkillIcon',
   <>
-    <path d="M4 3h6v7H3V4a1 1 0 0 1 1-1Zm10 11h7v6a1 1 0 0 1-1 1h-6v-7Z" />
-    <path d="m17.5 2 4.5 4.5-4.5 4.5L13 6.5 17.5 2ZM3 15h6v6H3z" />
+    <path d="M4 3h6v7H3V4a1 1 0 0 1 1-1Zm10 11h7v6a1 1 0 0 1-1 1h-6v-7ZM3 15h6v6H3z" />
+    <path data-sidebar-part="skill-diamond" d="m17.5 2 4.5 4.5-4.5 4.5L13 6.5 17.5 2Z" />
   </>,
 )

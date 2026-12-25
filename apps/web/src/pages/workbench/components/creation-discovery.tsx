@@ -55,16 +55,16 @@ export function CreationDiscovery({
     }))
     .filter((g) => g.items.length)
   return (
-    <div className="mx-auto mt-10 grid w-full max-w-[1536px] min-w-0 grid-cols-1 gap-8 pb-10 md:mt-12 md:gap-10">
-      <section aria-label="最近上新" className="group relative">
+    <div className="mx-auto mt-8 grid w-full max-w-[1536px] min-w-0 grid-cols-1 gap-8 pb-10 md:mt-10 md:gap-10">
+      <section aria-label="最近上新" className="group @container relative">
         <div
           ref={track}
-          className="flex h-[154px] snap-x [scrollbar-width:none] gap-3 overflow-x-auto md:h-[180px] md:gap-4"
+          className="flex h-[154px] snap-x [scrollbar-width:none] gap-3 overflow-x-auto md:h-[180px] md:gap-4 @min-[880px]:grid @min-[880px]:h-auto @min-[880px]:grid-cols-[1.15fr_3fr] @min-[880px]:overflow-visible"
         >
           <Link
             to="/marketing-studio"
             search={{ scopeId }}
-            className="relative flex aspect-video shrink-0 snap-start items-end overflow-hidden rounded-2xl bg-card p-4"
+            className="relative flex aspect-video shrink-0 snap-start items-end overflow-hidden rounded-2xl bg-card p-4 @min-[880px]:w-full"
           >
             <img
               src="/skill-covers/mm-3d-product-commercial.webp"
@@ -74,7 +74,7 @@ export function CreationDiscovery({
             <span className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
             <span className="relative font-medium text-white">商品广告创作</span>
           </Link>
-          <div className="grid shrink-0 grid-flow-col grid-rows-2 gap-2 md:gap-3">
+          <div className="grid shrink-0 grid-flow-col grid-rows-2 gap-2 md:gap-3 @min-[880px]:grid-cols-3">
             {features.map(([label, path, cover]) => (
               <Link
                 key={path}
@@ -82,12 +82,12 @@ export function CreationDiscovery({
                 search={
                   path === '/tools/video-generator' ? { scopeId, workflow: 'remake' } : { scopeId }
                 }
-                className="flex w-56 snap-start items-center gap-3 overflow-hidden rounded-2xl bg-card text-sm hover:bg-field md:w-72"
+                className="flex w-56 snap-start items-center gap-3 overflow-hidden rounded-2xl bg-card text-sm hover:bg-field md:w-72 @min-[880px]:w-auto"
               >
                 <img
                   src={'/skill-covers/' + cover + '.webp'}
                   alt=""
-                  className="h-full w-[46%] object-cover"
+                  className="h-full w-[46%] object-cover @min-[880px]:min-h-0"
                 />
                 {label}
               </Link>
@@ -100,7 +100,7 @@ export function CreationDiscovery({
             aria-label={d < 0 ? '向前浏览上新' : '向后浏览上新'}
             onClick={() => track.current?.scrollBy({ left: d * (track.current.clientWidth - 80) })}
             className={cn(
-              'absolute top-1/2 -translate-y-1/2 rounded-full bg-black/70 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100',
+              'absolute top-1/2 -translate-y-1/2 rounded-full bg-black/70 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 @min-[880px]:hidden [@media(hover:none)]:opacity-100',
               d < 0 ? 'left-1' : 'right-1',
             )}
           >

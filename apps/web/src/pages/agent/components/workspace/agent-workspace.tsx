@@ -17,15 +17,7 @@ import {
 import { pendingMediaApproval, splitSessionTodos } from '@/pages/agent/utils/interaction-dock'
 import { MediaBatchCard } from '@/pages/agent/components/media/media-batch-card'
 import { MediaRequestCard } from '@/pages/agent/components/media/media-request-card'
-import {
-  useCallback,
-  useContext,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useCallback, useContext, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowRight, Plus, Minus, X } from 'lucide-react'
@@ -96,7 +88,6 @@ export function AgentWorkspace({
   prepareCanvas,
   home = false,
   homeReadOnly = false,
-  homeModePicker,
   homeSkillRequest,
   onHomeBusyChange,
   onHomeDirtyChange,
@@ -117,7 +108,6 @@ export function AgentWorkspace({
   initialSkill?: string
   home?: boolean
   homeReadOnly?: boolean
-  homeModePicker?: ReactNode
   homeSkillRequest?: { skill: CreativeSkill }
   onHomeBusyChange?: (busy: boolean) => void
   onHomeDirtyChange?: (dirty: boolean) => void
@@ -1107,37 +1097,27 @@ export function AgentWorkspace({
                   }
                   onStop={stop}
                   leadingAction={
-                    <>
-                      {homeModePicker}
-                      <AgentComposerControls
-                        chatModels={models}
-                        onSelectChatModel={selectChatModel}
-                        home={home}
-                        chatModelLocked={!!sessionId || !!pendingInput}
-                        userId={userId}
-                        skills={skills}
-                        skillId={selectedSkill?.id ?? ''}
-                        onSkillChange={setSkillId}
-                        media={mediaOptions}
-                        model={selectedModel}
-                        onMediaChange={(options) =>
-                          setMediaDraft({
-                            sessionId,
-                            options: agentMediaPreferences(
-                              savedMediaOptions,
-                              mediaOptions,
-                              options,
-                            ),
-                          })
-                        }
-                        disabled={
-                          locked ||
-                          !!active ||
-                          !!readError ||
-                          (!!sessionId && data.session.isPending)
-                        }
-                      />
-                    </>
+                    <AgentComposerControls
+                      chatModels={models}
+                      onSelectChatModel={selectChatModel}
+                      home={home}
+                      chatModelLocked={!!sessionId || !!pendingInput}
+                      userId={userId}
+                      skills={skills}
+                      skillId={selectedSkill?.id ?? ''}
+                      onSkillChange={setSkillId}
+                      media={mediaOptions}
+                      model={selectedModel}
+                      onMediaChange={(options) =>
+                        setMediaDraft({
+                          sessionId,
+                          options: agentMediaPreferences(savedMediaOptions, mediaOptions, options),
+                        })
+                      }
+                      disabled={
+                        locked || !!active || !!readError || (!!sessionId && data.session.isPending)
+                      }
+                    />
                   }
                 />
               </AgentQuestionPopover>

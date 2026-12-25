@@ -1,7 +1,8 @@
 import { workbenchMediaMessages } from '@/i18n/messages/workbench-media'
 import { Spinner } from '@openmera/ui/components/ui/spinner'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { FolderOpen, Plus, Upload, Video } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowUpRight, FolderOpen, Plus, Upload, Video } from 'lucide-react'
 import { cn } from '@openmera/ui/lib/utils'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { FormError } from '@openmera/ui/components/ui/form-error'
@@ -39,7 +40,7 @@ export function WorkbenchMediaComposer({
     disabled: boolean
     onApply: (prompt: string) => void
   }) => ReactNode
-  modePicker: ReactNode
+  modePicker?: ReactNode
   active?: boolean
   onBusyChange?: (busy: boolean) => void
   onDirtyChange?: (dirty: boolean) => void
@@ -214,12 +215,29 @@ export function WorkbenchMediaComposer({
           )}
         />
       </div>
-      <div className="flex min-w-0 flex-wrap items-center gap-1 max-sm:justify-between">
+      <div className="flex min-w-0 flex-wrap items-center gap-1">
         {modePicker}
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1 max-sm:order-first max-sm:basis-full">
-          {params}
+        {modePicker ? (
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1 max-sm:order-first max-sm:basis-full">
+            {params}
+          </div>
+        ) : (
+          params
+        )}
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          {videoMode && (
+            <Link
+              to="/tools/video-generator"
+              search={{ scopeId, workflow: 'remake', remakeMode: 'motion' }}
+              disabled={busy}
+              className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-soft hover:bg-accent hover:text-foreground aria-disabled:opacity-50"
+            >
+              {workbenchMediaMessages.motionImitation}
+              <ArrowUpRight className="size-3.5" aria-hidden />
+            </Link>
+          )}
+          {submit}
         </div>
-        {submit}
       </div>
     </div>
   )
