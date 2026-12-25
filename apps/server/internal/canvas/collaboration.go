@@ -76,7 +76,7 @@ type entityVersion struct {
 
 func (entityVersion) TableName() string { return "canvas_entity_versions" }
 func teamCanvas(row Summary) bool       { return strings.HasPrefix(row.ScopeID, "team:") }
-func claimTeam(tx *gorm.DB, p scope.Principal, id string, in LeaseInput) (Lease, error) {
+func claimSession(tx *gorm.DB, p scope.Principal, id string, in LeaseInput) (Lease, error) {
 	current, e := now(tx)
 	if e != nil {
 		return Lease{}, e
@@ -100,13 +100,31 @@ func claimTeam(tx *gorm.DB, p scope.Principal, id string, in LeaseInput) (Lease,
 	if e = tx.Save(&previous).Error; e != nil {
 		return Lease{}, e
 	}
+	lease := Lease{
+		CanEdit:    p.Permissions.Write,
+		Editable:   p.Permissions.Write,
+		Generation: previous.Generation,
+		ExpiresAt:  previous.ExpiresAt,
+	}
+	if p.Kind != "team" {
+		// Older clients can explicitly revoke other sessions. Opening a tab or
+		// renewing a session must never affect a different page.
+		if in.Takeover && p.Permissions.Write {
+			e = tx.Model(&collaborationSession{}).
+				Where("canvas_id=? AND user_id=? AND session_id<>? AND expires_at>?",
+					id, p.ActorID, in.SessionID, current).
+				Update("expires_at", current).Error
+		}
+		return lease, e
+	}
+	lease.Collaboration = true
 	// Only still-live locks may be renewed. An expired fence must be reacquired.
 	if e = tx.Model(&NodeLock{}).Where("canvas_id=? AND session_id=? AND user_id=? AND session_generation=? AND expires_at>?", id, in.SessionID, p.ActorID, previous.Generation, current).Update("expires_at", previous.ExpiresAt).Error; e != nil {
 		return Lease{}, e
 	}
-	return Lease{Collaboration: true, CanEdit: p.Permissions.Write, Editable: p.Permissions.Write, Generation: previous.Generation, ExpiresAt: previous.ExpiresAt}, nil
+	return lease, nil
 }
-func checkTeamSession(tx *gorm.DB, p scope.Principal, id string, access Access) error {
+func checkSession(tx *gorm.DB, p scope.Principal, id string, access Access) error {
 	var n int64
 	if !validID(access.SessionID) || access.Generation < 1 {
 		return ErrReadOnly
@@ -264,7 +282,7 @@ func (s *Service) Sync(ctx context.Context, user, id string, in SyncInput) (Coll
 		if e != nil {
 			return e
 		}
-		if e = checkTeamSession(tx, p, id, in.Access); e != nil {
+		if e = checkSession(tx, p, id, in.Access); e != nil {
 			return e
 		}
 		out.CanEdit, out.Revision = row.CanEdit, row.Revision
@@ -342,6 +360,6 @@ func (s *Service) AuthorizeRoom(ctx context.Context, user, id string, access Acc
 		if e != nil {
 			return e
 		}
-		return checkTeamSession(tx, p, id, access)
+		return checkSession(tx, p, id, access)
 	})
 }

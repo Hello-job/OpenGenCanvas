@@ -204,8 +204,6 @@ export function createFabricLayer(element: EditorElement, image?: HTMLImageEleme
     lockSkewingY: true,
     transparentCorners: false,
     cornerColor: 'white',
-    cornerStrokeColor: '#93c5fd',
-    borderColor: '#93c5fd',
     perPixelTargetFind:
       element.type === 'path' ||
       element.type === 'pen' ||

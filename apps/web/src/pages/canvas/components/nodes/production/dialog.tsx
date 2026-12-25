@@ -1,3 +1,4 @@
+import { isTimelineNode } from '../../../editor/video/timeline-node'
 import * as Dialog from '@openmera/ui/components/ui/dialog'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { FormError } from '@openmera/ui/components/ui/form-error'
@@ -69,6 +70,7 @@ export function useProductionTool(props: ToolWorkspaceProps) {
   const [initial] = useState(() => ({
     hydration: editor.read().hydration,
     asset: node?.data.result?.id,
+    timeline: isTimelineNode(node),
   }))
   const [error, setError] = useState(''),
     [busy, setBusy] = useState(false)
@@ -111,7 +113,8 @@ export function useProductionTool(props: ToolWorkspaceProps) {
     }
     if (done) props.onClose()
   }
-  async function output(blob: Blob, label: string, svg?: string) {
+  async function output(blob: Blob, label: string, svg?: string, signal = active.current?.signal) {
+    signal?.throwIfAborted()
     const { controller } = check()
     const kind = blob.type === 'video/mp4' ? 'video' : 'image'
     if (blob.size > (kind === 'video' ? 256 : 30) * 1024 * 1024)
@@ -124,10 +127,11 @@ export function useProductionTool(props: ToolWorkspaceProps) {
         purpose: 'upload',
       },
       blob,
-      active.current?.signal,
+      signal,
     )
+    signal?.throwIfAborted()
     const { current } = check()
-    if (kind === 'video' && !current.data.result) {
+    if (kind === 'video' && !current.data.result && !initial.timeline) {
       editor.commands.replaceMedia(current.id, result)
       receipt.current = current.id
       return

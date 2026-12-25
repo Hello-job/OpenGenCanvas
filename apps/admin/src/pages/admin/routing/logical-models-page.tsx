@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { offerMessages as messages } from '@/i18n/messages/channel-offers'
 import { creditPriceStatus } from '@/pages/admin/pricing/utils/credit-price-status'
 import { useRef, useState } from 'react'
@@ -121,22 +122,21 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
   }
   return (
     <>
-      <AdminHeading title={messages.routing}>
+      <AdminHeading title={messages.routing} summary={messages.routingInfo}>
         <PrimaryButton disabled={!writable || !channels.size} onClick={() => setEditing('new')}>
           <Plus className="size-3.5" />
           新增前台模型
         </PrimaryButton>
         <AdminRefresh disabled={busy || query.isFetching || prices.isFetching} onClick={reload} />
       </AdminHeading>
-      <p className="mb-4 text-sm text-muted-foreground">{messages.routingInfo}</p>
-      <ModelKindFilter
-        value={kind}
-        onChange={(value) => {
-          setKind(value)
-          setPage(0)
-        }}
-      />
-      <AdminToolbar>
+      <AdminToolbar className="justify-between">
+        <ModelKindFilter
+          value={kind}
+          onChange={(value) => {
+            setKind(value)
+            setPage(0)
+          }}
+        />
         <AdminSearch
           value={keyword}
           aria-label="搜索前台模型"
@@ -155,11 +155,11 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
         icon={Network}
         footer={<Pagination page={currentPage} total={rows.length} onChange={setPage} />}
       >
-        <Table>
-          <TableHeader>
+        <Table className="admin-stacked-table">
+          <TableHeader className="max-md:sr-only">
             <tr>
               <TableHead>模型</TableHead>
-              <TableHead>供应线路</TableHead>
+              <TableHead>{messages.supplyRoutes}</TableHead>
               <TableHead>售价</TableHead>
               <TableHead>状态</TableHead>
               <TableHead className="text-right">操作</TableHead>
@@ -172,13 +172,14 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
                 <tr key={row.id}>
                   <TableRowHeader>
                     <span className="flex items-center gap-2">
-                      <ModelIcon model={row.model} />
+                      <ModelIcon className="size-5" model={row.model} />
                       {row.name}
                     </span>
                   </TableRowHeader>
-                  <TableCell>
+                  <TableCell className="wrap-anywhere whitespace-normal max-md:col-span-2 md:max-w-72">
                     <details>
                       <summary className="cursor-pointer py-2">
+                        <span className="md:hidden">{messages.supplyRoutes}</span>
                         {row.routes.filter((r) => r.enabled).length} / {row.routes.length}
                       </summary>
                       {row.routes.map((route) => {
@@ -203,7 +204,7 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
                       })}
                     </details>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="max-md:self-center">
                     {row.pricePolicy === 'channel' ? (
                       '沿用渠道售价'
                     ) : (
@@ -218,15 +219,17 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
                       </Button>
                     )}
                   </TableCell>
-                  <TableCell>
-                    {row.enabled ? '已启用' : '已停用'}
+                  <TableCell className="max-md:col-start-2 max-md:row-start-1 max-md:text-right">
+                    <StatusBadge tone={row.enabled ? 'success' : 'neutral'}>
+                      {row.enabled ? '已启用' : '已停用'}
+                    </StatusBadge>
                     {row.availabilityError && (
-                      <div className="text-danger max-w-64 break-words">
+                      <div className="max-w-64 break-words whitespace-normal text-error max-md:max-w-28">
                         {row.availabilityError}
                       </div>
                     )}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="max-md:col-start-2 max-md:self-center">
                     <div className="flex justify-end gap-1">
                       <Button
                         size="icon"
@@ -255,7 +258,12 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
                                 },
                               ]
                             : []),
-                          { label: '归档', icon: Trash2, onSelect: () => void withdraw(row) },
+                          {
+                            label: '归档',
+                            icon: Trash2,
+                            destructive: true,
+                            onSelect: () => void withdraw(row),
+                          },
                         ]}
                       />
                     </div>

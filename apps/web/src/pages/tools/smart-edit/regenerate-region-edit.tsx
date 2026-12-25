@@ -66,7 +66,7 @@ export function RegenerateRegionEdit({
       <div className="flex items-center gap-2">
         <GenerationCredits amount={estimatedCredits} description={cost} />
         <Button
-          variant="secondary"
+          variant="brand"
           disabled={disabled || !quoteEnabled || (!quote.isSuccess && !deferredCost)}
           onClick={() => {
             if (original.data) onSubmit(original.data.saved)

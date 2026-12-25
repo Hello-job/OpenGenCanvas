@@ -41,8 +41,8 @@ export const saveCanvas = (id: string, batch: CanvasBatch) =>
   })
 export const savedBatch = (id: string, requestId: string) =>
   accountRequest<CanvasBatchResult>(`canvases/${id}/save-requests/${requestId}`)
-export const claimCanvas = (id: string, sessionId: string, generation = 0, takeover = false) =>
-  accountRequest<CanvasLease>(`canvases/${id}/lease`, { sessionId, generation, takeover })
+export const claimCanvas = (id: string, sessionId: string, generation = 0) =>
+  accountRequest<CanvasLease>(`canvases/${id}/lease`, { sessionId, generation })
 export const releaseCanvas = (id: string, access: CanvasAccess) =>
   accountRequest(`canvases/${id}/lease/release`, access, 'POST', { keepalive: true })
 export const syncCanvas = (id: string, access: CanvasAccess, after: number) =>

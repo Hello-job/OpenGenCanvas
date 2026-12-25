@@ -107,7 +107,6 @@ export function LogicalModelEditor({
       dirty={dirty}
       busy={busy}
       close={close}
-      className="h-auto max-h-[90dvh]"
     >
       <form className="flex min-h-0 flex-1 flex-col" onSubmit={(event) => void submit(event)}>
         <EditorBody>

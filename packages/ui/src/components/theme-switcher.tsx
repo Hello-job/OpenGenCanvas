@@ -50,9 +50,10 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
       </Tooltip>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           side="right"
           sideOffset={12}
-          className="z-[1200] rounded-[var(--radius-dialog)] border border-border bg-popover p-2 shadow-panel"
+          className="z-[1200] border border-border bg-popover p-2 shadow-panel"
         >
           {control}
         </Popover.Content>

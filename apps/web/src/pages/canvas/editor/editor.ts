@@ -1,3 +1,5 @@
+import { createTimelineExports } from './video/timeline-exports'
+import { isTimelineNode, timelineNodeData } from './video/timeline-node'
 import { prepareBatch } from '@/pages/canvas/editor/image/recipes/batch'
 import { isCinemaLook } from './cinema-look'
 import { createStoryboardCommands } from './storyboard/commands'
@@ -206,6 +208,17 @@ export function createCanvasEditor(
       selectedId === undefined ? session.getState().selectedIds : selectedId ? [selectedId] : [],
     )
   }
+  const timelineExports = createTimelineExports()
+  const syncTimelineExports = () => {
+    if (timelineExports.store.getState().tasks.size)
+      timelineExports.synchronize(
+        document.getState().nodes,
+        session.getState().hydration,
+        canEditNode,
+      )
+  }
+  document.subscribe(syncTimelineExports)
+  session.subscribe(syncTimelineExports)
   const images = createImageRuntime({
     queryClient,
     scope,
@@ -397,7 +410,7 @@ export function createCanvasEditor(
       let changed = false
       const nodes = current.nodes.map((node) => {
         if (!canEditNode(node.id)) return node
-        if (node.data.generation) return node
+        if (node.data.generation || isTimelineNode(node)) return node
         const kind = nodePolicies.get(node.type).modelKind
         const model = kind && catalog.find((item) => item.kind === kind)
         if (!model) return node
@@ -424,7 +437,9 @@ export function createCanvasEditor(
       target?: string,
       anchor: 'top-left' | 'left-center' | 'right-center' = 'top-left',
       ai = false,
+      variant?: 'timeline',
     ) {
+      const timeline = type === 'video' && variant === 'timeline'
       if (
         session.getState().scopeId?.startsWith('team:') &&
         (type === 'script' || type === 'director')
@@ -467,31 +482,41 @@ export function createCanvasEditor(
         type,
         schemaVersion: 1,
         position,
-        name: `${ai && type === 'text' ? 'AI 文本' : policy.defaultName} ${current.nodes.filter((n) => n.type === type).length + 1}`,
-        data: {
-          ...policy.createData(),
-          ...(model
-            ? {
-                generation: selectModel(
-                  recent?.data.generation && { ...recent.data.generation, drafts: {} },
-                  model,
-                ),
-              }
-            : {}),
-          ...(ai && type === 'text'
-            ? {
-                authoring: {
-                  instruction: '',
-                  textModelId: peers.find(
-                    (n) => n?.type === 'text' && n.data.authoring?.textModelId,
-                  )?.data.authoring?.textModelId,
-                },
-              }
-            : {}),
-          ...(type === 'audio' && model?.audioMode
-            ? { audio: { mode: model.audioMode, drafts: {}, voiceId: recent?.data.audio?.voiceId } }
-            : {}),
-        },
+        name: timeline
+          ? '视频剪辑'
+          : `${ai && type === 'text' ? 'AI 文本' : policy.defaultName} ${current.nodes.filter((n) => n.type === type).length + 1}`,
+        data: timeline
+          ? timelineNodeData()
+          : {
+              ...policy.createData(),
+              ...(model
+                ? {
+                    generation: selectModel(
+                      recent?.data.generation && { ...recent.data.generation, drafts: {} },
+                      model,
+                    ),
+                  }
+                : {}),
+              ...(ai && type === 'text'
+                ? {
+                    authoring: {
+                      instruction: '',
+                      textModelId: peers.find(
+                        (n) => n?.type === 'text' && n.data.authoring?.textModelId,
+                      )?.data.authoring?.textModelId,
+                    },
+                  }
+                : {}),
+              ...(type === 'audio' && model?.audioMode
+                ? {
+                    audio: {
+                      mode: model.audioMode,
+                      drafts: {},
+                      voiceId: recent?.data.audio?.voiceId,
+                    },
+                  }
+                : {}),
+            },
       }
       if (anchor !== 'top-left') {
         const size = policy.size(node, read().catalog)
@@ -1203,6 +1228,7 @@ export function createCanvasEditor(
       if (
         !node ||
         !model ||
+        isTimelineNode(node) ||
         nodePolicies.get(node.type).modelKind !== model.kind ||
         (node.type === 'audio' && model.audioMode !== (node.data.audio?.mode ?? 'tts')) ||
         (node.data.generation?.modelId === modelId &&
@@ -1215,6 +1241,9 @@ export function createCanvasEditor(
           ...n,
           data: {
             ...n.data,
+            ...(n.type === 'video' && n.data.authoring?.videoMode && !model.supportsSeedanceDraft
+              ? { authoring: { ...n.data.authoring, videoMode: 'auto' as const } }
+              : {}),
             ...(n.type === 'audio'
               ? {
                   audio: {
@@ -1411,6 +1440,7 @@ export function createCanvasEditor(
     document,
     session,
     images,
+    timelineExports,
     cursors,
     commands,
     read,

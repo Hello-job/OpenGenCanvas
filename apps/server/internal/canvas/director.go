@@ -2,6 +2,7 @@ package canvas
 
 import (
 	"gorm.io/gorm"
+	"math"
 	"regexp"
 	"slices"
 	"strings"
@@ -45,6 +46,16 @@ func directorNumber(v *float64) float64 {
 	}
 	return *v
 }
+func directorFramingOK(o DirectorSceneObject) bool {
+	f := o.Framing
+	if f == nil {
+		return true
+	}
+	return o.Kind == "camera" && f.CenterX != nil && f.CenterY != nil &&
+		*f.CenterX >= 0 && *f.CenterX <= 1 && *f.CenterY >= 0 && *f.CenterY <= 1 &&
+		f.Scale > 0 && f.Scale <= 1 && (f.Aspect == nil || (*f.Aspect > 0 && finite(*f.Aspect, math.MaxFloat64)))
+}
+
 func directorAction(v string) bool {
 	return directorOptionalEnum(v, "none", "walk-cycle", "run-cycle", "crouch-cycle", "side-step-left", "jump-cycle", "wave-cycle")
 }
@@ -92,10 +103,17 @@ func DirectorDocumentOK(d *DirectorDeskNodeDocument) bool {
 		if o.Kind == "camera" && (!finite(directorNumber(o.FOV), 120) || directorNumber(o.FOV) < 10) {
 			return false
 		}
-		if o.LookAtPosition != nil && !directorVector(o.LookAtPosition, false) {
+		if !directorFramingOK(o) || (o.LookAtPosition != nil && !directorVector(o.LookAtPosition, false)) {
 			return false
 		}
-		if !directorOptionalEnum(o.CharacterModelID, "procedural", "ue4-mannequin", "xbot", "robot-expressive") || !directorOptionalEnum(o.CharacterBodyType, "mannequin", "female", "broad", "muscular", "slim", "teen", "child", "chibi") || !directorOptionalEnum(o.CharacterPoseID, "default", "standing", "t-pose", "walk", "run", "sit", "crouch", "kneel-one", "kneel-two", "hands-on-hips", "lean", "bow", "think", "fight", "kick", "throw", "push", "wave", "reach", "cross-arms", "phone") || !directorAction(o.CharacterActionID) || !directorOptionalEnum(o.PropModelID, "cube", "sphere", "cylinder", "chair", "table", "sofa", "crate", "floor-lamp") {
+		if !directorOptionalEnum(o.CharacterModelID, "procedural", "ue4-mannequin", "xbot", "robot-expressive") ||
+			!directorOptionalEnum(o.CharacterBodyType,
+				"mannequin", "female", "broad", "muscular", "slim", "teen", "child", "chibi") ||
+			!directorOptionalEnum(o.CharacterPoseID,
+				"default", "standing", "t-pose", "walk", "run", "sit", "crouch", "kneel-one", "kneel-two",
+				"hands-on-hips", "lean", "bow", "think", "fight", "kick", "throw", "push", "wave", "reach",
+				"cross-arms", "phone") ||
+			!directorAction(o.CharacterActionID) || !directorPropOK(o) {
 			return false
 		}
 		if len(o.CharacterPoseControls) > 64 {

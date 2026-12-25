@@ -1,3 +1,7 @@
+import {
+  getDirectorSceneCameraRotation,
+  getDirectorCameraTransformPatch,
+} from '../../utils/camera-transform'
 import { sampleDirectorObject } from '@/pages/canvas/director/utils/property-animation'
 import { DirectorLabel } from '@/pages/canvas/director/components/label'
 import { TransformControls, type TransformControlsProps } from '@react-three/drei'
@@ -26,6 +30,7 @@ import {
 
 type DirectorSceneObjectProps = {
   object: DirectorSceneObject
+  selectable?: boolean
   selected: boolean
   labelsVisible: boolean
   poseEditing: boolean
@@ -41,6 +46,7 @@ function getObjectLabelY(object: DirectorSceneObject) {
 
 export function DirectorSceneObjectView({
   object,
+  selectable = false,
   selected,
   labelsVisible,
   poseEditing,
@@ -105,16 +111,28 @@ export function DirectorSceneObjectView({
       runtimeActionRef.current = nextAction
       setRuntimeActionId(nextAction)
     }
-  })
+  }, -0.5)
 
+  const cameraObjects = useDirectorDeskSessionStore((s) =>
+    object.kind === 'camera' ? s.project?.objects : undefined,
+  )
+  const rotation = cameraObjects
+    ? getDirectorSceneCameraRotation(object, cameraObjects)
+    : object.rotation
   const commitTransform = () => {
     const target = objectRef.current
     if (!target) return
-    updateObject(object.id, {
-      position: [target.position.x, target.position.y, target.position.z],
+    const transform: Pick<DirectorSceneObject, 'position' | 'rotation' | 'scale'> = {
+      position: target.position.toArray(),
       rotation: [target.rotation.x, target.rotation.y, target.rotation.z],
-      scale: [target.scale.x, target.scale.y, target.scale.z],
-    })
+      scale: target.scale.toArray(),
+    }
+    updateObject(
+      object.id,
+      object.kind === 'camera'
+        ? getDirectorCameraTransformPatch(transformMode, transform)
+        : transform,
+    )
   }
 
   const content = (
@@ -125,10 +143,11 @@ export function DirectorSceneObjectView({
       name={`director-object-${object.id}`}
       visible={object.visible !== false}
       position={object.position}
-      rotation={object.rotation}
+      rotation={[...rotation, object.kind === 'camera' ? 'YXZ' : 'XYZ']}
       scale={object.scale}
       userData={{ directorObjectId: object.id }}
       onClick={(event) => {
+        if (!selectable) return
         event.stopPropagation()
         if (object.crowdId) {
           selectCharacterCrowd(object.crowdId)
@@ -137,6 +156,7 @@ export function DirectorSceneObjectView({
         }
       }}
       onDoubleClick={(event) => {
+        if (!selectable) return
         event.stopPropagation()
         setSelectedObjectId(object.id)
       }}
@@ -169,7 +189,11 @@ export function DirectorSceneObjectView({
           <DirectorGeneratedModel object={object} labelsVisible={labelsVisible} />
         </Suspense>
       ) : (
-        <DirectorPropModel color={object.color ?? '#f59e0b'} modelId={object.propModelId} />
+        <DirectorPropModel
+          color={object.color ?? '#f59e0b'}
+          modelId={object.propModelId}
+          legacy={object.propModelVersion !== 2}
+        />
       )}
       {labelsVisible && object.kind !== 'model' ? (
         <DirectorLabel position={[0, getObjectLabelY(object), 0]} center>

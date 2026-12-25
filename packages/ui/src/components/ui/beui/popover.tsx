@@ -54,7 +54,7 @@ export function Portal(props: ComponentProps<typeof Primitive.Portal>) {
 }
 export const Content = forwardRef<
   HTMLDivElement,
-  ComponentProps<typeof Primitive.Content> & { cornerRadius?: number }
+  ComponentProps<typeof Primitive.Content> & { cornerRadius?: number | 'menu' }
 >(function Content(
   { children, className, side = 'bottom', cornerRadius = 24, onKeyDown, ...props },
   forwardedRef,
@@ -141,7 +141,11 @@ export const Content = forwardRef<
         data-canvas-controls
         aria-hidden={!open}
         inert={!open}
-        className={cn('nodrag nowheel text-sm font-normal', className)}
+        className={cn(
+          'nodrag nowheel text-sm font-normal',
+          cornerRadius === 'menu' && 'rounded-[var(--radius-menu)]',
+          className,
+        )}
         style={{ ...surface, pointerEvents: open ? 'auto' : 'none' }}
       >
         {children}

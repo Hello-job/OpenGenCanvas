@@ -7,8 +7,7 @@ import { cn } from '@openmera/ui/lib/utils'
 
 export type NavigationTool = 'move' | 'hand'
 
-// Match the popover curve after subtracting its p-2 padding and 1px border.
-const toolOptionRadius = 'rounded-[calc(var(--radius-dialog)-var(--spacing)*2-1px)]'
+const toolOptionRadius = 'rounded-[var(--radius-control)]'
 
 export function NavigationToolPicker({
   value,
@@ -35,11 +34,11 @@ export function NavigationToolPicker({
         <Popover.Content
           side="top"
           sideOffset={8}
-          cornerRadius={24}
+          cornerRadius="menu"
           collisionPadding={12}
           aria-label="画布操作工具"
           data-canvas-controls
-          className="z-[75] w-44 rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-sm text-foreground"
+          className="z-[75] w-44 border border-border bg-popover p-2 text-sm text-foreground canvas-dock-menu"
           onCloseAutoFocus={(event) => {
             event.preventDefault()
             document.querySelector<HTMLElement>('.canvas-workspace')?.focus({ preventScroll: true })

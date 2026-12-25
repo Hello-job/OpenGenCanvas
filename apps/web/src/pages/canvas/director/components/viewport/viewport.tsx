@@ -2,7 +2,15 @@ import { DirectorAnimatedCamera } from '@/pages/canvas/director/components/camer
 import { DirectorStageGround } from '@/pages/canvas/director/components/scene/stage-ground'
 import { GizmoHelper, GizmoViewport, OrbitControls } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
-import { Suspense, useRef, useState, useEffect } from 'react'
+import {
+  Suspense,
+  useRef,
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  type CSSProperties,
+} from 'react'
 import { MOUSE, TOUCH, PCFShadowMap, type Camera, type OrthographicCamera } from 'three'
 import { DirectorSceneLighting } from '@/pages/canvas/director/components/scene/lighting'
 
@@ -23,7 +31,9 @@ import { DirectorAspectRatioFrame } from '@/pages/canvas/director/components/exp
 import { getDirectorAspectRatioValue } from '@/pages/canvas/director/utils/aspect-ratio'
 import { DirectorCharacterPathDrawLayer } from '@/pages/canvas/director/components/character-motion/draw-layer'
 import { DirectorCharacterPathDrawOverlay } from '@/pages/canvas/director/components/character-motion/draw-overlay'
-import { getDirectorSceneCameraLookAtPosition } from '@/pages/canvas/director/utils/camera-look-at'
+import { DEFAULT_FRAME_SCALE, getDirectorFrame } from '../../utils/camera-framing'
+import { DirectorCameraFrameTools } from '../camera/camera-frame-tools'
+import { CameraViewActions } from '../camera/camera-view-actions'
 
 import {
   DirectorExportCamera,
@@ -39,10 +49,12 @@ import {
 } from '@/pages/canvas/director/presets/camera-presets'
 
 export function DirectorViewport({
+  cameraLayout = false,
   interactive = true,
   showTrajectories = false,
   resourcesOpen = false,
 }: {
+  cameraLayout?: boolean
   interactive?: boolean
   showTrajectories?: boolean
   resourcesOpen?: boolean
@@ -62,19 +74,8 @@ export function DirectorViewport({
   const videoFrame = useDirectorDeskSessionStore((state) =>
     state.videoExporting ? state.videoFrame : null,
   )
-  const [exportScale, setExportScale] = useState(1)
-  useEffect(() => {
-    if (!videoFrame || !viewportRef.current) return
-    const host = viewportRef.current
-    const resize = () =>
-      setExportScale(
-        Math.min(host.clientWidth / videoFrame.width, host.clientHeight / videoFrame.height),
-      )
-    resize()
-    const observer = new ResizeObserver(resize)
-    observer.observe(host)
-    return () => observer.disconnect()
-  }, [videoFrame])
+  const [size, setSize] = useState({ width: 1, height: 1 })
+  const draft = useDirectorDeskSessionStore((s) => s.cameraViewDraft)
   const editable = useDirectorDeskSessionStore((state) => state.editable)
   const project = useDirectorDeskSessionStore((state) => state.project)
   const selectedObjectId = useDirectorDeskSessionStore((state) => state.selectedObjectId)
@@ -93,12 +94,30 @@ export function DirectorViewport({
   const characterInspectorTab = useDirectorDeskSessionStore((state) => state.characterInspectorTab)
   const cameraPathPickerOpen = useDirectorDeskSessionStore((state) => state.cameraPathPickerOpen)
 
+  const hasProject = !!project
+  useLayoutEffect(() => {
+    const host = viewportRef.current
+    if (!host) return
+    const update = () => {
+      const { clientWidth: width, clientHeight: height } = host
+      if (width && height)
+        setSize((prev) =>
+          prev.width === width && prev.height === height ? prev : { width, height },
+        )
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(host)
+    return () => observer.disconnect()
+  }, [hasProject, cameraLayout])
+  const savedCamera =
+    project?.objects.find((o) => o.id === project.activeCameraId && o.kind === 'camera') ?? null
+  const framing = viewMode === 'camera' && !videoExporting
+  const cameraObject = useMemo(
+    () => (savedCamera && framing && draft ? { ...savedCamera, ...draft } : savedCamera),
+    [savedCamera, framing, draft],
+  )
   if (!project) return null
-  const cameraObject =
-    project.objects.find((object) => object.id === project.activeCameraId) ?? null
-  const cameraLookAtPosition = cameraObject
-    ? getDirectorSceneCameraLookAtPosition(cameraObject, project.objects)
-    : null
   const workingView = viewMode !== 'camera' && !videoExporting
   const viewportTool =
     selectedObjectId ||
@@ -124,25 +143,29 @@ export function DirectorViewport({
   const selectedCameraPath = project.cameraPaths?.find((path) => path.id === selectedCameraPathId)
   const selectedAspectRatio = project.aspectRatio ?? 'auto'
   const numericAspectRatio = getDirectorAspectRatioValue(selectedAspectRatio)
-  const constrainOutputFrame = numericAspectRatio !== null && videoExporting
-  const showAspectRatioFrame = numericAspectRatio !== null && !videoExporting
-
+  const frame = getDirectorFrame(size.width, size.height, numericAspectRatio, cameraObject?.framing)
+  const exportScale = videoFrame
+    ? Math.min(1, size.width / videoFrame.width, size.height / videoFrame.height)
+    : 1
   return (
     <div
       ref={viewportRef}
       data-director-viewport="true"
-      className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-canvas"
-      style={{ containerType: 'size' }}
+      className="relative flex min-h-0 min-w-0 flex-1 items-center justify-center overflow-hidden bg-canvas"
+      style={
+        {
+          containerType: 'size',
+          marginTop: cameraLayout ? 'var(--camera-header)' : undefined,
+          '--frame-left': frame.x + 'px',
+          '--frame-top': frame.y + 'px',
+          '--frame-width': frame.width + 'px',
+          '--frame-height': frame.height + 'px',
+        } as CSSProperties
+      }
     >
       <div
         data-director-output-frame="true"
-        className={
-          videoFrame
-            ? 'relative shrink-0 overflow-hidden bg-black'
-            : constrainOutputFrame
-              ? 'relative shrink-0 overflow-hidden bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_24px_80px_rgba(0,0,0,0.48)]'
-              : 'relative size-full overflow-hidden bg-black'
-        }
+        className="relative isolate size-full shrink-0 overflow-hidden bg-black"
         style={
           videoFrame
             ? {
@@ -150,34 +173,38 @@ export function DirectorViewport({
                 height: videoFrame.height,
                 transform: `scale(${exportScale})`,
               }
-            : constrainOutputFrame
-              ? {
-                  maxWidth: 1280,
-                  maxHeight: 720,
-                  aspectRatio: String(numericAspectRatio),
-                  width: `min(100cqw, calc(100cqh * ${numericAspectRatio}))`,
-                  height: `min(100cqh, calc(100cqw / ${numericAspectRatio}))`,
-                }
+            : videoExporting
+              ? { width: frame.width, height: frame.height }
               : undefined
         }
       >
         <Canvas
           resize={{ offsetSize: true, debounce: { resize: 0, scroll: 0 } }}
-          dpr={videoExporting ? 1 : [1, 1.5]}
+          dpr={
+            videoExporting
+              ? 1
+              : framing
+                ? Math.min(window.devicePixelRatio || 1, 2) / DEFAULT_FRAME_SCALE
+                : [1, 1.5]
+          }
           shadows={{ type: PCFShadowMap }}
           camera={{
             position: DEFAULT_DIRECTOR_VIEW_SNAPSHOT.position,
-            fov: 50,
+            fov: DEFAULT_DIRECTOR_VIEW_SNAPSHOT.fov,
             near: 0.05,
             far: 300,
           }}
           gl={{ antialias: true, preserveDrawingBuffer: true }}
           onCreated={(state) => setBaseCamera(state.camera)}
-          onPointerMissed={() => setSelectedObjectId(null)}
+          onPointerMissed={() => {
+            if (workingView) setSelectedObjectId(null)
+          }}
         >
           {!scene.panoramaUrl ? <color attach="background" args={[scene.backgroundColor]} /> : null}
-          {viewMode === 'plan' && <DirectorPlanCamera onCamera={setPlanCamera} />}
-          {videoFrame && <DirectorExportCamera snapshot={videoFrame.camera} />}
+          {viewMode === 'plan' && !videoExporting && (
+            <DirectorPlanCamera onCamera={setPlanCamera} />
+          )}
+          {videoFrame && <DirectorExportCamera frame={videoFrame} />}
           <DirectorSceneLighting />
           <Suspense fallback={null}>
             {scene.panoramaUrl ? (
@@ -193,13 +220,19 @@ export function DirectorViewport({
             <DirectorStageGround
               plan={viewMode === 'plan'}
               ground={scene.groundVisible}
-              grid={scene.gridVisible && workingView}
+              panoramaUrl={scene.panoramaUrl}
+              grid={scene.gridVisible}
             />
             {project.objects.map((object) =>
-              (viewMode === 'camera' || videoExporting) && object.kind === 'camera' ? null : (
+              object.kind === 'camera' &&
+              (!workingView ||
+                (viewMode === 'director' &&
+                  !scene.cameraRigsVisible &&
+                  selectedObjectId !== object.id)) ? null : (
                 <DirectorSceneObjectView
                   key={object.id}
                   object={object}
+                  selectable={workingView && editable}
                   selected={
                     workingView && editable && !selectedCrowdId && object.id === selectedObjectId
                   }
@@ -265,8 +298,10 @@ export function DirectorViewport({
           <SceneCameraController
             viewMode={viewMode}
             cameraObject={cameraObject}
-            lookAtPosition={cameraLookAtPosition}
-            motionPlaying={motionPlaying || !!videoFrame}
+            orbitRef={orbitRef}
+            project={project}
+            exporting={!!videoFrame}
+            motionPlaying={motionPlaying}
           />
           <PilotController
             active={
@@ -314,14 +349,15 @@ export function DirectorViewport({
         </Canvas>
       </div>
       {interactive && !videoExporting && <DirectorViewportNavigation controls={orbitRef} />}
-      {!videoExporting ? <DirectorCameraPathDrawOverlay /> : null}
-      {!videoExporting ? <DirectorCharacterPathDrawOverlay /> : null}
-      {showAspectRatioFrame ? (
-        <DirectorAspectRatioFrame
-          ratio={numericAspectRatio}
-          hasOrientationWidget={interactive && workingView && viewMode === 'director'}
-        />
-      ) : null}
+      {workingView ? <DirectorCameraPathDrawOverlay /> : null}
+      {workingView ? <DirectorCharacterPathDrawOverlay /> : null}
+      {framing && cameraObject && (
+        <>
+          <DirectorCameraFrameTools camera={cameraObject} project={project} />
+          <DirectorAspectRatioFrame camera={cameraObject} />
+          <CameraViewActions />
+        </>
+      )}
     </div>
   )
 }

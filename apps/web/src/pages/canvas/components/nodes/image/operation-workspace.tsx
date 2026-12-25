@@ -174,7 +174,7 @@ export function ImageOperationWorkspace(
     </Button>
   )
   const go = (
-    <Button variant="primary" size="sm" disabled={blocked} onClick={run}>
+    <Button variant="brand" size="sm" disabled={blocked} onClick={run}>
       {props.kind === 'layers' && <Sparkles className="size-3.5" />}
       {state.busy
         ? '提交中'

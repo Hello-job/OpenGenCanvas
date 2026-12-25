@@ -3,6 +3,7 @@ import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
 import { cn } from '@openmera/ui/lib/utils'
 
 const sources: Record<string, string> = {
+  apimart: '/provider-icons/apimart.png',
   metaso: '/provider-icons/metaso.png',
   oss: '/provider-icons/alibabacloud.svg',
   cos: '/provider-icons/tencentcloud.svg',
@@ -10,7 +11,7 @@ const sources: Record<string, string> = {
 }
 
 export function ProviderIcon({ provider, className }: { provider?: string; className?: string }) {
-  if (provider === 'minimax' || provider === 'vidu')
+  if (provider === 'minimax' || provider === 'vidu' || provider === 'gemini')
     return <ModelIcon model={{ icon: provider }} className={className} />
 
   const source = provider && sources[provider]

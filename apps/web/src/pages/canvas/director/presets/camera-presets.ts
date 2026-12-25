@@ -1,3 +1,4 @@
+import { Euler, Vector3 } from 'three'
 import type { DirectorVector3 } from '@/types/director'
 
 export type DirectorCameraPresetId =
@@ -135,10 +136,6 @@ export const directorCameraPresets: readonly DirectorCameraPreset[] = [
   },
 ]
 
-function addVectors(a: DirectorVector3, b: DirectorVector3): DirectorVector3 {
-  return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
-}
-
 export function getDirectorCameraLookAtRotation(
   position: DirectorVector3,
   target: DirectorVector3,
@@ -156,16 +153,16 @@ export function getDirectorCameraLookAtRotation(
   return [Math.asin(Math.min(1, Math.max(-1, y))), Math.atan2(-x, -z), roll]
 }
 
-export const DIRECTOR_VIEW_TARGET: DirectorVector3 = [0, 1.17, 0]
+export const DIRECTOR_VIEW_TARGET: DirectorVector3 = [0, 0.65, 0]
 export const DEFAULT_DIRECTOR_VIEW_SNAPSHOT: DirectorCameraSnapshot = {
-  position: [0, 1.35, 4.3],
-  rotation: getDirectorCameraLookAtRotation([0, 1.35, 4.3], DIRECTOR_VIEW_TARGET),
-  fov: 50,
+  position: [0.65, 2.65, 5.65],
+  rotation: getDirectorCameraLookAtRotation([0.65, 2.65, 5.65], DIRECTOR_VIEW_TARGET),
+  fov: 45,
 }
 
 export function resolveDirectorCameraPreset(
   presetId: DirectorCameraPresetId | undefined,
-  focus: DirectorVector3,
+  focus: Pick<DirectorCameraSnapshot, 'position' | 'rotation'> | undefined,
   currentView: DirectorCameraSnapshot,
 ): DirectorCameraSnapshot & { label: string } {
   const preset =
@@ -176,8 +173,12 @@ export function resolveDirectorCameraPreset(
     return { ...currentView, label: preset.label }
   }
 
-  const position = addVectors(focus, preset.positionOffset ?? [0, 2.7, 9])
-  const target = addVectors(focus, preset.targetOffset ?? [0, 1, 0])
+  const origin = new Vector3().fromArray(focus?.position ?? [0, 0, 0])
+  const orientation = new Euler(...(focus?.rotation ?? [0, 0, 0]))
+  const placeOffset = (offset: DirectorVector3): DirectorVector3 =>
+    new Vector3(...offset).applyEuler(orientation).add(origin).toArray()
+  const position = placeOffset(preset.positionOffset ?? [0, 2.7, 9])
+  const target = placeOffset(preset.targetOffset ?? [0, 1, 0])
   return {
     label: preset.label,
     position,

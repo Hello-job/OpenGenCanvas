@@ -271,9 +271,10 @@ export function FilmPicker({
   video,
   change,
   hasStyle,
+  initialTab = 'genre',
   children,
-}: PickerProps & { hasStyle: boolean }) {
-  const [tab, setTab] = useState<Film | 'style'>('genre')
+}: PickerProps & { hasStyle: boolean; initialTab?: Film | 'style' }) {
+  const [tab, setTab] = useState<Film | 'style'>(initialTab)
   const audio = useReelAudio()
   return (
     <Sections

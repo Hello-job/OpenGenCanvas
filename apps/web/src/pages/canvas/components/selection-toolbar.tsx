@@ -98,11 +98,11 @@ export function SelectionToolbar({ execute }: { execute: (tool: string, id?: str
               side="bottom"
               align="start"
               sideOffset={6}
-              cornerRadius={24}
+              cornerRadius="menu"
               collisionPadding={12}
               aria-label="打组方式"
               data-canvas-controls
-              className="z-[1200] flex w-40 flex-col rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-sm"
+              className="z-[1200] flex w-40 flex-col border border-border bg-popover p-2 text-sm"
             >
               <MenuList pillClassName="rounded-[var(--radius-control)]">
                 {selectionGroupTools.map((tool, index) => (

@@ -64,7 +64,7 @@ export function ShapeToolMenu({
         align="center"
         sideOffset={8}
         collisionPadding={8}
-        className="max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-36 overflow-y-auto rounded-dialog p-1"
+        className="max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-36 overflow-y-auto p-1"
       >
         <DropdownMenuRadioGroup value={activeShapeType}>
           {shapes.map(([kind, label, Icon]) => (

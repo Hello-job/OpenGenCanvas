@@ -22,7 +22,7 @@ export function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(
-          'z-[1600] min-w-48 overflow-hidden rounded-[var(--radius-dialog)] border border-border bg-popover p-1.5 text-popover-foreground shadow-panel outline-none',
+          'z-[1600] min-w-48 overflow-hidden rounded-[var(--radius-menu)] border border-border bg-popover p-1.5 text-popover-foreground shadow-panel outline-none',
           className,
         )}
         {...props}
@@ -100,7 +100,7 @@ export function DropdownMenuSubContent({
         data-slot="dropdown-menu-sub-content"
         sideOffset={sideOffset}
         className={cn(
-          'z-[1600] min-w-48 overflow-hidden rounded-[var(--radius-dialog)] border border-border bg-popover p-1.5 text-popover-foreground shadow-panel outline-none',
+          'z-[1600] min-w-48 overflow-hidden rounded-[var(--radius-menu)] border border-border bg-popover p-1.5 text-popover-foreground shadow-panel outline-none',
           className,
         )}
         {...props}

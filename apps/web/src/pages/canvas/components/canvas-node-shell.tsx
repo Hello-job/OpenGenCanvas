@@ -1,3 +1,4 @@
+import { isTimelineNode } from '../editor/video/timeline-node'
 import {
   useCanvasNodeWritable,
   useCanvasEditor,
@@ -5,17 +6,12 @@ import {
 } from '@/pages/canvas/components/context'
 import { useInlineImageToolActive } from '@/pages/canvas/components/tools/workspace-context'
 import { NodeMediaActions } from './node-media-actions'
+import { MediaPromptToolbar } from './media-prompt-toolbar'
 import { NodeTitle } from './node-title'
 import { CanvasNodeLockBadge, CanvasNodeLockFrame } from './collaboration-status'
 import { memo, useContext, useRef, type ReactNode, type Ref } from 'react'
 import { useStore } from 'zustand'
-import {
-  Handle,
-  NodeToolbar,
-  Position,
-  useConnection,
-  useStore as useFlowStore,
-} from '@xyflow/react'
+import { Handle, NodeToolbar, Position, useConnection } from '@xyflow/react'
 import { canConnect } from '@/pages/canvas/editor/document'
 import { TiltCard } from '@/components/ui/beui/tilt-card'
 import { CanvasConnectionHandle } from '@/pages/canvas/components/canvas-connection-handle'
@@ -57,12 +53,6 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
   const { catalog } = useCanvasModels(store)
   const size = sizeOverride ?? measure(node, catalog)
   const mediaEditor = node.type === 'image' || node.type === 'video'
-  const promptOffset = useFlowStore(({ transform: [x, , zoom], width }) => {
-    if (!mediaEditor || !selected || !single || inlineGrid || width < 768) return 0
-    const center = x + (positionAbsoluteX + size.width / 2) * zoom
-    const gutter = 330 + 12
-    return Math.min(width - gutter, Math.max(gutter, center)) - center
-  })
   const connecting = useConnection((connection) => connection.inProgress)
   const handleClassName = cn(
     'z-10 opacity-0 transition-opacity duration-150',
@@ -179,9 +169,10 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
         single &&
         !inlineGrid &&
         ['image', 'video', 'audio'].includes(node.type) &&
+        !isTimelineNode(node) &&
         !node.data.layerComposition && <NodeMediaActions node={node} />}
       <CanvasNodeLockFrame nodeId={node.id} />
-      {node.type !== 'director' && node.type !== 'script' && (
+      {node.type !== 'script' && (
         <CanvasConnectionHandle
           className={handleClassName}
           type="source"
@@ -197,29 +188,19 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
           onClick={(event) => handleClick(event, 'source')}
         />
       )}
-      {node.type === 'director' && (
-        <Handle
-          type="source"
-          position={Position.Right}
-          isConnectable={false}
-          className="pointer-events-none opacity-0"
-        />
-      )}
-      {Editor && (
-        <NodeToolbar
-          isVisible={selected && single && !inlineGrid}
-          position={Position.Bottom}
-          offset={12}
-          className={
-            mediaEditor
-              ? 'max-md:bottom-32 max-md:left-1/2 max-md:-translate-x-1/2 max-md:transform-none!'
-              : undefined
-          }
-          style={promptOffset ? { translate: `${promptOffset}px` } : undefined}
-        >
-          <Editor node={node} />
-        </NodeToolbar>
-      )}
+      {Editor &&
+        selected &&
+        single &&
+        !inlineGrid &&
+        (mediaEditor ? (
+          <MediaPromptToolbar id={node.id}>
+            <Editor node={node} />
+          </MediaPromptToolbar>
+        ) : (
+          <NodeToolbar isVisible position={Position.Bottom} offset={12}>
+            <Editor node={node} />
+          </NodeToolbar>
+        ))}
     </div>
   )
 })

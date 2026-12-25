@@ -1,12 +1,33 @@
 import { OrthographicCamera, PerspectiveCamera } from '@react-three/drei'
-import type { OrthographicCamera as ThreeOrthographicCamera } from 'three'
+import type {
+  OrthographicCamera as ThreeOrthographicCamera,
+  PerspectiveCamera as ThreePerspectiveCamera,
+} from 'three'
 import { useThree } from '@react-three/fiber'
 
-import type { DirectorCameraSnapshot } from '@/pages/canvas/director/presets/camera-presets'
+import { useLayoutEffect, useRef } from 'react'
+import type { DirectorVideoFrame } from '../../rendering/capture'
+import { applyCameraCrop } from '../../utils/camera-framing'
 
-export function DirectorExportCamera({ snapshot }: { snapshot: DirectorCameraSnapshot }) {
+export function DirectorExportCamera({ frame }: { frame: DirectorVideoFrame }) {
+  const ref = useRef<ThreePerspectiveCamera>(null)
+  const { camera: snapshot, crop } = frame
+  useLayoutEffect(() => {
+    const camera = ref.current
+    if (!camera) return
+    if (crop) applyCameraCrop(camera, crop)
+    else {
+      camera.aspect = frame.width / frame.height
+      camera.zoom = 1
+      camera.clearViewOffset()
+    }
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+  }, [frame, crop])
   return (
     <PerspectiveCamera
+      ref={ref}
+      manual
       makeDefault
       near={0.05}
       far={300}

@@ -14,6 +14,7 @@ export function ImageToolGenerateButton({
 }) {
   return (
     <IconButton
+      variant="brand"
       aria-label="生成"
       disabled={loading || disabled}
       onClick={onClick}

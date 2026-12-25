@@ -1,3 +1,4 @@
+import { isTimelineNode, timelineNodeData } from './video/timeline-node'
 import { isContainer, memberIds } from './groups/membership'
 import type { SavedNode } from '@/types/canvas'
 import { nodePolicies } from './nodes/builtins'
@@ -94,6 +95,14 @@ export function canConnect(document: CanvasDocument, source: string, target: str
   if (document.nodes.some((n) => n.id === source && !!n.data.layerComposition)) return false
   const sourceNode = document.nodes.find((n) => n.id === source)
   const targetDirector = document.nodes.find((n) => n.id === target)
+  if (
+    isTimelineNode(targetDirector) &&
+    (!sourceNode ||
+      !['image', 'video', 'audio'].includes(sourceNode.type) ||
+      isTimelineNode(sourceNode))
+  )
+    return false
+  if (isTimelineNode(sourceNode) && targetDirector?.type !== 'video') return false
   if (sourceNode?.data.authoring?.videoEffectId && targetDirector?.type !== 'video') return false
   if (sourceNode?.type === 'script') return false
   if (
@@ -104,7 +113,12 @@ export function canConnect(document: CanvasDocument, source: string, target: str
     sourceNode?.type !== 'audio'
   )
     return false
-  if (sourceNode?.type === 'director') return false
+  if (
+    sourceNode?.type === 'director' &&
+    targetDirector?.type !== 'image' &&
+    targetDirector?.type !== 'video'
+  )
+    return false
   if (
     targetDirector?.type === 'director' &&
     (sourceNode?.type !== 'image' || document.edges.some((e) => e.target === target && !e.derived))
@@ -139,6 +153,7 @@ export function canAddConnected(
   source?: string,
   target?: string,
   ai = false,
+  variant?: 'timeline',
 ) {
   if (doc.nodes.length >= 1000) return false
   if (!source && !target) return true
@@ -149,10 +164,13 @@ export function canAddConnected(
     name: '',
     schemaVersion: 1,
     position: { x: 0, y: 0 },
-    data: {
-      ...nodePolicies.get(type).createData(),
-      ...(ai && type === 'text' ? { authoring: { instruction: '' } } : {}),
-    },
+    data:
+      variant === 'timeline'
+        ? timelineNodeData()
+        : {
+            ...nodePolicies.get(type).createData(),
+            ...(ai && type === 'text' ? { authoring: { instruction: '' } } : {}),
+          },
   }
   const next = { nodes: [...doc.nodes, candidate], edges: doc.edges }
   return (!source || canConnect(next, source, id)) && (!target || canConnect(next, id, target))

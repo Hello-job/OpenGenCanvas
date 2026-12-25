@@ -2,6 +2,7 @@ import {
   Box3,
   Color,
   Matrix4,
+  Mesh,
   MeshStandardMaterial,
   type Group,
   type Material,
@@ -52,25 +53,24 @@ export function tintMannequinScene(scene: Group, color: string) {
   })
 }
 
+// Measure the posed meshes in their actor's coordinates. World-space bounds
+// would cancel the actor placement on every pose, tint or animation change.
 function getBoundsInParentLocal(object: Object3D) {
-  ;(object.parent ?? object).updateMatrixWorld(true)
-  const worldBounds = new Box3().setFromObject(object, true)
-  if (!object.parent || worldBounds.isEmpty()) return worldBounds
-
-  const parentInverse = new Matrix4().copy(object.parent.matrixWorld).invert()
-  const bounds = new Box3().makeEmpty()
+  object.parent?.updateWorldMatrix(true, false)
+  object.updateMatrixWorld(true)
+  const inverse = new Matrix4()
+  if (object.parent) inverse.copy(object.parent.matrixWorld).invert()
+  const transform = new Matrix4()
+  const bounds = new Box3()
   const vertex = new Vector3()
-  const xValues = [worldBounds.min.x, worldBounds.max.x]
-  const yValues = [worldBounds.min.y, worldBounds.max.y]
-  const zValues = [worldBounds.min.z, worldBounds.max.z]
-
-  xValues.forEach((x) => {
-    yValues.forEach((y) => {
-      zValues.forEach((z) => {
-        vertex.set(x, y, z).applyMatrix4(parentInverse)
-        bounds.expandByPoint(vertex)
-      })
-    })
+  object.traverse((child) => {
+    if (!(child instanceof Mesh)) return
+    transform.multiplyMatrices(inverse, child.matrixWorld)
+    const count = child.geometry.getAttribute('position')?.count ?? 0
+    for (let index = 0; index < count; index++) {
+      child.getVertexPosition(index, vertex)
+      bounds.expandByPoint(vertex.applyMatrix4(transform))
+    }
   })
   return bounds
 }
@@ -93,16 +93,13 @@ export function alignMannequinToGround(scene: Group) {
 export function normalizeCharacterScene(scene: Group, targetHeight = 2) {
   scene.position.set(0, 0, 0)
   scene.scale.setScalar(1)
-  scene.updateMatrixWorld(true)
-  const initialBounds = new Box3().setFromObject(scene, true)
+  const initialBounds = getBoundsInParentLocal(scene)
+  if (initialBounds.isEmpty()) return
   const size = initialBounds.getSize(new Vector3())
   const scale = Number.isFinite(size.y) && size.y > 0 ? targetHeight / size.y : 1
   scene.scale.setScalar(scale)
-  scene.updateMatrixWorld(true)
-
-  const bounds = new Box3().setFromObject(scene, true)
-  const center = bounds.getCenter(new Vector3())
-  scene.position.set(-center.x, -bounds.min.y, -center.z)
+  const center = initialBounds.getCenter(new Vector3())
+  scene.position.set(-center.x, -initialBounds.min.y, -center.z).multiplyScalar(scale)
   scene.updateMatrixWorld(true)
 }
 
@@ -110,12 +107,7 @@ export function disposeMannequinMaterials(scene: Group) {
   scene.traverse((object) => {
     if (!hasMaterial(object)) return
     const materials = Array.isArray(object.material) ? object.material : [object.material]
-    if ('geometry' in object) (object.geometry as { dispose: () => void }).dispose()
-    for (const material of materials) {
-      for (const value of Object.values(material))
-        if (value && typeof value === 'object' && 'isTexture' in value && 'dispose' in value)
-          (value as { dispose: () => void }).dispose()
-      material.dispose()
-    }
+    // Skeleton clones share geometry and texture data from useLoader.
+    for (const material of materials) material.dispose()
   })
 }

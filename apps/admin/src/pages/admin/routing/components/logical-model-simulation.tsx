@@ -80,7 +80,6 @@ export function LogicalModelSimulation({
     <EditorDialog
       title={`模拟选路 · ${model.name}`}
       size="md"
-      className="h-auto max-h-[90dvh]"
       dirty={false}
       busy={simulation.isPending}
       close={close}

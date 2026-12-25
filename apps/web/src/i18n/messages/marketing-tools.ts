@@ -3,13 +3,31 @@ export const marketingToolMessages = {
   studio: '营销工作室',
   product: '商品图',
   scene: '场景图',
+  actor: '角色图',
+  video: '参考视频',
   style: '营销风格：',
+  dramaStyle: '剧情风格',
+  styles: ['情景喜剧', '都市写实', '悬疑反转', '治愈日常'],
+  sellingPoints: '补充卖点',
+  sellingPlaceholder: '例如，单手开合、收纳后长 18 厘米',
   reserve: (amount: string) => '预占 ' + amount + ' 积分',
   estimate: (amount: string) => '预估 ' + amount + ' 积分',
   productRole: '图1为商品',
   sceneRole: '图2为参考',
+  actorRole: '图2为角色',
+  videoSelected: '已添加参考视频',
   guide: '请选择商品图',
   presets: {
+    'commerce-drama': {
+      title: '带货短剧',
+      style: '带货短剧',
+      label: '剧情开场',
+      choices: ['场景冲突', '生活反转', '抛出问题'],
+      field: '剧情要求',
+      placeholder: '例如，通勤途中突然下雨，主角从口袋拿出折叠伞，化解尴尬。',
+      direction:
+        '让人物在具体情境中遇到问题，通过一个自然的使用动作展示商品，结尾呼应开场。保持人物和商品跨镜头一致。',
+    },
     'product-photography': {
       title: '商品摄影',
       style: '商品摄影图',
@@ -19,6 +37,16 @@ export const marketingToolMessages = {
       placeholder: '例如，磨砂玻璃瓶放在浅色石台上，背景是失焦的绿叶。',
       direction:
         '为图1商品拍摄一张商业静物照片。按照场景布置机位和道具，统一透视、接触阴影和表面反光，保留真实材质与包装细节。',
+    },
+    'product-ad': {
+      title: '商品广告',
+      style: '产品TVC',
+      label: '展示方式',
+      choices: ['使用演示', '细节特写', '环绕展示', '拆盒展示'],
+      field: '广告创意与受众',
+      placeholder: '例如，面向露营爱好者，近景展示单手开合杯盖，再切换到登山场景。',
+      direction:
+        '制作一条商品广告，依次呈现产品全貌、与卖点对应的细节镜头和清晰的商品定格。只展示用户提供或画面可见的卖点，不虚构性能数据。',
     },
   },
   replicas: {
@@ -47,4 +75,5 @@ export const marketingToolMessages = {
   },
   result: '查看本次作品',
   images: '图片作品',
+  videos: '视频作品',
 } as const

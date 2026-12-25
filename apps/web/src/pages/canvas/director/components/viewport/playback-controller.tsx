@@ -19,7 +19,7 @@ export function DirectorPlaybackController({ preview = false }: { preview?: bool
     path: object
     evaluate: ReturnType<typeof createDirectorCameraPathEvaluator>
   } | null>(null)
-  const lastProgressRef = useRef(-1)
+  const lastProgressRef = useRef(useDirectorDeskSessionStore.getState().motionProgress)
   const targetPositionRef = useRef(new Vector3())
 
   useFrame((_, delta) => {
@@ -27,26 +27,13 @@ export function DirectorPlaybackController({ preview = false }: { preview?: bool
     const wasPlaying = before.motionPlaying
     if (wasPlaying && !preview) advanceMotion(Math.min(delta, 0.1))
     const state = useDirectorDeskSessionStore.getState()
-    if (
-      !state.project ||
-      (!preview && state.videoExporting && state.videoFrame?.followTimeline === false)
-    )
-      return
-    if (!preview && state.viewMode !== 'camera' && !state.videoExporting) {
-      lastProgressRef.current = -1
-      return
-    }
-    if (preview && !wasPlaying && lastProgressRef.current === -1 && state.motionProgress === 0) {
-      lastProgressRef.current = 0
-      return
-    }
-    // A dedicated export camera may have just replaced the editor camera at the same time.
-    if (
-      !wasPlaying &&
-      state.motionProgress === lastProgressRef.current &&
-      (!state.videoFrame || preview)
-    )
-      return
+    const seeked = state.motionProgress !== lastProgressRef.current
+    lastProgressRef.current = state.motionProgress
+    if (!state.project) return
+    // Re-entering the view must not jump to a path's first frame.
+    if (!preview && state.videoExporting) {
+      if (state.videoFrame?.followTimeline === false) return
+    } else if ((!preview && state.viewMode !== 'camera') || (!wasPlaying && !seeked)) return
     const duration = getDirectorTimelineDuration(state.project)
     if (duration <= 0) return
     const frame = findDirectorCameraTimelineFrame(state.project, state.motionProgress * duration)
@@ -73,7 +60,6 @@ export function DirectorPlaybackController({ preview = false }: { preview?: bool
     rendererFov(camera, sample.fov)
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
-    lastProgressRef.current = state.motionProgress
   })
 
   return null

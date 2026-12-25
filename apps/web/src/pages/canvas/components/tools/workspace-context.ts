@@ -1,3 +1,4 @@
+import type { CanvasEditor } from '../../editor/editor'
 import type { ImageRecipeId } from '@/pages/canvas/editor/image/recipes/catalog'
 import { createContext, useContext, type ComponentType } from 'react'
 export type ToolWorkspaceOptions = {
@@ -14,6 +15,7 @@ export type ToolWorkspaceProps = {
 }
 export type ToolWorkspaceDefinition = {
   id: string
+  resolveTarget?: (editor: CanvasEditor, nodeId: string) => string
   Trigger?: ComponentType<{ nodeId: string }>
   readOnly?: boolean
   Icon?: ComponentType<{ className?: string }>

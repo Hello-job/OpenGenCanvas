@@ -28,6 +28,43 @@ export function parseClipboardNode(text: string, catalog: ModelTemplate[] = []):
           settings.videoEffectId = a.videoEffectId
         }
       } else if (n.type === 'video') {
+        if (
+          !data.generation &&
+          !data.result &&
+          Array.isArray(a.timeline) &&
+          a.timeline.length <= 30
+        ) {
+          const timeline: NonNullable<typeof settings.timeline> = []
+          let length = 0
+          const validId = (v: unknown): v is string =>
+            typeof v === 'string' && /^[a-f\d]{8}(-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(v)
+          for (const item of a.timeline) {
+            if (
+              !isRecord(item) ||
+              !validId(item.assetId) ||
+              (item.audioId !== undefined && !validId(item.audioId)) ||
+              typeof item.mute !== 'boolean' ||
+              typeof item.start !== 'number' ||
+              typeof item.end !== 'number' ||
+              !Number.isFinite(item.start) ||
+              !Number.isFinite(item.end) ||
+              item.start < 0 ||
+              item.end > 86400 ||
+              item.end - item.start < 0.039999
+            )
+              return null
+            length += item.end - item.start
+            if (length > 600.00001) return null
+            timeline.push({
+              assetId: item.assetId,
+              start: item.start,
+              end: item.end,
+              mute: item.mute,
+              ...(item.audioId ? { audioId: item.audioId } : {}),
+            })
+          }
+          settings.timeline = timeline
+        }
         const { videoMode, videoCount } = a
         if (
           videoMode === 'auto' ||

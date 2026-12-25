@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { Link } from '@tanstack/react-router'
 import { modelFlow as flow } from '@/i18n/messages/model-flow'
 import { listings as t } from '@/i18n/messages/listings'
@@ -42,13 +43,6 @@ import { priceScopeName } from '@/pages/admin/metering/components/price-rule-sco
 import { PriceRateSummary } from './components/supplier-pricing/supplier-rate-fields'
 import { Pencil, Wallet } from 'lucide-react'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { Pagination } from '@/pages/admin/components/pagination'
@@ -154,7 +148,7 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
   return (
     <>
       <AdminHeading title={flow.prices}>
-        <Link to="/settings/runtime-policy" className="text-sm hover:underline">
+        <Link to="/settings/runtime-policy" className="text-xs text-soft hover:underline">
           {mode ? modes[mode] : modes.unavailable}
         </Link>
         <Button
@@ -174,65 +168,8 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
             void policy.refetch()
           }}
         />
-      </AdminHeading>
-      <ModelKindFilter
-        value={kind}
-        onChange={(next) => {
-          setChecked([])
-          setKind(next)
-          setPage(0)
-        }}
-      />
-      <AdminToolbar>
-        <FormSelect
-          aria-label={t.status}
-          value={tab}
-          onValueChange={(value) => {
-            setTab(value)
-            setPage(0)
-            setChecked([])
-          }}
-        >
-          <option value="all">{t.all}</option>
-          <option value="live">{t.live}</option>
-          <option value="pending">{t.ready}</option>
-        </FormSelect>
-        <AdminSearch
-          aria-label="筛选模型"
-          placeholder={t.filters}
-          value={filter}
-          onChange={(e) => {
-            setChecked([])
-            setFilter(e.target.value)
-            setPage(0)
-          }}
-        />
-        <Select
-          value={selectedConnection}
-          onValueChange={(value) => {
-            setChecked([])
-            setConnection(value)
-            setPage(0)
-          }}
-        >
-          <SelectTrigger
-            aria-label="筛选渠道"
-            className="h-9 w-auto max-w-full min-w-32 px-3 text-left"
-          >
-            <SelectValue className="truncate" placeholder="全部渠道" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="*">全部渠道</SelectItem>
-            {Array.from(connections, ([id, name]) => (
-              <SelectItem key={id} value={id}>
-                {name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </AdminToolbar>
-      <div className="my-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <Link to="/providers" className="text-muted-foreground hover:underline">
+
+        <Link to="/providers" className="text-xs text-muted-foreground hover:underline">
           {t.goGateway}
         </Link>
         {batch.length > 0 ? (
@@ -254,7 +191,59 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
             </PrimaryButton>
           )
         )}
-      </div>
+      </AdminHeading>
+      <AdminToolbar className="justify-between">
+        <ModelKindFilter
+          value={kind}
+          onChange={(next) => {
+            setChecked([])
+            setKind(next)
+            setPage(0)
+          }}
+        />
+        <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
+          <FormSelect
+            aria-label={t.status}
+            value={tab}
+            onValueChange={(value) => {
+              setTab(value)
+              setPage(0)
+              setChecked([])
+            }}
+          >
+            <option value="all">{t.all}</option>
+            <option value="live">{t.live}</option>
+            <option value="pending">{t.ready}</option>
+          </FormSelect>
+          <AdminSearch
+            aria-label="筛选模型"
+            placeholder={t.filters}
+            value={filter}
+            onChange={(e) => {
+              setChecked([])
+              setFilter(e.target.value)
+              setPage(0)
+            }}
+          />
+          <FormSelect
+            aria-label="筛选渠道"
+            className="max-w-44"
+            value={selectedConnection}
+            onValueChange={(value) => {
+              setChecked([])
+              setConnection(value)
+              setPage(0)
+            }}
+          >
+            <option value="*">全部渠道</option>
+            {Array.from(connections, ([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </FormSelect>
+        </div>
+      </AdminToolbar>
       {batch.length > 0 && !batchOK && (
         <p className="mb-3 text-sm text-warning">{batch.length > 100 ? t.limit : t.noCost}</p>
       )}
@@ -272,7 +261,7 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
         icon={Wallet}
         footer={<Pagination page={currentPage} total={rows.length} onChange={setPage} />}
       >
-        <Table className="max-md:block max-md:whitespace-normal">
+        <Table className="admin-stacked-table">
           <TableHeader className="max-md:sr-only">
             <tr>
               <TableHead>{t.item}</TableHead>
@@ -284,13 +273,10 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
               <TableHead className="text-right">操作</TableHead>
             </tr>
           </TableHeader>
-          <TableBody className="max-md:block max-md:divide-y max-md:divide-line">
+          <TableBody>
             {rows.slice(currentPage * 20, (currentPage + 1) * 20).map((item) => (
-              <tr
-                key={item.model.id}
-                className="max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:py-2 max-md:[&>*]:min-w-0 max-md:[&>*]:border-b-0 max-md:[&>*]:py-1 max-md:[&>*]:wrap-anywhere"
-              >
-                <TableRowHeader className="max-md:static max-md:bg-transparent">
+              <tr key={item.model.id}>
+                <TableRowHeader>
                   <span className="flex min-w-0 items-center gap-2">
                     {item.enabled && !item.listed && item.provider !== 'logical' && (
                       <Checkbox
@@ -304,20 +290,34 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
                         }
                       />
                     )}
-                    <ModelIcon model={item.model} />
-                    <span className="max-w-[min(16rem,40vw)] truncate" title={item.model.name}>
+                    <ModelIcon className="size-5" model={item.model} />
+                    <span className="max-w-[min(12rem,40vw)] truncate" title={item.model.name}>
                       {item.model.name}
                     </span>
                   </span>
                 </TableRowHeader>
-                <TableCell className="max-md:col-span-2 max-md:row-start-2 max-md:text-sm max-md:text-muted-foreground">
+                <TableCell className="wrap-anywhere whitespace-normal max-md:col-span-2 max-md:row-start-2 max-md:text-sm max-md:text-muted-foreground md:max-w-32">
                   {item.connectionName}
                 </TableCell>
                 <TableCell className="max-md:col-start-2 max-md:row-start-1 max-md:text-right">
-                  {listingStatus(item)}
+                  <StatusBadge
+                    tone={
+                      item.provider === 'logical'
+                        ? 'accent'
+                        : !item.enabled
+                          ? 'neutral'
+                          : !item.listed
+                            ? 'info'
+                            : currentPrice(item)
+                              ? 'success'
+                              : 'warning'
+                    }
+                  >
+                    {listingStatus(item)}
+                  </StatusBadge>
                 </TableCell>
-                <TableCell className="max-md:col-span-2 md:text-muted-foreground">
-                  <span className="mr-2 text-muted-foreground md:hidden">{t.sale}</span>
+                <TableCell className="wrap-anywhere whitespace-normal max-md:col-span-2 max-md:flex max-md:items-baseline md:max-w-48 md:text-muted-foreground">
+                  <span className="mr-2 shrink-0 text-muted-foreground md:hidden">{t.sale}</span>
                   {!item.price
                     ? '未配置'
                     : item.price.templateRevision !== item.model.revision
@@ -347,8 +347,8 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
                         )))}
                 </TableCell>
                 <TableCell className="tabular-nums max-md:hidden">{item.version || '—'}</TableCell>
-                <TableCell className="max-md:col-span-2 max-md:text-sm">
-                  <span className="mr-2 text-muted-foreground md:hidden">{t.cost}</span>
+                <TableCell className="wrap-anywhere whitespace-normal max-md:col-span-2 max-md:flex max-md:items-baseline md:max-w-48">
+                  <span className="mr-2 shrink-0 text-muted-foreground md:hidden">{t.cost}</span>
                   {item.provider === 'logical' ? t.route : <PurchaseSummary item={item} />}
                 </TableCell>
                 <TableCell className="max-md:col-span-2">

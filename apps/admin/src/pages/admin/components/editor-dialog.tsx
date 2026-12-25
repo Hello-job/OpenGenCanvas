@@ -10,7 +10,7 @@ import { X } from 'lucide-react'
 export function EditorCancel({ disabled }: { disabled?: boolean }) {
   return (
     <Dialog.Close asChild>
-      <Button variant="ghost" disabled={disabled}>
+      <Button variant="outline" disabled={disabled}>
         {messages.cancel}
       </Button>
     </Dialog.Close>
@@ -21,7 +21,7 @@ export function EditorBody({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       className={cn(
-        'min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:px-8 sm:py-6',
+        'admin-editor-body min-h-0 flex-auto overflow-y-auto overscroll-contain px-(--admin-dialog-inset) py-1',
         className,
       )}
       {...props}
@@ -33,7 +33,7 @@ export function EditorFooter({ className, ...props }: ComponentProps<'footer'>) 
   return (
     <footer
       className={cn(
-        'flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-admin-line bg-field px-4 py-4 sm:px-8',
+        'flex shrink-0 flex-wrap items-center justify-end gap-2 px-(--admin-dialog-inset) pt-3 pb-4',
         className,
       )}
       {...props}
@@ -42,9 +42,10 @@ export function EditorFooter({ className, ...props }: ComponentProps<'footer'>) 
 }
 
 const editorSizes = {
-  md: 'max-w-2xl',
-  lg: 'max-w-4xl',
-  xl: 'max-w-6xl',
+  sm: 'max-w-(--admin-dialog-sm)',
+  md: 'max-w-(--admin-dialog-md)',
+  lg: 'max-w-(--admin-dialog-lg)',
+  xl: 'max-w-(--admin-dialog-xl)',
 } as const
 
 type EditorProps = {
@@ -54,18 +55,9 @@ type EditorProps = {
   busy: boolean
   close: () => void
   children: ReactNode
-  className?: string
 }
 
-export function EditorDialog({
-  title,
-  size = 'lg',
-  dirty,
-  busy,
-  close,
-  children,
-  className,
-}: EditorProps) {
+export function EditorDialog({ title, size = 'lg', dirty, busy, close, children }: EditorProps) {
   const confirmAction = useAppConfirmation()
 
   const [returnFocus] = useState(() =>
@@ -96,14 +88,9 @@ export function EditorDialog({
       }}
     >
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[100] bg-black/50" />
+        <Dialog.Overlay className="bg-admin-shade fixed inset-0 z-[100]" />
         <Dialog.Content
-          className={cn(
-            Dialog.centeredContentClassName,
-            'h-[min(52rem,calc(100dvh-2rem))] w-[calc(100%-2rem)]',
-            editorSizes[size],
-            className,
-          )}
+          className={cn(Dialog.centeredContentClassName, 'admin-editor', editorSizes[size])}
           aria-describedby={undefined}
           onCloseAutoFocus={(event) => {
             event.preventDefault()
@@ -125,8 +112,8 @@ export function EditorDialog({
             void attemptClose()
           }}
         >
-          <header className="flex min-h-16 shrink-0 items-center justify-between gap-4 border-b border-admin-line px-4 sm:px-8">
-            <Dialog.Title className="min-w-0 py-2 font-semibold break-words">{title}</Dialog.Title>
+          <header className="flex shrink-0 items-center justify-between gap-3 px-(--admin-dialog-inset) pt-3.5 pb-2">
+            <Dialog.Title className="min-w-0 wrap-anywhere">{title}</Dialog.Title>
             <Button
               variant="ghost"
               size="icon"
@@ -135,7 +122,7 @@ export function EditorDialog({
               onClick={attemptClose}
               className="shrink-0"
             >
-              <X size={14} />
+              <X size={16} />
             </Button>
           </header>
           {children}

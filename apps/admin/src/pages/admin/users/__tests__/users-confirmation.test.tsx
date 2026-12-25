@@ -130,12 +130,22 @@ async function clickSelector(selector: string) {
   await act(async () => button!.click())
 }
 
+async function chooseAdminRole() {
+  const trigger = document.querySelector<HTMLButtonElement>(
+    `[aria-label="${member.email} 的角色"]`,
+  )!
+  await act(async () => trigger.click())
+  const list = document.getElementById(trigger.getAttribute('aria-controls')!)
+  const option = list?.querySelector<HTMLButtonElement>('[data-listbox-id="admin"]')
+  expect(option).toBeTruthy()
+  await act(async () => option!.click())
+}
+
 it('keeps the role draft on cancel and sends the chosen role only after confirmation', async () => {
   await render()
   await settle()
   await clickSelector(`[aria-label="编辑 ${member.email} 的权限"]`)
-  await clickSelector(`[aria-label="${member.email} 的角色"]`)
-  await clickSelector('[data-listbox-id="admin"]')
+  await chooseAdminRole()
   await click('保存')
   expect(document.querySelector('[role="alertdialog"]')?.textContent).toContain('确定更新')
   await click('取消')
@@ -163,8 +173,7 @@ it('reloads on a permissions conflict and keeps the stale draft from being resub
   await render()
   await settle()
   await clickSelector(`[aria-label="编辑 ${member.email} 的权限"]`)
-  await clickSelector(`[aria-label="${member.email} 的角色"]`)
-  await clickSelector('[data-listbox-id="admin"]')
+  await chooseAdminRole()
   await click('保存')
   await click('确定')
   await settle()

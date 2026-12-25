@@ -82,7 +82,11 @@ export function MediaLibrary() {
       }}
     >
       <Popover.Trigger asChild>
-        <IconButton aria-label="素材" className="size-8" disabled={!scopeId}>
+        <IconButton
+          aria-label="素材"
+          className="size-8 rounded-[var(--radius-control)]"
+          disabled={!scopeId}
+        >
           <Images />
         </IconButton>
       </Popover.Trigger>

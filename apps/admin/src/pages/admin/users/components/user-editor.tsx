@@ -29,7 +29,7 @@ export function NewUserEditor({
 }: EditorProps & { create: (email: string) => Promise<void> }) {
   const [email, setEmail] = useState('')
   return (
-    <EditorDialog title="创建用户" dirty={!!email} busy={busy} close={close}>
+    <EditorDialog size="sm" title="创建用户" dirty={!!email} busy={busy} close={close}>
       <form
         method="post"
         className="flex min-h-0 flex-1 flex-col"
@@ -75,7 +75,7 @@ export function UserRoleEditor({
 }: EditorProps & { user: User; save: (role: User['role']) => Promise<void> }) {
   const [role, setRole] = useState(user.role)
   return (
-    <EditorDialog title="用户权限" dirty={role !== user.role} busy={busy} close={close}>
+    <EditorDialog size="sm" title="用户权限" dirty={role !== user.role} busy={busy} close={close}>
       <form
         method="post"
         className="flex min-h-0 flex-1 flex-col"

@@ -50,6 +50,7 @@ export function DirectorOutputToolbar({
           </Button>
         </Popover.Trigger>
         <Popover.Content
+          cornerRadius="menu"
           align="end"
           sideOffset={8}
           className="max-h-[65dvh] w-72 overflow-y-auto rounded-xl border border-border bg-panel p-3 shadow-panel"

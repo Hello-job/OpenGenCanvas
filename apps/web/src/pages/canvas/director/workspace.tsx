@@ -1,3 +1,4 @@
+import { CameraControlsHelp } from './components/camera/camera-frame-tools'
 import { Alert } from '@openmera/ui/components/ui/alert'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import {
@@ -82,6 +83,7 @@ export default function DirectorWorkspace({
     persistence = useContext(PersistenceContext)
   const writable = useStore(editor.session, (s) => s.writable)
   const alive = useStore(editor.document, (s) => s.nodes.some((n) => n.id === nodeId))
+  const cameraView = session((s) => s.viewMode === 'camera')
   const exporting = session((s) => s.videoExporting)
   const loading = useProgress((s) => s.active)
   const [ready, setReady] = useState(false),
@@ -427,6 +429,7 @@ export default function DirectorWorkspace({
       session.setState({
         project: { ...state.project, activeCameraId: camera.id },
         viewMode: 'camera',
+        cameraViewDraft: null,
         dirty: false,
       })
       await waitForDirectorViewportFrame(session.getState().project)
@@ -655,6 +658,10 @@ export default function DirectorWorkspace({
               return
             }
             const state = session.getState()
+            if (state.viewMode === 'camera' && !busy && !exporting) {
+              state.setViewMode('director')
+              return
+            }
             if (state.cameraPathDraft) {
               state.cancelCameraPathDrawing()
               return
@@ -688,33 +695,38 @@ export default function DirectorWorkspace({
             <div className="flex h-10 items-center gap-2 rounded-xl bg-panel px-2 shadow-panel">
               <Box className="hidden size-3.5 sm:block" />
               <span className="hidden sm:inline">3D 导演台</span>
-              <Popover.Root>
-                <Popover.Trigger asChild>
-                  <Button size="icon" variant="ghost" aria-label="使用帮助">
-                    <CircleHelp className="size-3.5" />
-                  </Button>
-                </Popover.Trigger>
-                <Popover.Content
-                  align="start"
-                  sideOffset={8}
-                  className="z-50 w-56 space-y-2 rounded-xl border border-border bg-panel p-3 shadow-panel"
-                >
-                  <strong>视口操作</strong>
-                  {[
-                    ['旋转视角', '拖动'],
-                    ['平移视角', '中键拖动'],
-                    ['缩放', '滚轮'],
-                    ['移动 / 旋转 / 缩放', 'W / E / R'],
-                    ['聚焦选中对象', 'F'],
-                    ['重置视角', 'Q'],
-                  ].map(([name, key]) => (
-                    <div key={name} className="flex justify-between gap-3">
-                      <span>{name}</span>
-                      <kbd>{key}</kbd>
-                    </div>
-                  ))}
-                </Popover.Content>
-              </Popover.Root>
+              {cameraView ? (
+                <CameraControlsHelp />
+              ) : (
+                <Popover.Root>
+                  <Popover.Trigger asChild>
+                    <Button size="icon" variant="ghost" aria-label="使用帮助">
+                      <CircleHelp className="size-3.5" />
+                    </Button>
+                  </Popover.Trigger>
+                  <Popover.Content
+                    cornerRadius="menu"
+                    align="start"
+                    sideOffset={8}
+                    className="z-50 w-56 space-y-2 rounded-xl border border-border bg-panel p-3 shadow-panel"
+                  >
+                    <strong>视口操作</strong>
+                    {[
+                      ['旋转视角', '拖动'],
+                      ['平移视角', '中键拖动'],
+                      ['缩放', '滚轮'],
+                      ['移动 / 旋转 / 缩放', 'W / E / R'],
+                      ['聚焦选中对象', 'F'],
+                      ['重置视角', 'Q'],
+                    ].map(([name, key]) => (
+                      <div key={name} className="flex justify-between gap-3">
+                        <span>{name}</span>
+                        <kbd>{key}</kbd>
+                      </div>
+                    ))}
+                  </Popover.Content>
+                </Popover.Root>
+              )}
               <span
                 role="status"
                 title={persistence?.status.message}

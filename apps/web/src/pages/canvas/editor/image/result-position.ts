@@ -1,3 +1,5 @@
+import type { CanvasEditor } from '../editor'
+import { editorCardSize } from '../editor-card'
 // Adapted from tamen-web image-node-placement.ts for OpenGenCanvas's top-left, flat nodes.
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { nodePolicies } from '@/pages/canvas/editor/nodes/builtins'
@@ -8,10 +10,34 @@ export function imageResultPosition(
   result: CanvasNode,
   nodes: CanvasNode[],
   catalog: ModelTemplate[],
+  side: 'left' | 'right' = 'right',
+) {
+  const size = nodePolicies.get(result.type).size(result, catalog)
+  return adjacentPosition(source, size, nodes, catalog, side)
+}
+
+export function placeEditorCardByNode(
+  editor: CanvasEditor,
+  anchorId: string,
+  side: 'left' | 'right',
+) {
+  const { nodes, catalog } = editor.read()
+  const anchor = nodes.find((n) => n.id === anchorId)
+  if (anchor) return adjacentPosition(anchor, editorCardSize, nodes, catalog, side)
+}
+
+function adjacentPosition(
+  source: CanvasNode,
+  size: { width: number; height: number },
+  nodes: CanvasNode[],
+  catalog: ModelTemplate[],
+  side: 'left' | 'right',
 ) {
   const sourceSize = nodePolicies.get(source.type).size(source, catalog)
-  const size = nodePolicies.get(result.type).size(result, catalog)
-  const x = source.position.x + sourceSize.width + 128
+  const x =
+    side === 'left'
+      ? source.position.x - size.width - 128
+      : source.position.x + sourceSize.width + 128
   const preferredY = source.position.y + (sourceSize.height - size.height) / 2
   const occupied = nodes
     .filter((node) => node.id !== source.id)

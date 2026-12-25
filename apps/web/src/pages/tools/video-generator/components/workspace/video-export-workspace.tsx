@@ -269,11 +269,11 @@ export function VideoExportWorkspace({
           )}
           {error && <FormError>{error}</FormError>}
           <Button
-            variant="generate"
+            variant="primary"
             disabled={
               locked || !valid || (workflow === 'frame' && display !== 'preview' && !retrying)
             }
-            className="mt-auto w-full"
+            className="mt-auto h-[52px] w-full rounded-2xl disabled:bg-tool-fill disabled:text-tool-disabled"
             onClick={() => void run()}
           >
             {busy

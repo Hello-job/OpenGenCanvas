@@ -1,54 +1,62 @@
-import {
-  DEFAULT_DIRECTOR_VIEW_SNAPSHOT,
-  DIRECTOR_VIEW_TARGET,
-} from '@/pages/canvas/director/presets/camera-presets'
-import { rendererFov } from '@/pages/canvas/director/rendering/renderer'
+import { rendererFov, rendererZoom } from '../../rendering/renderer'
 import { useThree } from '@react-three/fiber'
-import { useEffect, useRef } from 'react'
-
-import type { DirectorSceneObject, DirectorVector3, DirectorViewMode } from '@/types/director'
+import { useLayoutEffect, useRef, type RefObject } from 'react'
+import type { DirectorDeskProject, DirectorSceneObject, DirectorViewMode } from '@/types/director'
+import type { DirectorOrbitControls } from '../viewport/viewport-navigation'
+import { DEFAULT_FRAME_SCALE } from '../../utils/camera-framing'
+import { getDirectorCameraWorldTransform } from '../../utils/camera-transform'
 
 type SceneCameraControllerProps = {
   viewMode: DirectorViewMode
   cameraObject: DirectorSceneObject | null
-  lookAtPosition: DirectorVector3 | null
   motionPlaying: boolean
+  exporting: boolean
+  project: DirectorDeskProject
+  orbitRef: RefObject<DirectorOrbitControls | null>
 }
 
 export function SceneCameraController({
   viewMode,
   cameraObject,
-  lookAtPosition,
   motionPlaying,
+  project,
+  orbitRef,
+  exporting,
 }: SceneCameraControllerProps) {
-  const camera = useThree((state) => state.camera)
-  const previousViewModeRef = useRef<DirectorViewMode | null>(null)
-
-  useEffect(() => {
-    if (motionPlaying || viewMode === 'plan') return
-    if (viewMode === 'camera' && cameraObject) {
-      camera.position.set(...cameraObject.position)
-      if (lookAtPosition) {
-        camera.lookAt(...lookAtPosition)
-        camera.rotation.set(
-          camera.rotation.x,
-          camera.rotation.y,
-          cameraObject.rotation[2],
-          camera.rotation.order,
-        )
-      } else {
-        camera.rotation.set(...cameraObject.rotation, 'YXZ')
+  const camera = useThree((s) => s.camera)
+  const directorFov = useRef(45)
+  const previous = useRef<DirectorViewMode>('director')
+  useLayoutEffect(() => {
+    if (exporting || !('fov' in camera)) return
+    const orbit = orbitRef.current
+    const returning = previous.current !== 'director' && viewMode === 'director'
+    if (previous.current === 'director' && viewMode === 'camera') {
+      directorFov.current = camera.fov
+      orbit?.saveState()
+      if (orbit?.enableDamping) {
+        orbit.enableDamping = false
+        orbit.update()
+        orbit.enableDamping = true
       }
-      rendererFov(camera, cameraObject.fov ?? 50)
-    } else if (previousViewModeRef.current !== 'director') {
-      camera.position.set(...DEFAULT_DIRECTOR_VIEW_SNAPSHOT.position)
-      camera.lookAt(...DIRECTOR_VIEW_TARGET)
-      rendererFov(camera, DEFAULT_DIRECTOR_VIEW_SNAPSHOT.fov)
     }
-    previousViewModeRef.current = viewMode
+    // The plan and export cameras are separate Three.js objects.
+    if (viewMode === 'plan') return
+    previous.current = viewMode
+    if (viewMode === 'camera') {
+      rendererZoom(camera, DEFAULT_FRAME_SCALE)
+      if (cameraObject && !motionPlaying) {
+        const transform = getDirectorCameraWorldTransform(cameraObject, project)
+        camera.position.fromArray(transform.position)
+        camera.rotation.set(...transform.rotation, 'YXZ')
+        rendererFov(camera, transform.fov)
+      }
+    } else if (returning) {
+      orbit?.reset()
+      rendererFov(camera, directorFov.current)
+      rendererZoom(camera, 1)
+    }
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
-  }, [camera, cameraObject, lookAtPosition, motionPlaying, viewMode])
-
+  }, [camera, cameraObject, project, viewMode, motionPlaying, exporting, orbitRef])
   return null
 }

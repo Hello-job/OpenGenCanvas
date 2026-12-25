@@ -35,13 +35,14 @@ export interface ButtonLinkProps extends Omit<HTMLMotionProps<'a'>, 'children'> 
 
 type Ripple = { id: number; x: number; y: number; size: number }
 
+const GENERATION_COLORS =
+  'bg-brand text-brand-foreground hover:bg-brand-hover active:bg-brand-active'
+
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   primary:
     'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100',
-  generate:
-    'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active disabled:bg-tool-fill disabled:text-tool-disabled disabled:opacity-100',
-  brand:
-    'bg-brand text-brand-foreground hover:bg-brand-hover active:bg-brand-active disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100',
+  generate: `${GENERATION_COLORS} disabled:bg-tool-fill disabled:text-tool-disabled disabled:opacity-100`,
+  brand: `${GENERATION_COLORS} disabled:bg-secondary disabled:text-muted-foreground disabled:opacity-100`,
   secondary:
     'border border-line bg-secondary text-secondary-foreground hover:bg-surface-hover active:bg-accent',
   ghost: 'text-muted-foreground hover:text-foreground hover:bg-accent',

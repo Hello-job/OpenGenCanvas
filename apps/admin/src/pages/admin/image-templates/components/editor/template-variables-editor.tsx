@@ -50,7 +50,7 @@ export function TemplateVariablesEditor({
         </Button>
       </div>
       {value.map((field, index) => (
-        <div key={index} className="space-y-3 rounded-lg border border-line p-3">
+        <div key={index} className="space-y-3 rounded-menu border border-line p-3">
           <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
             <label className="grid gap-2">
               {messages.variableKey}
@@ -88,7 +88,6 @@ export function TemplateVariablesEditor({
               onChange={(event) =>
                 patch(index, { options: event.target.value ? event.target.value.split('\n') : [] })
               }
-              className="rounded-lg border border-line bg-field p-2 outline-none focus:border-border-strong"
             />
           </label>
           <label className="grid gap-2">

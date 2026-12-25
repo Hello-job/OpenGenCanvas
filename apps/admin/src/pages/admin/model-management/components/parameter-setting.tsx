@@ -37,7 +37,7 @@ export function ParameterSetting({
             {field.options.map((option) => (
               <Checkbox
                 key={String(option.value)}
-                className="mb-6 min-h-8 [&_button]:size-3.5 [&_svg]:size-3.5"
+                className="mb-6 min-h-8"
                 label={option.label}
                 aria-label={messages.allowChoice(field.label, option.label)}
                 checked={allowed.some((v) => sameValue(v, option.value))}

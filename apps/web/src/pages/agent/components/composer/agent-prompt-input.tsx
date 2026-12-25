@@ -639,7 +639,7 @@ export function AgentPromptInput({
           home &&
             'min-h-[158px] rounded-3xl border border-line bg-field bg-[radial-gradient(ellipse_at_43%_100%,#262f34,transparent_42%),linear-gradient(105deg,#1c2329,#0f171a_24%,#212a2f_82%)] p-3 focus-within:bg-field md:p-4 light:bg-field light:bg-none light:focus-within:bg-field',
         )}
-        submitVariant="primary"
+        submitVariant={home ? 'brand' : 'primary'}
         submitLabel={submitLabel}
         submitClassName={home ? 'size-10 rounded-full' : undefined}
         value={text}

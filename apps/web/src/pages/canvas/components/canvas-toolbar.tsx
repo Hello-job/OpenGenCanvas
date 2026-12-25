@@ -40,7 +40,7 @@ export function CanvasToolbar({
       aria-label="画布工具"
       className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2"
     >
-      <div className="flex h-10 items-center gap-1 rounded-[var(--radius-navigation)] border border-border bg-surface-dim px-1">
+      <div className="flex h-10 items-center gap-1 rounded-[var(--radius-navigation)] border border-border bg-surface-dim px-1 canvas-dock">
         <IconButton
           ref={addTrigger}
           tooltipDisabled={menuOpen}

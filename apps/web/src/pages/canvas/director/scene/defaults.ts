@@ -1,7 +1,7 @@
 import type { DirectorDeskProject, DirectorDeskNodeDocument } from '@/types/director'
-const DEFAULT_CAMERA_POSITION: [number, number, number] = [0, 1.25, 4.4]
+const DEFAULT_CAMERA_POSITION: [number, number, number] = [0, 1.35, 4.1]
 const getDirectorCameraLookAtRotation = () =>
-  [-Math.atan2(0.25, 4.4), 0, 0] as [number, number, number]
+  [-Math.atan2(0.35, 4.1), 0, 0] as [number, number, number]
 export function createDefaultDirectorProject(): DirectorDeskProject {
   return {
     scene: {
@@ -25,7 +25,7 @@ export function createDefaultDirectorProject(): DirectorDeskProject {
         scale: [1, 1, 1],
         color: '#60a5fa',
         fov: 50,
-        lookAtTargetId: 'character-a',
+        lookAtPosition: [0, 1, 0],
       },
       {
         id: 'character-a',
@@ -42,9 +42,9 @@ export function createDefaultDirectorProject(): DirectorDeskProject {
       },
     ],
     activeCameraId: 'camera-1',
-    aspectRatio: 'auto',
+    aspectRatio: '16:9',
     cameraShots: [],
-    timelineDuration: 5,
+    timelineDuration: 6,
     cameraPaths: [],
     cameraTimeline: { tracks: [] },
   }

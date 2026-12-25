@@ -1,5 +1,7 @@
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
 import { useRef } from 'react'
+import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { canvasMessages } from '@/i18n/messages/canvas'
 import { useImageWorkspaceFit } from '@/pages/canvas/hooks/use-image-workspace-fit'
 import { PromptEditorFrame } from '@/pages/canvas/components/prompt-editor-frame'
 import { PromptInput } from '@/pages/canvas/components/prompt-input'
@@ -53,15 +55,15 @@ export function AudioEditor({ node }: { node: CanvasNode }) {
             </SelectContent>
           </Select>
           {mode === 'music' && model?.fields.some((f) => f.key === 'custom') && (
-            <label className="flex items-center gap-2 px-2 text-sm">
-              <input
-                type="checkbox"
-                disabled={!writable}
-                checked={node.data.generation?.parameters.custom === true}
-                onChange={(e) => editor.commands.setParameter(node.id, 'custom', e.target.checked)}
-              />
-              自定义歌词（目标时长在参数中设置）
-            </label>
+            <Checkbox
+              label={canvasMessages.promptControls.customLyrics}
+              disabled={!writable}
+              checked={node.data.generation?.parameters.custom === true}
+              onCheckedChange={(checked) =>
+                editor.commands.setParameter(node.id, 'custom', checked)
+              }
+              className="gap-2 text-sm text-soft"
+            />
           )}
           <PromptInput
             node={node}

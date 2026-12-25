@@ -374,7 +374,7 @@ func TestCanvasCollaborationIntegration(t *testing.T) {
 			t.Fatal("no committed revocation")
 		}
 	})
-	t.Run("personal whole canvas lease remains exclusive", func(t *testing.T) {
+	t.Run("personal tabs can save independently and stale edits stay fenced", func(t *testing.T) {
 		personal := uid(30)
 		_, e = s.Create(ctx, "collab-owner", personal, "个人")
 		must(e)
@@ -382,9 +382,43 @@ func TestCanvasCollaborationIntegration(t *testing.T) {
 		must(e)
 		two, e := s.Claim(ctx, "collab-owner", personal, canvas.LeaseInput{SessionID: uid(32)})
 		must(e)
-		if !one.Editable || two.Editable || one.Collaboration {
+		if !one.Editable || !two.Editable || one.Collaboration || two.Collaboration {
 			t.Fatal(one, two)
 		}
+		first := canvas.Access{SessionID: uid(31), Generation: one.Generation}
+		second := canvas.Access{SessionID: uid(32), Generation: two.Generation}
+		save := func(access canvas.Access, request int, revision int64, name string) error {
+			_, err := s.Save(ctx, "collab-owner", personal, canvas.Batch{
+				Access: access, RequestID: uid(request), BaseRevision: revision, Name: &name,
+			})
+			return err
+		}
+		must(save(first, 301, 0, "first"))
+		if err := save(second, 302, 0, "stale"); err != canvas.ErrConflict {
+			t.Fatal("stale write was not rejected", err)
+		}
+		renewed, err := s.Claim(ctx, "collab-owner", personal, canvas.LeaseInput{
+			SessionID:  second.SessionID,
+			Generation: second.Generation,
+		})
+		must(err)
+		if !renewed.Editable || renewed.Generation != second.Generation || renewed.Revision != 1 {
+			t.Fatal("second tab did not observe first save", renewed)
+		}
+		must(save(second, 303, 1, "second"))
+		must(s.Release(ctx, "collab-owner", personal, first))
+		if err = save(first, 304, 2, "released"); err != canvas.ErrReadOnly {
+			t.Fatal("released session could save", err)
+		}
+		must(save(second, 305, 2, "still editing"))
+		reopened, err := s.Claim(ctx, "collab-owner", personal, canvas.LeaseInput{SessionID: first.SessionID})
+		must(err)
+		if reopened.Generation <= first.Generation {
+			t.Fatal("expired generation reused")
+		}
+		must(s.Release(ctx, "collab-owner", personal, first))
+		first.Generation = reopened.Generation
+		must(save(first, 306, 3, "reopened"))
 	})
 	t.Run("rich text and size are saved atomically", func(t *testing.T) {
 		cid, nodeID, sessionID := uid(80), uid(81), uid(82)

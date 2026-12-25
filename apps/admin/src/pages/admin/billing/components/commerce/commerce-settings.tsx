@@ -1,10 +1,11 @@
+import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
 import { useState } from 'react'
 import { FormSelect } from '@/components/ui/form-select'
 import { APIError } from '@openmera/client/services/api/auth'
 import { commerce, type PaymentInput, type Settings } from '@openmera/client/services/api/commerce'
 import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input, Textarea } from '@/components/ui/beui/input'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import {
   EditorDialog,
@@ -81,14 +82,12 @@ export function PaymentSettings({
     >
       <EditorBody>
         <fieldset disabled={busy || conflict} className="grid min-w-0 gap-6 text-sm">
-          <label className="flex min-h-8 items-center gap-2">
-            <input
-              type="checkbox"
-              checked={v.enabled}
-              onChange={(e) => set({ ...v, enabled: e.target.checked })}
-            />
-            开放充值
-          </label>
+          <Checkbox
+            className="min-h-8"
+            label="开放充值"
+            checked={v.enabled}
+            onCheckedChange={(checked) => set({ ...v, enabled: checked })}
+          />
           <div className="grid gap-3 sm:grid-cols-2">
             <label>
               注册赠送积分
@@ -161,14 +160,12 @@ export function PaymentSettings({
                       onChange={(e) => update({ credits: e.target.value })}
                     />
                   </label>
-                  <label className="flex min-h-9 items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={p.enabled}
-                      onChange={(e) => update({ enabled: e.target.checked })}
-                    />
-                    上架
-                  </label>
+                  <Checkbox
+                    className="min-h-9"
+                    label="上架"
+                    checked={p.enabled}
+                    onCheckedChange={(checked) => update({ enabled: checked })}
+                  />
                   <Button
                     variant="ghost"
                     onClick={() => set({ ...v, products: v.products.filter((x) => x.id !== p.id) })}
@@ -235,14 +232,12 @@ export function PaymentSettings({
                 key={k}
                 title={k === 'wechat' ? '微信 Native' : '支付宝当面付'}
                 action={
-                  <label className="flex min-h-8 items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={m.enabled}
-                      onChange={(e) => change({ enabled: e.target.checked })}
-                    />
-                    启用
-                  </label>
+                  <Checkbox
+                    className="min-h-8"
+                    label="启用"
+                    checked={m.enabled}
+                    onCheckedChange={(checked) => change({ enabled: checked })}
+                  />
                 }
               >
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -275,14 +270,12 @@ export function PaymentSettings({
                       </label>
                     </>
                   ) : (
-                    <label className="flex min-h-8 items-center gap-2">
-                      <input
-                        type="checkbox"
-                        checked={m.sandbox}
-                        onChange={(e) => change({ sandbox: e.target.checked })}
-                      />
-                      支付宝沙箱
-                    </label>
+                    <Checkbox
+                      className="min-h-8"
+                      label="支付宝沙箱"
+                      checked={m.sandbox}
+                      onCheckedChange={(checked) => change({ sandbox: checked })}
+                    />
                   )}
                 </div>
                 <AdminFieldGroup
@@ -294,8 +287,8 @@ export function PaymentSettings({
                   <div className="grid gap-3">
                     <label>
                       商户私钥
-                      <textarea
-                        className="[\-webkit-text-security:disc] block min-h-20 w-full rounded-md border border-border bg-field p-2"
+                      <Textarea
+                        className="[\-webkit-text-security:disc] min-h-20"
                         autoComplete="off"
                         spellCheck={false}
                         value={keys.private}
@@ -304,8 +297,8 @@ export function PaymentSettings({
                     </label>
                     <label>
                       支付平台公钥
-                      <textarea
-                        className="block min-h-20 w-full rounded-md border border-border bg-field p-2"
+                      <Textarea
+                        className="min-h-20"
                         autoComplete="off"
                         spellCheck={false}
                         value={keys.public}

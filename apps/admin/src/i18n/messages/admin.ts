@@ -1,4 +1,17 @@
 export const adminMessages = {
+  userList: {
+    status: '本页用户状态',
+    role: '筛选本页角色',
+    search: '搜索本页邮箱',
+    all: '全部',
+    normal: '正常',
+    disabled: '已禁用',
+    allRoles: '全部角色',
+    admin: '管理员',
+    user: '普通用户',
+    created: '创建时间',
+    summary: (n: number, admins: number) => `本页 ${n} 位用户 · ${admins} 位管理员`,
+  },
   cancel: '取消',
   discardTitle: '放弃未保存的修改？',
   continueEditing: '继续编辑',

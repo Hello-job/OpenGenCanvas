@@ -356,6 +356,110 @@ describe('serialized canvas saving', () => {
       nodes: { create: [] },
     })
   })
+  it('merges independent saves from personal tabs without moving either viewport', async () => {
+    let server = structuredClone(original)
+    vi.mocked(api.claimCanvas).mockImplementation(async () => ({
+      generation: 1,
+      editable: true,
+      canEdit: true,
+      expiresAt: '',
+      revision: server.canvas.revision,
+    }))
+    vi.mocked(api.loadCanvas).mockImplementation(async () => structuredClone(server))
+    vi.mocked(api.saveCanvas).mockImplementation(async (_, batch) => {
+      if (batch.baseRevision !== server.canvas.revision)
+        throw new APIError(409, 'canvas_revision_changed')
+      const result = ack(batch)
+      result.viewport = batch.viewport ?? server.viewport
+      server = {
+        ...server,
+        canvas: result.canvas,
+        viewport: result.viewport,
+        nodes: [...server.nodes, ...batch.nodes.create],
+      }
+      return result
+    })
+    const first = setup(),
+      second = setup()
+    await Promise.all([first.controller.start(), second.controller.start()])
+    first.store.commands.add('text', { x: 20, y: 20 })
+    first.store.commands.setViewport({ x: 100, y: 150, zoom: 2 })
+    second.store.commands.add('text', { x: 400, y: 20 })
+    await first.controller.flush()
+    await second.controller.flush()
+    const [one, stale, retried] = vi.mocked(api.saveCanvas).mock.calls.map(([, batch]) => batch)
+    expect(one.sessionId).not.toBe(stale.sessionId)
+    expect(retried.requestId).not.toBe(stale.requestId)
+    expect(retried.baseRevision).toBe(1)
+    expect(retried.nodes.create).toEqual(stale.nodes.create)
+    expect(retried.viewport).toBeUndefined()
+    expect(server.nodes).toHaveLength(2)
+    await first.controller.renew()
+    for (const tab of [first, second]) {
+      expect(tab.store.read().writable).toBe(true)
+      expect(tab.store.read().nodes).toHaveLength(2)
+      expect(tab.controller.dirty).toBe(false)
+      expect(tab.statuses.at(-1)?.mode).toBe('saved')
+    }
+    expect(first.store.read().viewport).toEqual(server.viewport)
+    expect(second.store.read().viewport).toEqual(original.viewport)
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(api.saveCanvas).toHaveBeenCalledTimes(3)
+    expect(api.lockCanvasNodes).not.toHaveBeenCalled()
+    expect(api.syncCanvas).not.toHaveBeenCalled()
+  })
+  it('does not replace a newer edit to the same field when rebasing a personal tab', async () => {
+    const { store, controller, statuses } = setup()
+    await controller.start()
+    store.commands.setName('本地标题')
+    vi.mocked(api.loadCanvas).mockResolvedValue({
+      ...original,
+      canvas: { ...original.canvas, revision: 1, name: '其他标签的标题' },
+    })
+    vi.mocked(api.saveCanvas).mockRejectedValue(new APIError(409, 'canvas_revision_changed'))
+    await expect(controller.flush()).rejects.toMatchObject({ status: 409 })
+    expect(statuses.at(-1)).toMatchObject({ mode: 'conflict', hasRecovery: true })
+    expect(store.read().name).toBe('本地标题')
+    expect(api.saveCanvas).toHaveBeenCalledTimes(1)
+    expect(vi.mocked(drafts.writeCanvasDraft).mock.calls.at(-1)?.[0].local.name).toBe('本地标题')
+    await controller.useServer()
+    expect(store.read().name).toBe('其他标签的标题')
+    expect(store.read().writable).toBe(true)
+  })
+  it('keeps edits made while fetching a notification and never echoes the other viewport', async () => {
+    const { store, controller } = setup()
+    await controller.start()
+    vi.mocked(api.claimCanvas).mockResolvedValue({
+      generation: 1,
+      editable: true,
+      expiresAt: '',
+      revision: 1,
+    })
+    const doc = {
+      ...original,
+      canvas: { ...original.canvas, revision: 1, name: '其他标签' },
+      viewport: { x: 10, y: 20, zoom: 2 },
+    }
+    vi.mocked(api.loadCanvas).mockResolvedValue(doc)
+    await controller.renew()
+    expect(store.read().name).toBe('其他标签')
+    expect(store.read().viewport).toEqual(original.viewport)
+    expect(controller.dirty).toBe(false)
+    vi.mocked(api.claimCanvas).mockResolvedValue({
+      generation: 1,
+      editable: true,
+      expiresAt: '',
+      revision: 2,
+    })
+    vi.mocked(api.loadCanvas).mockImplementationOnce(async () => {
+      store.commands.setName('本地正在输入')
+      return { ...doc, canvas: { ...doc.canvas, revision: 2, name: '其他标签再次修改' } }
+    })
+    await controller.renew()
+    expect(store.read().name).toBe('本地正在输入')
+    expect(controller.dirty).toBe(true)
+    expect(api.saveCanvas).not.toHaveBeenCalled()
+  })
   it('preserves a conflicting draft and stops writes instead of overwriting the server', async () => {
     const { store, controller, statuses } = setup()
     await controller.start()

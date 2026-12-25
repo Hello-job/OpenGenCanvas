@@ -7,6 +7,7 @@ export const UE4_MANNEQUIN_MODEL_URL = getStaticAssetUrl(
   `models/ue-mannequin-retopology.glb?v=${UE4_MANNEQUIN_RIG_REVISION}`,
 )
 
+const XBOT_MODEL_URL = getStaticAssetUrl('models/characters/xbot.glb')
 const ROBOT_EXPRESSIVE_MODEL_URL = getStaticAssetUrl('models/characters/robot-expressive.glb')
 
 export type DirectorCharacterRig = 'procedural' | 'ue4' | 'mixamo' | 'robot'
@@ -28,9 +29,17 @@ export const directorCharacterModels: readonly DirectorCharacterModelOption[] = 
   },
   {
     id: 'ue4-mannequin',
-    label: '基础人偶',
-    description: '内置几何人偶，可调整体型和姿势',
-    rig: 'procedural',
+    label: 'UE Mannequin',
+    description: '导演台默认蓝色数字人',
+    rig: 'ue4',
+    url: UE4_MANNEQUIN_MODEL_URL,
+  },
+  {
+    id: 'xbot',
+    label: 'Xbot',
+    description: 'Three.js Mixamo 标准人物',
+    rig: 'mixamo',
+    url: XBOT_MODEL_URL,
   },
   {
     id: 'robot-expressive',

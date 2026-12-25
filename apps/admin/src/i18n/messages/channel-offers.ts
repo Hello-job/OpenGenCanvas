@@ -5,6 +5,7 @@ export const offerMessages = {
   unavailable: '核对计费状态',
   recharge: '充值与支付',
   routing: '自动选路',
+  supplyRoutes: '供应线路',
   routingInfo: '同一模型由多个渠道自动承接时使用。允许用户选择渠道的模型，定价并上架后即可使用。',
   chatCost: '推理、上下文压缩和记忆提取共用此采购价。可增加档位单独配置。',
   importCost: '载入供应商草稿',

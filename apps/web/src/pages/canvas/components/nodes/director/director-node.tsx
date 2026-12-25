@@ -1,40 +1,36 @@
+import { Box } from 'lucide-react'
+import { canvasMessages } from '@/i18n/messages/canvas'
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
-import { Play } from 'lucide-react'
-import { StageIcon } from '@openmera/ui/components/icons/product-icons'
 import { memo, lazy, Suspense, useContext, useEffect, useState } from 'react'
-import { NodeToolbar, Position } from '@xyflow/react'
-import { useStore } from 'zustand'
 import { CanvasNodeShell } from '@/pages/canvas/components/canvas-node-shell'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
 import { defineNodeView, type NodeViewProps } from '@/pages/canvas/components/nodes/registry'
 import { directorPolicy } from '@/pages/canvas/editor/nodes/director'
 import {
   DirectorEntryContext,
   useCanvasEditor,
+  useCanvasNodeWritable,
   PersistenceContext,
 } from '@/pages/canvas/components/context'
 import { useDirectorGeneration } from '@/pages/canvas/director/hooks/use-director-generation'
-import { DirectorScenePrompt } from '@/pages/canvas/director/components/conversation/scene-prompt'
 import { useDirectorDeskSessionStore as runtime } from '@/pages/canvas/director/store/director-session'
+const copy = canvasMessages.directorDesk
 const Workspace = lazy(() => import('@/pages/canvas/director/workspace'))
 const DirectorNode = memo(function DirectorNode(props: NodeViewProps) {
   const entry = useContext(DirectorEntryContext)
   const linked = entry?.nodeId === props.node.id
   const [opened, setOpen] = useState(false)
   const open = entry ? linked : opened
-  const openWorkspace = () => (entry ? entry.navigate(props.node.id) : setOpen(true))
+  const writable = useCanvasNodeWritable(props.node.id)
+  const openWorkspace = () => {
+    if (!writable) return
+    if (entry) entry.navigate(props.node.id)
+    else setOpen(true)
+  }
   const [mounted, setMounted] = useState(false)
   const editor = useCanvasEditor()
   const persistence = useContext(PersistenceContext)
-  const single = useStore(editor.session, (state) => state.selectedId === props.node.id)
-  const ai = useDirectorGeneration(
-    editor,
-    props.node,
-    persistence?.controller,
-    single || open,
-    () => {},
-  )
+  const ai = useDirectorGeneration(editor, props.node, persistence?.controller, open, () => {})
   const preview = props.node.data.director?.preview?.assetId
   const owner = runtime((state) => state.activeNodeId)
   const outputPending =
@@ -57,47 +53,55 @@ const DirectorNode = memo(function DirectorNode(props: NodeViewProps) {
   )
   return (
     <CanvasNodeShell {...props}>
-      <div className="relative flex h-full min-h-40 items-center justify-center overflow-hidden rounded-[calc(var(--radius-content)-1px)] bg-field">
-        {preview && (
-          <CanvasPreviewImage
-            className="absolute inset-0 size-full object-cover"
-            src={`/api/v1/image-assets/${preview}`}
-            alt="导演台预览"
-            draggable={false}
-          />
-        )}
-        {preview ? (
-          <Button
-            size="sm"
-            variant="secondary"
-            className="nodrag relative z-10 gap-2 bg-surface/90"
-            onClick={openWorkspace}
-          >
-            <Play className="size-3.5" />
-            打开导演台
-          </Button>
-        ) : (
-          <IconButton
-            aria-label="打开导演台"
-            className="nodrag size-16 text-muted-foreground [&_svg]:size-12"
-            onClick={openWorkspace}
-          >
-            <StageIcon strokeWidth={1.25} />
-          </IconButton>
-        )}
-      </div>
-      <NodeToolbar
-        isVisible={props.selected && single && !open}
-        position={Position.Bottom}
-        offset={12}
+      <div
+        data-director-node={props.node.id}
+        className="h-full p-2 text-center text-sm"
+        onDoubleClickCapture={(event) => {
+          if (event.target instanceof Element && event.target.closest('button')) return
+          event.stopPropagation()
+          openWorkspace()
+        }}
       >
-        {!open && <DirectorScenePrompt controller={ai} />}
-      </NodeToolbar>
+        <div className="relative flex size-full items-center justify-center overflow-hidden rounded-control">
+          {preview && (
+            <>
+              <CanvasPreviewImage
+                className="pointer-events-none absolute inset-0 size-full object-cover"
+                src={'/api/v1/image-assets/' + preview}
+                alt={copy.preview}
+                draggable={false}
+              />
+              <div className="pointer-events-none absolute inset-0 bg-black/55" />
+            </>
+          )}
+          <div className="relative flex w-full max-w-[300px] flex-col items-center gap-3">
+            <Box
+              aria-hidden
+              strokeWidth={1.5}
+              className={preview ? 'size-8 text-white' : 'size-8 text-muted-foreground'}
+            />
+            <Button
+              size="sm"
+              disabled={!writable}
+              className="nodrag nopan text-sm"
+              onClick={(event) => {
+                event.stopPropagation()
+                openWorkspace()
+              }}
+            >
+              {copy.open}
+            </Button>
+            {!preview && (
+              <p className="absolute inset-x-0 top-full mt-3 text-muted-foreground">{copy.hint}</p>
+            )}
+          </div>
+        </div>
+      </div>
       {mounted && (
         <Suspense
           fallback={
             <p role="status" className="text-sm">
-              加载导演台…
+              {copy.loading}
             </p>
           }
         >
@@ -116,7 +120,7 @@ const DirectorNode = memo(function DirectorNode(props: NodeViewProps) {
   )
 })
 export const directorDefinition = defineNodeView(directorPolicy, {
-  label: '3D 导演台',
-  Icon: StageIcon,
+  label: copy.label,
+  Icon: Box,
   Component: DirectorNode,
 })

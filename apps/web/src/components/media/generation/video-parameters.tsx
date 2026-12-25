@@ -226,7 +226,7 @@ function VideoToolParameter({ field, value, disabled, onChange, compact = true }
           </SelectTrigger>
           <SelectContent
             className={cn(
-              'max-h-[min(420px,60vh)] [scrollbar-width:thin] rounded-[var(--radius-dialog)]! border-border bg-popover',
+              'max-h-[min(420px,60vh)] [scrollbar-width:thin] border-border bg-popover',
               ratio ? 'min-w-36' : 'min-w-16',
             )}
           >

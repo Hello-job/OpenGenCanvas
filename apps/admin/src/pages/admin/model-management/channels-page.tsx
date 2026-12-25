@@ -5,25 +5,17 @@ import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { flushSync } from 'react-dom'
 import { getRouteApi, Link } from '@tanstack/react-router'
-import {
-  Copy,
-  Download,
-  Upload,
-  ArrowDown,
-  ArrowUp,
-  Plus,
-  Pencil,
-  ChevronRight,
-  Trash2,
-} from 'lucide-react'
+import { Copy, Download, Upload, ArrowDown, ArrowUp, Plus, Pencil, Trash2 } from 'lucide-react'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { adminNavigationMessages as nav } from '@/i18n/messages/navigation'
+import { ChannelOverview } from './components/channels/channel-overview'
+import { ChannelDiscovery } from './components/channels/channel-discovery'
 import { PrimaryButton } from '@openmera/ui/components/ui/button'
 import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
 import { ErrorToast, ToastProvider } from '@openmera/ui/components/ui/toast-provider'
-import { FormSelect } from '@/components/ui/form-select'
 import { useModelAdmin } from './hooks/use-model-admin'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
-import { AdminRefresh, AdminSearch } from '@/pages/admin/components/list-layout'
+import { AdminRefresh } from '@/pages/admin/components/list-layout'
 import { ConnectionEditor } from './components/providers/connection-editor'
 import { ModelList } from './components/directory/model-list'
 import { ChannelArchive } from './components/channels/channel-archive'
@@ -60,19 +52,14 @@ export function ChannelsPage({
   const [addTo, setAddTo] = useState<string>()
   const [archive, setArchive] = useState(false)
   const [transfer, setTransfer] = useState<string | null>(null)
-  const [keyword, setKeyword] = useState('')
-  const [status, setStatus] = useState('')
+  const [picker, setPicker] = useState<'filter' | 'add' | null>(null)
   const connections = admin.query.data?.connections ?? []
-  const rows = connections.filter(
-    (c) =>
-      (c.name + ' ' + c.baseUrl).toLowerCase().includes(keyword.trim().toLowerCase()) &&
-      (!status || c.enabled === (status === 'enabled')),
-  )
-  const selected = rows.find((row) => row.id === search.connection) ?? rows[0]
+  const models = admin.query.data?.models ?? []
+  const selected = connections.find((row) => row.id === search.connection)
   const check = selected && connectionCheck(selected)
-  const totals = new Map<string, number>()
-  for (const model of admin.query.data?.models ?? []) {
-    totals.set(model.connectionId, (totals.get(model.connectionId) ?? 0) + 1)
+  function selectChannel(id?: string) {
+    update({ connection: id, model: undefined })
+    setAddTo(picker === 'add' ? id : undefined)
   }
   const busy = admin.busy
   const writable = admin.writable && !deleting
@@ -117,7 +104,7 @@ export function ChannelsPage({
       await admin.mutate(() => deleteConnection(connection.id, impact.preview), {
         editorHandlesError: true,
       })
-      update({ connection: undefined })
+      update({ model: undefined, connection: undefined })
       void refresh()
     } catch (cause) {
       if (cause instanceof APIError && cause.status === 409) {
@@ -136,8 +123,21 @@ export function ChannelsPage({
   }
   return (
     <ToastProvider modalErrors>
-      <AdminHeading title={flow.gateway}>
-        <Link to="/credit-prices" className="px-2 text-sm hover:underline">
+      <AdminHeading
+        title={nav.channelsAndModels}
+        summary={
+          admin.query.data &&
+          flow.summary(
+            connections.length,
+            models.length,
+            models.filter((row) => row.enabled).length,
+          )
+        }
+      >
+        <Link
+          to="/credit-prices"
+          className="hover:text-admin-emphasis hidden px-1 text-xs text-muted-foreground hover:underline sm:inline"
+        >
           {flow.retail}
         </Link>
         <AdminRefresh
@@ -147,6 +147,36 @@ export function ChannelsPage({
             void refresh()
           }}
         />
+        <AdminActions
+          label={flow.migrate}
+          disabled={!writable}
+          actions={[
+            { label: flow.importChannel, icon: Download, onSelect: () => setTransfer('') },
+            { label: flow.moveChannels, icon: Upload, onSelect: () => setArchive(true) },
+          ]}
+        />
+        <Button
+          variant="outline"
+          size="sm"
+          className="rounded-action max-sm:px-2"
+          disabled={!writable}
+          onClick={() => setEditing('new')}
+        >
+          <Plus className="size-3.5" aria-hidden />
+          {flow.newChannel}
+        </Button>
+        <PrimaryButton
+          className="max-sm:px-2.5"
+          type="button"
+          disabled={!writable || !connections.length}
+          onClick={() => {
+            if (selected || connections.length === 1) setAddTo((selected ?? connections[0]).id)
+            else setPicker('add')
+          }}
+        >
+          <Plus className="size-3.5" aria-hidden />
+          {flow.newModel}
+        </PrimaryButton>
       </AdminHeading>
       <ErrorToast
         key={admin.query.errorUpdatedAt}
@@ -164,9 +194,7 @@ export function ChannelsPage({
           close={() => setArchive(false)}
           saved={(id) => {
             setArchive(false)
-            setKeyword('')
-            setStatus('')
-            update({ connection: id })
+            update({ model: undefined, connection: id })
             void refresh()
           }}
         />
@@ -177,157 +205,110 @@ export function ChannelsPage({
           close={() => setTransfer(null)}
           created={(id) => {
             setTransfer(null)
-            setKeyword('')
-            setStatus('')
-            update({ connection: id })
+            update({ model: undefined, connection: id })
             void refresh()
           }}
         />
       )}
       <ErrorToast message={admin.error} />
       <ErrorToast message={deletionError} />
-      {connections.length > 0 && !admin.query.data?.models.length && (
-        <p className="mb-3 text-sm text-muted-foreground">{flow.setup}</p>
+      {!connections.length && !loading && !failed && (
+        <p className="py-6 text-center text-muted-foreground">{flow.noChannels}</p>
       )}
-      <div className="admin-channel-workspace min-h-[58vh]">
-        <aside className="admin-channel-sidebar" aria-label="渠道列表">
-          <div className="admin-channel-sidebar-header">
-            <div className="flex items-center justify-between">
-              <h2 className="font-semibold">渠道</h2>
-              <div className="flex items-center gap-1">
-                <span className="admin-channel-count">{rows.length}</span>
-                <AdminActions
-                  label={flow.migrate}
-                  disabled={!writable}
-                  actions={[
-                    { label: '导入渠道', icon: Download, onSelect: () => setTransfer('') },
-                    { label: '批量迁移', icon: Upload, onSelect: () => setArchive(true) },
-                  ]}
-                />
-              </div>
+      {!!connections.length && (
+        <ChannelOverview
+          connections={connections}
+          models={models}
+          selected={selected}
+          health={health}
+          picker={picker}
+          setPicker={setPicker}
+          onSelect={selectChannel}
+        />
+      )}
+      {selected && !failed && (
+        <section
+          aria-label={flow.channel}
+          className="admin-toolbar mb-3 flex flex-wrap items-center gap-2 border-b border-line pb-3"
+        >
+          <div className="min-w-0 flex-1 basis-56">
+            <h2 className="truncate font-semibold">{selected.name}</h2>
+            <p className="truncate text-xs text-muted-foreground" title={selected.baseUrl}>
+              {selected.baseUrl}
+            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+              {flow.dispatch}
+              <RouteHealth health={health} id={selected.id} />
             </div>
-            <PrimaryButton disabled={!writable} onClick={() => setEditing('new')}>
-              <Plus className="size-3.5" />
-              新增渠道
-            </PrimaryButton>
-            <div className="[&>div]:w-full">
-              <AdminSearch
-                aria-label="搜索渠道"
-                placeholder="搜索渠道名称或地址"
-                value={keyword}
-                onChange={(e) => setKeyword(e.target.value)}
-              />
-            </div>
-            <FormSelect aria-label="筛选渠道状态" value={status} onValueChange={setStatus}>
-              <option value="">全部状态</option>
-              <option value="enabled">已启用</option>
-              <option value="disabled">已停用</option>
-            </FormSelect>
           </div>
-          <div className="admin-channel-list">
-            {rows.map((row) => (
-              <button
-                key={row.id}
-                type="button"
-                className="admin-channel-item"
-                aria-pressed={row.id === selected?.id}
-                onClick={() => update({ connection: row.id })}
-              >
-                <span className="admin-channel-item-topline">
-                  <span className="admin-channel-item-name">{row.name}</span>
-                  <ChevronRight className="admin-channel-item-arrow size-3.5" />
-                </span>
-                <span className="admin-channel-item-meta">
-                  <span className="admin-channel-item-status" data-enabled={row.enabled}>
-                    {row.enabled ? '已启用' : '已停用'}
-                  </span>
-                  <span>{totals.get(row.id) ?? 0} 个模型</span>
-                </span>
-              </button>
-            ))}
-            {!rows.length && (
-              <span role="status" className="p-2 text-muted-foreground">
-                {loading ? '读取中…' : '无匹配渠道'}
-              </span>
-            )}
-          </div>
-        </aside>
-        <section aria-label="渠道详情" className="admin-channel-detail">
-          {!connections.length && !loading && !failed && (
-            <p className="p-6 text-sm text-muted-foreground">{flow.noChannels}</p>
+          {['openai-compatible', 'apimart', 'gemini'].includes(selected.provider) && (
+            <ChannelDiscovery
+              key={selected.id + ':' + selected.version}
+              connection={selected}
+              admin={admin}
+            />
           )}
-          {selected && !failed && (
-            <>
-              <header className="admin-channel-detail-header">
-                <div className="min-w-0 flex-1">
-                  <h2 className="admin-channel-detail-title">{selected.name}</h2>
-                  <p className="admin-channel-detail-url" title={selected.baseUrl}>
-                    {selected.baseUrl}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
-                    近 7 天调度 <RouteHealth health={health} id={selected.id} />
-                  </div>
-                </div>
-                {check?.supported && (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    disabled={!writable}
-                    onClick={() => {
-                      void admin.mutate(() => testConnection(selected)).catch(() => {})
-                    }}
-                  >
-                    {selected.lastTestVersion === selected.version ? check.label : '测试连接'}
-                  </Button>
-                )}
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  disabled={!writable}
-                  onClick={() => setEditing(selected)}
-                >
-                  <Pencil className="size-3.5" />
-                  编辑渠道
-                </Button>
-                <AdminActions
-                  label={flow.more}
-                  disabled={!writable}
-                  actions={[
-                    { label: '复制与导出', icon: Copy, onSelect: () => setTransfer(selected.id) },
-                    {
-                      label: flow.moveUp,
-                      icon: ArrowUp,
-                      disabled: !!keyword.trim() || !!status || selectedIndex < 1,
-                      onSelect: () => moveSelected(-1),
-                    },
-                    {
-                      label: flow.moveDown,
-                      icon: ArrowDown,
-                      disabled:
-                        !!keyword.trim() || !!status || selectedIndex >= connections.length - 1,
-                      onSelect: () => moveSelected(1),
-                    },
-                    {
-                      label: '删除渠道',
-                      icon: Trash2,
-                      onSelect: () => void removeConnection(selected),
-                    },
-                  ]}
-                />
-              </header>
-              <div className="admin-channel-model-manager overflow-auto">
-                <ModelList
-                  key={selected.id}
-                  connection={selected}
-                  admin={admin}
-                  openNew={addTo === selected.id}
-                  closeNew={() => setAddTo(undefined)}
-                />
-              </div>
-            </>
+          {check?.supported && (
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={!writable}
+              onClick={() => {
+                void admin.mutate(() => testConnection(selected)).catch(() => {})
+              }}
+            >
+              {selected.lastTestVersion === selected.version ? check.label : '测试连接'}
+            </Button>
           )}
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={!writable}
+            onClick={() => setEditing(selected)}
+          >
+            <Pencil className="size-3.5" />
+            编辑渠道
+          </Button>
+          <AdminActions
+            label={flow.more}
+            disabled={!writable}
+            actions={[
+              { label: '复制与导出', icon: Copy, onSelect: () => setTransfer(selected.id) },
+              {
+                label: flow.moveUp,
+                icon: ArrowUp,
+                disabled: selectedIndex < 1,
+                onSelect: () => moveSelected(-1),
+              },
+              {
+                label: flow.moveDown,
+                icon: ArrowDown,
+                disabled: selectedIndex >= connections.length - 1,
+                onSelect: () => moveSelected(1),
+              },
+              {
+                label: '删除渠道',
+                icon: Trash2,
+                destructive: true,
+                onSelect: () => void removeConnection(selected),
+              },
+            ]}
+          />
         </section>
-      </div>
+      )}
+      {(connections.length > 0 || loading) && !failed && (
+        <ModelList
+          key={JSON.stringify([search.connection, search.model])}
+          connection={selected}
+          admin={admin}
+          modelId={search.model}
+          clearModel={() => update({ model: undefined })}
+          addTo={
+            selected?.id === addTo || (!selected && connections.length === 1) ? addTo : undefined
+          }
+          closeNew={() => setAddTo(undefined)}
+        />
+      )}
       {editing && (
         <ConnectionEditor
           key={editing === 'new' ? 'new' : editing.id + ':' + editing.version}
@@ -349,10 +330,8 @@ export function ChannelsPage({
               { editorHandlesError: true },
             )
             flushSync(() => setEditing(null))
-            setKeyword('')
-            setStatus('')
             if (addModel) setAddTo(row.id)
-            update({ connection: row.id })
+            update({ model: undefined, connection: row.id })
           }}
         />
       )}

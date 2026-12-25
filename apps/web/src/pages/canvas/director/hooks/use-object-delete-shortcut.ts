@@ -35,6 +35,8 @@ export function useDirectorObjectDeleteShortcut() {
         (event.key !== 'Delete' && event.key !== 'Backspace') ||
         !isDirectorShortcutTarget(event) ||
         !deleteTarget ||
+        (useDirectorDeskSessionStore.getState().viewMode === 'camera' &&
+          deleteTarget.kind !== 'timeline-clip') ||
         !useDirectorDeskSessionStore.getState().editable
       ) {
         return

@@ -179,7 +179,7 @@ export function ConnectionEditor({
                   />
                 </AdminField>
                 <Checkbox
-                  className="min-h-8 sm:col-span-2 [&_button]:size-3.5 [&_svg]:size-3.5"
+                  className="min-h-8 sm:col-span-2"
                   label="启用渠道"
                   checked={draft.enabled}
                   onCheckedChange={(checked) => change('enabled', checked)}

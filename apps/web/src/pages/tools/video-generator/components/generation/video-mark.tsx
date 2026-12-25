@@ -50,7 +50,7 @@ export function VideoMarkPicker({
         >
           {mark && Math.abs(mark.time - time) < 0.15 && (
             <span
-              className="pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-brand"
+              className="pointer-events-none absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-media-guide"
               style={{ left: mark.x + '%', top: mark.y + '%' }}
             />
           )}

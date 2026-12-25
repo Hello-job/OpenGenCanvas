@@ -23,7 +23,7 @@ export function ModelKindFilter({
   allLabel?: string
 }) {
   return (
-    <div role="group" aria-label="筛选模型类型" className="mb-3 flex flex-wrap gap-1">
+    <div role="group" aria-label="筛选模型类型" className="admin-segments">
       {options
         .filter(({ kind }) => !mediaOnly || kind !== 'chat')
         .map(({ kind, label }) => (

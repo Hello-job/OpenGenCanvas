@@ -1,3 +1,5 @@
+import { placeEditorCardByNode } from '../editor/image/result-position'
+import { editorCardSize } from '../editor/editor-card'
 import { SelectionRegion } from './selection-region'
 import { SelectionToolbar } from './selection-toolbar'
 import { MEDIA_UPLOAD_ACCEPT } from '@/pages/canvas/editor/media/files'
@@ -22,7 +24,8 @@ import {
   useStoreApi,
   getBezierPath,
 } from '@xyflow/react'
-import { canConnect, connectionSources, type NodeKind } from '@/pages/canvas/editor/document'
+import { canConnect, connectionSources } from '@/pages/canvas/editor/document'
+import type { AddNode } from './add-node-menu'
 import { useCanvasClipboard } from '@/pages/canvas/hooks/use-canvas-clipboard'
 import type { MenuPosition } from './context-menu'
 import { canvasGrid, canvasMaxZoom, canvasMinZoom } from '@/constants/canvas'
@@ -50,6 +53,8 @@ const nodeTypes = Object.fromEntries(
 const edgeTypes = { flowing: FlowEdge }
 
 export function CanvasEditor({ agentControl }: { agentControl?: ReactNode }) {
+  const editor = useCanvasEditor()
+  useEffect(() => editor.timelineExports.clear, [editor])
   const crew = useCanvasCrew(!!agentControl)
   return (
     <AgentPaintProvider targets={crew.visible ? crew.targets : null}>
@@ -199,25 +204,42 @@ function CanvasSurface({
       hoveredEdge,
     ],
   )
-  const add = (type: NodeKind, ai = false, workspace?: 'vector' | 'timeline') => {
-    const position =
-      menu?.creationPoint ??
-      flow.screenToFlowPosition(
-        menu ?? { x: window.innerWidth / 2 - 240, y: Math.max(70, (window.innerHeight - 540) / 2) },
+  const creationPoint = () =>
+    menu?.creationPoint ??
+    flow.screenToFlowPosition(
+      menu ?? { x: window.innerWidth / 2 - 240, y: Math.max(70, (window.innerHeight - 540) / 2) },
+    )
+  function editorCardPosition() {
+    // A dropped wire or a click on empty canvas has an explicit anchor.
+    if (menu?.creationAnchor) return creationPoint()
+    const anchor = menu?.source ?? menu?.target
+    if (anchor)
+      return (
+        placeEditorCardByNode(store, anchor, menu?.target ? 'left' : 'right') ?? creationPoint()
       )
+    if (!menu?.toolbar) return creationPoint()
+    const center = flow.screenToFlowPosition({
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+    })
+    const point = {
+      x: center.x - editorCardSize.width / 2,
+      y: center.y - editorCardSize.height / 2,
+    }
+    const hit = flow.getIntersectingNodes({ ...point, ...editorCardSize }).at(-1)
+    return hit ? (placeEditorCardByNode(store, hit.id, 'right') ?? point) : point
+  }
+  const add: AddNode = (type, ai = false, workspace) => {
     try {
       const created = state.add(
         type,
-        position,
+        workspace === 'timeline' || type === 'director' ? editorCardPosition() : creationPoint(),
         menu?.source,
         menu?.target,
         menu?.creationAnchor,
         ai,
+        workspace === 'timeline' ? 'timeline' : undefined,
       )
-      if (created && workspace === 'timeline') {
-        store.commands.renameNode(created, '视频剪辑')
-        openWorkspace('video.timeline', created)
-      }
       if (created && workspace === 'vector') {
         store.commands.renameNode(created, 'SVG 矢量图')
         store.commands.setAuthoring(created, {
@@ -256,8 +278,10 @@ function CanvasSurface({
     },
   })
   const executeTool = (id: string, nodeId?: string, edgeId?: string) => {
+    const context = toolContext(nodeId, edgeId)
+    if (id === 'canvas.add-image-editor') context.point = creationPoint()
     void toolRegistry
-      .execute(id, toolContext(nodeId, edgeId))
+      .execute(id, context)
       .catch((error: unknown) => setNotice(error instanceof Error ? error.message : '操作失败'))
     close()
     root.current?.focus({ preventScroll: true })
@@ -610,7 +634,7 @@ function CanvasSurface({
                 zoomable
                 bgColor="var(--color-surface-dim)"
                 nodeColor="var(--color-muted-foreground)"
-                nodeStrokeColor="var(--color-ring)"
+                nodeStrokeColor="var(--color-soft)"
                 maskColor="rgba(0, 0, 0, 0.5)"
                 className="!bottom-[150px] !left-4 !m-0 overflow-hidden rounded-2xl border border-line md:!bottom-[88px]"
               />

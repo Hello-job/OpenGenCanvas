@@ -1,3 +1,4 @@
+import { getDirectorCameraTransformPatch } from '../../utils/camera-transform'
 import { Diamond } from 'lucide-react'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { Input } from '@openmera/ui/components/ui/input'
@@ -100,7 +101,15 @@ export function DirectorTransformFields({ object }: { object: DirectorSceneObjec
                           }
                           const next = [...sample[field]] as DirectorVector3
                           next[i] = value * (degrees ? Math.PI / 180 : 1)
-                          update(object.id, { [field]: next })
+                          update(
+                            object.id,
+                            object.kind === 'camera' && field === 'rotation'
+                              ? getDirectorCameraTransformPatch('rotate', {
+                                  ...sample,
+                                  rotation: next,
+                                })
+                              : { [field]: next },
+                          )
                         }}
                       />
                     </label>

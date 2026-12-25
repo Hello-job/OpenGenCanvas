@@ -156,7 +156,7 @@ export function ChatModelSettings({
         />
       </AdminField>
       <Checkbox
-        className="mr-5 mb-4 min-h-8 [&_button]:size-3.5 [&_svg]:size-3.5"
+        className="mr-5 mb-4 min-h-8"
         label={'支持图片输入'}
         checked={value.supportsImages ?? false}
         disabled={value.compatibilityProfile === 'deepseek-chat-v1'}
@@ -169,7 +169,7 @@ export function ChatModelSettings({
         }
       />
       <Checkbox
-        className="mr-5 mb-4 min-h-8 [&_button]:size-3.5 [&_svg]:size-3.5"
+        className="mr-5 mb-4 min-h-8"
         label={m.script}
         checked={value.allowScript ?? false}
         onCheckedChange={(allowed) => change('allowScript', allowed)}
@@ -178,7 +178,7 @@ export function ChatModelSettings({
       {value.compatibilityProfile === 'gemini-native-v1' && (
         <>
           <Checkbox
-            className="mr-5 mb-4 min-h-8 [&_button]:size-3.5 [&_svg]:size-3.5"
+            className="mr-5 mb-4 min-h-8"
             label={'支持视频与音轨输入'}
             checked={value.supportsVideos ?? false}
             onCheckedChange={(checked) =>
@@ -210,7 +210,7 @@ export function ChatModelSettings({
         </>
       )}
       <Checkbox
-        className="mr-5 mb-4 min-h-8 [&_button]:size-3.5 [&_svg]:size-3.5"
+        className="mr-5 mb-4 min-h-8"
         label={m.usageRequest}
         checked={value.includeUsage}
         disabled={value.compatibilityProfile === 'gemini-native-v1'}
@@ -224,7 +224,7 @@ export function ChatModelSettings({
               {reasoningEfforts.map((effort) => (
                 <Checkbox
                   key={effort}
-                  className="mr-5 mb-4 min-h-8 [&_button]:size-3.5 [&_svg]:size-3.5"
+                  className="mr-5 mb-4 min-h-8"
                   label={effort}
                   checked={value.allowedReasoningEfforts.includes(effort)}
                   onCheckedChange={(checked) => {

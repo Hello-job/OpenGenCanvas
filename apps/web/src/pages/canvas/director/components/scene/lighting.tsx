@@ -1,12 +1,11 @@
 export function DirectorSceneLighting() {
   return (
     <>
-      <ambientLight intensity={0.35} />
-      <hemisphereLight args={['#dce8f5', '#615447', 1.3]} />
+      <ambientLight intensity={0.95} />
       <directionalLight
         castShadow
         position={[7, 12, 5]}
-        intensity={2.3}
+        intensity={1.8}
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
         shadow-camera-left={-25}

@@ -412,7 +412,8 @@ export function StudioProjectForm({
       aria-label={label}
       disabled={!canProject}
       onClick={() => void create(undefined, undefined, true)}
-      className="ml-auto size-8 shrink-0 rounded-full bg-primary text-primary-foreground disabled:opacity-35"
+      variant="brand"
+      className="ml-auto size-8 shrink-0 rounded-full"
     >
       <ArrowUp />
     </IconButton>

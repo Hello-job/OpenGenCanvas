@@ -1,3 +1,6 @@
+import { SlidersHorizontal } from 'lucide-react'
+import { DispatchSummary } from './components/analytics/dispatch-summary'
+import { SegmentedFilter } from '@/pages/admin/components/segmented-filter'
 import { CallAnalytics } from './components/analytics/call-analytics'
 import { DispatchTable } from './components/dispatch/dispatch-table'
 import {
@@ -34,6 +37,10 @@ import { CallDetails } from './components/dispatch/call-details'
 export function CallLogsAdmin({ userId }: { userId: string }) {
   const [filter, setFilter] = useState<CallReportFilter>({})
   const [page, setPage] = useState(0)
+  const [expanded, setExpanded] = useState(false)
+  const [fromInput, setFromInput] = useState('')
+  const [toInput, setToInput] = useState('')
+  const [period, setPeriod] = useState<'day' | 'week' | 'custom'>('week')
   const [status, setStatus] = useState('')
   const [row, setRow] = useState<CallLog>()
   const [order, setOrder] = useState('')
@@ -58,7 +65,7 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
   const stats = useQuery({
     queryKey: ['admin-call-analytics', userId, dispatchFilter],
     queryFn: ({ signal }) => getCallAnalytics(dispatchFilter, signal),
-    enabled: view === 'analytics',
+    enabled: view !== 'upstream',
     retry: false,
   })
   function apply(event: FormEvent<HTMLFormElement>) {
@@ -67,8 +74,10 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
     const str = (key: string) => String(form.get(key) ?? '').trim()
     const to = str('to') ? new Date(str('to')).toISOString() : undefined
     const from = str('from') ? new Date(str('from')).toISOString() : undefined
+    const nextPeriod = from || to ? 'custom' : period === 'day' ? 'day' : 'week'
+    setPeriod(nextPeriod)
     setFilter({
-      from,
+      from: nextPeriod === 'day' ? new Date(Date.now() - 86400000).toISOString() : from,
       to,
       request: str('request'),
       channel: str('channel'),
@@ -91,9 +100,18 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
       .finally(() => setExporting(false))
   }
   return (
-    <section className="space-y-3">
-      <AdminHeading title={views[view]}>
-        <AdminRefresh disabled={query.isFetching} onClick={() => void query.refetch()} />
+    <>
+      <AdminHeading
+        title={views[view]}
+        summary={view === 'dispatch' ? messages.overview : undefined}
+      >
+        <AdminRefresh
+          disabled={query.isFetching}
+          onClick={() => {
+            void query.refetch()
+            if (view === 'dispatch') void stats.refetch()
+          }}
+        />
         <FormSelect
           aria-label={messages.view}
           value={view}
@@ -125,7 +143,7 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
         )}
         <Button
           size="sm"
-          variant="secondary"
+          variant="primary"
           disabled={exporting || query.isError || (view === 'analytics' && !stats.data)}
           onClick={() => {
             setError('')
@@ -145,61 +163,130 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
               : messages.exportDispatch}
         </Button>
       </AdminHeading>
-      <form onSubmit={apply} className="flex flex-wrap items-center gap-2">
-        <AdminSearch aria-label={messages.search} name="request" placeholder={messages.search} />
-        <Input
-          aria-label={messages.channelId}
-          name="channel"
-          placeholder={messages.channelId}
-          className="w-36"
+      {view === 'dispatch' &&
+        (stats.isError ? (
+          <AdminError error={messages.statsError} retry={() => void stats.refetch()} />
+        ) : (
+          <DispatchSummary data={stats.data} />
+        ))}
+      <form onSubmit={apply} className="admin-toolbar mb-3 flex flex-wrap items-center gap-2">
+        <SegmentedFilter
+          label={messages.period}
+          options={[
+            { value: 'day', label: messages.day },
+            { value: 'week', label: messages.week },
+            { value: 'custom', label: messages.custom },
+          ]}
+          value={period}
+          onChange={(value) => {
+            if (value === 'custom') {
+              setExpanded(true)
+              return
+            }
+            setFromInput('')
+            setToInput('')
+            setPeriod(value)
+            setPage(0)
+            setFilter((previous) => ({
+              ...previous,
+              from: value === 'day' ? new Date(Date.now() - 86400000).toISOString() : undefined,
+              to: undefined,
+            }))
+          }}
         />
-        <Input
-          aria-label={messages.modelId}
-          name="model"
-          placeholder={messages.modelId}
-          className="w-36"
-        />
-        <Input aria-label={messages.from} name="from" type="datetime-local" />
-        <Input aria-label={messages.to} name="to" type="datetime-local" />
-        <FormSelect
-          aria-label={messages.status}
-          name="status"
-          value={status}
-          onValueChange={setStatus}
-        >
-          <option value="">{messages.allStatuses}</option>
-          {Object.entries(statuses).map(([key, label]) => (
-            <option value={key} key={key}>
-              {label}
-            </option>
-          ))}
-        </FormSelect>
-        <FormSelect
-          aria-label={messages.orderState}
-          name="orderState"
-          value={orderState}
-          onValueChange={setOrderState}
-        >
-          <option value="">{messages.allOrderStates}</option>
-          {Object.entries(orderStates).map(([key, label]) => (
-            <option value={key} key={key}>
-              {label}
-            </option>
-          ))}
-        </FormSelect>
-        {view === 'upstream' && (
-          <FormSelect aria-label={messages.requestKind} value={kind} onValueChange={setKind}>
-            <option value="">{messages.allRequestKinds}</option>
-            {Object.entries(upstreamRequestLabels).map(([key, label]) => (
+        <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
+          <AdminSearch aria-label={messages.search} name="request" placeholder={messages.search} />
+          <FormSelect
+            aria-label={messages.status}
+            name="status"
+            value={status}
+            onValueChange={setStatus}
+          >
+            <option value="">{messages.allStatuses}</option>
+            {Object.entries(statuses).map(([key, label]) => (
               <option value={key} key={key}>
                 {label}
               </option>
             ))}
           </FormSelect>
-        )}
-        <Button type="submit" size="sm" variant="secondary">
-          {messages.filter}
-        </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            aria-expanded={expanded}
+            aria-controls="log-filters"
+            onClick={() => setExpanded((value) => !value)}
+            className={
+              filter.channel ||
+              filter.model ||
+              filter.orderState ||
+              filter.kind ||
+              period === 'custom'
+                ? 'border-admin-outline bg-admin-tint text-admin-emphasis'
+                : undefined
+            }
+          >
+            <SlidersHorizontal className="size-3.5" aria-hidden />
+            {messages.moreFilters}
+          </Button>
+          <Button type="submit" size="sm" variant="secondary">
+            {messages.filter}
+          </Button>
+        </div>
+        <div
+          id="log-filters"
+          hidden={!expanded}
+          className="flex w-full flex-wrap items-center gap-2 rounded-navigation bg-field p-2 [&>span]:w-auto"
+        >
+          <Input
+            aria-label={messages.channelId}
+            name="channel"
+            placeholder={messages.channelId}
+            className="w-36"
+          />
+          <Input
+            aria-label={messages.modelId}
+            name="model"
+            placeholder={messages.modelId}
+            className="w-36"
+          />
+          <Input
+            value={fromInput}
+            onChange={(event) => setFromInput(event.target.value)}
+            aria-label={messages.from}
+            name="from"
+            type="datetime-local"
+          />
+          <Input
+            value={toInput}
+            onChange={(event) => setToInput(event.target.value)}
+            aria-label={messages.to}
+            name="to"
+            type="datetime-local"
+          />
+          <FormSelect
+            aria-label={messages.orderState}
+            name="orderState"
+            value={orderState}
+            onValueChange={setOrderState}
+          >
+            <option value="">{messages.allOrderStates}</option>
+            {Object.entries(orderStates).map(([key, label]) => (
+              <option value={key} key={key}>
+                {label}
+              </option>
+            ))}
+          </FormSelect>
+          {view === 'upstream' && (
+            <FormSelect aria-label={messages.requestKind} value={kind} onValueChange={setKind}>
+              <option value="">{messages.allRequestKinds}</option>
+              {Object.entries(upstreamRequestLabels).map(([key, label]) => (
+                <option value={key} key={key}>
+                  {label}
+                </option>
+              ))}
+            </FormSelect>
+          )}
+        </div>
       </form>
       <AdminError error={error || query.error?.message || ''} />
       {view === 'analytics' ? (
@@ -236,6 +323,6 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
         />
       )}
       {order && <OrderLookup initial={order} close={() => setOrder('')} />}
-    </section>
+    </>
   )
 }

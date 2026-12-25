@@ -86,9 +86,12 @@ export function RuntimePolicyPage() {
                           {item.fields
                             .filter((field) => !field.advanced)
                             .map((field) => (
-                              <div key={field.name} className="flex flex-wrap gap-x-3 gap-y-1">
+                              <div
+                                key={field.name}
+                                className="grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[minmax(8rem,35%)_1fr]"
+                              >
                                 <dt className="text-muted-foreground">{field.label}</dt>
-                                <dd className="tabular-nums">
+                                <dd className="font-medium wrap-anywhere text-foreground tabular-nums">
                                   {policyFieldValue(saved.policy, field)} {field.unit}
                                 </dd>
                               </div>

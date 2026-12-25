@@ -274,16 +274,40 @@ describe('director persistence boundary', () => {
     ).toThrow('导演台版本或编辑资格已改变')
     expect(nodePolicies.get('director').clipboard({ director: fixture }, [])).toBeTruthy()
   })
-  it('accepts one panorama image and excludes ordinary director output connections', () => {
+  it('accepts one panorama and exposes only image and video outputs with source-media edges', () => {
     const editor = createCanvasEditor()
     editor.commands.add('director', { x: 0, y: 0 })
     editor.commands.add('image', { x: 500, y: 0 })
     editor.commands.add('image', { x: 1000, y: 0 })
     const [director, first, second] = editor.read().nodes
     expect(canConnect(editor.read(), first.id, director.id)).toBe(true)
-    expect(canConnect(editor.read(), director.id, first.id)).toBe(false)
+    expect(canConnect(editor.read(), director.id, first.id)).toBe(true)
+    expect(editor.snapshot().nodes[0].size).toEqual({ width: 420, height: 280 })
     editor.commands.connect(first.id, director.id)
     expect(editor.snapshot().edges[0].targetPort).toBe('panorama')
     expect(canConnect(editor.read(), second.id, director.id)).toBe(false)
+    expect(canConnect(editor.read(), director.id, first.id)).toBe(false)
+    editor.commands.connect(director.id, second.id)
+    const video = editor.commands.add('video', { x: 1600, y: 0 }, director.id)
+    expect(editor.snapshot().edges.slice(1)).toMatchObject(
+      [second.id, video].map((target) => ({
+        source: director.id,
+        target,
+        sourcePort: 'director',
+        targetPort: 'source-media',
+      })),
+    )
+    const audio = editor.commands.add('audio', { x: 2500, y: 0 })!
+    expect(canConnect(editor.read(), director.id, audio)).toBe(false)
+    const timeline = editor.commands.add(
+      'video',
+      { x: 3100, y: 0 },
+      undefined,
+      undefined,
+      undefined,
+      false,
+      'timeline',
+    )!
+    expect(canConnect(editor.read(), director.id, timeline)).toBe(false)
   })
 })

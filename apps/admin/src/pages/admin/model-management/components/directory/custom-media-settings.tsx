@@ -5,7 +5,7 @@ import { configMeters } from '@/pages/admin/metering/utils/program'
 import { offerMessages as messages } from '@/i18n/messages/channel-offers'
 import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
 import { Trash2 } from 'lucide-react'
-import { Input } from '@/components/ui/beui/input'
+import { Input, Textarea } from '@/components/ui/beui/input'
 import { FormSelect as Select } from '@/components/ui/form-select'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { AdminDisclosure, AdminFieldGroup, AdminField } from '@/pages/admin/components/form-fields'
@@ -69,11 +69,11 @@ export function CustomMediaSettings({
               <AdminDisclosure title={messages.advancedProtocol}>
                 <AdminField>
                   协议定义
-                  <textarea
+                  <Textarea
                     rows={10}
                     spellCheck={false}
                     value={draft.manifest}
-                    className="rounded-[var(--radius-control)] border border-line bg-field p-2 font-mono text-sm"
+                    className="font-mono"
                     onChange={(e) => patch({ manifest: e.target.value })}
                   />
                 </AdminField>
@@ -272,12 +272,12 @@ export function CustomMediaSettings({
               onCheckedChange={(checked) => patch({ reportsTokenUsage: checked })}
             />
             <AdminDisclosure title="参数联动规则（JSON）">
-              <textarea
+              <Textarea
                 rows={5}
                 spellCheck={false}
                 value={draft.rules}
                 placeholder={'[{"when":{"resolution":"1080p"},"allowed":{"duration":[5]}}]'}
-                className="rounded-[var(--radius-control)] border border-line bg-field p-2 font-mono text-sm"
+                className="font-mono"
                 onChange={(e) => patch({ rules: e.target.value })}
               />
             </AdminDisclosure>

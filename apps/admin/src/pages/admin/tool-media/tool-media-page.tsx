@@ -1,3 +1,4 @@
+import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ImagePlay, Pencil, Upload } from 'lucide-react'
@@ -64,7 +65,7 @@ export function ToolMediaPage() {
         />
       </AdminHeading>
       <AdminToolbar>
-        <div role="group" aria-label="素材用途" className="flex gap-1">
+        <div role="group" aria-label="素材用途" className="admin-segments">
           {(Object.entries(groups) as [Group, string][]).map(([key, label]) => (
             <Button
               key={key}
@@ -122,12 +123,16 @@ export function ToolMediaPage() {
                     <span>{slot.label}</span>
                   </div>
                 </TableCell>
-                <TableCell>{catalog?.files[slot.key] ? '已自定义' : '默认素材'}</TableCell>
+                <TableCell>
+                  <StatusBadge tone={catalog?.files[slot.key] ? 'accent' : 'neutral'}>
+                    {catalog?.files[slot.key] ? '已自定义' : '默认素材'}
+                  </StatusBadge>
+                </TableCell>
                 <TableCell className="text-right">
                   <Button
                     type="button"
-                    size="sm"
-                    variant="outline"
+                    size="icon"
+                    variant="ghost"
                     disabled={!catalog || query.isError}
                     aria-label={`编辑${slot.tool}的${slot.label}`}
                     onClick={() => {
@@ -136,7 +141,6 @@ export function ToolMediaPage() {
                     }}
                   >
                     <Pencil className="size-3.5" aria-hidden />
-                    编辑
                   </Button>
                 </TableCell>
               </tr>
@@ -175,7 +179,7 @@ function MediaPreview({
   compact?: boolean
 }) {
   const size = compact ? 'h-9 w-14 shrink-0' : 'max-h-64 w-full'
-  const className = `${size} rounded-lg bg-field object-contain`
+  const className = `${size} rounded-admin-tile bg-field object-contain`
   if (slot.kind === 'video')
     return (
       <video
@@ -272,7 +276,6 @@ function MediaEditor({
       dirty={dirty}
       busy={busy}
       close={close}
-      className="h-auto max-h-[calc(100dvh-2rem)]"
     >
       <form
         aria-label={`编辑${slot.label}`}

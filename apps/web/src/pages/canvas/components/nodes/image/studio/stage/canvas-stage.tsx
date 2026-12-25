@@ -73,26 +73,24 @@ export function CanvasStage({
                 <>
                   {guideLine.type === 'horizontal' && (
                     <div
-                      className="pointer-events-none absolute"
+                      className="pointer-events-none absolute border-t border-dashed border-media-guide"
                       style={{
                         left: 0,
                         top: guideLine.y,
                         width: '100%',
                         height: 0,
-                        borderTop: '1px dashed #3b82f6',
                         zIndex: 9999,
                       }}
                     />
                   )}
                   {guideLine.type === 'vertical' && (
                     <div
-                      className="pointer-events-none absolute"
+                      className="pointer-events-none absolute border-l border-dashed border-media-guide"
                       style={{
                         left: guideLine.x,
                         top: 0,
                         width: 0,
                         height: '100%',
-                        borderLeft: '1px dashed #3b82f6',
                         zIndex: 9999,
                       }}
                     />

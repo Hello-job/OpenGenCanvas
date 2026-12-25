@@ -1,3 +1,4 @@
+import { editorCardSize } from '../editor-card'
 import type { NodePolicy } from './policy'
 import { createDefaultDirectorDocument } from '@/pages/canvas/director/scene/defaults'
 import { readDirectorDocument } from '@/pages/canvas/director/scene/document'
@@ -9,7 +10,7 @@ export const directorPolicy: NodePolicy = {
   acceptsInput: true,
   inputField: 'prompt',
   createData: () => ({ text: '', prompt: '', director: createDefaultDirectorDocument() }),
-  size: () => ({ width: 420, height: 236 }),
+  size: () => editorCardSize,
   serialize: (node) => ({
     data: { text: '', prompt: node.data.prompt, director: node.data.director },
   }),

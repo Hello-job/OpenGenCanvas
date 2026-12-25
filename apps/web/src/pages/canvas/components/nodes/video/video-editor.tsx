@@ -1,4 +1,7 @@
-import { VideoOptions } from './video-options'
+import { useStore } from 'zustand'
+import { useShallow } from 'zustand/react/shallow'
+import { videoInputs } from '../../../editor/video/reference-mode'
+import { VideoModePicker, VideoModeStatus, VideoCountControl } from './video-options'
 import { CinemaToolbar } from '@/pages/canvas/components/cinema-kit/toolbar'
 import { MediaGenerateButton } from '@/pages/canvas/components/media-generate-button'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
@@ -6,59 +9,48 @@ import { PromptEditorFrame } from '@/pages/canvas/components/prompt-editor-frame
 import { PromptInput } from '@/pages/canvas/components/prompt-input'
 import { ModelControls } from '@/pages/canvas/components/model-controls'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import { useState } from 'react'
-import { Check, Copy } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
 import { canvasMessages } from '@/i18n/messages/canvas'
 
 export function VideoEditor({ node }: { node: CanvasNode }) {
   const editor = useCanvasEditor()
-  const [copiedPrompt, setCopiedPrompt] = useState<string>()
-  const [copyError, setCopyError] = useState(false)
-  const prompt = node.data.prompt
-  const copied = copiedPrompt === prompt
-  async function copy() {
-    setCopyError(false)
-    try {
-      await navigator.clipboard.writeText(prompt)
-      setCopiedPrompt(prompt)
-    } catch {
-      setCopyError(true)
-    }
-  }
+  const inputs = useStore(
+    editor.document,
+    useShallow((doc) => videoInputs(doc, node.id)),
+  )
   return (
     <PromptEditorFrame
       label="视频节点编辑器"
       toolbar={<CinemaToolbar key={node.id} node={node} />}
+      video
       responsive
     >
-      {(expanded, windowAction, cinemaAction) => (
+      {(expanded, windowAction, cinemaAction, showTools) => (
         <>
-          <VideoOptions node={node} />
           <PromptInput
             node={node}
             expanded={expanded}
-            toolsOpen={!cinemaAction}
-            placeholder="描述视频内容与镜头运动…"
+            toolsOpen={showTools}
+            beforeReferences={<VideoModeStatus node={node} inputs={inputs} />}
+            placeholder={canvasMessages.videoPrompt.placeholder}
             referenceActions={
               <>
                 {cinemaAction}
-                <IconButton
-                  className="size-8 text-soft"
-                  aria-label={copied ? canvasMessages.promptCopied : canvasMessages.copyPrompt}
-                  disabled={!prompt.trim()}
-                  onClick={() => void copy()}
-                >
-                  {copied ? <Check size={14} /> : <Copy size={14} />}
-                </IconButton>
                 {windowAction}
               </>
             }
           />
-          {copyError && <FormError>{canvasMessages.copyPromptFailed}</FormError>}
-          <ModelControls modelKind="video" node={node} store={editor} expanded={expanded}>
-            <MediaGenerateButton nodeId={node.id} />
+          <ModelControls
+            modelKind="video"
+            node={node}
+            store={editor}
+            expanded={expanded}
+            modeControl={<VideoModePicker node={node} inputs={inputs} />}
+            parameterSummarySuffix={canvasMessages.videoPrompt.countSummary(
+              node.data.authoring?.videoCount ?? 1,
+            )}
+            parameterControls={<VideoCountControl node={node} />}
+          >
+            <MediaGenerateButton nodeId={node.id} video />
           </ModelControls>
         </>
       )}

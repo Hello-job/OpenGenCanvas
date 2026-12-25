@@ -319,7 +319,9 @@ export interface ContextMenuContentProps {
   children: ReactNode
   className?: string
   ariaLabel?: string
-  focusOnOpen?: boolean
+  portalClassName?: string
+  reveal?: 'morph' | 'fade'
+  focusOnOpen?: boolean | 'menu'
   /** Position above the supplied point when opening from a bottom toolbar. */
   side?: 'top' | 'bottom'
   cornerRadius?: number
@@ -332,9 +334,11 @@ export function ContextMenuContent({
   children,
   className,
   ariaLabel = 'Context menu',
+  portalClassName,
+  reveal = 'morph',
   focusOnOpen = true,
   side = 'bottom',
-  cornerRadius = 24,
+  cornerRadius,
   onPointerEnter,
   onPointerLeave,
   onBlur,
@@ -343,7 +347,7 @@ export function ContextMenuContent({
   const [mounted, setMounted] = useState(false)
   const [position, setPosition] = useState<MenuPoint>(context.point)
   const [origin, setOrigin] = useState<MenuPoint>({ x: 0, y: 0 })
-  const [size, setSize] = useState({ width: 0, height: 0 })
+  const [size, setSize] = useState({ width: 0, height: 0, radius: 0 })
   const [morphReady, setMorphReady] = useState(false)
   const typeahead = useRef('')
   const typeaheadTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -377,14 +381,18 @@ export function ContextMenuContent({
     )
 
     setPosition({ x: left, y: top })
-    setSize({ width: rect.width, height: rect.height })
+    setSize({
+      width: rect.width,
+      height: rect.height,
+      radius: parseFloat(getComputedStyle(content).borderTopLeftRadius) || 0,
+    })
     setOrigin({
       x: clamp(context.point.x - left, 12, Math.max(12, rect.width - 12)),
       y: clamp(context.point.y - top, 12, Math.max(12, rect.height - 12)),
     })
     setMorphReady(false)
 
-    if (context.reduce || context.modality === 'keyboard') {
+    if (reveal === 'fade' || context.reduce || context.modality === 'keyboard') {
       setMorphReady(true)
       return
     }
@@ -408,14 +416,16 @@ export function ContextMenuContent({
     context.invocation,
     context.modality,
     context.reduce,
+    reveal,
     side,
   ])
 
   useEffect(() => {
     if (!context.open || !focusOnOpen) return
     const frame = requestAnimationFrame(() => {
-      const first = getEnabledItems(context.contentRef.current)[0]
-      first?.focus({ preventScroll: true })
+      const menu = context.contentRef.current
+      const target = focusOnOpen === 'menu' ? menu : getEnabledItems(menu)[0]
+      target?.focus({ preventScroll: true })
     })
     return () => cancelAnimationFrame(frame)
   }, [mounted, context.open, context.contentRef, focusOnOpen])
@@ -479,7 +489,7 @@ export function ContextMenuContent({
 
   const visualOpen = context.open && morphReady
   const clipHidden = collapsedClip(origin, size)
-  const clipShown = `inset(0px 0px 0px 0px round ${cornerRadius}px)`
+  const clipShown = `inset(0px 0px 0px 0px round ${cornerRadius ?? size.radius}px)`
 
   return createPortal(
     <div
@@ -488,7 +498,8 @@ export function ContextMenuContent({
       inert={!context.open}
       style={{ left: position.x, top: position.y }}
       className={cn(
-        'fixed z-[100] [filter:drop-shadow(0_18px_28px_rgba(0,0,0,0.2))]',
+        'fixed z-[100]',
+        portalClassName ?? '[filter:drop-shadow(0_18px_28px_rgba(0,0,0,0.2))]',
         context.open ? 'pointer-events-auto' : 'pointer-events-none',
       )}
     >
@@ -506,14 +517,16 @@ export function ContextMenuContent({
         animate={{
           opacity: visualOpen ? 1 : 0,
           clipPath:
-            context.reduce || context.modality === 'keyboard' || visualOpen
-              ? clipShown
-              : clipHidden,
+            reveal === 'fade'
+              ? 'none'
+              : context.reduce || context.modality === 'keyboard' || visualOpen
+                ? clipShown
+                : clipHidden,
         }}
         transition={
           context.modality === 'keyboard'
             ? { duration: 0 }
-            : context.reduce
+            : context.reduce || reveal === 'fade'
               ? { duration: 0.1, ease: EASE_OUT }
               : {
                   clipPath: {
@@ -532,7 +545,7 @@ export function ContextMenuContent({
         onBlur={onBlur}
         onContextMenu={(event) => event.preventDefault()}
         className={cn(
-          'min-w-56 overflow-hidden rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-foreground outline-none',
+          'min-w-56 overflow-hidden rounded-[var(--radius-menu)] border border-border bg-popover p-2 text-foreground outline-none',
           className,
         )}
       >
@@ -546,6 +559,7 @@ export function ContextMenuContent({
 type ContextMenuItemTone = 'default' | 'destructive'
 
 export interface ContextMenuItemProps {
+  animatedHighlight?: boolean
   children: ReactNode
   onSelect?: () => void
   disabled?: boolean
@@ -558,6 +572,7 @@ export interface ContextMenuItemProps {
 }
 
 function ContextMenuItemBase({
+  animatedHighlight = true,
   children,
   onSelect,
   disabled = false,
@@ -603,14 +618,14 @@ function ContextMenuItemBase({
         if (closeOnSelect) context.setOpen(false)
       }}
       className={cn(
-        'relative isolate flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm outline-none select-none',
+        'relative isolate flex w-full items-center gap-2.5 rounded-[var(--radius-control)] px-2.5 py-2 text-left text-sm outline-none select-none',
         'disabled:pointer-events-none disabled:opacity-40',
         inset && 'pl-8',
         tone === 'destructive' ? 'text-destructive' : 'text-foreground',
         className,
       )}
     >
-      {active ? (
+      {active && animatedHighlight ? (
         <motion.span
           layoutId={`${context.menuId}-active`}
           className={cn(

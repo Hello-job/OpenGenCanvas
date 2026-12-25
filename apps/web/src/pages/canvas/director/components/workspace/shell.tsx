@@ -27,8 +27,15 @@ export function DirectorDeskShell({
 }: DirectorOutputProps & { generation: DirectorGenerationController }) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
   const [resources, setResources] = useState<DirectorResourceSection | null>(null)
+  const [split, setSplit] = useState(false)
+  const editing = session((s) => s.viewMode !== 'camera' && !s.videoExporting)
+  const cameraLayout = session((s) =>
+    s.videoFrame
+      ? s.videoFrame.cameraId !== 'director' && !s.videoFrame.followTimeline
+      : s.viewMode === 'camera',
+  )
   const [inspector, setInspector] = useState(false)
-  const [width, setWidth] = useState(320)
+  const [width, setWidth] = useState(310)
   const [paths, setPaths] = useState(false)
   const gesture = useRef<{ width: number; x: number } | null>(null)
   const chatTrigger = useRef<HTMLButtonElement>(null)
@@ -39,7 +46,6 @@ export function DirectorDeskShell({
   const panelOpen = propertyOpen || assistantOpen
   useDirectorObjectDeleteShortcut()
   useEffect(() => {
-    setChatOpen(window.matchMedia('(min-width: 768px)').matches)
     return () => setChatOpen(false)
   }, [setChatOpen])
   const toggleInspector = () => {
@@ -65,101 +71,127 @@ export function DirectorDeskShell({
         } as CSSProperties
       }
     >
-      <section className="group/stage relative isolate flex min-h-0 flex-1">
-        <DirectorViewport resourcesOpen={resources !== null} showTrajectories={paths} />
-        <DirectorViewSwitcher />
-        <DirectorOutputToolbar {...output} />
-        <DirectorResourceRail
-          panel={resources}
-          setPanel={setResources}
-          onMotionPrompt={() => {
-            const prompt = generation.node?.data.prompt ?? ''
-            const oldSkill = directorSkillPrefix(prompt)
-            generation.setDraft(
-              '角色动作：' + (oldSkill ? prompt.slice(oldSkill.length + 1) : prompt),
-            )
-            session.getState().setCameraPathPickerOpen(false)
-            setInspector(false)
-            setChatOpen(true)
-          }}
-        />
-        <div
+      <section
+        data-director-stage
+        className="group/stage relative isolate flex min-h-0 flex-1 flex-col [--camera-header:5.75rem] sm:flex-row md:[--camera-header:3rem]"
+      >
+        <header
+          data-director-stage-header
           className={
-            'pointer-events-none absolute top-24 right-3 bottom-16 left-16 z-10 md:top-14 md:right-(--monitor-right) ' +
-            (panelOpen ? 'hidden md:block' : 'block')
+            'pointer-events-none absolute inset-x-0 top-0 z-30 h-(--camera-header) [&>*]:pointer-events-auto ' +
+            (cameraLayout ? 'bg-inset' : '')
           }
         >
-          <DirectorPreviewMonitor />
-        </div>
-        {panelOpen && (
-          <div className="absolute inset-y-0 top-24 right-2 bottom-24 z-20 flex w-(--drawer-width) max-w-[calc(100%-1rem)] flex-col rounded-2xl border border-border bg-panel shadow-panel md:top-[52px] md:right-3 md:bottom-14">
-            <button
-              type="button"
-              role="slider"
-              aria-orientation="horizontal"
-              aria-label="调整右侧面板宽度"
-              aria-valuenow={width}
-              aria-valuemin={260}
-              aria-valuemax={620}
-              className="absolute inset-y-0 -left-1.5 z-10 w-3 cursor-col-resize touch-none rounded-full focus-visible:bg-selection/30"
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-                  e.preventDefault()
-                  setWidth((v) => boundWidth(v + (e.key === 'ArrowLeft' ? 16 : -16)))
-                }
-              }}
-              onPointerDown={(e) => {
-                gesture.current = { width, x: e.clientX }
-                e.currentTarget.setPointerCapture(e.pointerId)
-              }}
-              onPointerMove={(e) => {
-                if (gesture.current)
-                  setWidth(boundWidth(gesture.current.width + gesture.current.x - e.clientX))
-              }}
-              onLostPointerCapture={() => {
-                gesture.current = null
+          <DirectorViewSwitcher />
+          <DirectorOutputToolbar {...output} />
+        </header>
+        <DirectorViewport
+          resourcesOpen={editing && resources !== null}
+          showTrajectories={paths}
+          cameraLayout={cameraLayout}
+        />
+        {editing && (
+          <>
+            <DirectorResourceRail
+              panel={resources}
+              setPanel={setResources}
+              onMotionPrompt={() => {
+                const prompt = generation.node?.data.prompt ?? ''
+                const oldSkill = directorSkillPrefix(prompt)
+                generation.setDraft(
+                  '角色动作：' + (oldSkill ? prompt.slice(oldSkill.length + 1) : prompt),
+                )
+                session.getState().setCameraPathPickerOpen(false)
+                setInspector(false)
+                setChatOpen(true)
               }}
             />
-            {propertyOpen ? (
-              <DirectorInspector onSendCameraShotToCanvas={output.onSendCameraShotToCanvas} />
-            ) : (
-              container && (
-                <DirectorScenePrompt
-                  controller={generation}
-                  container={container}
-                  onCollapse={() => {
-                    setChatOpen(false)
-                    chatTrigger.current?.focus()
+            <DirectorPreviewMonitor
+              split={split}
+              onSplit={() => setSplit((v) => !v)}
+              panelOpen={panelOpen}
+            />
+            {panelOpen && (
+              <div className="absolute inset-y-0 top-24 right-2 bottom-24 z-20 flex w-(--drawer-width) max-w-[calc(100%-1rem)] flex-col rounded-2xl border border-border bg-panel shadow-panel md:top-[52px] md:right-3 md:bottom-14">
+                <button
+                  type="button"
+                  role="slider"
+                  aria-orientation="horizontal"
+                  aria-label="调整右侧面板宽度"
+                  aria-valuenow={width}
+                  aria-valuemin={260}
+                  aria-valuemax={620}
+                  className="absolute inset-y-0 -left-1.5 z-10 w-3 cursor-col-resize touch-none rounded-full focus-visible:bg-selection/30"
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                      e.preventDefault()
+                      setWidth((v) => boundWidth(v + (e.key === 'ArrowLeft' ? 16 : -16)))
+                    }
+                  }}
+                  onPointerDown={(e) => {
+                    gesture.current = { width, x: e.clientX }
+                    e.currentTarget.setPointerCapture(e.pointerId)
+                  }}
+                  onPointerMove={(e) => {
+                    if (gesture.current)
+                      setWidth(boundWidth(gesture.current.width + gesture.current.x - e.clientX))
+                  }}
+                  onLostPointerCapture={() => {
+                    gesture.current = null
                   }}
                 />
-              )
+                {propertyOpen ? (
+                  <DirectorInspector onSendCameraShotToCanvas={output.onSendCameraShotToCanvas} />
+                ) : (
+                  container && (
+                    <DirectorScenePrompt
+                      controller={generation}
+                      container={container}
+                      onCollapse={() => {
+                        setChatOpen(false)
+                        chatTrigger.current?.focus()
+                      }}
+                    />
+                  )
+                )}
+              </div>
             )}
-          </div>
+            <div className="absolute right-2 bottom-2 z-20 flex gap-2 md:right-3">
+              <Button
+                ref={chatTrigger}
+                size="sm"
+                variant="secondary"
+                aria-expanded={assistantOpen}
+                onClick={toggleAssistant}
+                className="min-h-8 min-w-8 rounded-full bg-panel shadow-panel"
+              >
+                <MessageCircle className="size-3.5" />与 AI 对话
+              </Button>
+              <Button
+                size="sm"
+                variant="secondary"
+                aria-expanded={propertyOpen}
+                onClick={toggleInspector}
+                className="min-h-8 min-w-8 rounded-full bg-panel shadow-panel"
+              >
+                <Boxes className="size-3.5" />
+                属性
+              </Button>
+            </div>
+          </>
         )}
-        <div className="absolute right-2 bottom-2 z-20 flex gap-2 md:right-3">
-          <Button
-            ref={chatTrigger}
-            size="sm"
-            variant="secondary"
-            aria-expanded={assistantOpen}
-            onClick={toggleAssistant}
-            className="min-h-8 min-w-8 rounded-full bg-panel shadow-panel"
-          >
-            <MessageCircle className="size-3.5" />与 AI 对话
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            aria-expanded={propertyOpen}
-            onClick={toggleInspector}
-            className="min-h-8 min-w-8 rounded-full bg-panel shadow-panel"
-          >
-            <Boxes className="size-3.5" />
-            属性
-          </Button>
-        </div>
-        <div className="absolute bottom-12 left-1/2 z-20 -translate-x-1/2 md:bottom-4">
-          <DirectorBottomToolbar paths={paths} onTogglePaths={() => setPaths(!paths)} />
+        <div
+          className={
+            editing
+              ? 'absolute bottom-12 left-1/2 z-20 -translate-x-1/2 md:bottom-4'
+              : 'absolute right-3 bottom-3 z-20'
+          }
+        >
+          <DirectorBottomToolbar
+            editing={editing}
+            paths={paths}
+            onTogglePaths={() => setPaths(!paths)}
+          />
         </div>
       </section>
       <DirectorTimelinePanel />

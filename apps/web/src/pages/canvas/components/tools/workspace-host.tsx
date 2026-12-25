@@ -45,9 +45,11 @@ export function ToolWorkspaceHost({ children }: { children: ReactNode }) {
     options?: ToolWorkspaceOptions
   } | null>(null)
   const open = useCallback(
-    (id: string, nodeId: string, options?: ToolWorkspaceOptions) => {
-      if (!workspaces.has(id)) throw new Error('工具未注册')
+    (id: string, sourceId: string, options?: ToolWorkspaceOptions) => {
+      const workspace = workspaces.get(id)
+      if (!workspace) throw new Error('工具未注册')
       if (pending.current) return
+      const nodeId = workspace.resolveTarget?.(editor, sourceId) ?? sourceId
       editor.commands.select(nodeId)
       setActive((current) =>
         current?.id === id && current.nodeId === nodeId ? null : { id, nodeId, options },

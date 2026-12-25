@@ -4,6 +4,9 @@
     --xy-background-color: var(--color-canvas);
     --xy-edge-stroke: var(--color-muted-foreground);
     --xy-edge-stroke-selected: var(--color-selection);
+    --xy-selection-background-color: color-mix(in srgb, var(--color-contrast) 5%, transparent);
+    --xy-selection-border: 1px dotted var(--color-selection);
+    --xy-resize-background-color: var(--color-soft);
     --xy-controls-button-background-color: var(--color-surface);
     --xy-controls-button-color: var(--color-foreground);
     --xy-controls-button-border-color: var(--color-line);

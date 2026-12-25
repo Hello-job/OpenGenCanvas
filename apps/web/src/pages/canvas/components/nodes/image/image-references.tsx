@@ -1,4 +1,6 @@
 import { useContext, useState } from 'react'
+import { Input } from '@openmera/ui/components/ui/input'
+import { FileText } from 'lucide-react'
 import { Button } from '@openmera/ui/components/ui/beui/button/base'
 import { FormError } from '@openmera/ui/components/ui/form-error'
 import { validValue } from '@openmera/client/lib/models/parameters'
@@ -137,9 +139,10 @@ export function ImageReferences({ node }: { node: CanvasNode }) {
   }
   if (!writable) return null
   return (
-    <div className="space-y-1 px-2 text-sm">
+    <div className="min-w-0 space-y-1 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex h-8 cursor-pointer items-center">
+        <label className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-contrast/10 px-2 text-xs text-contrast/65 focus-within:ring-1 focus-within:ring-ring hover:bg-accent hover:text-contrast">
+          <FileText size={14} aria-hidden />
           引用 PDF 文字
           <input
             type="file"
@@ -154,7 +157,12 @@ export function ImageReferences({ node }: { node: CanvasNode }) {
           />
         </label>
         {(mask || size) && (
-          <Button className="h-8 px-2" variant="ghost" onClick={() => setOpen(!open)}>
+          <Button
+            className="h-7 px-1.5 text-xs"
+            variant="ghost"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
             {open ? '收起' : '尺寸与蒙版'}
           </Button>
         )}
@@ -162,8 +170,8 @@ export function ImageReferences({ node }: { node: CanvasNode }) {
       </div>
       {open && size && (
         <div className="flex gap-2">
-          <input
-            className="h-8 min-w-0 flex-1 rounded-control bg-field px-2"
+          <Input
+            className="h-8 min-w-0 flex-1 px-2"
             aria-label="自定义像素尺寸"
             placeholder={String(node.data.generation?.parameters.size ?? '1536x864')}
             value={value}
@@ -204,8 +212,8 @@ export function ImageReferences({ node }: { node: CanvasNode }) {
               }}
             />
           </label>
-          <input
-            className="h-8 min-w-0 flex-1 rounded-control bg-field px-2"
+          <Input
+            className="h-8 min-w-0 flex-1 px-2"
             value={url}
             onChange={(e) => setURL(e.target.value)}
             placeholder="HTTPS 蒙版图片地址"

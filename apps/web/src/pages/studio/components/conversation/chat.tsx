@@ -223,6 +223,7 @@ export function StudioChat({
           }}
         />
         <PromptInput
+          submitVariant="brand"
           value={text}
           onValueChange={(value) => {
             setText(value)

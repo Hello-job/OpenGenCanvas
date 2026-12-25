@@ -109,8 +109,10 @@ export function PlatformScopePicker({
             <span
               aria-hidden
               className={cn(
-                'grid size-5 shrink-0 place-items-center rounded-[4px] bg-violet-600 text-white',
-                current.kind === 'team' && 'bg-blue-600',
+                'grid size-5 shrink-0 place-items-center rounded-[4px]',
+                current.kind === 'team'
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-secondary text-foreground',
               )}
             >
               {current.kind === 'personal' ? (
@@ -133,6 +135,7 @@ export function PlatformScopePicker({
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           side={navigation ? 'bottom' : isMobile ? 'top' : 'right'}
           align="start"
           alignOffset={navigation || isMobile ? 0 : -80}
@@ -142,7 +145,7 @@ export function PlatformScopePicker({
           onCloseAutoFocus={(event) => {
             if (handingOff.current) event.preventDefault()
           }}
-          className="z-[60] w-80 max-w-[calc(100vw-24px)] rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-foreground shadow-panel"
+          className="z-[60] w-80 max-w-[calc(100vw-24px)] border border-border bg-popover p-2 text-foreground shadow-panel"
         >
           <h2 className="border-b border-line px-3 py-3 text-sm font-medium">切换账号</h2>
           <div

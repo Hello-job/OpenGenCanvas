@@ -397,7 +397,7 @@ export function DirectorScenePrompt({
                   side="top"
                   sideOffset={8}
                   aria-label="引用素材"
-                  className="z-[1600] max-h-64 w-64 overflow-y-auto rounded-[var(--radius-dialog)] border border-border bg-popover p-2 shadow-panel"
+                  className="z-[1600] max-h-64 w-64 overflow-y-auto border border-border bg-popover p-2 shadow-panel"
                 >
                   {objects.map((object) => {
                     const Icon =

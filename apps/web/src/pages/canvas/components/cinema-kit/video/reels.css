@@ -493,14 +493,6 @@
   }
 }
 
-.reel-trigger {
-  font-weight: 400;
-  background: color-mix(in srgb, var(--foreground) 7%, var(--background));
-  border-radius: 16px;
-}
-.reel-icon {
-  border-radius: 8px;
-}
 .reel-hover {
   position: absolute;
   inset: 0;

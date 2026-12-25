@@ -50,7 +50,7 @@ export function DirectorAspectRatioMenu() {
         side="top"
         align="center"
         sideOffset={10}
-        className="w-[410px] rounded-2xl border-contrast/12 bg-surface-dim/98 p-4"
+        className="w-[410px] border-contrast/12 bg-surface-dim/98 p-4"
       >
         <p className="mb-3 px-1 text-sm font-medium text-contrast/62">比例</p>
         <div className="grid grid-cols-4 gap-2">

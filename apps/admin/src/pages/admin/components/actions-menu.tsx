@@ -7,6 +7,7 @@ import * as Popover from '@openmera/ui/components/ui/beui/popover'
 type Action = {
   label: string
   icon: LucideIcon
+  destructive?: boolean
   disabled?: boolean
   onSelect: () => void
 }
@@ -25,32 +26,40 @@ export function AdminActions({
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
         <Button variant="ghost" size="icon" aria-label={label} disabled={disabled}>
-          <Ellipsis className="size-3.5" aria-hidden />
+          <Ellipsis className="size-4" aria-hidden />
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
+          cornerRadius="menu"
           align="end"
           sideOffset={6}
           collisionPadding={12}
           aria-label={label}
-          className="z-50 w-40 rounded-[var(--radius-dialog)] border border-border bg-popover p-2 text-foreground shadow-panel"
+          className="z-50 w-44 border border-border bg-popover p-1.5 text-foreground shadow-dropdown"
         >
-          <MenuList>
+          <MenuList className="admin-actions">
             {actions.map(
-              ({ label: actionLabel, icon: Icon, disabled: actionDisabled, onSelect }) => (
+              ({
+                label: actionLabel,
+                icon: Icon,
+                destructive,
+                disabled: actionDisabled,
+                onSelect,
+              }) => (
                 <Button
                   key={actionLabel}
                   variant="ghost"
                   size="sm"
-                  className="w-full justify-start"
+                  className="admin-action w-full justify-start gap-2.5 px-2.5"
+                  data-destructive={destructive || undefined}
                   disabled={actionDisabled}
                   onClick={() => {
                     setOpen(false)
                     onSelect()
                   }}
                 >
-                  <Icon className="size-3.5" aria-hidden />
+                  <Icon className="size-4" aria-hidden />
                   {actionLabel}
                 </Button>
               ),

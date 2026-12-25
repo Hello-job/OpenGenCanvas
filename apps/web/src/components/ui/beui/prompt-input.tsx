@@ -63,7 +63,7 @@ export function PromptInput({
   onRequestFocus,
   className,
   compact = false,
-  submitVariant = 'brand',
+  submitVariant = 'primary',
   submitClassName,
   submitLabel,
   disabled,

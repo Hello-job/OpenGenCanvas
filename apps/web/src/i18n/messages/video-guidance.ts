@@ -1,0 +1,27 @@
+export const videoGuidanceMessages = {
+  titles: { style: '风格', palette: '配色', composition: '构图', pace: '节奏', camera: '相机' },
+  paces: {
+    Chaotic: '快速跳切',
+    Dynamic: '动感剪辑',
+    Calm: '舒缓长镜头',
+    'Single shot': '一镜到底',
+  },
+  compositions: [
+    { id: 'center', name: '中心构图', text: '让主体居中，利用画面两侧的均衡空间突出主体。' },
+    { id: 'thirds', name: '三分构图', text: '将主体放在左侧三分线附近，在视线前方保留空间。' },
+    { id: 'frame', name: '框架构图', text: '借门窗或前景形成画中框，让主体出现在框内。' },
+    { id: 'diagonal', name: '对角线构图', text: '让主体沿对角线展开，以倾斜的视觉动线引导视线。' },
+    { id: 'depth', name: '引导线构图', text: '让两侧的线条向远处汇聚，将视线引向主体。' },
+    { id: 'space', name: '留白构图', text: '将主体安排在画面右下方，保留大面积干净的负空间。' },
+  ],
+  line: (text: string) => '构图：' + text,
+  compositionHint: '构图会写入提示词。修改文字后，这段描述将作为普通提示词保留。',
+  search: (name: string) => '搜索' + name,
+  all: '全部',
+  favorites: '已收藏',
+  favorite: (name: string) => '收藏' + name,
+  unfavorite: (name: string) => '取消收藏' + name,
+  noMatches: '没有匹配项',
+  noFavorites: '点击素材右上角的星标，收藏到此浏览器。',
+  clear: '清除选择',
+}

@@ -1,3 +1,4 @@
+import { canvasMessages } from '@/i18n/messages/canvas'
 import { Alert } from '@openmera/ui/components/ui/alert'
 import { FieldError } from '@openmera/ui/components/ui/field-error'
 import { Spinner } from '@openmera/ui/components/ui/spinner'
@@ -73,9 +74,7 @@ export function DirectorVideoExportMenu({
   const changeOpen = (next: boolean) => {
     if (next) {
       setCamera(view === 'camera' && project ? project.activeCameraId : 'director')
-      setAspect(
-        project?.aspectRatio && project.aspectRatio !== 'auto' ? project.aspectRatio : '16:9',
-      )
+      setAspect(project?.aspectRatio ?? 'auto')
       setFps(project?.timelineFps ?? 30)
       setStart('0')
       setEnd(String(frames ? Math.floor(duration * (project?.timelineFps ?? 30)) : duration))
@@ -95,6 +94,7 @@ export function DirectorVideoExportMenu({
         </Button>
       </Popover.Trigger>
       <Popover.Content
+        cornerRadius="menu"
         aria-label="导出视频"
         align="end"
         sideOffset={8}
@@ -124,6 +124,12 @@ export function DirectorVideoExportMenu({
                   {camera.name}
                 </SelectItem>
               ))}
+            <SelectItem
+              value="timeline"
+              disabled={!project?.cameraTimeline?.tracks.some((track) => track.clips.length)}
+            >
+              {canvasMessages.directorDesk.camera.timeline}
+            </SelectItem>
           </ExportSelect>
           <div className="grid grid-cols-2 gap-3">
             <ExportSelect
@@ -132,7 +138,7 @@ export function DirectorVideoExportMenu({
               onChange={(v) => setAspect(v as typeof aspect)}
             >
               {directorAspectRatioOptions
-                .filter((o) => o.value !== 'auto')
+
                 .map((o) => (
                   <SelectItem key={o.value} value={o.value}>
                     {o.label}

@@ -1,3 +1,5 @@
+import { StatusBadge } from '@/pages/admin/components/status-badge'
+import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
 import { Table, TableBody, TableCell, TableHead, TableHeader } from '@/components/ui/table'
 import type { CallLog } from '../../services/call-logs'
 import {
@@ -50,10 +52,41 @@ export function DispatchTable({
           {rows.map((call) => (
             <tr key={`${call.businessId}:${call.attempt}`}>
               <TableCell>{date(call.createdAt)}</TableCell>
-              <TableCell>{call.modelName || call.modelId}</TableCell>
+              <TableCell>
+                <button
+                  type="button"
+                  className="hover:text-admin-emphasis flex max-w-52 items-center gap-2 font-medium text-foreground"
+                  onClick={() => onDispatch(call)}
+                >
+                  <ModelIcon model={{ name: call.modelName || call.modelId }} className="size-5" />
+                  <span className="truncate" title={call.modelName || call.modelId}>
+                    {call.modelName || call.modelId}
+                  </span>
+                </button>
+              </TableCell>
               <TableCell>{call.connectionName || call.connectionId}</TableCell>
-              <TableCell>{statuses[call.status]}</TableCell>
-              <TableCell>{call.upstreamRequestId || '—'}</TableCell>
+              <TableCell>
+                <StatusBadge
+                  tone={
+                    call.status === 'succeeded'
+                      ? 'success'
+                      : call.status === 'failed' || call.status === 'rejected'
+                        ? 'error'
+                        : call.status === 'uncertain'
+                          ? 'warning'
+                          : call.status === 'skipped'
+                            ? 'neutral'
+                            : 'info'
+                  }
+                >
+                  {statuses[call.status]}
+                </StatusBadge>
+              </TableCell>
+              <TableCell>
+                <span className="block max-w-44 truncate" title={call.upstreamRequestId}>
+                  {call.upstreamRequestId || '—'}
+                </span>
+              </TableCell>
               <TableCell>{duration(call.durationMs)}</TableCell>
               <TableCell>
                 <Button variant="ghost" size="sm" onClick={() => onDispatch(call)}>

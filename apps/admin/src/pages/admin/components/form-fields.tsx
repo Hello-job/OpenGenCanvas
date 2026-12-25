@@ -12,7 +12,10 @@ export function AdminField({ className, htmlFor, children, ...props }: Component
   return (
     <label
       htmlFor={htmlFor}
-      className={cn('mb-4 grid min-w-0 gap-1.5 text-sm', className)}
+      className={cn(
+        'mb-(--admin-field-gap) grid min-w-0 gap-1.5 text-xs font-medium text-soft',
+        className,
+      )}
       {...props}
     >
       {children}
@@ -39,12 +42,12 @@ export function AdminFieldGroup({
 
 export function AdminDisclosure({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
-    <Collapsible className="border-t border-admin-line">
-      <CollapsibleTrigger className="rounded-none px-0 py-3 text-soft hover:bg-transparent hover:text-foreground">
+    <Collapsible className="admin-disclosure rounded-menu border border-line">
+      <CollapsibleTrigger className="rounded-menu px-3 py-2.5 text-soft hover:bg-accent hover:text-foreground">
         {title}
         <CollapsibleIndicator />
       </CollapsibleTrigger>
-      <CollapsibleContent contentClassName="pt-4 pb-2">{children}</CollapsibleContent>
+      <CollapsibleContent contentClassName="p-3">{children}</CollapsibleContent>
     </Collapsible>
   )
 }

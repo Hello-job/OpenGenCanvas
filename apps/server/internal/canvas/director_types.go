@@ -6,24 +6,33 @@ type DirectorPreview struct {
 	AssetID string `json:"assetId"`
 }
 type DirectorSceneSettings struct {
-	Scale            float64         `json:"scale"`
-	Position         DirectorVector3 `json:"position"`
-	Rotation         DirectorVector3 `json:"rotation"`
-	BackgroundColor  string          `json:"backgroundColor"`
-	FlatBackground   bool            `json:"flatBackground,omitempty"`
-	PanoramaRotation float64         `json:"panoramaRotation"`
-	PanoramaRadius   float64         `json:"panoramaRadius"`
-	LabelsVisible    *bool           `json:"labelsVisible"`
-	GridVisible      *bool           `json:"gridVisible"`
-	GroundVisible    *bool           `json:"groundVisible"`
-	PanoramaAssetID  string          `json:"panoramaAssetId,omitempty"`
+	Scale             float64         `json:"scale"`
+	Position          DirectorVector3 `json:"position"`
+	Rotation          DirectorVector3 `json:"rotation"`
+	BackgroundColor   string          `json:"backgroundColor"`
+	FlatBackground    bool            `json:"flatBackground,omitempty"`
+	PanoramaRotation  float64         `json:"panoramaRotation"`
+	PanoramaRadius    float64         `json:"panoramaRadius"`
+	LabelsVisible     *bool           `json:"labelsVisible"`
+	CameraRigsVisible *bool           `json:"cameraRigsVisible,omitempty"`
+	GridVisible       *bool           `json:"gridVisible"`
+	GroundVisible     *bool           `json:"groundVisible"`
+	PanoramaAssetID   string          `json:"panoramaAssetId,omitempty"`
 }
 type DirectorPropertyKey struct {
 	Time  *float64 `json:"time"`
 	Value *float64 `json:"value"`
 }
 
+type DirectorCameraFraming struct {
+	CenterX *float64 `json:"centerX"`
+	CenterY *float64 `json:"centerY"`
+	Scale   float64  `json:"scale"`
+	Aspect  *float64 `json:"aspect,omitempty"`
+}
+
 type DirectorSceneObject struct {
+	Framing               *DirectorCameraFraming           `json:"framing,omitempty"`
 	Animation             map[string][]DirectorPropertyKey `json:"animation,omitempty"`
 	ID                    string                           `json:"id"`
 	Kind                  string                           `json:"kind"`
@@ -43,6 +52,7 @@ type DirectorSceneObject struct {
 	CharacterPoseControls map[string]float64               `json:"characterPoseControls,omitzero"`
 	CharacterActionID     string                           `json:"characterActionId,omitempty"`
 	MotionPath            *DirectorCharacterMotionPath     `json:"motionPath,omitempty"`
+	PropModelVersion      int                              `json:"propModelVersion,omitempty"`
 	PropModelID           string                           `json:"propModelId,omitempty"`
 	ModelAssetID          string                           `json:"modelAssetId,omitempty"`
 	ModelProjectID        string                           `json:"modelProjectId,omitempty"`

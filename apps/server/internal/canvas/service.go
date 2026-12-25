@@ -316,27 +316,7 @@ func checkAccess(tx *gorm.DB, user, id string, access Access) error {
 	if err != nil {
 		return err
 	}
-	if p.Kind == "team" {
-		return checkTeamSession(tx, p, id, access)
-	}
-	if !validID(access.SessionID) || access.Generation < 1 {
-		return ErrReadOnly
-	}
-	var lease leaseRow
-	if e := tx.First(&lease, "canvas_id = ?", id).Error; e != nil {
-		if errors.Is(e, gorm.ErrRecordNotFound) {
-			return ErrReadOnly
-		}
-		return e
-	}
-	current, e := now(tx)
-	if e != nil {
-		return e
-	}
-	if lease.UserID == nil || *lease.UserID != user || lease.MembershipVersion != p.MembershipVersion || lease.SessionID == nil || *lease.SessionID != access.SessionID || lease.Generation != access.Generation || !lease.ExpiresAt.After(current) {
-		return ErrReadOnly
-	}
-	return nil
+	return checkSession(tx, p, id, access)
 }
 func (s *Service) Claim(ctx context.Context, user, id string, in LeaseInput) (Lease, error) {
 	if !validID(in.SessionID) {
@@ -348,68 +328,13 @@ func (s *Service) Claim(ctx context.Context, user, id string, in LeaseInput) (Le
 		if e != nil {
 			return e
 		}
-		if p.Kind == "team" {
-			if _, e = lockCanvas(tx, user, id, p.Permissions.Write); e != nil {
-				return e
-			}
-			result, e = claimTeam(tx, p, id, in)
-			return e
-		}
-		if !p.Permissions.Write {
-			current, e := now(tx)
-			result = Lease{Editable: false, ExpiresAt: current}
-			return e
-		}
-		if _, e = lockCanvas(tx, user, id, true); e != nil {
-			return e
-		}
-		lease := leaseRow{CanvasID: id}
-		if e := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&lease).Error; e != nil {
-			return e
-		}
-		if e := tx.First(&lease, "canvas_id = ?", id).Error; e != nil {
-			return e
-		}
-		current, e := now(tx)
+		row, e := lockCanvas(tx, user, id, p.Permissions.Write)
 		if e != nil {
 			return e
 		}
-		// A removed, demoted or disabled member cannot keep a team canvas occupied.
-		if lease.UserID != nil && lease.SessionID != nil {
-			var count int64
-			q := tx.Table("users u").Where("u.id=? AND NOT u.disabled", *lease.UserID)
-			if p.Kind == "team" {
-				q = q.Joins("JOIN team_members m ON m.user_id=u.id").Where("m.team_id=? AND m.active AND m.version=? AND m.role IN ('admin','editor')", p.TeamID, lease.MembershipVersion)
-			} else {
-				q = q.Where("u.id=?", user)
-			}
-			if e := q.Count(&count).Error; e != nil {
-				return e
-			}
-			if count != 1 {
-				lease.SessionID = nil
-			}
-		}
-		same := lease.UserID != nil && *lease.UserID == user && lease.MembershipVersion == p.MembershipVersion && lease.SessionID != nil && *lease.SessionID == in.SessionID
-		if same && lease.ExpiresAt.After(current) && in.Generation != lease.Generation {
-			return ErrReadOnly
-		}
-		if !same && lease.SessionID != nil && lease.ExpiresAt.After(current) && !in.Takeover {
-			result = Lease{CanEdit: true, Editable: false, ExpiresAt: lease.ExpiresAt}
-			return nil
-		}
-		if !same || !lease.ExpiresAt.After(current) {
-			lease.Generation++
-		}
-		lease.UserID = &user
-		lease.MembershipVersion = p.MembershipVersion
-		lease.SessionID = &in.SessionID
-		lease.ExpiresAt = current.Add(LeaseTTL)
-		if e := tx.Save(&lease).Error; e != nil {
-			return e
-		}
-		result = Lease{CanEdit: true, Editable: true, Generation: lease.Generation, ExpiresAt: lease.ExpiresAt}
-		return nil
+		result, e = claimSession(tx, p, id, in)
+		result.Revision = row.Revision
+		return e
 	})
 	return result, e
 }
@@ -419,16 +344,16 @@ func (s *Service) Release(ctx context.Context, user, id string, in Access) error
 		if e != nil {
 			return e
 		}
-		if teamCanvas(row) {
-			if e = tx.Model(&collaborationSession{}).Where("canvas_id=? AND session_id=? AND user_id=? AND generation=?", id, in.SessionID, user, in.Generation).Update("expires_at", gorm.Expr("clock_timestamp()")).Error; e != nil {
-				return e
-			}
-			if e = tx.Model(&NodeLock{}).Where("canvas_id=? AND session_id=? AND user_id=? AND session_generation=?", id, in.SessionID, user, in.Generation).Updates(map[string]any{"session_id": nil, "expires_at": gorm.Expr("clock_timestamp()")}).Error; e != nil {
-				return e
-			}
-			return invalidateCanvas(tx, id)
+		if e = tx.Model(&collaborationSession{}).Where("canvas_id=? AND session_id=? AND user_id=? AND generation=?", id, in.SessionID, user, in.Generation).Update("expires_at", gorm.Expr("clock_timestamp()")).Error; e != nil {
+			return e
 		}
-		return tx.Model(&leaseRow{}).Where("canvas_id = ? AND session_id = ? AND generation = ? AND user_id=?", id, in.SessionID, in.Generation, user).Updates(map[string]any{"session_id": nil, "expires_at": gorm.Expr("clock_timestamp()")}).Error
+		if !teamCanvas(row) {
+			return nil
+		}
+		if e = tx.Model(&NodeLock{}).Where("canvas_id=? AND session_id=? AND user_id=? AND session_generation=?", id, in.SessionID, user, in.Generation).Updates(map[string]any{"session_id": nil, "expires_at": gorm.Expr("clock_timestamp()")}).Error; e != nil {
+			return e
+		}
+		return invalidateCanvas(tx, id)
 	})
 }
 func (s *Service) SaveResult(ctx context.Context, user, id, requestID string) (BatchResult, error) {

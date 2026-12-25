@@ -71,7 +71,7 @@ export function ImageCrewLine({
             >
               <span
                 aria-hidden="true"
-                className={`size-1.5 rounded-full ${!run ? 'bg-muted-foreground/30' : run.status === 'succeeded' ? 'bg-emerald-500' : agentRunActive(run) ? 'bg-blue-500' : 'bg-error'}`}
+                className={`size-1.5 rounded-full ${!run ? 'bg-muted-foreground/30' : run.status === 'succeeded' ? 'bg-emerald-500' : agentRunActive(run) ? 'bg-foreground' : 'bg-error'}`}
               />
               {label}
               <span className="sr-only"> {status}</span>

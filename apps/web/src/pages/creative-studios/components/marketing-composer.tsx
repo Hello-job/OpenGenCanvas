@@ -100,7 +100,7 @@ export function MarketingComposer({
       <div className="flex flex-wrap items-center gap-1">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="sm" disabled={disabled} className="text-brand">
+            <Button variant="ghost" size="sm" disabled={disabled} className="text-foreground">
               <Icon className="size-3.5" />
               {type}
               <ChevronDown className="size-3.5" />

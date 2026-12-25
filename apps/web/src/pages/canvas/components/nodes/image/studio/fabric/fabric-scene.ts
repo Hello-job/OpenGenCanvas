@@ -55,6 +55,7 @@ export class FabricEditorScene {
       if (this.usesImage(url)) this.syncLayers()
     })
     window.addEventListener('online', this.retryImages)
+    const guide = getComputedStyle(element).getPropertyValue('--color-media-guide').trim()
     const canvas = new Canvas(element, {
       enablePointerEvents: true,
       enableRetinaScaling: false,
@@ -64,8 +65,8 @@ export class FabricEditorScene {
       altActionKey: null,
       selectionKey: 'shiftKey',
       targetFindTolerance: 4,
-      selectionColor: 'rgba(56,189,248,0.10)',
-      selectionBorderColor: '#38bdf8',
+      selectionColor: `color-mix(in srgb, ${guide} 10%, transparent)`,
+      selectionBorderColor: guide,
     })
     this.canvas = canvas
     const pencil = new PencilBrush(canvas)
@@ -81,7 +82,8 @@ export class FabricEditorScene {
     const select = () => {
       if (this.syncing || !canvas.selection) return
       const active = canvas.getActiveObject()
-      if (active instanceof ActiveSelection) active.hasControls = false
+      if (active instanceof ActiveSelection)
+        active.set({ hasControls: false, borderColor: canvas.selectionBorderColor })
       const ids = canvas.getActiveObjects().flatMap((o) => this.objects.get(o)?.element.id ?? [])
       this.state?.onSelection(ids)
     }
@@ -238,6 +240,10 @@ export class FabricEditorScene {
         const image = el.type === 'image' ? this.images.get(el.url) : undefined
         if (el.type === 'image' && !image) this.load(el.url)
         layer = createFabricLayer(el, image)
+        layer.object.set({
+          cornerStrokeColor: canvas.selectionBorderColor,
+          borderColor: canvas.selectionBorderColor,
+        })
         configureLayerControls(layer.object, canvas, el.type === 'rect' && el.shapeType === 'star')
         this.layers.set(el.id, layer)
         this.objects.set(layer.object, layer)
@@ -265,7 +271,13 @@ export class FabricEditorScene {
     canvas.discardActiveObject()
     if (wanted.length === 1) canvas.setActiveObject(wanted[0])
     else if (wanted.length > 1)
-      canvas.setActiveObject(new ActiveSelection(wanted, { canvas, hasControls: false }))
+      canvas.setActiveObject(
+        new ActiveSelection(wanted, {
+          canvas,
+          hasControls: false,
+          borderColor: canvas.selectionBorderColor,
+        }),
+      )
     this.syncing = false
     canvas.requestRenderAll()
   }
