@@ -12,7 +12,8 @@ import (
 )
 
 func isMediaGenerationTool(name string) bool {
-	return name == "generate_media" || name == "generate_media_batch"
+	name = currentToolName(name)
+	return name == createMediaTool || name == createMediaBatchTool
 }
 
 type mediaPreparation struct {

@@ -2,7 +2,7 @@ import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { conversationMessages as copy } from '@/i18n/messages/conversation-text'
 
 type Part = { type: string; value?: string; children?: Part[]; url?: string }
-const prefix = '#agent-node:'
+const prefix = '#ogc-node:'
 const nodeFragment = /^#(?:ogc|agent)-node:/u
 
 export function nodeHref(id: string) {

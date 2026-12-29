@@ -1,25 +1,25 @@
 import type { ReactNode } from 'react'
 import {
-  AudioIcon,
   ImageIcon,
   VideoIcon,
   WorkbenchIcon,
 } from '@opengencanvas/ui/components/icons/product-icons'
-import { Music, ScanFace } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 import { cn } from '@opengencanvas/ui/lib/utils'
 import { workbenchMediaMessages as messages } from '@/i18n/messages/workbench-media'
-import { creationModes, type CreationMode } from '@/lib/workbench/modes'
+import type { CreationMode } from '@/lib/workbench/modes'
 import { AgentOrb } from '@/pages/agent/components/workspace/agent-orb'
 import './creation-stage.css'
 
+const homeModes = ['agent', 'image', 'video'] as const
+const panelClassName = 'mt-4 min-h-[158px] rounded-[var(--radius-dialog)] md:mt-5'
 const modeStyles = {
   agent: { icon: WorkbenchIcon, tint: 'bg-creation-agent' },
   image: { icon: ImageIcon, tint: 'bg-creation-image' },
   video: { icon: VideoIcon, tint: 'bg-creation-video' },
-  digitalHuman: { icon: ScanFace, tint: 'bg-creation-avatar' },
-  music: { icon: Music, tint: 'bg-creation-music' },
-  audio: { icon: AudioIcon, tint: 'bg-creation-audio' },
+  digitalHuman: { tint: 'bg-creation-avatar' },
+  music: { tint: 'bg-creation-music' },
+  audio: { tint: 'bg-creation-audio' },
 } as const
 
 export function CreationStage({
@@ -37,7 +37,7 @@ export function CreationStage({
   children: ReactNode
   shortcuts?: ReactNode
 }) {
-  const modes = creationModes.filter((key) => personal || key !== 'agent')
+  const modes = homeModes.filter((key) => personal || key !== 'agent')
   return (
     <section className="@container relative isolate mx-auto max-w-[1536px] px-3 pt-5 pb-5 sm:px-6 md:pt-10 md:pb-7 lg:px-8">
       <div
@@ -61,8 +61,8 @@ export function CreationStage({
       >
         <TabsList
           aria-label={messages.creationType}
-          wrapperClassName={cn('mx-auto', personal ? 'max-w-[616px]' : 'max-w-[516px]')}
-          className="grid w-full grid-flow-col gap-0 border border-line p-0.5 @min-[340px]:auto-cols-fr"
+          wrapperClassName={cn('mx-auto', personal ? 'max-w-[316px]' : 'max-w-[216px]')}
+          className="grid w-full auto-cols-fr grid-flow-col gap-0 border border-line p-0.5"
         >
           {modes.map((key) => {
             const Icon = modeStyles[key].icon
@@ -81,9 +81,15 @@ export function CreationStage({
             )
           })}
         </TabsList>
-        <TabsContent value={mode} className="min-h-[158px] rounded-[var(--radius-dialog)] md:mt-5">
-          {children}
-        </TabsContent>
+        {modes.some((key) => key === mode) ? (
+          <TabsContent value={mode} className={panelClassName}>
+            {children}
+          </TabsContent>
+        ) : (
+          <section key={mode} aria-label={messages.modes[mode]} className={panelClassName}>
+            {children}
+          </section>
+        )}
       </Tabs>
       {shortcuts}
     </section>

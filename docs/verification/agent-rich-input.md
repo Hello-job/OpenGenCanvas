@@ -32,7 +32,7 @@
 - 带节点引用只接受归属画布内相同素材的图片，伪造节点返回冲突。
 - 模型接受后将公开视觉能力改为关闭，已接受运行仍按加密快照发出实际 JPEG 像素；后续文本模型不发送像素。配置保存不调用供应商。
 - 模拟上游实际解码了 Go 发出的图像，验证最长边不超过 1024；提取的文档文字真实进入请求。公开响应不含 base64 像素或凭据。
-- Agent 实际调用 `generate_media`，生成提案按消息中的两张图片顺序保存 `inputAssetIds`，处于待确认状态，没有在审批前创建生成任务。
+- Agent 实际调用 `ogc_create_media`，生成提案按消息中的两张图片顺序保存 `inputAssetIds`，处于待确认状态，没有在审批前创建生成任务。
 
 既有 `TestAgentMediaIntegration` 使用另一独立数据库回归，通过；日志 `.runtime/agent-tiptap-media-regression.log`。保留原审批、任务提交与画布行为。
 

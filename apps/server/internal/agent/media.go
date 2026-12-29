@@ -242,7 +242,7 @@ func mediaDefinitions() []toolDefinition {
 	}, "kind", "prompt")
 	return []toolDefinition{
 		{
-			"generate_media", "生成媒体",
+			createMediaTool, "生成媒体",
 			"Request one image, video or audio using an eligible run candidate. Use " +
 				"list_available_models only when selection or requested parameters need a capability lookup. " +
 				"Pass modelId when multiple models are selected; only selected IDs are " +
@@ -261,7 +261,7 @@ func mediaDefinitions() []toolDefinition {
 				"Never retry an unknown outcome, regenerate a submitted task or " +
 				"repeatedly request the same output. " +
 				"The server enforces the run media budget. On a canvas read " +
-				"canvas_get_state first. " +
+				"ogc_read_canvas first. " +
 				"The server places new outputs without collisions or moving existing " +
 				"nodes; do not guess coordinates. " +
 				"New products append right of saved content; referenced products append " +
@@ -286,7 +286,7 @@ func mediaDefinitions() []toolDefinition {
 			}, "requestId"),
 		},
 		{
-			"generate_media_batch", "批量生成媒体",
+			createMediaBatchTool, "批量生成媒体",
 			"Generate independent outputs together, one item per image with its " +
 				"own name, prompt and planned parameters.ratio or exact parameters.size for models with imageRatios. " +
 				"All items are prepared atomically, share one manual approval and run " +
@@ -294,7 +294,7 @@ func mediaDefinitions() []toolDefinition {
 				"Returns after every item settles and canvas results save. Never " +
 				"regenerate successful or uncertain items. " +
 				"Dependent outputs use a separate call after their inputs are ready. " +
-				"Each item follows generate_media rules.",
+				"Each item follows ogc_create_media rules.",
 			object(map[string]any{
 				"items": map[string]any{"type": "array", "minItems": 2, "maxItems": 16, "items": parameters},
 			}, "items"),

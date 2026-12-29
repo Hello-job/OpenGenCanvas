@@ -186,7 +186,7 @@ func proposeSelectedImage(t *testing.T, f *orchestrationFixture, selected MediaS
 	// Reload to exercise the frozen selection, not the caller's in-memory options.
 	requireOrchestration(t, s.DB.ORM.First(&run, "id=?", run.ID).Error)
 	step := Step{RunID: run.ID, Attempt: 1, MaxAttempts: 1, Kind: "tool", CallID: id(),
-		Name: "generate_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
+		Name: "ogc_create_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
 	requireOrchestration(t, s.DB.ORM.Create(&step).Error)
 	var request MediaRequest
 	requireOrchestration(t, s.DB.ORM.Transaction(func(tx *gorm.DB) error {
@@ -262,7 +262,7 @@ func testImageSizeBatch(t *testing.T, f *orchestrationFixture, selected MediaSel
 		"status": "running", "encrypted_snapshot": sealed}).Error)
 	submit := func(items []map[string]any) json.RawMessage {
 		t.Helper()
-		call := f.proposal(t, run, "generate_media_batch", map[string]any{"items": items})
+		call := f.proposal(t, run, "ogc_create_media_batch", map[string]any{"items": items})
 		var result json.RawMessage
 		requireOrchestration(t, db.Transaction(func(tx *gorm.DB) error {
 			var err error
@@ -284,7 +284,7 @@ func testImageSizeBatch(t *testing.T, f *orchestrationFixture, selected MediaSel
 		want[p.name] = p.size
 	}
 	delete(items[1], "parameters")
-	failure := modelMediaToolResult("generate_media_batch", submit(items))
+	failure := modelMediaToolResult("ogc_create_media_batch", submit(items))
 	if !strings.Contains(string(failure), "/items/1/parameters") || !strings.Contains(string(failure), "recoveryHint") {
 		t.Fatalf("missing item diagnostic: %s", failure)
 	}

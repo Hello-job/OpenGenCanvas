@@ -14,7 +14,7 @@
 | 步骤 | 实际情况 | 判断与证据 |
 | --- | --- | --- |
 | 1. 输入与技能 | 用户消息带图片引用和“电商套图”；任务清单显示 1/2 完成 | 输入引用可恢复，但这只能证明引用存在，不能证明推理模型理解了像素。界面 |
-| 2. 准备四张输出 | 产生四个 `media_prepare` 操作，全部基于 revision 1880；四个 `generate_media` 步骤都记为 success | 手动模式在画布准备完成前就结束工具；后续准备没有等到前一次保存的新 revision |
+| 2. 准备四张输出 | 产生四个 `media_prepare` 操作，全部基于 revision 1880；四个 `ogc_create_media` 步骤都记为 success | 手动模式在画布准备完成前就结束工具；后续准备没有等到前一次保存的新 revision |
 | 3. 保存与回执 | 首个操作记为 `invalid_canvas_operation`，后三个为 `canvas_revision_changed`；四个原操作均无对应保存回执 | 首个错误是前端归并后的代码，不能据此断言具体是哪条服务端校验失败 |
 | 4. 失败后的节点 | 首个提案中的参考节点和输出节点后来被另一个 requestId 保存，画布变为 revision 1881；原操作仍是 conflict | 失败批次的本地变更进入了另一份保存回执，Agent 无法把已有节点认回原操作。不能因此删除这些节点或自动重新生成 |
 | 5. 生成与完成 | 四个媒体请求均 cancelled，`generation_task_id` 均为空；首轮 run 却是 succeeded，页面写“已完成” | 该轮没有进入实际媒体生成。取消原因文案却统一说“执行已停止”，而 run 的 `stop_requested=false`。界面 |
@@ -98,7 +98,7 @@ REA、文件成员、字节范围和摘要记录在 参考证据。完整包分�
 4. **Interaction**：需要用户回答、批准或处理冲突的请求；带版本、状态、关联任务和操作范围。
 5. **业务产物**：媒体归档、草稿和画布回执是完成证据；模型的“完成”文字不能替代它们。
 
-模型 POST 的完成只结束 model step。工具完成也要区分 `proposed`、`queued`、`saved` 与 `succeeded`：例如 generate_media 返回提案，是提案已创建，不是图片成功。
+模型 POST 的完成只结束 model step。工具完成也要区分 `proposed`、`queued`、`saved` 与 `succeeded`：例如 ogc_create_media 返回提案，是提案已创建，不是图片成功。
 
 ### Run 的公开状态
 

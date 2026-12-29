@@ -1,3 +1,4 @@
+import { isCanvasEdit, isMediaCreation } from '@/pages/agent/utils/tool-names'
 import { recoveredToolSteps } from '@/pages/agent/utils/tool-recovery'
 import { savedArtifacts } from '@/pages/agent/utils/presentation'
 import { responseForStep } from '@/pages/agent/utils/timeline'
@@ -10,7 +11,7 @@ import type {
   AgentInteraction,
 } from '@opengencanvas/client/types/agent'
 
-export type AgentFeedRecord = {
+export type RunTimelineEntry = {
   id: string
   role: 'assistant' | 'tool'
   step: AgentStep
@@ -29,9 +30,9 @@ export type AgentFeedRecord = {
 }
 
 /** A skill's supporting files are one activity; keep failures and other tools separate. */
-function mergeSkillReads(records: AgentFeedRecord[]) {
-  const result: AgentFeedRecord[] = []
-  let group: AgentFeedRecord | undefined
+function mergeSkillReads(records: RunTimelineEntry[]) {
+  const result: RunTimelineEntry[] = []
+  let group: RunTimelineEntry | undefined
   for (const item of records) {
     if (item.step.kind === 'model') {
       group = undefined
@@ -65,15 +66,20 @@ export function agentFeed(
   pinnedQuestionId?: string,
 ) {
   const recovered = new Set(recoveredToolSteps(detail).map((step) => step.id))
-  const requests = new Map(media.map((request) => [request.stepId, request]))
+  const batches = new Map<number, AgentMediaRequest[]>()
+  for (const request of media) {
+    const batch = batches.get(request.stepId)
+    if (batch) batch.push(request)
+    else batches.set(request.stepId, [request])
+  }
   const edits = new Map(operations.map((operation) => [operation.stepId, operation]))
   const questions = new Map(detail.interactions?.map((question) => [question.stepId, question]))
   const artifacts = new Set(savedArtifacts(detail))
   const displayedArtifacts = new Set<string>()
-  const records: AgentFeedRecord[] = []
+  const records: RunTimelineEntry[] = []
   for (const step of detail.steps) {
     if (recovered.has(step.id)) continue
-    const item: AgentFeedRecord = {
+    const item: RunTimelineEntry = {
       id: `${detail.run.id}:${step.id}`,
       role: 'tool',
       step,
@@ -113,12 +119,12 @@ export function agentFeed(
         })
       continue
     }
-    const batch = media.filter((request) => request.stepId === step.id)
+    const batch = batches.get(step.id) ?? []
     if (batch.length > 1) {
       records.push({ ...item, role: 'assistant', mediaBatch: batch, operation: edits.get(step.id) })
       continue
     }
-    const request = requests.get(step.id)
+    const request = batch[0]
     const operation = edits.get(step.id)
     if (request) {
       records.push({
@@ -143,14 +149,14 @@ export function agentFeed(
     if (
       step.outcome === 'error' &&
       step.errorCode === 'invalid_tool_arguments' &&
-      ['generate_media', 'generate_media_batch'].includes(step.name) &&
+      isMediaCreation(step.name) &&
       step.result?.details?.issues?.some((issue) => issue.rule === 'image_size')
     )
       continue
     if (
       step.outcome === 'error' &&
       step.errorCode === 'canvas_revision_changed' &&
-      ['canvas_apply_ops', 'canvas_arrange_nodes'].includes(step.name)
+      isCanvasEdit(step.name)
     )
       continue
     const artifactId = (step.result?.details as Record<string, unknown> | undefined)?.artifactId
@@ -174,13 +180,13 @@ export function agentFeed(
 }
 
 type FeedSection =
-  | { kind: 'message'; key: string; item: AgentFeedRecord }
-  | { kind: 'operations'; key: string; items: AgentFeedRecord[] }
-  | { kind: 'reasoning'; key: string; items: AgentFeedRecord[] }
+  | { kind: 'message'; key: string; item: RunTimelineEntry }
+  | { kind: 'operations'; key: string; items: RunTimelineEntry[] }
+  | { kind: 'reasoning'; key: string; items: RunTimelineEntry[] }
 
 // A receipt that needs its own controls breaks the surrounding activity group.
 // The first step owns the expansion state even as new steps arrive.
-function groupActivity(rows: AgentFeedRecord[]) {
+function groupActivity(rows: RunTimelineEntry[]) {
   const sections: FeedSection[] = []
   for (let start = 0; start < rows.length;) {
     const item = rows[start]

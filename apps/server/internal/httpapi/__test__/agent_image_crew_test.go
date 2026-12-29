@@ -44,7 +44,7 @@ func imageCrewReply(
 		// An eager proposal must leave no request before both departments deliver.
 		return imageHarnessToolCall(
 			calls,
-			"generate_media",
+			"ogc_create_media",
 			map[string]string{"kind": "image", "prompt": "early", "crewLead": "main"},
 		), true
 	case 1, 2:
@@ -65,7 +65,7 @@ func imageCrewReply(
 		for _, lead := range []string{"art_direction", "main", "cinematography"} {
 			items = append(items, map[string]string{"kind": "image", "prompt": "station " + lead, "crewLead": lead})
 		}
-		return imageHarnessToolCall(calls, "generate_media_batch", map[string]any{"items": items}), true
+		return imageHarnessToolCall(calls, "ogc_create_media_batch", map[string]any{"items": items}), true
 	}
 	return map[string]any{"content": "完成。"}, true
 }

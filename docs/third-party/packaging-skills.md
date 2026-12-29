@@ -33,7 +33,7 @@ Eachlabs旧版的类别与提示词仍保留在运行包 `references/creative-gu
 ## 数据流与生成边界
 
 本轮技能/附属资料冻结→读取选项→原生提问→用户确认回答→保存包装简报与逐图计划→
-`list_available_models`→单张 `generate_media` 或独立图组 `generate_media_batch`→
+`list_available_models`→单张 `ogc_create_media` 或独立图组 `ogc_create_media_batch`→
 原有Go/River生成→素材归档→正式画布保存。
 
 每张图的用途、显示面、SKU、对象数、身份、文案和提示词分别规划。总图项数等于用户所选数量；

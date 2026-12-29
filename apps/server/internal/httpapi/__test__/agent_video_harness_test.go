@@ -22,15 +22,15 @@ const videoSourceNode = "c6320000-0000-4000-8000-000000000099"
 
 func videoHarnessReply(mode string, receipts int, model string) (map[string]any, string) {
 	if receipts == 0 {
-		return imageHarnessToolCall(0, "canvas_get_state", map[string]any{}), "tool_calls"
+		return imageHarnessToolCall(0, "ogc_read_canvas", map[string]any{}), "tool_calls"
 	}
 	if mode == "stalled" || (mode == "repaired" && receipts <= 3) {
 		// Invalid enum fails before any billable submission.
 		args := map[string]any{"kind": "movie", "prompt": "harness-secret-prompt"}
-		return imageHarnessToolCall(receipts, "generate_media", args), "tool_calls"
+		return imageHarnessToolCall(receipts, "ogc_create_media", args), "tool_calls"
 	}
 	if receipts == 1 || (mode == "repaired" && receipts == 4) {
-		return imageHarnessToolCall(receipts, "generate_media", map[string]any{
+		return imageHarnessToolCall(receipts, "ogc_create_media", map[string]any{
 			"kind": "video", "prompt": "harness-" + mode,
 			"modelId": model, "referenceNodeIds": []string{videoSourceNode}}), "tool_calls"
 	}
@@ -299,7 +299,7 @@ func verifyVideoDiagnostic(t *testing.T, f *imageAcceptanceHTTP, path, mode stri
 		t.Fatal("incomplete report")
 	}
 	run := report.Runs[0]
-	if run.RuntimeRevision != "pi-1.4.0:harness-v2" || run.ModelSteps == 0 ||
+	if run.RuntimeRevision != "pi-1.4.0:harness-v3" || run.ModelSteps == 0 ||
 		run.ModelSteps+run.ToolSteps != len(run.Steps) ||
 		(run.Status != "succeeded" && run.FailureStepID == nil) {
 		t.Fatal("diagnostic lost runtime version, step counts or failure step")

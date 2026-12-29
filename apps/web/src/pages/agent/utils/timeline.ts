@@ -1,3 +1,4 @@
+import { timelineToolName } from '@/pages/agent/utils/tool-names'
 import { agentErrorMessage, publicText } from '@/pages/agent/utils/presentation'
 import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
@@ -33,7 +34,7 @@ export function toolSummary(step: AgentStep) {
   if (step.name === 'read_skill_file')
     return typeof details?.path === 'string' ? `已读取 ${details.path}` : '技能资料目录已读取'
   if (step.name === 'save_creative_draft') return '草稿已保存'
-  if (step.name === 'canvas_get_state') {
+  if (timelineToolName(step.name) === 'ogc_read_canvas') {
     if (!Array.isArray(details?.nodes)) return '已读取'
     const count = details.nodes.length
     const total = details.totalNodes

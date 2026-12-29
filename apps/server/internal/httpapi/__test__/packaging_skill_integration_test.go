@@ -78,7 +78,7 @@ func packagingFixtureAction(ctx context.Context, s *agent.Service, run agent.Run
 	case 2:
 		return "list_available_models", map[string]any{}, nil
 	case 4:
-		return "canvas_get_state", map[string]any{}, nil
+		return "ogc_read_canvas", map[string]any{}, nil
 	}
 	if stage != 5 {
 		return "", nil, nil
@@ -122,9 +122,9 @@ func packagingFixtureAction(ctx context.Context, s *agent.Service, run agent.Run
 		items = append(items, item)
 	}
 	if count == 1 {
-		return "generate_media", items[0], nil
+		return "ogc_create_media", items[0], nil
 	}
-	return "generate_media_batch", map[string]any{"items": items}, nil
+	return "ogc_create_media_batch", map[string]any{"items": items}, nil
 }
 
 func exercisePackagingSelection(t *testing.T, ctx context.Context, s *agent.Service, c *canvas.Service,
@@ -192,7 +192,7 @@ func exercisePackagingSelection(t *testing.T, ctx context.Context, s *agent.Serv
 			return nil, err
 		}
 		if stage == 6 {
-			name, args = "canvas_get_state", map[string]any{"scope": "all"}
+			name, args = "ogc_read_canvas", map[string]any{"scope": "all"}
 		}
 		if stage == 7 {
 			doc, err := c.Get(ctx, "media-test-user", uid(1))
@@ -212,7 +212,7 @@ func exercisePackagingSelection(t *testing.T, ctx context.Context, s *agent.Serv
 					ids = append(ids, node.ID)
 				}
 			}
-			name, args = "canvas_arrange_nodes", map[string]any{
+			name, args = "ogc_arrange_canvas", map[string]any{
 				"revision": doc.Canvas.Revision, "nodeIds": ids, "layout": "grid",
 			}
 		}

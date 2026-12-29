@@ -52,12 +52,12 @@ func exerciseAgentCanvasTools(t *testing.T, ctx context.Context, service *agent.
 		var args any = map[string]any{}
 		switch index {
 		case 0:
-			name = "canvas_get_state"
+			name = v8ReadCanvas
 		case 1, 2, 3:
-			name = "generate_media"
+			name = v8CreateMedia
 			args = map[string]any{"kind": "image", "prompt": fmt.Sprintf("商品场景 %d", index)}
 		case 4:
-			name = "canvas_get_state"
+			name = v8ReadCanvas
 		case 5:
 			doc, e := canvases.Get(ctx, "media-test-user", canvasID)
 			if e != nil {
@@ -71,7 +71,7 @@ func exerciseAgentCanvasTools(t *testing.T, ctx context.Context, service *agent.
 			for _, r := range rows {
 				ids = append(ids, *r.CanvasNodeID)
 			}
-			name = "canvas_arrange_nodes"
+			name = v8ArrangeCanvas
 			args = map[string]any{"revision": doc.Canvas.Revision, "nodeIds": ids, "layout": "grid"}
 		}
 		index++
@@ -191,7 +191,7 @@ func exerciseAgentCanvasTools(t *testing.T, ctx context.Context, service *agent.
 		name := ""
 		var args any = map[string]any{}
 		if calls == 0 {
-			name = "canvas_apply_ops"
+			name = "ogc_propose_edits"
 			args = map[string]any{"revision": doc.Canvas.Revision, "operations": []any{map[string]any{"type": "add_node", "id": textID, "nodeType": "text", "content": "草稿"}, map[string]any{"type": "update_node", "nodeId": textID, "content": "已修改正文"}}}
 		}
 		calls++
@@ -260,7 +260,7 @@ func exerciseAgentCanvasTools(t *testing.T, ctx context.Context, service *agent.
 		service.Client = &http.Client{Transport: imageTransport(func(*http.Request) (*http.Response, error) {
 			name := ""
 			if calls == 0 {
-				name = "generate_media"
+				name = "ogc_create_media"
 			}
 			calls++
 			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(sse(name, map[string]any{"kind": "image", "prompt": "商品图"})))}, nil

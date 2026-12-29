@@ -1,4 +1,5 @@
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import { timelineToolName } from '@/pages/agent/utils/tool-names'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 function record(value: unknown): Record<string, unknown> {
@@ -8,7 +9,7 @@ function record(value: unknown): Record<string, unknown> {
 }
 
 /** Fold only contiguous pages of the same canvas revision, retaining the first row's key. */
-export function mergeCanvasReads(items: AgentFeedRecord[], detail: AgentRunDetail) {
+export function mergeCanvasReads(items: RunTimelineEntry[], detail: AgentRunDetail) {
   const argumentsByCall = new Map<string, Record<string, unknown>>()
   for (const message of detail.messages) {
     if (message.role !== 'assistant' || !Array.isArray(message.content.content)) continue
@@ -16,14 +17,15 @@ export function mergeCanvasReads(items: AgentFeedRecord[], detail: AgentRunDetai
       const block = record(value)
       if (
         block.type === 'toolCall' &&
-        block.name === 'canvas_get_state' &&
+        typeof block.name === 'string' &&
+        timelineToolName(block.name) === 'ogc_read_canvas' &&
         typeof block.id === 'string'
       )
         argumentsByCall.set(block.id, record(block.arguments))
     }
   }
-  const result: AgentFeedRecord[] = []
-  let group: { item: AgentFeedRecord; page: Record<string, unknown> } | undefined
+  const result: RunTimelineEntry[] = []
+  let group: { item: RunTimelineEntry; page: Record<string, unknown> } | undefined
   for (const item of items) {
     if (item.step.kind === 'model') {
       group = undefined
@@ -39,7 +41,7 @@ export function mergeCanvasReads(items: AgentFeedRecord[], detail: AgentRunDetai
     const offset = page.offset ?? args?.offset ?? (args ? 0 : undefined)
     const success = step.outcome === 'success' && !step.result?.isError && Array.isArray(page.nodes)
     const pending = step.outcome === 'pending'
-    if (step.name !== 'canvas_get_state' || !directory || (!success && !pending)) {
+    if (timelineToolName(step.name) !== 'ogc_read_canvas' || !directory || (!success && !pending)) {
       group = undefined
       result.push(item)
       continue

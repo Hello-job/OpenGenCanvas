@@ -21,7 +21,7 @@ func TestAstraToolRequest(t *testing.T) {
 				{"type":"text","text":"look"},
 				{"type":"image_url","image_url":{"url":"data:image/png;base64,YQ=="}}]},
 			{"role":"assistant","content":null,"tool_calls":[
-				{"id":"call_1","function":{"name":"generate_media","arguments":"{}"}}]},
+				{"id":"call_1","function":{"name":"ogc_create_media","arguments":"{}"}}]},
 			{"role":"tool","tool_call_id":"call_1","content":"ok"}
 		]`),
 		"max_completion_tokens": raw(256), "tools": tools, "reasoning_effort": raw("high"),

@@ -226,11 +226,12 @@ export function FloatingAgentPanel({
           visibility: open && ready ? 'visible' : 'hidden',
         }}
         className={cn(
-          'pointer-events-auto absolute top-0 left-0 flex h-[min(680px,calc(100dvh-112px))] w-[min(460px,calc(100vw-24px))] touch-pan-y flex-col overflow-hidden rounded-[var(--radius-dialog)] border border-border bg-panel/95 text-sm text-foreground shadow-panel backdrop-blur-xl outline-none focus-visible:ring-1 focus-visible:ring-soft',
+          'pointer-events-auto absolute top-0 left-0 flex h-[min(680px,calc(100dvh-112px))] w-[min(460px,calc(100vw-24px))] touch-pan-y flex-col overflow-hidden rounded-[var(--radius-dialog)] border border-border bg-panel/95 text-sm text-foreground shadow-panel backdrop-blur-xl outline-none',
+          'focus-visible:[&_[data-ogc-panel-grip]]:bg-accent',
           // Clear the canvas header when space allows, while keeping the composer usable.
           dockToBottom && 'max-xl:max-h-[max(248px,calc(100%-var(--agent-dock-offset)-48px))]',
           resizable &&
-            'max-w-full overflow-visible has-[[role=separator]:focus-visible]:border-l-soft',
+            'max-w-full overflow-visible has-[[role=separator]:focus-visible]:border-l-border-strong',
         )}
         onPointerDown={(event) => {
           // Radix needs native pointer events to reach document for outside dismissal.
@@ -239,7 +240,7 @@ export function FloatingAgentPanel({
           const target = event.target
           // Portaled menus bubble through React, but are not panel drag surfaces.
           if (!(target instanceof Element) || !event.currentTarget.contains(target)) return
-          if (!target.closest('[data-agent-drag-handle]')) return
+          if (!target.closest('[data-ogc-panel-grip]')) return
           if (
             target.closest(
               'button, a, input, textarea, select, label, summary, [contenteditable], ' +
@@ -378,7 +379,7 @@ function AgentPanelResizeEdge({
 export function FloatingAgentHeader({ title, onClose }: { title: string; onClose: () => void }) {
   return (
     <header
-      data-agent-drag-handle
+      data-ogc-panel-grip
       className="flex min-h-12 shrink-0 touch-none items-center justify-between gap-2 px-4 py-2"
     >
       <span className="min-w-0 truncate font-medium">{title}</span>

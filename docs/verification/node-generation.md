@@ -78,4 +78,4 @@ Chrome 从正式画布提交 Seedream 4.5 测试任务，经 River 和模拟上�
 
 `pnpm format`、`pnpm lint`、上述 7 项定向测试、`pnpm build` 均通过（包含 Web SSR 与 agent-runtime 构建）。
 
-`pnpm check` 未全部通过：第一次全量运行发现未修改的 `src/lib/agent/feed.test.ts:89` 预期 1 个分组但得到 2 个；本轮节点测试自身的 SSR fixture 问题已修正并通过。随后全量检查在未修改的 `src/pages/agent/components/run/run-content.tsx:57` 遇到 TS2739：AgentOperationFeed 缺少 userId/stale。保留这些范围外文件，未为通过检查更改 Agent 业务逻辑。日志：`.runtime/node-generation-{format,check,lint,build}.log`。
+`pnpm check` 未全部通过：第一次全量运行发现未修改的 `src/lib/agent/feed.test.ts:89` 预期 1 个分组但得到 2 个；本轮节点测试自身的 SSR fixture 问题已修正并通过。随后全量检查在未修改的 `src/pages/agent/components/run/run-content.tsx:57` 遇到 TS2739：RunActivityList 缺少 userId/stale。保留这些范围外文件，未为通过检查更改 Agent 业务逻辑。日志：`.runtime/node-generation-{format,check,lint,build}.log`。

@@ -136,7 +136,7 @@ def verify_agent_history(playwright):
     try:
         path = cfg['base'] + '/canvas/' + cfg['canvas'] + '?agentSession=' + cfg['session']
         page.goto(path, wait_until='domcontentloaded')
-        panel = page.locator('#canvas-agent-panel')
+        panel = page.locator('#ogc-canvas-assistant')
         opener = page.get_by_role('button', name='Agent 创作', expanded=False)
         panel.or_(opener).first.wait_for(timeout=20_000)
         initial_notice = page.get_by_role('alertdialog', name='操作提示')

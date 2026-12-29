@@ -1,3 +1,4 @@
+import { timelineToolName } from '@/pages/agent/utils/tool-names'
 import { useId, useState } from 'react'
 import { Clapperboard } from 'lucide-react'
 import { AgentDisclosure, AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
@@ -47,7 +48,7 @@ function records({ detail, media, operations }: Props) {
         notes: delivered ? [delivered] : [],
       })
     }
-    if (step.name === 'canvas_get_state' && stepStatus(step) === 'success')
+    if (timelineToolName(step.name) === 'ogc_read_canvas' && stepStatus(step) === 'success')
       rows.push({ key: String(step.id), title: names.main, status: copy.read })
     const op = operations.find((operation) => operation.stepId === step.id)
     if (op)

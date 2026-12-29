@@ -1,3 +1,4 @@
+import { timelineToolName } from '@/pages/agent/utils/tool-names'
 import type { AgentRun, AgentRunDetail, AgentTodo } from '@opengencanvas/client/types/agent'
 import { agentMessages } from '@/i18n/messages/agent'
 
@@ -66,7 +67,7 @@ export const todoStatus = agentMessages.todoStatus
 
 export function stepTitle(step: AgentRunDetail['steps'][number]) {
   if (step.kind === 'model') return agentMessages.runStep.model
-  return agentMessages.toolTitle[step.name] ?? step.name
+  return agentMessages.toolTitle[timelineToolName(step.name)] ?? step.name
 }
 
 export function stepStatus(step: Pick<AgentRunDetail['steps'][number], 'outcome' | 'result'>) {

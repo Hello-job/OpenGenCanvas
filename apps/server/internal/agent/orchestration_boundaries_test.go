@@ -27,8 +27,8 @@ func TestAgentRolePermissions(t *testing.T) {
 		}
 	}
 	for _, name := range []string{"delegate_code",
-		"generate_media",
-		"canvas_apply_ops",
+		"ogc_create_media",
+		"ogc_propose_edits",
 		"manage_memory",
 		"feishu_connection"} {
 		if names[name] {

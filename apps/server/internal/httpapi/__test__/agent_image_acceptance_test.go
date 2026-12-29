@@ -447,8 +447,8 @@ func (f *imageAcceptanceHTTP) reasoningProvider(t *testing.T) *http.Client {
 			for _, name := range []string{
 				"request_user_input",
 				"read_skill_file",
-				"generate_media",
-				"generate_media_batch",
+				"ogc_create_media",
+				"ogc_create_media_batch",
 			} {
 				if !available[name] {
 					return nil, fmt.Errorf("packaging missing tool %s", name)
@@ -488,7 +488,7 @@ func (f *imageAcceptanceHTTP) reasoningProvider(t *testing.T) *http.Client {
 				}
 				delta, finish = imageHarnessToolCall(
 					1,
-					"generate_media",
+					"ogc_create_media",
 					map[string]any{
 						"kind":    "image",
 						"modelId": f.selection.ID,
@@ -506,7 +506,7 @@ func (f *imageAcceptanceHTTP) reasoningProvider(t *testing.T) *http.Client {
 			case 0:
 				delta, finish = imageHarnessToolCall(
 					0,
-					"generate_media",
+					"ogc_create_media",
 					map[string]any{
 						"kind":    "image",
 						"modelId": f.selection.ID,
@@ -527,7 +527,7 @@ func (f *imageAcceptanceHTTP) reasoningProvider(t *testing.T) *http.Client {
 				}
 				delta, finish = imageHarnessToolCall(
 					1,
-					"generate_media_batch",
+					"ogc_create_media_batch",
 					map[string]any{"items": items},
 				), "tool_calls"
 			default:
@@ -559,10 +559,10 @@ func (f *imageAcceptanceHTTP) reasoningProvider(t *testing.T) *http.Client {
 				return nil, errors.New("selected reference missing from resumed model request")
 			}
 		} else if mode == "canvas" && toolReceipts == 0 {
-			delta, finish = imageHarnessToolCall(0, "canvas_get_state", map[string]any{}), "tool_calls"
+			delta, finish = imageHarnessToolCall(0, "ogc_read_canvas", map[string]any{}), "tool_calls"
 		} else if mode == "legacy" && toolReceipts == 0 {
 			args := map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": "harness-legacy-output"}
-			delta, finish = imageHarnessToolCall(0, "generate_media", args), "tool_calls"
+			delta, finish = imageHarnessToolCall(0, "ogc_create_media", args), "tool_calls"
 		} else if (mode == "canvas" || mode == "standalone-pass") && toolReceipts < 2 {
 			second := "harness-output-pass-2"
 			if mode == "canvas" {
@@ -571,14 +571,14 @@ func (f *imageAcceptanceHTTP) reasoningProvider(t *testing.T) *http.Client {
 			if mode == "standalone-pass" && toolReceipts == 0 {
 				// An undersized proposal cannot reserve or charge an output.
 				args := map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": "harness-output-single"}
-				delta = imageHarnessToolCall(0, "generate_media", args)
+				delta = imageHarnessToolCall(0, "ogc_create_media", args)
 				finish = "tool_calls"
 			} else {
 				items := []any{
 					map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": "harness-output-pass-1"},
 					map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": second},
 				}
-				delta = imageHarnessToolCall(1, "generate_media_batch", map[string]any{"items": items})
+				delta = imageHarnessToolCall(1, "ogc_create_media_batch", map[string]any{"items": items})
 				finish = "tool_calls"
 			}
 		} else if mode == "standalone-pass" && toolReceipts == 2 {
@@ -586,7 +586,7 @@ func (f *imageAcceptanceHTTP) reasoningProvider(t *testing.T) *http.Client {
 				map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": "harness-repeat-1"},
 				map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": "harness-repeat-2"},
 			}
-			delta = imageHarnessToolCall(2, "generate_media_batch", map[string]any{"items": items})
+			delta = imageHarnessToolCall(2, "ogc_create_media_batch", map[string]any{"items": items})
 			finish = "tool_calls"
 		}
 		chunks := fmt.Sprintf("data: %s\n\ndata: %s\n\ndata: [DONE]\n\n",
@@ -875,7 +875,7 @@ func assertArchivedImageChecks(t *testing.T, f *imageAcceptanceHTTP, fixture ima
 		f.request(t, "GET", row.Generation.Result.URL, nil, f.other, 404)
 	}
 	for _, step := range detail.Steps {
-		if step.Name == "generate_media_batch" {
+		if step.Name == "ogc_create_media_batch" {
 			var receipt struct {
 				IsError bool `json:"isError"`
 				Details struct {

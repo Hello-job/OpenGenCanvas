@@ -243,7 +243,7 @@ describe('runtime presentation and permission boundaries', () => {
         recoveryAction: 'check_result',
       },
       messages: [],
-      steps: [{ id: 1, kind: 'tool', name: 'generate_media', outcome: 'uncertain' }],
+      steps: [{ id: 1, kind: 'tool', name: 'ogc_create_media', outcome: 'uncertain' }],
     } as unknown as AgentRunDetail
     const client = new QueryClient()
     try {

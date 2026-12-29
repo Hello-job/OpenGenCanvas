@@ -30,7 +30,7 @@ const media = (stepId: number, state: string, canvasResultState?: string) =>
   }) as AgentMediaRequest
 
 it('does not confuse accepted tool calls with completed generation or canvas saves', () => {
-  const d = detail([step(1, 'generate_media')])
+  const d = detail([step(1, 'ogc_create_media')])
   expect(executionProgress(d, [], []).rows[0]).toMatchObject({
     state: 'waiting',
     status: '结果待核对',
@@ -45,7 +45,7 @@ it('does not confuse accepted tool calls with completed generation or canvas sav
 })
 
 it('retains unresolved batch results instead of letting one successful item complete the step', () => {
-  const d = detail([step(1, 'generate_media_batch')])
+  const d = detail([step(1, 'ogc_create_media_batch')])
   const good = media(1, 'succeeded')
   const bad = { ...media(1, 'uncertain'), id: 'second' }
   const p = executionProgress(d, [good, bad], [])
@@ -55,7 +55,7 @@ it('retains unresolved batch results instead of letting one successful item comp
 })
 
 it('shows separate question, approval and confirmed canvas save states', () => {
-  const d = detail([step(1, 'request_user_input'), step(2, 'canvas_apply_ops')])
+  const d = detail([step(1, 'request_user_input'), step(2, 'ogc_propose_edits')])
   d.interactions = [
     { id: 'q', stepId: 1, status: 'pending', questions: [] } as unknown as AgentInteraction,
   ]

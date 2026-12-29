@@ -413,8 +413,8 @@ func (s *Service) ipReviewState(tx *gorm.DB, r Run) (string, error) {
 			r.ID,
 			step.ID,
 			[]string{
-				"generate_media",
-				"generate_media_batch",
+				snap.builtInText(createMediaTool),
+				snap.builtInText(createMediaBatchTool),
 				"execute_skill_script",
 				"save_session_file",
 				"save_creative_draft",

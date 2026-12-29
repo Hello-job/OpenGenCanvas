@@ -31,7 +31,10 @@ import {
   AgentPromptInput,
   type AgentPromptHandle,
 } from '@/pages/agent/components/composer/agent-prompt-input'
-import { AgentComposerControls } from '@/pages/agent/components/composer/agent-composer-controls'
+import {
+  PromptControls,
+  type ComposerMenu,
+} from '@/pages/agent/components/composer/prompt-controls'
 import {
   agentFiles,
   agentImages,
@@ -334,7 +337,9 @@ export function AgentWorkspace({
         : agentMessages.workspace.referenceModelRequired
   const notifications = useNotifications()
   const [blockedRequest, setBlockedRequest] = useState<string>()
-  const [chatMenuOpen, setChatMenuOpen] = useState(false)
+  const [composerMenu, setComposerMenu] = useState<ComposerMenu>(null)
+  const controlsDisabled =
+    locked || !!active || !!readError || (!!sessionId && data.session.isPending)
   const balanceRejected = submission.errorCode === 'credit_insufficient'
   function clearShortfall() {
     setBlockedRequest(undefined)
@@ -381,7 +386,7 @@ export function AgentWorkspace({
               variant="ghost"
               className="px-2 text-soft @min-[390px]:px-3.5"
               disabled={locked || !!active || !!readError}
-              onClick={() => setChatMenuOpen(true)}
+              onClick={() => setComposerMenu('models')}
             >
               {billing.changeModel}
             </Button>
@@ -458,15 +463,13 @@ export function AgentWorkspace({
     )
       return
     appliedSkill.current = homeSkillRequest
-    const skill = homeSkillRequest.skill
-    setSkillDraft({ id: skill.id })
+    setSkillDraft({ id: homeSkillRequest.skill.id })
     setMediaDraft((old) =>
       old ? { ...old, options: { ...old.options, skillStyleId: undefined } } : null,
     )
     setFollowupDraft(null)
-    submission.setText(skill.placeholder)
-    inputRef.current?.focus()
-  }, [homeSkillRequest, visible, locked, skills, submission])
+    inputRef.current?.focus('current')
+  }, [homeSkillRequest, visible, locked, skills])
   const selectMediaFollowup = async (
     request: AgentMediaRequest,
     mode: MediaFollowupMode,
@@ -766,8 +769,10 @@ export function AgentWorkspace({
           )}
           disabled={locked}
           onClick={() => {
+            clearShortfall()
+            setFollowupDraft(null)
             setSkillId(skill.id)
-            compose(skill.placeholder)
+            inputRef.current?.focus('current')
           }}
         >
           <span>{skill.name}</span>
@@ -797,7 +802,7 @@ export function AgentWorkspace({
       >
         {floating && visible && <AgentEntranceGlow key={userId} userId={userId} />}
         <div
-          data-agent-drag-handle
+          data-ogc-panel-grip
           className={cn(
             'mx-auto flex min-h-14 w-full max-w-[960px] shrink-0 touch-none items-center gap-1 px-4 py-2',
             home && 'hidden',
@@ -1150,6 +1155,9 @@ export function AgentWorkspace({
                     submission.setParts(parts)
                   }}
                   onSkillChange={setSkillId}
+                  onOpenSkills={
+                    home || controlsDisabled ? undefined : () => setComposerMenu('skill')
+                  }
                   onBusyChange={setUploadingAttachments}
                   disabled={locked}
                   submitDisabled={!canSend}
@@ -1165,10 +1173,10 @@ export function AgentWorkspace({
                   }
                   onStop={stop}
                   leadingAction={
-                    <AgentComposerControls
+                    <PromptControls
                       chatModels={models}
-                      chatMenuOpen={chatMenuOpen}
-                      onChatMenuOpenChange={setChatMenuOpen}
+                      open={composerMenu}
+                      setOpen={setComposerMenu}
                       onSelectChatModel={selectChatModel}
                       home={home}
                       chatModelLocked={!!sessionId || !!pendingInput}
@@ -1184,9 +1192,7 @@ export function AgentWorkspace({
                           options: agentMediaPreferences(savedMediaOptions, mediaOptions, options),
                         })
                       }
-                      disabled={
-                        locked || !!active || !!readError || (!!sessionId && data.session.isPending)
-                      }
+                      disabled={controlsDisabled}
                     />
                   }
                 />

@@ -64,7 +64,7 @@ func TestModelMediaToolResultKeepsReplayIdentifiers(t *testing.T) {
 		Content []block         `json:"content"`
 		Details json.RawMessage `json:"details"`
 	}
-	modelReceipt := modelMediaToolResult("generate_media_batch", receipt)
+	modelReceipt := modelMediaToolResult("ogc_create_media_batch", receipt)
 	if err := json.Unmarshal(
 		modelReceipt,
 		&projected,

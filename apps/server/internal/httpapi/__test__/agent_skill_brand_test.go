@@ -119,7 +119,7 @@ func exerciseSkillModelSelection(t *testing.T, f *imageAcceptanceHTTP) {
 			if !strings.Contains(receipts[0], f.selection.ID) || strings.Contains(receipts[0], f.video.ID) {
 				return nil, fmt.Errorf("incorrect model scope: %s", receipts[0])
 			}
-			delta, finish = imageHarnessToolCall(1, "generate_media",
+			delta, finish = imageHarnessToolCall(1, "ogc_create_media",
 				map[string]any{"kind": "image", "prompt": "harness-output-single"}), "tool_calls"
 		}
 		chunks := fmt.Sprintf("data: %s\n\ndata: %s\n\ndata: [DONE]\n\n",

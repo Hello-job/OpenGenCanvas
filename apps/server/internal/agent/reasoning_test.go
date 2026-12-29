@@ -34,6 +34,25 @@ func TestUserReasoningEffort(t *testing.T) {
 	}
 }
 
+func TestReasoningDeltaByteBoundary(t *testing.T) {
+	for _, tc := range []struct {
+		input     string
+		bytesLeft int
+		want      string
+	}{
+		{"A🌊图", 4, "A"},
+		{"A🌊图", 5, "A🌊"},
+		{"A🌊图", 8, "A🌊图"},
+		{"�好", 3, "�"},
+		{"a\xffb", 4, "a"},
+		{"末", 0, ""},
+	} {
+		if got := reasoningDelta(tc.input, 32000-tc.bytesLeft); got != tc.want {
+			t.Errorf("delta %q with %d bytes left = %q, want %q", tc.input, tc.bytesLeft, got, tc.want)
+		}
+	}
+}
+
 func TestReasoningPublisherBoundsAndSelectsText(t *testing.T) {
 	if got := reasoningDelta("你好", 31996); got != "你" || !utf8.ValidString(got) {
 		t.Fatal(got)

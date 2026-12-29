@@ -94,7 +94,7 @@ it('groups four proposals into one complete approval, including repeated clicks 
 it('keeps every request from a shared step instead of overwriting three in the feed', () => {
   const detail = {
     run: { id: 'run', status: 'waiting_approval' },
-    steps: [{ id: 42, kind: 'tool', name: 'generate_media_batch', outcome: 'pending' }],
+    steps: [{ id: 42, kind: 'tool', name: 'ogc_create_media_batch', outcome: 'pending' }],
     messages: [],
     interactions: [],
   } as unknown as AgentRunDetail

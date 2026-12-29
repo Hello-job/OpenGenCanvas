@@ -10,7 +10,7 @@ import (
 const (
 	artAgent               = "art_direction"
 	cameraAgent            = "cinematography"
-	imageCrewRuntime       = "pi-1.4.0:image-crew-v1"
+	imageCrewRuntime       = "pi-1.4.0:image-crew-v2"
 	imageCrewMemberRuntime = "pi-1.4.0:image-crew-member-v1"
 )
 
@@ -25,11 +25,12 @@ const imageDirectorPrompt = "You direct a three-person image crew for this turn 
 	"subject and action yourself, up to 3200 characters. Set crewLead for each image to " +
 	"the agent whose work leads that shot: main for narrative action, art_direction for " +
 	"visual design, cinematography for framing/light. Share a series across the team " +
-	"where appropriate. Use generate_media_batch for independent shots. Never add extra " +
+	"where appropriate. Use ogc_create_media_batch for independent shots. Never add extra " +
 	"shots, bypass approval or resubmit failed or uncertain work."
 
 func canDirectImages(snap snapshot, r Run) bool {
-	return snap.RuntimeRevision == imageCrewRuntime && snap.OrchestrationVersion == orchestrationVersion &&
+	return runtimeFamily(snap.RuntimeRevision) == imageCrewRuntime &&
+		snap.OrchestrationVersion == orchestrationVersion &&
 		r.ParentRunID == nil && r.AgentID == "main" && r.ExecutionSource != "connector" && runCanvasID(r) != ""
 }
 
@@ -144,7 +145,7 @@ func (s *Service) imageCrewForRun(tx *gorm.DB, r Run) (imageCrew, error) {
 	if err := s.Models.OpenExecution(r.ID, r.EncryptedSnapshot, &frozen); err != nil {
 		return nil, err
 	}
-	if frozen.RuntimeRevision != imageCrewRuntime {
+	if runtimeFamily(frozen.RuntimeRevision) != imageCrewRuntime {
 		return nil, nil
 	}
 	var rows []struct{ AgentID, RunID, Content string }

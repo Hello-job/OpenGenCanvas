@@ -7,12 +7,25 @@
 安装启停和会话 `pluginIds` 的存储、迁移、错误与部署说明见 [Agent 插件第一阶段](agent-plugins.md)。
 本阶段只实现已有飞书只读能力，外部 MCP 客户端调用 OpenGenCanvas 的 `connectors` 入口保持独立。
 
+## 工具命名与历史运行
 
-当前新请求采用 `pi-1.4.0:tools-v9`，保留 Pi 1.4.0、Go、PostgreSQL、River。数据库继续使用 Goose `00025_agent_continuations.sql`，本次没有结构迁移；同时更新 Go、前端与编译后的 Node runtime。已冻结的 v8 请求仍按原异步媒体合同恢复，不将其改为 v9。旧 v4–v7 的历史与冻结输入保留；未开始的旧协议任务明确失败为 agent_runtime_revision_changed；意外崩溃继续收敛为 interrupted/uncertain，不重发未知计费请求。
+新通用任务使用 `pi-1.4.0:harness-v3`，代码验收、图片验收和图片协作分别使用 `code-acceptance-v2`、`image-acceptance-v2` 和 `image-crew-v2`。工具清单仍按会话权限和画布上下文筛选。
+
+| 操作 | 工具名 |
+| --- | --- |
+| 读取画布 | `ogc_read_canvas` |
+| 提交画布编辑提案 | `ogc_propose_edits` |
+| 排列节点 | `ogc_arrange_canvas` |
+| 单次媒体生成 | `ogc_create_media` |
+| 批量媒体生成 | `ogc_create_media_batch` |
+
+工具名随任务版本冻结。服务先按原名验证权限、计算幂等标识，再分发到对应实现。旧任务恢复时保留原调用和回执，前端兼容两版操作记录与节点链接。无需迁移数据库。部署时先升级所有队列工作进程，再让 API 接收新版本任务，旧工作进程无法执行新版本。
+
+已冻结的 v8 请求仍按原异步媒体合同恢复。旧 v4–v7 的历史与冻结输入保留；未开始的旧协议任务明确失败为 agent_runtime_revision_changed；意外崩溃继续收敛为 interrupted/uncertain，不重发未知计费请求。
 
 ## 独立创作与画布上下文（2026-11-09）
 
-`/agent` 独立创作不附带项目或画布。工具清单以当前 Run 已校验并持久化的 `mediaOptions.context` / 旧版 `canvas` 为准：没有画布 ID 时不向 Pi 或上游模型提供任何 `canvas_*` 工具，Go 检查点同样拒绝这些调用。会话历史、记忆与技能说明不能赋予画布访问权限；读取失败不能解释为画布为空或没有参考图。
+`/agent` 独立创作不附带项目或画布。工具清单以当前 Run 已校验并持久化的 `mediaOptions.context` / 旧版 `canvas` 为准：没有画布 ID 时不向 Pi 或上游模型提供任何画布工具，Go 检查点同样拒绝这些调用。会话历史、记忆与技能说明不能赋予画布访问权限；读取失败不能解释为画布为空或没有参考图。
 
 独立创作使用对话、用户附件、草稿及已选媒体模型，生成完成以成功归档为准，不要求准备节点或保存画布。明确附带画布的运行继续使用现有归属、选区、租约、审批和增量保存规则。运行时提示明确标注当前上下文，通用技能中的画布步骤仅在附带画布时适用。无需数据库迁移或公开 API 变化；重新编译并重启 Go 服务后生效。
 
@@ -32,9 +45,9 @@ Run/Step/Message、Interaction、媒体任务与普通画布保存回执是权�
 
 - 排队、执行和等待均占同一会话的活动名额：`queued`、`running`、`waiting_input`、`waiting_approval`、`waiting_external`。`blocked` 为必需成果未完成的终态，不能显示成功。
 - 提问、画布准备、人工批准、生成归档和结果绑定均保留原 runId。每次合法恢复只增加 execution_generation；旧 Worker 和旧轮询作业不能提交新代次的状态。
-- v9 的 `generate_media` 在生成和画布写入完成后返回工具回执：先保存原 operationId 的画布准备，等待必要审批、媒体任务归档和页面提交素材绑定，最后以原 stepId/callId 返回 `details.complete=true`。后续工具和模型调用只能在此后推进。等待释放 Worker，用原 Run 恢复，不依赖模型另调等待工具，也不重复创建请求。多个媒体工具按顺序处理；批准付费生成仍是独立决定。
+- 自 v9 起，单次媒体生成工具（现名 `ogc_create_media`）在生成和画布写入完成后返回工具回执：先保存原 operationId 的画布准备，等待必要审批、媒体任务归档和页面提交素材绑定，最后以原 stepId/callId 返回 `details.complete=true`。后续工具和模型调用只能在此后推进。等待释放 Worker，用原 Run 恢复，不依赖模型另调等待工具，也不重复创建请求。多个媒体工具按顺序处理；批准付费生成仍是独立决定。
 - Agent 批次的 HTTP 400 保留原 requestId、输入、来源与期间用户编辑，进入可恢复冲突；刷新核对原保存回执。不会把失败操作换编号交给普通自动保存。409/423 继续暂停写入。
-- v8 保留异步提案回执，`wait_for_media(requestIds)` 仍用于旧请求或单独创建的请求。生成 Worker 不写节点 data。节点删除或已有较新任务时不覆盖、不重建；v9 此时返回明确错误，必需成果未保存不能把整轮标为成功。自动准备期间为 waiting_external，只有 manual 请求才进入 waiting_approval。
+- v8 保留异步提案回执，`wait_for_media(requestIds)` 仍用于旧请求或单独创建的请求。生成 Worker 不写节点 data。节点删除或已有较新任务时不覆盖、不重建；自 v9 起此时返回明确错误，必需成果未保存不能把整轮标为成功。自动准备期间为 waiting_external，只有 manual 请求才进入 waiting_approval。
 - 即使模型漏调 wait_for_media，结束校验也会等待所有现有媒体请求；省略等待不构成完成证据。拒绝、失败、未知结果最终显示受阻或明确错误，保留已有素材。
 - 活跃执行预算累计跨恢复段计算，等待期间不占用 Agent worker 或模型调用预算。首次认领检查排队过期，已开始运行的人工等待不再按原 createdAt 判为排队过期。默认模型/工具预算为 16/32，媒体仍为 4；管理员已保存的限制与历史快照保持有效。
 
@@ -42,7 +55,7 @@ Run/Step/Message、Interaction、媒体任务与普通画布保存回执是权�
 
 通用运行接受可选的 `imageRequirement`（`count`、`width`、`height`），也识别独立整条网页指令 `图片：生成 2 张，尺寸 1024×1024`。范围为独立创作和当前画布 Agent，需已有启用并选中的图片模型。要求计入幂等摘要，随加密 Run 快照冻结为修订 1，授权 Run detail 提供来源消息。历史摘要无法改变要求。图片数量上限取 16 和已冻结的运行媒体预算较小值，宽高限 1 至 16384，面积上限 7000 万像素。
 
-一张图走 `generate_media`，多张图走 `generate_media_batch`。每个媒体请求对应一个预期输出。一旦接纳这一批，原运行不能再次提议生成。具体模型参数、参考素材、人工批准和画布租约继续由正式业务链路检查，验收尺寸不改变上游模型规格选项。
+一张图走 `ogc_create_media`，多张图走 `ogc_create_media_batch`。每个媒体请求对应一个预期输出。一旦接纳这一批，原运行不能再次提议生成。具体模型参数、参考素材、人工批准和画布租约继续由正式业务链路检查，验收尺寸不改变上游模型规格选项。
 
 归档从图片字节读取实际像素尺寸，待生成及所需画布保存回执齐全后，把逐图 `imageAcceptance` 与工具完成回执写入 PostgreSQL。记录绑定当前要求修订、检查器修订和归档素材 ID。尺寸或数量不合格时保留素材及其画布引用，Agent Run 进入 `blocked`，没有新的模型回合或自动付费重做。原任务缺少必需图片也无法成功结束。未归档、画布保存冲突与上游结果未知继续走既有状态。
 
@@ -94,15 +107,16 @@ Run/Step/Message、Interaction、媒体任务与普通画布保存回执是权�
 
 消息按操作类型分段。连续工具跨空模型消息归并，段首 stepId 作为稳定 key；公开正文、人工审批、生成中卡片和回答记录独立显示。成功的计划/等待载体不生成空卡片。画布媒体保存完成后归入同一操作段；失败默认展开，同工具成功纠正后恢复折叠，其他读取不会隐藏未解决的错误。原始记录只在运行信息中按需读取展示。
 
-待办固定在输入区上方。当前未回答问题通过 Beui Popover 的 Portal 浮在输入框上方，普通输入、草稿及停止入口保持可见；长题目正文滚动，底部导航常显。单选非末题自动前进，多选与自定义输入手动前进，末题显式确认后提交。收起 Agent 时浮层同步隐藏并保留未提交答案。待办按创建轮次整组保留：仍有未结束项时已完成项不提前归档，整组全部结束后移入该轮历史并默认收起；历史回答仍在消息中。现有 Beui 按钮、Disclosure、Todo、Questions 和 ImageGeneration 提供控件实现。相关验证见 [提问浮层验收](verification/agent-question-popover.md)。
+待办固定在输入区上方。当前未回答问题通过 Beui Popover 的 Portal 浮在输入框上方，普通输入、草稿及停止入口保持可见；长题目正文滚动，底部导航常显。单选非末题自动前进，多选与自定义输入手动前进，末题显式确认后提交。收起 Agent 时浮层同步隐藏并保留未提交答案。待办按创建轮次整组保留：仍有未结束项时已完成项不提前归档，整组全部结束后移入该轮历史并默认收起；历史回答仍在消息中。现有 Beui 按钮、Disclosure、Todo、Questions 和 ImageGeneration 提供控件实现。相关验证见 [操作分组与生成回执验收](verification/agent-operation-receipts.md) 和 [提问浮层验收](verification/agent-question-popover.md)。
 
 组件来源见 UI 组件，验证见 [闭环验收](verification/agent-runtime.md)。最初设计与证据保留于 [交互分析](agent-runtime-interaction-spec.md)。
 
 
+节点引用只解析当前画布已授权的节点。外部链接和围栏代码保持原文。节点被移除后，历史消息不能再定位该节点。代码高亮在正文完成后按需加载。
 
 ## 精准读取与单张后续操作（2026-10-30）
 
-`canvas_get_state` 默认先读取本轮明确引用的节点；没有明确引用时使用冻结选区。返回这些节点、一层直接连线邻居，以及选中分组/分镜的直接成员，不递归遍历全图。无定位信息时返回目录。`nodeIds` 精确读取仍可用；全图任务显式传 `scope=all`，翻页保持 scope。目录每页 100，返回 `readMode`、`scopeTotalNodes`、`nextOffset`、`hasMore`。节点删除报错，不悄悄扩大到整图。服务器放置新节点仍读取完整画布并避让，不依赖模型扫描全图。
+`ogc_read_canvas` 默认先读取本轮明确引用的节点；没有明确引用时使用冻结选区。返回这些节点、一层直接连线邻居，以及选中分组/分镜的直接成员，不递归遍历全图。无定位信息时返回目录。`nodeIds` 精确读取仍可用；全图任务显式传 `scope=all`，翻页保持 scope。目录每页 100，返回 `readMode`、`scopeTotalNodes`、`nextOffset`、`hasMore`。节点删除报错，不悄悄扩大到整图。服务器放置新节点仍读取完整画布并避让，不依赖模型扫描全图。
 
 单张缩略图菜单提供修改、重新生成；明确失败提供重试。选择只准备输入草稿，发送时通过 `mediaOptions.followup={requestId,mode}` 绑定来源，正常询问/自动权限继续适用。`retry` 只接受 failed，`redo/revise` 只接受 succeeded；结果未知、执行中、画布未保存、节点删除/被新任务替换均不允许。来源必须属于当前用户、当前会话和原画布，原模型修订必须仍被选中并可用。
 
@@ -123,6 +137,6 @@ Run/Step/Message、Interaction、媒体任务与普通画布保存回执是权�
 
 登录后请求 `GET /api/v1/agent/runs/{根运行 ID}/diagnostics`。画布任务同时传入 `?canvasId={原画布 ID}`。响应包含同一数据库快照下的父子运行、模型与工具步骤数、按序步骤和事件、可用的用量与计费回执。快照可读时提供冻结的执行协议修订。用 `currentStepId`、`waitingSince` 定位等待，用 `failureStepId`（有对应步骤时）定位失败。媒体条目通过 `stepId` 关联输入素材、生成任务、归档素材和目标画布节点。报告只输出结构化状态和引用。
 
-新通用运行冻结执行协议 `pi-1.4.0:harness-v2`。相同工具的同一组非法参数连续出现三次，模型收到字段修正提示；第四次失败时运行以 `blocked / agent_no_progress` 结束。计数来自 PostgreSQL 工具回执。同一回执重放、合法读取、异步轮询及画布等待均不增加计数。
+新通用运行冻结执行协议 `pi-1.4.0:harness-v3`。相同工具的同一组非法参数连续出现三次，模型收到字段修正提示；第四次失败时运行以 `blocked / agent_no_progress` 结束。计数来自 PostgreSQL 工具回执。同一回执重放、合法读取、异步轮询及画布等待均不增加计数。
 
 Worker 重新认领运行后，根据已提交的模型和工具步骤决定是否在原 Run 接续。可继续时更新执行代次，复用原预算和媒体回执。模型发送结果不明或媒体计费 POST 响应丢失时，诊断返回 `check_result`；已归档但尚待保存的画布节点返回 `save_canvas`。保存沿用原画布租约与版本检查。专用运行、带插件或记忆的运行及外部连接器仍沿用各自的恢复合同。[故障注入与验收记录](verification/agent-harness-video-recovery.md)

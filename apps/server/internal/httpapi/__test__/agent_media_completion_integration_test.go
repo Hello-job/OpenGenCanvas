@@ -31,9 +31,11 @@ func exerciseSettledMediaTool(t *testing.T, ctx context.Context, s *agent.Servic
 		var advancedWithoutReceipt atomic.Bool
 		s.Client = &http.Client{Transport: imageTransport(func(req *http.Request) (*http.Response, error) {
 			stage := calls.Add(1) - 1
-			name, args := "canvas_get_state", map[string]any{}
+			name, args := "ogc_read_canvas", map[string]any{}
 			if stage == 1 {
-				name, args = "generate_media", map[string]any{"kind": "image", "modelId": selection.ID, "prompt": "完成回执验收"}
+				name, args = "ogc_create_media", map[string]any{
+					"kind": "image", "modelId": selection.ID, "prompt": "完成回执验收",
+				}
 			}
 			if stage >= 2 {
 				var run agent.Run
@@ -72,7 +74,8 @@ func exerciseSettledMediaTool(t *testing.T, ctx context.Context, s *agent.Servic
 							Complete bool `json:"complete"`
 						} `json:"details"`
 					}
-					if step.Name == "generate_media" && (json.Unmarshal(step.Result, &receipt) != nil || !receipt.Details.Complete) {
+					if step.Name == "ogc_create_media" &&
+						(json.Unmarshal(step.Result, &receipt) != nil || !receipt.Details.Complete) {
 						t.Fatal("media tool returned an admission receipt")
 					}
 				}

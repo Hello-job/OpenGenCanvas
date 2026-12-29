@@ -1,3 +1,4 @@
+import { isMediaCreation, timelineToolName } from '@/pages/agent/utils/tool-names'
 import type {
   AgentCanvasOperation,
   AgentMediaRequest,
@@ -73,10 +74,9 @@ export function meetingCue(
       now: agentStatus(failed.run),
     }
   if (latest?.kind === 'tool' && stepStatus(latest) === 'running') {
-    if (latest.name === 'canvas_get_state') return director(copy.reading)
+    if (timelineToolName(latest.name) === 'ogc_read_canvas') return director(copy.reading)
     if (latest.name === 'delegate_image_direction') return director(copy.briefing)
-    if (['generate_media', 'generate_media_batch'].includes(latest.name))
-      return director(copy.preparing)
+    if (isMediaCreation(latest.name)) return director(copy.preparing)
     return director(stepTitle(latest))
   }
   const delivered = members.filter((m) => m.direction && m.run.status === 'succeeded')

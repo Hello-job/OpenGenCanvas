@@ -28,7 +28,8 @@ func (s *Service) recoverWorker(tx *gorm.DB, r *Run) error {
 	if err := s.Models.OpenExecution(r.ID, r.EncryptedSnapshot, &snap); err != nil {
 		return s.finishTx(tx, r, "agent_snapshot_unavailable")
 	}
-	if (snap.RuntimeRevision != runtimeRevision && snap.RuntimeRevision != imageCrewRuntime) || r.StartedAt == nil ||
+	rev := runtimeFamily(snap.RuntimeRevision)
+	if (rev != runtimeRevision && rev != imageCrewRuntime) || r.StartedAt == nil ||
 		r.SegmentStartedAt == nil ||
 		snap.Memory != nil || len(snap.Plugins) > 0 ||
 		snap.Director != nil || snap.Studio != nil || snap.Script != nil ||
@@ -133,8 +134,8 @@ func checkpointAction(a assistantMessage, tools map[string]Step) string {
 }
 
 func recoverableTool(name string) bool {
-	switch name {
-	case "generate_media", "generate_media_batch", "canvas_get_state", "canvas_read_text",
+	switch currentToolName(name) {
+	case createMediaTool, createMediaBatchTool, readCanvasTool, "canvas_read_text",
 		"get_media_result", "list_available_models":
 		return true
 	default:

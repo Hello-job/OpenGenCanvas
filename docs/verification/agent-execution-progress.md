@@ -2,7 +2,7 @@
 
 ## 逐张提交设计画幅
 
-2026-12-28 · H0e。本地复现批次使用 GPT Image 2.6 Flare。角色设定稿描述了构图，未记录逐张的数值比例。六项 `generate_media_batch` 输入均缺少 `parameters`，请求、任务与归档图片均为 1024 × 1024。
+2026-12-28 · H0e。本地复现批次使用 GPT Image 2.6 Flare。角色设定稿描述了构图，未记录逐张的数值比例。六项 `ogc_create_media_batch` 输入均缺少 `parameters`，请求、任务与归档图片均为 1024 × 1024。
 
 - 新运行向 Agent 提供模型的可选画幅。对有像素预设的模型，Agent 逐项传入 `parameters.ratio` 或精确的 `parameters.size`。前者按模型预设转换为像素尺寸，未指定分辨率时沿用模型默认档。已有节点可继承尺寸。批次缺失画幅时回滚提案，标出问题项，由 Agent 更正。前端保留真实提交回执。
 - 静态检查通过。Go 格式、Agent 包 vet、Web 改动文件格式与 lint、Web 类型检查均通过。
@@ -38,7 +38,7 @@
 ## 验证
 
 - Web TypeScript、改动文件 Oxfmt/Oxlint 通过。
-- 定向 Vitest 覆盖 execution-progress、feed、tool-recovery、run-progress、recovered-tool-history、agent-operation-feed、run-execution 与 director chat-turn：媒体生成/保存分离、批量部分完成、问答/审批状态、载体回执缺失、异常结果不误计成功、确认修复、展开状态随数据更新保留及原调用方兼容。
+- 定向 Vitest 覆盖 execution-progress、feed、tool-recovery、run-progress、recovered-tool-history、run-activity-list、run-execution 与 director chat-turn：媒体生成/保存分离、批量部分完成、问答/审批状态、载体回执缺失、异常结果不误计成功、确认修复、展开状态随数据更新保留及原调用方兼容。
 - 真实 `http://127.0.0.1:3030/agent?session=...` 历史数据：护手霜会话显示图片已保存、两项任务清单问题仍需处理；茶具会话中“自动修复”初始折叠，展开显示已恢复的调用。
 - 正式路由下 1280×900 桌面和 390×844 窄屏检查通过，窄屏无文档横向溢出。
 - 仅在独立浏览器拦截一条 run 的 GET 响应，模拟“读取任务清单已完成 → 读取技能资料进行中”；正式页面显示当前活动与一项完成。验收结束已移除拦截并关闭独立浏览器。

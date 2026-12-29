@@ -1,3 +1,4 @@
+import { timelineToolName } from '@/pages/agent/utils/tool-names'
 import { CanvasReadActivity } from '@/pages/agent/components/run/canvas-read-activity'
 import { useContext } from 'react'
 import { ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
@@ -16,15 +17,15 @@ import {
   mediaSummary,
 } from '@/pages/agent/utils/operation-presentation'
 import { useAgentCanvasReferences } from '@/pages/agent/hooks/use-agent-canvas-references'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 
-export function AgentOperationFeed({
+export function RunActivityList({
   items,
   live = false,
   userId,
   stale,
 }: {
-  items: AgentFeedRecord[]
+  items: RunTimelineEntry[]
   live?: boolean
   userId: string
   stale: boolean
@@ -35,7 +36,7 @@ export function AgentOperationFeed({
   return (
     <div className="min-w-0">
       {items.map((item) => {
-        if (item.step.name === 'canvas_get_state')
+        if (timelineToolName(item.step.name) === 'ogc_read_canvas')
           return <CanvasReadActivity key={item.id} item={item} live={live} />
         const targets = operationTargets(item).filter((target) =>
           nodes.some((node) => node.id === target.id),
@@ -115,7 +116,7 @@ export function AgentOperationFeed({
 }
 
 /** Public tool receipts only; never render raw arguments, credentials or model checkpoints. */
-export function AgentOperationDetails({ item }: { item: AgentFeedRecord }) {
+export function RunActivityDetails({ item }: { item: RunTimelineEntry }) {
   const { nodes, onFocusNode } = useAgentCanvasReferences()
   const targets = operationTargets(item).filter((target) =>
     nodes.some((node) => node.id === target.id),

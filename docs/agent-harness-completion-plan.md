@@ -1,5 +1,7 @@
 # OpenGenCanvas Agent Harness 规范与功能清单
 
+2026-12-29 · H0e / H5 画布与媒体工具采用 OpenGenCanvas 命名。已受理任务按冻结版本恢复，旧对话的节点链接继续可用。[工具命名与历史任务验收](verification/agent-operation-receipts.md#工具命名与历史任务验收)
+
 2026-12-29 · H0e 官方 GPT-6.3 Astra 带工具的 Agent 对话使用 Responses API。保留思考强度、分步工具授权、流式文本与按量结算。[上游拒绝复现与验收](verification/agent-recovery.md#astra-工具请求被拒绝)
 
 2026-12-29 · H0 新对话的模型菜单合并思考强度调节。沿用已发布目录、会话绑定与提交字段。[三个正式入口的本地验收](verification/agent-model-selection.md#新对话模型菜单)

@@ -107,7 +107,7 @@ var modelInstructions = strings.NewReplacer(
 )
 var skillModelTerms = strings.NewReplacer(
 	"references/minimax-h3-multi-ref.md", "references/video-multi-ref.md",
-	"minimax_h3_video_generation", "generate_media",
+	"minimax_h3_video_generation", "ogc_create_media",
 	"H3 Image", "图像模型",
 	"MiniMax H", "OpenGenCanvas H", "“MiniMax ”", "“OpenGenCanvas ”", "MiniMax / H3 / 001", "OpenGenCanvas / 001",
 	"；MiniMax品牌才优先紫色", "",

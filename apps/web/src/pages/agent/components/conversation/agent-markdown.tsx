@@ -58,7 +58,7 @@ function NodeMention({
   return (
     <a
       href={href}
-      data-agent-node-id={node.id}
+      data-ogc-node-id={node.id}
       title={title}
       onClick={(event) => {
         event.preventDefault()

@@ -1,7 +1,9 @@
 import { skillSeries } from '@opengencanvas/client/i18n/messages/creative-skills'
+import { useCurrentEditor } from '@tiptap/react'
 import { useRef, useState, type RefObject } from 'react'
-import { Info, Plus, Search } from 'lucide-react'
+import { Info, Plus, Puzzle, Search } from 'lucide-react'
 import { AgentIcon } from '@/components/icons/agent-icon'
+import { agentMessages } from '@/i18n/messages/agent'
 import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { IconButton } from '@opengencanvas/ui/components/ui/button'
@@ -15,6 +17,7 @@ import {
   ComboboxEmpty,
 } from '@opengencanvas/ui/components/ui/beui/combobox'
 import { SkillStylePicker } from './skill-style-picker'
+import { ComposerButton } from './composer-button'
 import { useComboboxContext } from '@opengencanvas/ui/components/ui/beui/combobox/context'
 import type { CreativeSkill } from '@opengencanvas/client/types/agent'
 import { SkillCover } from '@opengencanvas/ui/components/skills/skill-cover'
@@ -30,6 +33,7 @@ const filters = [
 ] as const
 
 export function SkillPicker({
+  home,
   skills,
   value,
   onChange,
@@ -39,6 +43,7 @@ export function SkillPicker({
   styleId,
   onStyleChange,
 }: {
+  home: boolean
   skills: CreativeSkill[]
   value: string
   onChange: (id: string) => void
@@ -51,41 +56,53 @@ export function SkillPicker({
   const [configureId, setConfigureId] = useState<string | null>(null)
   const configuring = skills.find((skill) => skill.id === configureId)
   const selected = skills.find((skill) => skill.id === value)
+  const messages = agentMessages.composer
   const trigger = useRef<HTMLButtonElement>(null)
+  const { editor } = useCurrentEditor()
+  const returnToPrompt = useRef(false)
   const search = useRef<HTMLInputElement>(null)
+  const focusPrompt = () => {
+    // Native focus can put the browser caret before the token despite the editor selection.
+    if (editor && !editor.isDestroyed && editor.isEditable)
+      editor.commands.focus(null, { scrollIntoView: false })
+  }
   return (
     <>
       <Popover.Root open={open} onOpenChange={onOpenChange}>
-        <Tooltip content={selected ? `技能：${selected.name}` : '选择技能'} side="top">
-          <Popover.Trigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              ref={trigger}
-              disabled={disabled}
-              aria-label={selected ? `选择技能，当前为${selected.name}` : '选择技能'}
-              className="shrink-0 gap-1.5 rounded-lg px-1 whitespace-nowrap text-soft hover:bg-contrast/5 min-[360px]:px-2"
-            >
-              <AgentIcon name="skill" />
-              技能
-            </Button>
-          </Popover.Trigger>
-        </Tooltip>
+        <Popover.Trigger asChild>
+          <ComposerButton
+            home={home}
+            ref={trigger}
+            disabled={disabled}
+            aria-label={selected ? messages.selectedSkill(selected.name) : messages.selectSkill}
+            title={selected ? messages.skillTooltip(selected.name) : messages.selectSkill}
+          >
+            {home ? <AgentIcon name="skill" /> : <Puzzle aria-hidden />}
+            <span className={home ? undefined : '@max-[232px]/composer:hidden'}>
+              {messages.skills}
+            </span>
+          </ComposerButton>
+        </Popover.Trigger>
         <Popover.Portal>
           <Popover.Content
             side="top"
             align="end"
             sideOffset={12}
             collisionPadding={12}
-            aria-label="选择技能"
+            aria-label={messages.selectSkill}
             className="z-[110] w-[min(440px,calc(100vw-24px))] rounded-[var(--radius-dialog)] border border-border bg-popover p-3 text-foreground shadow-panel"
             onOpenAutoFocus={(event) => {
               event.preventDefault()
+              const source = document.activeElement
+              returnToPrompt.current =
+                source !== trigger.current && !!trigger.current?.form?.contains(source)
               search.current?.focus({ preventScroll: true })
             }}
             onCloseAutoFocus={(event) => {
               event.preventDefault()
-              trigger.current?.focus({ preventScroll: true })
+              if (document.activeElement !== document.body) return
+              if (returnToPrompt.current) focusPrompt()
+              else trigger.current?.focus({ preventScroll: true })
             }}
           >
             {open && (
@@ -97,6 +114,7 @@ export function SkillPicker({
                   if (id !== value) onChange(id)
                   onOpenChange(false)
                   if (skills.find((skill) => skill.id === id)?.styles?.length) setConfigureId(id)
+                  else focusPrompt()
                 }}
                 onClose={() => onOpenChange(false)}
               />
@@ -111,7 +129,10 @@ export function SkillPicker({
           value={styleId}
           onChange={onStyleChange}
           disabled={disabled}
-          onClose={() => setConfigureId(null)}
+          onClose={() => {
+            setConfigureId(null)
+            focusPrompt()
+          }}
         />
       )}
     </>

@@ -61,7 +61,7 @@ func testCanvasPromptReferencePersistence(t *testing.T, f *orchestrationFixture,
 				ModelRevision: "chat-v1:1", Text: "按参考创作", MediaOptions: &options})
 			requireOrchestration(t, err)
 			step := Step{RunID: run.ID, Attempt: 1, MaxAttempts: 1, Kind: "tool", CallID: id(),
-				Name: "generate_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
+				Name: "ogc_create_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
 			requireOrchestration(t, s.DB.ORM.Create(&step).Error)
 			var request MediaRequest
 			requireOrchestration(t, s.DB.ORM.Transaction(func(tx *gorm.DB) error {

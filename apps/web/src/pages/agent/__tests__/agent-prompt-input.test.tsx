@@ -7,7 +7,8 @@ import type * as Router from '@tanstack/react-router'
 import type { Editor } from '@tiptap/core'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AgentPromptInput } from '@/pages/agent/components/composer/agent-prompt-input'
-import type { AgentPromptPart } from '@opengencanvas/client/types/agent'
+import { SkillPicker } from '@/pages/agent/components/composer/skill-picker'
+import type { AgentPromptPart, CreativeSkill } from '@opengencanvas/client/types/agent'
 import { uploadAgentImage } from '@/services/api/image-assets'
 import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
@@ -29,6 +30,14 @@ let root: Root
 let client: QueryClient
 const changed = vi.fn<(parts: AgentPromptPart[]) => void>()
 const submitted = vi.fn<() => void>()
+const skill: CreativeSkill = {
+  id: 'test-skill',
+  name: '技能',
+  revision: 'one',
+  description: '测试技能',
+  placeholder: '描述你想创作的内容',
+  output: 'text-draft',
+}
 
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -75,18 +84,7 @@ async function render(
           <AgentPromptInput
             userId="ime-test"
             text={text}
-            skill={
-              skillName
-                ? {
-                    id: 'test-skill',
-                    name: skillName,
-                    revision: 'one',
-                    description: '测试技能',
-                    placeholder: '创作要求',
-                    output: 'text-draft',
-                  }
-                : undefined
-            }
+            skill={skillName ? { ...skill, name: skillName } : undefined}
             maxImages={4}
             documentLimits={{ count: 10, singleMB: 20, totalMB: 50 }}
             imageLimitMessage="最多 4 张图片"
@@ -305,6 +303,76 @@ it('defers an external draft replacement until composition ends', async () => {
   expect(changed).not.toHaveBeenCalled()
 })
 
+it.each([true, false])('shows the skill hint outside the empty draft (home: %s)', async (home) => {
+  await render('', undefined, { home })
+  await render('', skill.name, { home })
+  const editor = current()
+  const hint = () => editor.view.dom.querySelector<HTMLElement>('[data-skill-placeholder]')
+  expect(hint()?.dataset.skillPlaceholder).toBe(skill.placeholder)
+  expect(editor.getText()).toBe('')
+  expect(editor.getHTML()).not.toContain(skill.placeholder)
+  expect(changed).not.toHaveBeenCalled()
+  expect(host.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(true)
+
+  await act(async () => editor.commands.insertContent('产品广告'))
+  expect(hint()).toBeNull()
+  expect(changed).toHaveBeenLastCalledWith([{ type: 'text', text: '产品广告' }])
+  await act(async () => editor.commands.deleteRange({ from: 2, to: editor.state.selection.from }))
+  expect(hint()?.dataset.skillPlaceholder).toBe(skill.placeholder)
+  expect(changed).toHaveBeenLastCalledWith([])
+  await render('', undefined, { home })
+  expect(hint()).toBeNull()
+})
+
+it('restores the hint when undo brings back the only skill token', async () => {
+  await render('', skill.name)
+  const editor = current()
+  await act(async () => editor.commands.deleteRange({ from: 1, to: 2 }))
+  await render('')
+  await act(async () => editor.commands.undo())
+  await render('', skill.name)
+  expect(editor.view.dom.querySelector('[data-skill-placeholder]')).not.toBeNull()
+  expect(editor.getText()).toBe('')
+  expect(changed).not.toHaveBeenCalled()
+})
+
+it('places the caret after real text restored with a skill', async () => {
+  await render('')
+  await render('创作要求', skill.name)
+  const editor = current()
+  await act(async () => editor.commands.insertContent('补充'))
+  expect(editor.state.doc.firstChild?.firstChild?.type.name).toBe('agentSkill')
+  expect(editor.getText()).toBe('创作要求补充')
+})
+
+it('returns the browser caret to the right of the skill when the picker closes', async () => {
+  const select = vi.fn<(id: string) => void>()
+  const picker = (open: boolean) => (
+    <SkillPicker
+      home={false}
+      skills={[skill]}
+      value={open ? '' : skill.id}
+      onChange={select}
+      open={open}
+      onOpenChange={() => {}}
+      onStyleChange={() => {}}
+      disabled={false}
+    />
+  )
+  await render('')
+  const editor = current()
+  await act(async () => editor.view.focus())
+  await render('', undefined, { leadingAction: picker(true) })
+  // Commit the controlled picker change before the focus frame, just as the workspace does.
+  act(() => document.querySelector<HTMLButtonElement>('[role="option"]')!.click())
+  await render('', skill.name, { leadingAction: picker(false) })
+  await act(async () => new Promise(requestAnimationFrame))
+  expect(select).toHaveBeenCalledWith(skill.id)
+  expect(editor.view.hasFocus()).toBe(true)
+  const selection = document.getSelection()!
+  expect(editor.view.posAtDOM(selection.anchorNode!, selection.anchorOffset)).toBe(2)
+})
+
 it('updates skills in place without replacing text or breaking reference history', async () => {
   await render('正文')
   const editor = current()
@@ -445,4 +513,34 @@ it('rechecks existing files on a model change and blocks Enter without clearing 
   expect(host.textContent).toContain('brief.pdf')
   await pressEnter()
   expect(submitted).toHaveBeenCalledOnce()
+})
+
+it('opens skills only for a plain slash in an empty editor and keeps hints out of the draft', async () => {
+  const onOpenSkills = vi.fn<() => void>()
+  await render('', undefined, { onOpenSkills })
+  expect(current().getText()).toBe('')
+  const slash = async (options: KeyboardEventInit = {}) => {
+    const event = new KeyboardEvent('keydown', {
+      key: '/',
+      bubbles: true,
+      cancelable: true,
+      ...options,
+    })
+    await act(async () => current().view.dom.dispatchEvent(event))
+    return event.defaultPrevented
+  }
+  await slash({ isComposing: true })
+  await slash({ metaKey: true })
+  expect(onOpenSkills).not.toHaveBeenCalled()
+  expect(await slash()).toBe(true)
+  expect(onOpenSkills).toHaveBeenCalledTimes(1)
+  await act(async () =>
+    host.querySelector<HTMLButtonElement>('button[aria-label="使用技能"]')!.click(),
+  )
+  expect(onOpenSkills).toHaveBeenCalledTimes(2)
+  expect(changed).not.toHaveBeenCalled()
+  await render('https:', undefined, { onOpenSkills })
+  expect(await slash()).toBe(false)
+  expect(onOpenSkills).toHaveBeenCalledTimes(2)
+  expect(submitted).not.toHaveBeenCalled()
 })

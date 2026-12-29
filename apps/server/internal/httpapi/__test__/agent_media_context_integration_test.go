@@ -38,6 +38,7 @@ func exerciseAgentMediaContext(
 	if err != nil {
 		t.Fatal(err)
 	}
+	publishScenarioModel(t, catalog, image.ID)
 	available, err := catalog.Public(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -68,6 +69,20 @@ func exerciseAgentMediaContext(
 		}
 		switch calls.Add(1) {
 		case 1:
+			var payload struct {
+				Tools []struct{ Function struct{ Name string } }
+			}
+			if err := json.Unmarshal(body, &payload); err != nil {
+				return nil, err
+			}
+			names := make(map[string]bool)
+			for _, tool := range payload.Tools {
+				names[tool.Function.Name] = true
+			}
+			if !names["ogc_create_media"] || !names["ogc_create_media_batch"] ||
+				names["ogc_read_canvas"] || names["ogc_propose_edits"] || names["ogc_arrange_canvas"] {
+				return nil, errors.New("unexpected media or canvas tools for a standalone request")
+			}
 			if bytes.Contains(body, []byte("4MP")) {
 				return nil, errors.New("unrequested resolution leaked into the initial prompt")
 			}

@@ -359,7 +359,8 @@ func (s *Service) tool(tx *gorm.DB, rid, callID, name string, args json.RawMessa
 	}
 	var value any
 	code := ""
-	switch name {
+	handler := currentToolName(name)
+	switch handler {
 	case "studio_read_scene", "studio_build_scene", "studio_edit_scene":
 		value, code, e = s.studioTool(tx, r, step, name, args)
 		if e != nil {
@@ -379,18 +380,18 @@ func (s *Service) tool(tx *gorm.DB, rid, callID, name string, args json.RawMessa
 		if e != nil {
 			return nil, e
 		}
-	case "canvas_get_state", "canvas_read_text", "canvas_apply_ops", "canvas_arrange_nodes", "canvas_get_operation":
-		value, code, e = s.canvasTool(tx, &r, &step, name, args)
+	case readCanvasTool, "canvas_read_text", proposeEditsTool, arrangeCanvasTool, "canvas_get_operation":
+		value, code, e = s.canvasTool(tx, &r, &step, handler, args)
 		if e != nil {
 			return nil, e
 		}
-	case "generate_media_batch":
+	case createMediaBatchTool:
 		value, code, e = s.mediaBatchTool(tx, &r, &step, args)
 		if e != nil {
 			return nil, e
 		}
-	case "generate_media", "get_media_result":
-		value, code, e = s.mediaTool(tx, &r, &step, name, args)
+	case createMediaTool, "get_media_result":
+		value, code, e = s.mediaTool(tx, &r, &step, handler, args)
 		if e != nil {
 			return nil, e
 		}
@@ -479,7 +480,7 @@ func (s *Service) tool(tx *gorm.DB, rid, callID, name string, args json.RawMessa
 			if err != nil {
 				return nil, err
 			}
-			if settled || name == "generate_media_batch" {
+			if settled || handler == createMediaBatchTool {
 				return result, nil
 			}
 		}

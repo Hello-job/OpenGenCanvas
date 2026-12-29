@@ -3,6 +3,7 @@ import { act, useState } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AgentReasoningControl } from '@/pages/agent/components/composer/agent-reasoning-control'
+import { reasoningSettings } from '@/pages/agent/utils/reasoning'
 import type { AgentCatalog, AgentMediaOptions } from '@opengencanvas/client/types/agent'
 
 const model: AgentCatalog['models'][number] = {
@@ -64,14 +65,12 @@ function Control({
   const [value, setValue] = useState(initial)
   return (
     <AgentReasoningControl
-      model={selected}
-      value={value}
+      settings={reasoningSettings(selected, value)}
       onChange={(next) => {
         changed(next)
         setValue(next)
       }}
       open={open}
-      onOpenChange={() => {}}
       disabled={disabled}
     />
   )
@@ -119,6 +118,29 @@ it('locks the choice while a request is in flight', async () => {
     slider.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true })),
   )
   expect(changed).not.toHaveBeenCalled()
+})
+
+it('shows the particle flow only at the highest published level and removes it on step down', async () => {
+  const selected: typeof model = { ...model, allowedReasoningEfforts: ['max', 'high', 'low'] }
+  await act(async () => root.render(<Control selected={selected} initial="high" />))
+  const slider = host.querySelector<HTMLElement>('[role="slider"]')!
+  slider.focus()
+  const particles = () => host.querySelector('canvas[data-slot="reasoning-wave"]')
+  const fill = host.querySelector<HTMLElement>('[data-slot="range-slider-fill"]')!
+  const handle = slider.querySelector('[data-slot="range-slider-handle"]')
+  expect(handle).not.toBeNull()
+  expect(particles()).toBeNull()
+  for (const key of ['End', 'ArrowLeft']) {
+    await act(async () =>
+      slider.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })),
+    )
+    expect(!!particles()).toBe(key === 'End')
+    expect(host.querySelector('[data-slot="range-slider-fill"]')).toBe(fill)
+    expect(fill.style.width).toBe('')
+    expect(slider.querySelector('[data-slot="range-slider-handle"]')).toBe(handle)
+    expect(document.activeElement).toBe(slider)
+  }
+  expect(changed.mock.calls).toEqual([['max'], ['high']])
 })
 
 it('keeps the selected energy level while closed without inventing stops or changing the saved default', async () => {

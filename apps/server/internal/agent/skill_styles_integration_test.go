@@ -147,7 +147,7 @@ func exerciseStyleGeneration(t *testing.T, skillID, styleID string) {
 		}
 	}
 	step := Step{RunID: run.ID, Attempt: 1, MaxAttempts: 1, Kind: "tool",
-		CallID: id(), Name: "generate_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
+		CallID: id(), Name: "ogc_create_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
 	requireOrchestration(t, s.DB.ORM.Create(&step).Error)
 	var proposal any
 	var code string
@@ -262,7 +262,7 @@ func testStyleCanvasPersistence(t *testing.T, f *orchestrationFixture, input Inp
 	run, err := s.Accept(ctx, f.user, input)
 	requireOrchestration(t, err)
 	step := Step{RunID: run.ID, Attempt: 1, MaxAttempts: 1, Kind: "tool",
-		CallID: id(), Name: "generate_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
+		CallID: id(), Name: "ogc_create_media", Status: "sending", Outcome: "pending", InputHash: "fixture"}
 	requireOrchestration(t, s.DB.ORM.Create(&step).Error)
 	var request MediaRequest
 	requireOrchestration(t, s.DB.ORM.Transaction(func(tx *gorm.DB) error {

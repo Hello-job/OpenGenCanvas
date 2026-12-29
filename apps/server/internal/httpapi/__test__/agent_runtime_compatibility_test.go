@@ -6,8 +6,17 @@ import (
 	"opengencanvas.local/server/internal/agent"
 )
 
+// The simulated provider uses the v8 namespaces independently of the server.
+const (
+	v8CanvasScope   = "canvas_"
+	v8GenerateScope = "generate_"
+	v8ReadCanvas    = v8CanvasScope + "get_state"
+	v8ArrangeCanvas = v8CanvasScope + "arrange_nodes"
+	v8CreateMedia   = v8GenerateScope + "media"
+)
+
 // These fixtures exercise already-accepted v8 requests and their frozen async
-// semantics. New v9 completion-tool journeys are covered separately; production
+// semantics. Current completion-tool journeys are covered separately; production
 // has no endpoint that can alter a frozen snapshot.
 func useAsynchronousMediaSnapshot(t *testing.T, s *agent.Service, run agent.Run) {
 	t.Helper()

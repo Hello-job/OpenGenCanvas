@@ -60,7 +60,10 @@ export function useAgentPromptSync(editor: Editor | null, options: PromptSyncOpt
           { emitUpdate: false },
         )
         const end = editor.state.doc.content.size - 1
-        editor.commands.setTextSelection({ from: Math.min(from, end), to: Math.min(to, end) })
+        // A restored draft can include a new skill before the old caret position.
+        editor.commands.setTextSelection(
+          skillChanged && next.skill ? end : { from: Math.min(from, end), to: Math.min(to, end) },
+        )
         state.current.published = incoming
       }
 
@@ -116,6 +119,10 @@ export function useAgentPromptSync(editor: Editor | null, options: PromptSyncOpt
           })
       })
       if (tr.docChanged) editor.view.dispatch(tr)
+      else if (incoming.skill && incoming.skill !== received.skill && !parts.length) {
+        // Undo can restore the token before React supplies the skill's placeholder.
+        editor.view.updateState(editor.state)
+      }
     }
     const publish = () => {
       const next = latest.current

@@ -8,7 +8,7 @@ import type {
   AgentInteraction,
 } from '@opengencanvas/client/types/agent'
 
-const step = (id: number, name = 'canvas_get_state', outcome: AgentStep['outcome'] = 'success') =>
+const step = (id: number, name = 'ogc_read_canvas', outcome: AgentStep['outcome'] = 'success') =>
   ({
     id,
     kind: 'tool',
@@ -25,7 +25,7 @@ const detail = (steps: AgentStep[], interactions: AgentInteraction[] = []) =>
   }) as unknown as AgentRunDetail
 
 describe('Run activity timeline', () => {
-  it.each(['generate_media', 'generate_media_batch'])(
+  it.each(['ogc_create_media', 'ogc_create_media_batch'])(
     'keeps %s size corrections internal and shows submitted failures',
     (name) => {
       const invalid = { ...step(2, name, 'error'), errorCode: 'invalid_tool_arguments' }
@@ -42,7 +42,7 @@ describe('Run activity timeline', () => {
       expect(agentFeed(d, [failed], [])[0]).toMatchObject({ item: { media: failed } })
     },
   )
-  it.each(['canvas_apply_ops', 'canvas_arrange_nodes'])(
+  it.each(['ogc_propose_edits', 'ogc_arrange_canvas'])(
     'omits stale %s proposals before and after rereading without hiding save conflicts',
     (name) => {
       const stale = { ...step(2, name, 'error'), errorCode: 'canvas_revision_changed' }
@@ -106,7 +106,7 @@ describe('Run activity timeline', () => {
         step(1, 'read_skill_file'),
         step(2, 'read_skill_file', 'error'),
         step(3, 'read_skill_file'),
-        step(4, 'canvas_get_state'),
+        step(4, 'ogc_read_canvas'),
         step(5, 'read_skill_file'),
       ]),
       [],
@@ -213,7 +213,7 @@ describe('Run activity timeline', () => {
       permissionMode: 'manual',
       canvasId: 'canvas',
     } as AgentMediaRequest
-    const d = detail([step(1), step(2, 'generate_media')])
+    const d = detail([step(1), step(2, 'ogc_create_media')])
     expect(agentFeed(d, [media], []).map((item) => item.kind)).toEqual(['operations', 'message'])
     const completed = {
       ...media,
@@ -232,7 +232,7 @@ describe('Run activity timeline', () => {
     expect(saved[1].kind === 'message' && saved[1].item.media?.id).toBe('media')
   })
   it('does not hide failed generation, conflicts or a standalone result in the operation feed', () => {
-    const d = detail([step(1, 'generate_media')])
+    const d = detail([step(1, 'ogc_create_media')])
     for (const status of ['failed', 'uncertain', 'succeeded'] as const) {
       const request = { stepId: 1, status: 'approved', generation: { status } } as AgentMediaRequest
       expect(agentFeed(d, [request], [])[0].kind).toBe('message')
@@ -252,9 +252,9 @@ describe('Run activity timeline', () => {
       status: 'pending',
       permissionMode: 'manual',
     } as AgentCanvasOperation
-    expect(agentFeed(detail([step(1, 'canvas_apply_ops')]), [], [op])[0].kind).toBe('message')
+    expect(agentFeed(detail([step(1, 'ogc_propose_edits')]), [], [op])[0].kind).toBe('message')
     expect(
-      agentFeed(detail([step(1, 'canvas_apply_ops')]), [], [{ ...op, status: 'applied' }])[0].kind,
+      agentFeed(detail([step(1, 'ogc_propose_edits')]), [], [{ ...op, status: 'applied' }])[0].kind,
     ).toBe('operations')
   })
 })

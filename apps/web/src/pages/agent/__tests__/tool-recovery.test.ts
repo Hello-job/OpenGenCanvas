@@ -61,7 +61,7 @@ describe('confirmed tool recovery', () => {
   })
   it('never treats completed images or an empty plan as a recovered plan', () => {
     const detail = fixture([{ title: '包装计划', status: 'in_progress' }], [])
-    detail.steps.push({ id: 3, name: 'generate_media', outcome: 'success' } as AgentStep)
+    detail.steps.push({ id: 3, name: 'ogc_create_media', outcome: 'success' } as AgentStep)
     expect(recoveredToolSteps(detail)).toEqual([])
   })
   it('retains lost real dependencies, wrong artifacts and ambiguous targets', () => {

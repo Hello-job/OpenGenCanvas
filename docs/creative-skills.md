@@ -98,9 +98,9 @@ IP 系列来自 12 月 2 日整理的品牌 IP 技能包，专项改编自 [bran
 
 ## 工具适配
 
-- 原 question → request_user_input；原画布工具 → 现有 canvas_*，沿用归属、revision 和保存确认。
-- 图片/视频 → generate_media / generate_media_batch，使用本轮候选的真实模型 ID，遵循上述选模规则。
-- 配音/音乐/音效 → generate_media(kind=audio)，audioMode 来自模型。音频候选必须明确选择，恢复会话不自动启用。
+- 原 question → request_user_input；原画布工具 → 本次授权的画布读写工具，沿用归属、revision 和保存确认。
+- 图片/视频 → ogc_create_media / ogc_create_media_batch，使用本轮候选的真实模型 ID，遵循上述选模规则。
+- 配音/音乐/音效 → ogc_create_media(kind=audio)，audioMode 来自模型。音频候选必须明确选择，恢复会话不自动启用。
   list_audio_voices 查询本人可用音色；音色克隆仍走产品原生音色库。审批、队列、归档、重复请求与未知结果规则保持一致。
 - 草稿 → save_creative_draft；代码、HTML、SVG、字幕文本 → save_session_file；脚本输出 → execute_skill_script。
   输出保存到 agent_skill_outputs，受用户配额控制，有同一工具调用的幂等回执和用户鉴权下载。

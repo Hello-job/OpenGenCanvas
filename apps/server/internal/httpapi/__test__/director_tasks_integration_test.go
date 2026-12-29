@@ -219,7 +219,7 @@ func TestDirectorTasksIntegration(t *testing.T) {
 		raw, _ := io.ReadAll(req.Body)
 		var body map[string]json.RawMessage
 		must(json.Unmarshal(raw, &body))
-		if len(body["tools"]) != 0 || bytes.Contains(body["messages"], []byte("generate_media")) {
+		if len(body["tools"]) != 0 || bytes.Contains(body["messages"], []byte("ogc_create_media")) {
 			t.Fatal("director inherited general Agent tools")
 		}
 		if string(body["thinking"]) != `{"type":"disabled"}` || string(body["max_tokens"]) != "4096" || !bytes.Contains(body["messages"], []byte("upsert")) {

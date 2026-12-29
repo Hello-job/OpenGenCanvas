@@ -81,7 +81,7 @@ func serveBudgetBrowser(t *testing.T, ctx context.Context, r *gin.Engine, accoun
 				"prompt": fmt.Sprintf("第 %d 批第 %d 张", n, i)})
 		}
 		call := map[string]any{"index": 0, "id": fmt.Sprintf("batch_%d", n), "type": "function",
-			"function": map[string]any{"name": "generate_media_batch",
+			"function": map[string]any{"name": "ogc_create_media_batch",
 				"arguments": mustJSON(map[string]any{"items": items})}}
 		return recoverySSE(map[string]any{"tool_calls": []any{call}}, "tool_calls"), nil
 	})}

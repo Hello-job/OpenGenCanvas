@@ -14,7 +14,7 @@ func (s *Service) recordArgumentFailure(tx *gorm.DB, r *Run, step *Step, snap sn
 	const code = "invalid_tool_arguments"
 	const warnAt = 3 // Versioned with the harness-v2 execution snapshot.
 	count := 0
-	if snap.RuntimeRevision == runtimeRevision || snap.RuntimeRevision == imageCrewRuntime {
+	if rev := runtimeFamily(snap.RuntimeRevision); rev == runtimeRevision || rev == imageCrewRuntime {
 		count = 1
 		var previous Step
 		err := tx.Select("name,input_hash,error_code,result").Where("run_id=? AND kind='tool' AND id<?", r.ID, step.ID).

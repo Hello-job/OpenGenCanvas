@@ -101,7 +101,7 @@ describe('Agent meeting on the canvas', () => {
       )
     }
     act(() => root.render(<Launcher meeting={false} />))
-    const orb = host.querySelector('[aria-controls="canvas-agent-panel"]')
+    const orb = host.querySelector('[aria-controls="ogc-canvas-assistant"]')
     expect(orb).not.toBeNull()
     expect(host.querySelectorAll('button')).toHaveLength(1)
     expect(entry.current).toBe(orb)

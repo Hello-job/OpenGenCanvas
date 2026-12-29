@@ -69,13 +69,13 @@ func (f *imageAcceptanceHTTP) mixedReply(mode string, history []harnessChatMessa
 	}
 	switch calls - offset {
 	case 0:
-		return tool("canvas_get_state", map[string]any{})
+		return tool("ogc_read_canvas", map[string]any{})
 	case 1:
 		items := []any{}
 		for _, shot := range []string{mixedFirst, mixedSecond} {
 			items = append(items, map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": shot})
 		}
-		return tool("generate_media_batch", map[string]any{"items": items})
+		return tool("ogc_create_media_batch", map[string]any{"items": items})
 	case 2:
 		var answered bool
 		var batch struct{ Requests []agent.MediaRequest }
@@ -116,7 +116,7 @@ func (f *imageAcceptanceHTTP) mixedReply(mode string, history []harnessChatMessa
 		}
 		row := batch.Requests[want]
 		if row.Kind == "image" && row.CanvasResultState == "saved" && row.CanvasNodeID != nil {
-			return tool("generate_media", map[string]any{"kind": "video", "modelId": f.video.ID, "prompt": mode,
+			return tool("ogc_create_media", map[string]any{"kind": "video", "modelId": f.video.ID, "prompt": mode,
 				"referenceNodeIds": []string{*row.CanvasNodeID}})
 		}
 		return nil, "", errors.New("missing selected saved image in model context")

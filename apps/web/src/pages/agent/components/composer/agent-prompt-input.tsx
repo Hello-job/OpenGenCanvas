@@ -17,6 +17,7 @@ import { baseKeymap } from '@tiptap/pm/commands'
 import { keymap } from '@tiptap/pm/keymap'
 import {
   EditorContent,
+  EditorContext as TiptapEditorContext,
   ReactNodeViewRenderer,
   useEditor,
   type UseEditorOptions,
@@ -59,6 +60,7 @@ import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ReferencePicker } from '@/components/prompt/reference-picker'
 import { AgentImageReferences } from './agent-image-references'
+import { AgentPromptHints, skillPlaceholder } from './agent-prompt-hints'
 import { AgentSkillToken } from './agent-skill-token'
 import { useAgentAttachmentUpload } from '@/pages/agent/hooks/use-agent-attachment-upload'
 import { useAgentPromptSync } from '@/pages/agent/hooks/use-agent-prompt-sync'
@@ -78,7 +80,7 @@ import type {
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 
 const emptyDocument = createStore(() => ({ nodes: [] as CanvasNode[] }))
-export type AgentPromptHandle = { focus: () => void }
+export type AgentPromptHandle = { focus: (position?: 'current' | 'end') => void }
 
 export function AgentPromptInput({
   userId,
@@ -94,6 +96,7 @@ export function AgentPromptInput({
   skill,
   onPartsChange,
   onSkillChange,
+  onOpenSkills,
   onBusyChange,
   disabled,
   placeholder,
@@ -119,6 +122,7 @@ export function AgentPromptInput({
   skill?: CreativeSkill
   onPartsChange: (parts: AgentPromptPart[]) => void
   onSkillChange: (id: string) => void
+  onOpenSkills?: () => void
   onBusyChange: (busy: boolean) => void
   disabled: boolean
   placeholder: string
@@ -189,6 +193,8 @@ export function AgentPromptInput({
     maxDocuments,
     imageLimitMessage,
     placeholder,
+    skill,
+    onOpenSkills,
   })
   useLayoutEffect(() => {
     interaction.current = {
@@ -200,6 +206,8 @@ export function AgentPromptInput({
       maxDocuments,
       imageLimitMessage,
       placeholder,
+      skill,
+      onOpenSkills,
     }
   })
   // oxlint-disable-next-line react/refs -- Ref reads are deferred editor callbacks; this initializer only constructs options.
@@ -359,27 +367,44 @@ export function AgentPromptInput({
     ],
     content: agentContent(draft, skill, files, imageOrder, imageNames),
     editorProps: {
+      decorations: ({ doc }) => {
+        const current = interaction.current
+        return current.disabled ? null : skillPlaceholder(doc, current.skill)
+      },
       attributes: {
         role: 'textbox',
         'aria-label': '创作要求',
         'aria-multiline': 'true',
-        class:
-          'nodrag nowheel max-h-48 min-h-12 w-full overflow-y-auto overscroll-contain bg-transparent px-2 py-1 text-sm leading-5 text-foreground outline-none focus:outline-none focus-visible:outline-none [&_p]:m-0 [&_p.is-editor-empty:first-child]:before:pointer-events-none [&_p.is-editor-empty:first-child]:before:float-left [&_p.is-editor-empty:first-child]:before:h-0 [&_p.is-editor-empty:first-child]:before:text-muted-foreground [&_p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]',
+        class: cn(
+          'nodrag nowheel max-h-48 w-full overflow-y-auto overscroll-contain bg-transparent py-1 text-sm text-foreground outline-none focus:outline-none focus-visible:outline-none [&_p]:m-0',
+          home
+            ? 'min-h-12 px-2 leading-5 [&_p.is-editor-empty:first-child]:before:pointer-events-none [&_p.is-editor-empty:first-child]:before:float-left [&_p.is-editor-empty:first-child]:before:h-0 [&_p.is-editor-empty:first-child]:before:text-muted-foreground [&_p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]'
+            : 'min-h-[88px] px-1 leading-[22px]',
+        ),
       },
       handleKeyDown: (view, event) => {
-        if (
-          event.key !== 'Enter' ||
-          event.shiftKey ||
-          event.isComposing ||
-          view.composing ||
-          event.keyCode === 229
-        )
+        if (event.isComposing || view.composing || event.keyCode === 229 || event.shiftKey)
           return false
+        const current = interaction.current
+        if (
+          event.key === '/' &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey &&
+          !current.disabled &&
+          current.onOpenSkills &&
+          view.state.doc.firstChild?.content.size === 0 &&
+          view.state.doc.childCount === 1
+        ) {
+          event.preventDefault()
+          current.onOpenSkills()
+          return true
+        }
+        if (event.key !== 'Enter') return false
         // Enter on a focusable image token opens/locates that resource, never sends a message.
         if (event.target instanceof Element && event.target.closest('[data-type="agentImage"]'))
           return false
         event.preventDefault()
-        const current = interaction.current
         if (!current.submitDisabled && !current.disabled && !current.loading) current.onSubmit()
         return true
       },
@@ -391,14 +416,15 @@ export function AgentPromptInput({
     },
   }))
   const editor = useEditor(editorOptions)
+  const editorContext = useMemo(() => ({ editor }), [editor])
   useEffect(() => {
     if (submitLabel && editor && !disabled) editor.commands.focus('end')
   }, [submitLabel, editor, disabled])
   useImperativeHandle(
     ref,
     () => ({
-      focus: () => {
-        editor?.commands.focus('end')
+      focus: (position = 'end') => {
+        editor?.commands.focus(position === 'current' ? null : 'end')
       },
     }),
     [editor],
@@ -476,7 +502,15 @@ export function AgentPromptInput({
   }
 
   const upload = useAgentAttachmentUpload(userId, insert, onBusyChange)
+  const iconOnlySubmit = !home && !submitLabel
   const candidates = nodes.filter((node) => node.type === 'image' && node.data.result)
+  const openReferences = () => {
+    if (!editor || disabled) return
+    setAttachmentMenuOpen(false)
+    setQuery('')
+    const { from, to } = editor.state.selection
+    setPicker({ from, to })
+  }
   const attachmentMenu = (
     <Popover.Root
       open={attachmentMenuOpen && !disabled}
@@ -488,13 +522,15 @@ export function AgentPromptInput({
       <Popover.Trigger asChild>
         <IconButton
           aria-label="添加文件"
-          className={cn(
-            'size-8 rounded-lg text-soft hover:bg-contrast/5',
-            home && 'size-11 -rotate-6 rounded-[4px] bg-contrast/10 hover:rotate-0 md:h-16 md:w-12',
-          )}
+          tooltipDisabled={attachmentMenuOpen}
+          className={
+            home
+              ? 'size-11 -rotate-6 rounded-[4px] bg-contrast/10 text-soft hover:rotate-0 hover:bg-contrast/5 md:h-16 md:w-12'
+              : 'size-8 rounded-full bg-contrast/4 text-muted-foreground hover:bg-accent aria-expanded:bg-accent [&_svg]:size-4.5'
+          }
           disabled={disabled || upload.pending}
         >
-          <Plus />
+          <Plus aria-hidden />
         </IconButton>
       </Popover.Trigger>
       <Popover.Portal>
@@ -515,15 +551,7 @@ export function AgentPromptInput({
                 variant="ghost"
                 className="h-10 w-full justify-start gap-2 px-3"
                 onPointerEnter={() => setAppsMenu(false)}
-                onClick={() => {
-                  if (!editor) return
-                  setAttachmentMenuOpen(false)
-                  setQuery('')
-                  setPicker({
-                    from: editor.state.selection.from,
-                    to: editor.state.selection.to,
-                  })
-                }}
+                onClick={openReferences}
               >
                 <FolderOpen className="size-3.5" />
                 {supportsImages === false
@@ -625,13 +653,19 @@ export function AgentPromptInput({
     <div ref={composer} className={cn('mx-auto w-full max-w-[860px]', home && 'max-w-none')}>
       <PromptInput
         className={cn(
-          'border-0 bg-secondary shadow-none focus-within:bg-surface-hover light:bg-secondary light:focus-within:bg-surface-hover',
-          home &&
-            'min-h-[158px] rounded-3xl border border-line bg-field bg-[radial-gradient(ellipse_at_43%_100%,#262f34,transparent_42%),linear-gradient(105deg,#1c2329,#0f171a_24%,#212a2f_82%)] p-3 focus-within:bg-field md:p-4 light:bg-field light:bg-none light:focus-within:bg-field',
+          'shadow-none',
+          home
+            ? 'min-h-[158px] rounded-3xl border border-line bg-field bg-[radial-gradient(ellipse_at_43%_100%,#262f34,transparent_42%),linear-gradient(105deg,#1c2329,#0f171a_24%,#212a2f_82%)] p-3 focus-within:bg-field md:p-4 light:bg-field light:bg-none light:focus-within:bg-field'
+            : 'min-h-[146px] border-contrast/15 bg-canvas-prompt p-2 focus-within:border-contrast/20 light:border-border light:bg-field light:focus-within:border-border-strong',
         )}
         submitVariant={home ? 'brand' : 'primary'}
         submitLabel={submitLabel}
-        submitClassName={home ? 'size-10 rounded-full' : undefined}
+        submitTooltip={iconOnlySubmit}
+        submitClassName={cn(
+          home && 'size-10 rounded-full',
+          iconOnlySubmit &&
+            'rounded-full disabled:pointer-events-auto disabled:bg-contrast/45 disabled:text-canvas-prompt [&_svg]:size-4.5',
+        )}
         value={text}
         disabled={disabled}
         submitDisabled={submitDisabled}
@@ -748,7 +782,7 @@ export function AgentPromptInput({
         editor={
           <div className={home ? 'flex min-w-0 items-start gap-3' : undefined}>
             {home && <div className="shrink-0 p-1">{attachmentMenu}</div>}
-            <div className="min-w-0 flex-1">
+            <div className="group/prompt relative min-w-0 flex-1">
               <InlineReferencePreview
                 editor={editor}
                 items={images.map((image, index) => ({
@@ -794,6 +828,13 @@ export function AgentPromptInput({
                   upload.choose(files[0])
                 }}
               />
+              {!home && !disabled && (
+                <AgentPromptHints
+                  placeholder={placeholder}
+                  onMention={openReferences}
+                  onOpenSkills={onOpenSkills}
+                />
+              )}
               <input
                 ref={input}
                 type="file"
@@ -901,7 +942,7 @@ export function AgentPromptInput({
         leadingAction={
           <>
             {!home && attachmentMenu}
-            {leadingAction}
+            <TiptapEditorContext value={editorContext}>{leadingAction}</TiptapEditorContext>
           </>
         }
       />

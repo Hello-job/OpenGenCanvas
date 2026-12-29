@@ -1,4 +1,15 @@
 export const canvasMessages = {
+  canvasName: '画布名称',
+  untitled: '未命名画布',
+  saveStatus: {
+    loading: '加载中…',
+    saved: '已保存',
+    saving: '保存中…',
+    draft: '待保存',
+    error: '保存失败',
+    readonly: '只读',
+    conflict: '草稿冲突',
+  },
   directorDesk: {
     label: '3D 导演台',
     open: '打开 3D 导演台',

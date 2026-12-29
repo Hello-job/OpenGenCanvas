@@ -128,7 +128,7 @@ export function CanvasAgentLauncher({
         ref={trigger}
         aria-label={agentMessages.canvasPanel.label}
         aria-expanded={open}
-        aria-controls="canvas-agent-panel"
+        aria-controls="ogc-canvas-assistant"
         className={cn(
           'size-10 rounded-full border border-transparent bg-transparent p-0 hover:bg-transparent',
           open && 'border-contrast/30',
@@ -157,7 +157,7 @@ export function CanvasAgentLauncher({
         open={open}
         focusOnOpen={!crew?.meeting}
         onClose={minimize}
-        id="canvas-agent-panel"
+        id="ogc-canvas-assistant"
         label={agentMessages.canvasPanel.label}
         dockToBottom
         resizable

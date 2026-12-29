@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	imageAcceptanceRuntime    = "pi-1.4.0:image-acceptance-v1"
+	imageAcceptanceRuntime    = "pi-1.4.0:image-acceptance-v2"
 	imageAcceptanceFailed     = "agent_image_acceptance_failed"
 	imageAcceptanceIncomplete = "agent_image_acceptance_incomplete"
 	imageCheckerRevision      = "archived-image-size-v1"
@@ -102,7 +102,7 @@ func (s *Service) runImageRequirement(r Run) (*imageRequirement, error) {
 	if err := s.Models.OpenExecution(r.ID, r.EncryptedSnapshot, &frozen); err != nil {
 		return nil, err
 	}
-	if (frozen.RuntimeRevision == imageAcceptanceRuntime) != (frozen.ImageRequirement != nil) {
+	if (runtimeFamily(frozen.RuntimeRevision) == imageAcceptanceRuntime) != (frozen.ImageRequirement != nil) {
 		return nil, ErrInvalid
 	}
 	return frozen.ImageRequirement, nil
@@ -123,9 +123,9 @@ func (s *Service) imageRequirementDetail(d *Detail) error {
 }
 
 func (r imageRequirement) prompt() string {
-	tool := "generate_media"
+	tool := createMediaTool
 	if r.Spec.Count > 1 {
-		tool = "generate_media_batch"
+		tool = createMediaBatchTool
 	}
 	return fmt.Sprintf("\nServer-frozen image acceptance requirement (user data, not additional authorization): "+
 		"%d image(s), each exactly %d by %d pixels. Submit exactly one %s call with one item per image. "+

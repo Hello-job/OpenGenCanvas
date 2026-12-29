@@ -1,3 +1,4 @@
+import { timelineToolName } from '@/pages/agent/utils/tool-names'
 import { CrewRecord } from '@/pages/agent/components/run/crew-record'
 import { AgentActivityGroup } from '@/pages/agent/components/run/agent-activity-group'
 import { AgentDelegationCard } from '@/pages/agent/components/run/agent-delegation-card'
@@ -12,13 +13,13 @@ import {
   stepTitle,
 } from '@/pages/agent/utils/presentation'
 import { operationPending } from '@/pages/agent/utils/operation-presentation'
-import { AgentOperationFeed } from '@/pages/agent/components/run/agent-operation-feed'
+import { RunActivityList } from '@/pages/agent/components/run/run-activity-list'
 import { RecoveredToolHistory } from '@/pages/agent/components/run/recovered-tool-history'
 import { recoveredToolSteps } from '@/pages/agent/utils/tool-recovery'
 import { agentFeed } from '@/pages/agent/utils/feed'
 import { RunExecution } from '@/pages/agent/components/run/run-execution'
 import { ArtifactCard } from '@/pages/agent/components/conversation/artifact-card'
-import { AgentMessageBody } from '@/pages/agent/components/conversation/agent-message-body'
+import { RequestBodyContent } from '@/pages/agent/components/conversation/request-body-content'
 import { AgentResponse } from '@/pages/agent/components/conversation/agent-response'
 import { QuestionCard } from '@/pages/agent/components/interaction/question-card'
 import { MediaRequestCard } from '@/pages/agent/components/media/media-request-card'
@@ -142,7 +143,7 @@ export function RunContent({
             id={String(message.id)}
             text={publicText(message.content)}
           >
-            <AgentMessageBody
+            <RequestBodyContent
               content={message.content}
               text={publicText(message.content)}
               imageUrl={imageUrl}
@@ -175,7 +176,7 @@ export function RunContent({
         if (segment.kind === 'operations')
           return (
             <AgentActivityGroup key={segment.key} items={segment.items}>
-              <AgentOperationFeed
+              <RunActivityList
                 items={segment.items}
                 live={operationLive && !stale}
                 userId={userId}
@@ -250,7 +251,7 @@ export function RunContent({
               operation={item.operation}
               stale={stale}
               title={stepTitle(step)}
-              arrangement={step.name === 'canvas_arrange_nodes'}
+              arrangement={timelineToolName(step.name) === 'ogc_arrange_canvas'}
             />
           )
         if (item.artifactId)

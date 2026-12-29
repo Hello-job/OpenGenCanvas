@@ -1,158 +1,173 @@
 import { useEffect, useRef } from 'react'
 import { useIsPresent } from 'motion/react'
 
-import { createFragmentRenderer } from '@/lib/graphics/fragment-renderer'
+const tau = Math.PI * 2
 
-// Continuous, spatially warped color fields. No images or frame crossfades.
-const fragmentSource = `
-precision highp float;
-uniform vec2 resolution;
-uniform float time;
-
-float hash(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+// Repeatable positions keep the reduced-motion frame stable when the menu reopens.
+function samples() {
+  let state = 786
+  return () => {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0
+    return state / 4294967296
+  }
 }
 
-float noise(vec2 p) {
-  vec2 cell = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(
-    mix(hash(cell), hash(cell + vec2(1.0, 0.0)), u.x),
-    mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), u.x),
-    u.y
-  );
+function makeGrain(ctx: CanvasRenderingContext2D) {
+  const tile = document.createElement('canvas')
+  tile.width = tile.height = 64
+  const paint = tile.getContext('2d')
+  if (!paint) return null
+  const random = samples()
+  const pixels = paint.createImageData(64, 64)
+  for (let i = 0; i < pixels.data.length; i += 4) {
+    const shade = random() < 0.5 ? 0 : 255
+    pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = shade
+    pixels.data[i + 3] = random() * 7
+  }
+  paint.putImageData(pixels, 0, 0)
+  return ctx.createPattern(tile, 'repeat')
 }
 
-float flow(vec2 p) {
-  return noise(p) * 0.57 + noise(p * 2.03 + 4.7) * 0.28 + noise(p * 4.07 + 9.2) * 0.15;
+function makeDots(width: number) {
+  const random = samples()
+  // Stagger three independently moving layers so the dots never all bunch up.
+  const perLayer = Math.max(1, Math.round(width / 26))
+  return Array.from({ length: perLayer * 3 }, (_, i) => ({
+    start: (Math.floor(i / 3) + 0.1 + random() * 0.8) / perLayer,
+    speed: 15 + (i % 3) * 10,
+    phase: random() * tau,
+    y: 0.21 + random() * 0.58,
+    radius: 0.64 + random() * 0.68,
+  }))
 }
 
-float cloud(vec2 p, vec2 center, vec2 radius) {
-  vec2 q = (p - center) / radius;
-  return exp(-dot(q, q) * 1.8);
+function drawFlow(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  dots: ReturnType<typeof makeDots>,
+  grain: CanvasPattern | null,
+  agentColor: string,
+  time: number,
+) {
+  const phase = (time * tau) / 9
+  const gradient = ctx.createLinearGradient(0, 0, width, 0)
+  gradient.addColorStop(0, '#2bbfa0')
+  gradient.addColorStop(0.16 + 0.055 * Math.sin(phase), agentColor)
+  gradient.addColorStop(0.38 + 0.07 * Math.sin(phase * 1.4), '#099e97')
+  gradient.addColorStop(0.6 + 0.09 * Math.sin(phase), '#056d80')
+  gradient.addColorStop(0.86 + 0.06 * Math.sin(phase * 1.6), '#108ba0')
+  gradient.addColorStop(1, '#105f7c')
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, width, height)
+
+  // Soft pools of light move at different speeds from the foreground dots.
+  function haze(x: number, y: number, color: string) {
+    ctx.save()
+    ctx.translate(x * width, y * height)
+    ctx.scale(width * 0.32, height * 1.4)
+    const tint = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
+    tint.addColorStop(0, color)
+    tint.addColorStop(1, color.slice(0, 7) + '00')
+    ctx.fillStyle = tint
+    ctx.fillRect(-1, -1, 2, 2)
+    ctx.restore()
+  }
+  haze(0.06 + 0.13 * Math.sin(phase * 1.4), 0.28 * Math.sin(phase), '#9af5d467')
+  haze(0.67 + 0.16 * Math.sin(phase * 1.6), 1 + 0.23 * Math.sin(phase * 2), '#44dded62')
+
+  if (grain) {
+    ctx.save()
+    ctx.resetTransform()
+    ctx.fillStyle = grain
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+    ctx.restore()
+  }
+
+  ctx.fillStyle = '#fff'
+  for (const dot of dots) {
+    const progress = (dot.start + (time * dot.speed) / width) % 1
+    const y = height * (dot.y + Math.sin(dot.phase + time * 1.4) * 0.085)
+    const opacity = 0.66 + 0.32 * Math.sin(dot.phase + time * 1.9)
+    ctx.globalAlpha = opacity * Math.min(1, progress * 24, (1 - progress) * 24)
+    ctx.beginPath()
+    ctx.arc(progress * width, y, dot.radius, 0, tau)
+    ctx.fill()
+  }
+  ctx.globalAlpha = 1
 }
-
-void main() {
-  vec2 uv = gl_FragCoord.xy / resolution;
-  float t = time;
-  vec2 warp = vec2(
-    flow(uv * vec2(3.5, 2.2) + vec2(-t * 0.19, t * 0.13)),
-    flow(uv * vec2(3.1, 2.6) + vec2(t * 0.16, -t * 0.17) + 7.3)
-  ) - 0.5;
-  vec2 p = uv + warp * vec2(0.22, 0.48);
-
-  vec2 blue = vec2(0.12 + 0.07 * sin(t * 0.45), 0.35 + 0.24 * cos(t * 0.62));
-  vec2 violet = vec2(0.35 + 0.09 * cos(t * 0.37 + 0.9), 0.65 + 0.23 * sin(t * 0.55 + 1.2));
-  vec2 pink = vec2(0.63 + 0.10 * sin(t * 0.51 + 0.8), 0.64 + 0.26 * cos(t * 0.42 + 2.0));
-  vec2 coral = vec2(0.92 + 0.05 * cos(t * 0.36), 0.24 + 0.20 * sin(t * 0.57 + 1.3));
-  vec2 lilac = vec2(0.46 + 0.10 * sin(t * 0.43 + 2.0), 0.17 + 0.14 * cos(t * 0.73));
-  float b = cloud(p, blue, vec2(0.28, 0.65));
-  float v = cloud(p, violet, vec2(0.26, 0.63));
-  float f = cloud(p, pink, vec2(0.30, 0.66));
-  float c = cloud(p, coral, vec2(0.23, 0.57));
-  float l = cloud(p, lilac, vec2(0.27, 0.47));
-  vec3 color = (
-    vec3(0.49, 0.37, 0.93) * 0.10 +
-    vec3(0.25, 0.40, 1.00) * b +
-    vec3(0.55, 0.30, 0.97) * v +
-    vec3(1.00, 0.30, 0.72) * f +
-    vec3(1.00, 0.59, 0.57) * c +
-    vec3(0.73, 0.50, 1.00) * l
-  ) / (0.10 + b + v + f + c + l);
-
-  float glow = cloud(p, blue + vec2(0.01, 0.19), vec2(0.11, 0.28)) * 0.55;
-  glow += cloud(p, lilac + vec2(-0.04, 0.02), vec2(0.14, 0.20)) * 0.48;
-  glow += cloud(p, pink + vec2(0.06, 0.18), vec2(0.14, 0.23)) * 0.35;
-  glow += cloud(p, coral + vec2(-0.02, -0.06), vec2(0.10, 0.27)) * 0.30;
-  color = mix(color, vec3(0.96, 0.91, 1.00), min(glow, 0.65));
-  gl_FragColor = vec4(color, 1.0);
-}
-`
 
 export function AgentReasoningWave({ active }: { active: boolean }) {
-  const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const phase = useRef(0)
+  const elapsed = useRef(0)
   const present = useIsPresent()
 
   useEffect(() => {
-    const element = root.current
     const surface = canvas.current
-    if (!element || !surface || !active || !present) return
+    if (!surface || !active || !present) return
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let renderer: ReturnType<typeof createFragmentRenderer>
+    const agentColor = getComputedStyle(surface).color
     let frame = 0
-    let previous = 0
+    let grain: CanvasPattern | null = null
     let visible = true
-    let unavailable = false
-    const tick = (now: number) => {
-      if (now - previous >= 1000 / 60 - 1) {
-        phase.current += Math.min((now - previous) / 1000, 0.05)
-        previous = now
-        renderer?.draw(phase.current)
-      }
-      frame = requestAnimationFrame(tick)
-    }
+    let previous = 0
     const sync = () => {
       cancelAnimationFrame(frame)
-      surface.style.opacity = '0'
-      if (document.hidden || !visible || preference.matches || unavailable) return
-      if (!renderer) {
-        try {
-          renderer = createFragmentRenderer(surface, fragmentSource)
-        } catch {
-          unavailable = true
-          return
-        }
-        unavailable = !renderer
-        renderer?.resize()
+      const { clientWidth: width, clientHeight: height } = surface
+      if (document.hidden || !visible || !width || !height) return
+      const ctx = surface.getContext('2d')
+      if (!ctx) return
+      const ratio = Math.min(window.devicePixelRatio || 1, 2)
+      const pixelWidth = Math.round(width * ratio)
+      const pixelHeight = Math.round(height * ratio)
+      if (surface.width !== pixelWidth) surface.width = pixelWidth
+      if (surface.height !== pixelHeight) surface.height = pixelHeight
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      grain ??= makeGrain(ctx)
+      const dots = makeDots(width)
+      const draw = (seconds: number) =>
+        drawFlow(ctx, width, height, dots, grain, agentColor, seconds)
+      if (preference.matches) {
+        draw(0)
+        return
       }
-      if (!renderer) return
-      renderer.draw(phase.current)
-      surface.style.opacity = '1'
+      const tick = (now: number) => {
+        if (now - previous >= 1000 / 60 - 1) {
+          elapsed.current += Math.min((now - previous) / 1000, 0.05)
+          previous = now
+          draw(elapsed.current)
+        }
+        frame = requestAnimationFrame(tick)
+      }
+      draw(elapsed.current)
       previous = performance.now()
       frame = requestAnimationFrame(tick)
     }
-    const resize = new ResizeObserver(() => {
-      renderer?.resize()
-      if (!document.hidden && visible && !preference.matches && !unavailable)
-        renderer?.draw(phase.current)
-    })
+    const resize = new ResizeObserver(sync)
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
       sync()
     })
-    const contextLost = () => {
-      unavailable = true
-      sync()
-    }
     resize.observe(surface)
-    observer.observe(element)
-    surface.addEventListener('webglcontextlost', contextLost)
+    observer.observe(surface)
     document.addEventListener('visibilitychange', sync)
     preference.addEventListener('change', sync)
     sync()
     return () => {
       cancelAnimationFrame(frame)
-      surface.style.opacity = '0'
       resize.disconnect()
       observer.disconnect()
-      surface.removeEventListener('webglcontextlost', contextLost)
       document.removeEventListener('visibilitychange', sync)
       preference.removeEventListener('change', sync)
-      renderer?.dispose()
     }
   }, [active, present])
 
   return (
-    <div
-      ref={root}
+    <canvas
+      ref={canvas}
       aria-hidden="true"
       data-slot="reasoning-wave"
-      className="pointer-events-none relative size-full overflow-hidden bg-[linear-gradient(110deg,#546cff_0%,#9c63ee_35%,#f35cbb_68%,#ff958e_100%)]"
-    >
-      <canvas ref={canvas} className="absolute inset-0 size-full opacity-0" />
-    </div>
+      className="pointer-events-none block size-full bg-[linear-gradient(90deg,#2bbfa0,currentColor_16%,#099e97_38%,#056d80_60%,#108ba0_86%,#105f7c)] text-creation-agent"
+    />
   )
 }

@@ -1,3 +1,4 @@
+import { isCanvasEdit, timelineToolName } from '@/pages/agent/utils/tool-names'
 import type {
   AgentRun,
   AgentRunDetail,
@@ -51,12 +52,16 @@ function roleOf(agentId: string): StudioRole {
 function workingMode(run: AgentRun, steps: AgentStep[]): Activity {
   const step = steps.at(-1)
   if (step?.kind === 'tool' && step.outcome === 'pending') {
-    const tool = step.name
+    const tool = timelineToolName(step.name)
     if (tool.startsWith('code_') || tool === 'execute_skill_script') return 'coding'
     if (tool.startsWith('review_') || tool.startsWith('check_')) return 'reviewing'
-    if (/^(get_|list_|read_|feishu_|inspect_|canvas_read|canvas_get|studio_read)/.test(tool))
+    if (
+      tool === 'ogc_read_canvas' ||
+      /^(get_|list_|read_|feishu_|inspect_|canvas_read|canvas_get|studio_read)/.test(tool)
+    )
       return 'reading'
-    if (tool.startsWith('canvas_') || tool.startsWith('studio_')) return 'drawing'
+    if (isCanvasEdit(tool) || tool.startsWith('canvas_') || tool.startsWith('studio_'))
+      return 'drawing'
     if (tool.startsWith('save_') || tool.startsWith('submit_')) return 'writing'
     return 'working'
   }

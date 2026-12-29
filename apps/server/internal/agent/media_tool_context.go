@@ -9,8 +9,8 @@ import (
 // The run keeps the full receipt for recovery and the UI. Pi only needs the
 // tool text and the identifiers required to inspect or reuse completed work.
 func modelMediaToolResult(name string, original json.RawMessage) json.RawMessage {
-	switch name {
-	case "list_available_models", "generate_media", "generate_media_batch", "wait_for_media", "get_media_result":
+	switch currentToolName(name) {
+	case "list_available_models", createMediaTool, createMediaBatchTool, "wait_for_media", "get_media_result":
 	default:
 		return original
 	}

@@ -16,8 +16,9 @@ const SPRING_BOUNCY = { type: 'spring', stiffness: 500, damping: 14, mass: 0.7 }
 export interface RangeSliderProps extends SliderOptions {
   /** Render a tick dot at each step. */
   showTicks?: boolean
-  variant?: 'default' | 'pill' | 'adaptive'
+  variant?: 'default' | 'pill' | 'adaptive' | 'dot'
   className?: string
+  tickClassName?: string
   fillClassName?: string
   fillContent?: ReactNode
   thumbClassName?: string
@@ -27,6 +28,7 @@ export function RangeSlider({
   showTicks = true,
   variant = 'default',
   className,
+  tickClassName,
   fillClassName,
   fillContent,
   thumbClassName,
@@ -34,8 +36,9 @@ export function RangeSlider({
 }: RangeSliderProps) {
   const pill = variant === 'pill'
   const adaptive = variant === 'adaptive'
-  const rounded = pill || adaptive
-  const handleSize = adaptive ? 36 : 32
+  const dot = variant === 'dot'
+  const rounded = pill || adaptive || dot
+  const handleSize = adaptive ? 36 : dot ? 28 : 32
   const reduce = useReducedMotion()
   const { percent, dragging, min, max, step, trackProps, sliderProps } = useSlider(options)
   const [trackWidth, setTrackWidth] = useState(292)
@@ -72,9 +75,11 @@ export function RangeSlider({
   // Match InlineSlider: the 4px handle starts 8px inside the track, and
   // the rounded fill extends 8px past its left edge. Translate a full-size
   // fill inside the 2px inset clip so its corner never stretches.
-  const fillX = useTransform(pos, (p) =>
-    p >= 100 ? '0%' : `calc(${p - 100}% + ${14 - 0.16 * p}px)`,
-  )
+  const fillX = useTransform(pos, (p) => {
+    // A dot scales around its centre. Slide the full surface without resizing its contents.
+    if (dot) return `${(Math.max(0, trackWidth - handleSize) * (p - 100)) / 100}px`
+    return p >= 100 ? '0%' : `calc(${p - 100}% + ${14 - 0.16 * p}px)`
+  })
 
   // Floor rather than round, so a range the step does not divide (0 to 10 by 4)
   // stops its dots at the last whole step instead of drawing one past max.
@@ -104,7 +109,7 @@ export function RangeSlider({
         className={cn(
           'pointer-events-none absolute inset-x-[2px] inset-y-0 overflow-hidden rounded-lg',
           rounded && 'rounded-full',
-          adaptive && 'inset-x-0',
+          (adaptive || dot) && 'inset-x-0',
         )}
       >
         <motion.div
@@ -126,6 +131,8 @@ export function RangeSlider({
           'pointer-events-none absolute inset-x-[10px] inset-y-0',
           pill && 'inset-x-4',
           adaptive && 'inset-x-[18px]',
+          dot && 'inset-x-3.5',
+          tickClassName,
         )}
       >
         {ticks.map((t) => {
@@ -152,17 +159,20 @@ export function RangeSlider({
         className={cn(
           'absolute top-1/2 left-0 h-8 w-1 rounded-full bg-foreground ring-foreground/30 ring-inset outline-none focus-visible:ring-4',
           pill && 'size-8',
-          adaptive &&
-            'group flex size-9 items-center justify-center bg-transparent focus-visible:ring-0',
-          !adaptive && thumbClassName,
+          (adaptive || dot) &&
+            'group flex items-center justify-center bg-transparent focus-visible:ring-0',
+          adaptive && 'size-9',
+          dot && 'size-7',
+          !adaptive && !dot && thumbClassName,
         )}
         style={{ x: thumbX, y: '-50%' }}
       >
-        {adaptive ? (
+        {adaptive || dot ? (
           <span
             data-slot="range-slider-handle"
             className={cn(
-              'pointer-events-none block size-7 rounded-full bg-white shadow-[inset_0_2px_4px_#0000000f,0_1px_4px_#0000001a] ring-foreground/30 group-focus-visible:ring-2',
+              'pointer-events-none block size-7 rounded-full bg-white ring-foreground/30 group-focus-visible:ring-2',
+              adaptive && 'shadow-[inset_0_2px_4px_#0000000f,0_1px_4px_#0000001a]',
               thumbClassName,
             )}
           />

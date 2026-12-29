@@ -36,7 +36,7 @@ def drive(page, cfg):
         page.locator('.react-flow__node').first.wait_for(timeout=35000)
         assert page.evaluate("performance.getEntriesByType('navigation')[0].type") == 'reload'
         page.get_by_role('button', name='Agent 创作', exact=True, expanded=False).click()
-        page.locator('#canvas-agent-panel').get_by_text(cfg['instruction'], exact=True).first.wait_for()
+        page.locator('#ogc-canvas-assistant').get_by_text(cfg['instruction'], exact=True).first.wait_for()
         assert (get(diag)['runId'], get(prefix + query)['run']['sessionId']) == (run, cfg['session'])
 
     page.goto(f'{base}/canvas/{canvas}', wait_until='domcontentloaded')
@@ -51,7 +51,7 @@ def drive(page, cfg):
     assert report.value.request.post_data_json == {'app': 'web', 'kind': 'error'}
     assert not report.value.request.header_value('referer'), 'telemetry must omit the page URL'
     source.click(timeout=8000)
-    editor = page.locator('#canvas-agent-panel [contenteditable=true]').last
+    editor = page.locator('#ogc-canvas-assistant [contenteditable=true]').last
     editor.fill(cfg['instruction'])
     with page.expect_response(lambda r: r.url.endswith('/api/v1/agent/runs') and r.request.method == 'POST',
                               timeout=15000) as accepted:

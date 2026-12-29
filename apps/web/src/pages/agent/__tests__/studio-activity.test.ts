@@ -53,7 +53,7 @@ it('uses the live step and safe activity keys, including solo and unknown tools'
   for (const [name, expected] of [
     ['code_run', 'coding'],
     ['feishu_read_document', 'reading'],
-    ['canvas_apply_ops', 'drawing'],
+    ['ogc_propose_edits', 'drawing'],
     ['some_plugin', 'working'],
   ]) {
     const frame = studioFrame(

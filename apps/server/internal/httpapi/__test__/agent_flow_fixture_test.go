@@ -21,13 +21,13 @@ func agentFlowFixtureAction(ctx context.Context, s *agent.Service, c *canvas.Ser
 	case 2:
 		return "request_user_input", map[string]any{"questions": []agent.Question{{ID: "composition", Title: "选择商品图构图", Options: []agent.QuestionOption{{ID: "wide", Label: "横向场景"}, {ID: "square", Label: "方形主图"}}, AllowCustom: true}}}, nil
 	case 3, 9:
-		return "canvas_get_state", args, nil
+		return "ogc_read_canvas", args, nil
 	case 4, 5, 6, 7:
 		args = map[string]any{"kind": "image", "prompt": fmt.Sprintf("商品场景图 %d，沿用商品参考图，保持商品身份和统一光线。", stage-3)}
 		if r.MediaOptions.ImageModels != nil && len(*r.MediaOptions.ImageModels) > 0 {
 			args["modelId"] = (*r.MediaOptions.ImageModels)[0].ID
 		}
-		return "generate_media", args, nil
+		return "ogc_create_media", args, nil
 	case 8:
 		rows, e := s.MediaRequests(ctx, r.UserID, r.SessionID)
 		if e != nil {
@@ -55,7 +55,9 @@ func agentFlowFixtureAction(ctx context.Context, s *agent.Service, c *canvas.Ser
 				ids = append(ids, *row.CanvasNodeID)
 			}
 		}
-		return "canvas_arrange_nodes", map[string]any{"revision": doc.Canvas.Revision, "nodeIds": ids, "layout": "grid"}, nil
+		return "ogc_arrange_canvas", map[string]any{
+			"revision": doc.Canvas.Revision, "nodeIds": ids, "layout": "grid",
+		}, nil
 	case 11:
 		list, e := s.Todos(ctx, r.UserID, r.SessionID)
 		if e != nil {

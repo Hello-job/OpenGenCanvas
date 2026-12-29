@@ -12,7 +12,7 @@
 | 第 2 张 | 1024 × 1024 | 960 × 1024 | `image_dimensions_mismatch` | 已保存 |
 
 - 两张图都保存实际归档素材，保留原参考图。两个生成请求均关联正式上传和保存的同一张参考素材。其他账户不能读取本 Run 或下载其成果。
-- 两张图都归档后，运行仍等待画布保存。过期版本的保存返回 409，运行继续等待。正式批次保存生效后，`generate_media_batch` 写入 `isError=true`、`complete=false` 和逐项回执，运行以 `blocked / agent_image_acceptance_failed` 结束。
+- 两张图都归档后，运行仍等待画布保存。过期版本的保存返回 409，运行继续等待。正式批次保存生效后，`ogc_create_media_batch` 写入 `isError=true`、`complete=false` 和逐项回执，运行以 `blocked / agent_image_acceptance_failed` 结束。
 - 模拟上游接到两次生成 POST，每张图各一次。回放原批量决定及 Run 请求复用原编号，无额外派发。错误尺寸出现在正式回执后，没有后续模型回合。改变原请求的要求返回 409。
 - 独立创作的两张合格图正常完成。少报一张的工具调用被拒绝，提交有效批次后的第二次批量请求也被拒绝。推理模型直接结束且未生成任何图片时，Run 为 `blocked / agent_image_acceptance_incomplete`。
 - 普通单张生成沿原合同成功完成，响应只在有图片验收要求时提供 `imageRequirement` 和 `imageAcceptance`。

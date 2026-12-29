@@ -8,7 +8,7 @@ function page(id: number, offset: number, count: number, total = 61, revision = 
     id,
     callId: `call-${id}`,
     kind: 'tool',
-    name: 'canvas_get_state',
+    name: 'ogc_read_canvas',
     outcome: 'success',
     result: {
       details: {
@@ -101,8 +101,8 @@ it('uses checkpoint arguments for historical pages and an in-flight continuation
       role: 'assistant',
       content: {
         content: [
-          { type: 'toolCall', id: 'call-1', name: 'canvas_get_state', arguments: {} },
-          { type: 'toolCall', id: 'call-2', name: 'canvas_get_state', arguments: { offset: 20 } },
+          { type: 'toolCall', id: 'call-1', name: 'ogc_read_canvas', arguments: {} },
+          { type: 'toolCall', id: 'call-2', name: 'ogc_read_canvas', arguments: { offset: 20 } },
         ],
       },
     },
@@ -128,7 +128,7 @@ it('does not combine different snapshots, targeted reads, gaps, restarts or fail
     reads(
       feed([
         page(1, 0, 20),
-        { id: 2, kind: 'tool', name: 'canvas_apply_ops' } as AgentStep,
+        { id: 2, kind: 'tool', name: 'ogc_propose_edits' } as AgentStep,
         page(3, 20, 20),
       ]),
     ),

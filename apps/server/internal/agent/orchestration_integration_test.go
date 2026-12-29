@@ -205,7 +205,7 @@ func TestAgentOrchestrationIntegration(t *testing.T) {
 		t.Fatal("public turn accepted in child", err)
 	}
 	for _, tool := range []string{"delegate_code",
-		"generate_media",
+		"ogc_create_media",
 		"execute_skill_script",
 		"manage_memory",
 		"feishu_connection"} {

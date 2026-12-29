@@ -2,7 +2,7 @@
 
 2026-10-30。修复读取画布记录的重复文案和多层折叠。
 
-- 原因：`AgentOperationFeed` 将同一 `operationSummary` 同时传给分组 header、工具 chip 和 detail；`ToolChips` 再提供分组与行两层折叠。这个层级来自 UI，非画布数据的层级。
+- 原因：`RunActivityList` 将同一 `operationSummary` 同时传给分组 header、工具 chip 和 detail；`ToolChips` 再提供分组与行两层折叠。这个层级来自 UI，非画布数据的层级。
 - 工具返回仍为 `result.details` 中的 `canvasId`、`revision`、`viewport`、`selectedNodeIds`、`nodes`、`edges`、分页/总数字段。节点包含位置、尺寸、内容摘要、生成配置和任务/素材状态。无接口或服务端行为变更。
 - 工具行直接平铺，摘要只显示一次；无详情则无展开按钮。画布读取摘要使用本次 nodes 数量，部分读取显示返回数/总数，旧记录缺数据不编造数量。只有实际修改明细或节点引用保留一层展开。错误直接可见，节点不存在明确反馈；未知错误不再引导展开空记录。
 - 复用现有 Beautiful UI 来源及 Beui Button / AgentDisclosure，无新增依赖。来源与适配见 `docs/ui-components.md`。

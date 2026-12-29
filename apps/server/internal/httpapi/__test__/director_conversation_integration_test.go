@@ -90,7 +90,7 @@ func testDirectorConversation(t *testing.T, ctx context.Context, db *database.DB
 			return map[string]any{"index": 0, "id": id, "type": "function", "function": map[string]any{"name": name, "arguments": args}}
 		}
 		if strings.Contains(user, "禁止工具") {
-			delta["tool_calls"] = []any{call("forbidden", "generate_media", `{}`)}
+			delta["tool_calls"] = []any{call("forbidden", "ogc_create_media", `{}`)}
 			finish = "tool_calls"
 		} else if strings.Contains(user, "模拟失败") {
 			delta["content"] = "输出未完成"

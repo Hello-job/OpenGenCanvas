@@ -12,6 +12,7 @@ import (
 )
 
 func settledMediaRuntime(revision string) bool {
+	revision = runtimeFamily(revision)
 	return revision == legacyMemoryRevision || revision == runtimeRevision || revision == imageCrewRuntime ||
 		revision == codeAcceptanceRuntime || revision == imageAcceptanceRuntime
 }
@@ -58,7 +59,7 @@ func (s *Service) awaitMediaTool(ctx context.Context, step Step, operation *Canv
 		if err != nil {
 			return err
 		}
-		settled = settled || locked.Name == "generate_media_batch"
+		settled = settled || currentToolName(locked.Name) == createMediaBatchTool
 		code := ""
 		if settled {
 			rows, status, err := s.mediaWaitState(tx, r, ids)
@@ -79,7 +80,7 @@ func (s *Service) awaitMediaTool(ctx context.Context, step Step, operation *Canv
 			}
 		}
 		value := map[string]any{"complete": settled && code == ""}
-		if locked.Name == "generate_media_batch" {
+		if currentToolName(locked.Name) == createMediaBatchTool {
 			value["requests"] = requests
 		} else {
 			value["request"] = requests[0]
@@ -90,8 +91,7 @@ func (s *Service) awaitMediaTool(ctx context.Context, step Step, operation *Canv
 		if code != "" {
 			value["error"], value["requiredAction"] = code, "report_to_user"
 		}
-		result = raw(map[string]any{"content": []any{map[string]any{"type": "text", "text": string(raw(value))}}, "details": value, "isError": code != ""})
-		result, err = s.completeTool(tx, &r, &locked, locked.Name, code, result)
+		result, err = s.completeTool(tx, &r, &locked, locked.Name, code, toolResult(code, value))
 		if err == nil && (code == imageAcceptanceFailed || code == "media_generation_uncertain") {
 			// The failed receipt and terminal state commit together. There is no new
 			// model turn or retry budget after settling a mismatched batch.

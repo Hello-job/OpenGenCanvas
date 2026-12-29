@@ -52,7 +52,13 @@ func exerciseCanvasReadPages(t *testing.T, ctx context.Context, service *agent.S
 		delta := map[string]any{"content": "已读取全部画布节点。"}
 		finish := "stop"
 		if calls < len(args) {
-			delta = map[string]any{"tool_calls": []any{map[string]any{"index": 0, "id": fmt.Sprintf("page_%d", calls), "type": "function", "function": map[string]any{"name": "canvas_get_state", "arguments": mustJSON(args[calls])}}}}
+			delta = map[string]any{"tool_calls": []any{map[string]any{
+				"index": 0, "id": fmt.Sprintf("page_%d", calls), "type": "function",
+				"function": map[string]any{
+					"name":      "ogc_read_canvas",
+					"arguments": mustJSON(args[calls]),
+				},
+			}}}
 			finish = "tool_calls"
 		}
 		calls++
@@ -77,7 +83,7 @@ func exerciseCanvasReadPages(t *testing.T, ctx context.Context, service *agent.S
 	pages := 0
 	seen := map[string]bool{}
 	for _, step := range detail.Steps {
-		if step.Name != "canvas_get_state" {
+		if step.Name != "ogc_read_canvas" {
 			continue
 		}
 		var result struct {

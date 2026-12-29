@@ -1,15 +1,17 @@
+import { isCanvasEdit, timelineToolName } from '@/pages/agent/utils/tool-names'
 // Presentation only: persisted business receipts remain the source of truth.
 import { stepTitle } from '@/pages/agent/utils/presentation'
 import { toolSummary } from '@/pages/agent/utils/timeline'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 import type { AgentMediaRequest, AgentCanvasOperation } from '@opengencanvas/client/types/agent'
 
 const reads = ['get_', 'read_', 'list_', 'canvas_get_', 'canvas_read_', 'studio_read_']
 
-export function operationCategory({ step, media, operation }: AgentFeedRecord) {
+export function operationCategory({ step, media, operation }: RunTimelineEntry) {
   if (media || step.name === 'save_creative_draft') return 'create'
-  if (operation || ['canvas_apply_ops', 'canvas_arrange_nodes'].includes(step.name)) return 'edit'
-  return reads.some((prefix) => step.name.startsWith(prefix))
+  if (operation || isCanvasEdit(step.name)) return 'edit'
+  const tool = timelineToolName(step.name)
+  return tool === 'ogc_read_canvas' || reads.some((prefix) => tool.startsWith(prefix))
     ? 'read'
     : 'other'
 }
@@ -21,7 +23,7 @@ export const operationCategoryLabels = {
   other: '执行工具',
 } as const
 
-function receiptState({ step, operation, media }: AgentFeedRecord) {
+function receiptState({ step, operation, media }: RunTimelineEntry) {
   if (step.result?.isError || ['interrupted', 'uncertain', 'error'].includes(step.outcome))
     return 'failed'
   switch (operation?.status) {
@@ -47,10 +49,10 @@ function receiptState({ step, operation, media }: AgentFeedRecord) {
   return generation === 'succeeded' && saved ? 'done' : 'pending'
 }
 
-export function operationFailed(item: AgentFeedRecord) {
+export function operationFailed(item: RunTimelineEntry) {
   return receiptState(item) === 'failed'
 }
-export function operationPending(item: AgentFeedRecord) {
+export function operationPending(item: RunTimelineEntry) {
   return receiptState(item) === 'pending'
 }
 
@@ -90,7 +92,7 @@ export function mediaSummary(media: AgentMediaRequest, operation?: AgentCanvasOp
   }`
 }
 
-export function operationSummary(item: AgentFeedRecord) {
+export function operationSummary(item: RunTimelineEntry) {
   const { media, operation, step } = item
   if (media) return mediaSummary(media, operation)
   if (operation)
@@ -103,7 +105,7 @@ export function operationSummary(item: AgentFeedRecord) {
 }
 
 /** Links come only from public receipts; never turn arbitrary tool input into node actions. */
-export function operationTargets(item: AgentFeedRecord) {
+export function operationTargets(item: RunTimelineEntry) {
   if (item.media?.canvasNodeId)
     return [
       {

@@ -11,7 +11,7 @@ import (
 	"opengencanvas.local/server/internal/agent/skills"
 )
 
-const codeAcceptanceRuntime = "pi-1.4.0:code-acceptance-v1"
+const codeAcceptanceRuntime = "pi-1.4.0:code-acceptance-v2"
 
 // CodeRequirementInput is an explicit, single-file acceptance contract. Model briefs cannot edit it.
 type CodeRequirementInput struct {
@@ -96,7 +96,7 @@ func (s *Service) codeRequirement(tx *gorm.DB, r Run) (*CodeRequirement, error) 
 	if snap.CodeRequirementID == "" {
 		return nil, nil
 	}
-	if snap.RuntimeRevision != codeAcceptanceRuntime {
+	if runtimeFamily(snap.RuntimeRevision) != codeAcceptanceRuntime {
 		return nil, errors.New("agent_runtime_revision_changed")
 	}
 	var requirement CodeRequirement

@@ -8,7 +8,7 @@ test('upstream compaction keeps a large tool result together with its assistant 
     { role: 'user', content: 'old context '.repeat(5000), timestamp: 1 },
     {
       role: 'assistant',
-      content: [{ type: 'toolCall', id: 'read-1', name: 'canvas_get_state', arguments: {} }],
+      content: [{ type: 'toolCall', id: 'read-1', name: 'ogc_read_canvas', arguments: {} }],
       api: 'openai-completions',
       provider: 'opengencanvas',
       model: 'fixture',
@@ -26,7 +26,7 @@ test('upstream compaction keeps a large tool result together with its assistant 
     {
       role: 'toolResult',
       toolCallId: 'read-1',
-      toolName: 'canvas_get_state',
+      toolName: 'ogc_read_canvas',
       content: [{ type: 'text', text: 'node data '.repeat(5000) }],
       isError: false,
       timestamp: 3,

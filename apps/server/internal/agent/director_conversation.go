@@ -67,7 +67,14 @@ func executionDefinitions(snap snapshot, r Run) []toolDefinition {
 }
 
 func mainExecutionDefinitions(snap snapshot, r Run) []toolDefinition {
-	defs := append(toolDefinitions(r), pluginDefinitions(snap)...)
+	defs := toolDefinitions(r)
+	if usesPreviousToolNames(snap.RuntimeRevision) {
+		for i := range defs {
+			defs[i].Name = snap.builtInText(defs[i].Name)
+			defs[i].Description = snap.builtInText(defs[i].Description)
+		}
+	}
+	defs = append(defs, pluginDefinitions(snap)...)
 	if snap.IPReview && r.ParentRunID == nil {
 		defs = append(defs, ipReviewDefinition(snap.IPDeliveryVersion))
 	}
@@ -79,7 +86,7 @@ func mainExecutionDefinitions(snap snapshot, r Run) []toolDefinition {
 	if canDirectImages(snap, r) {
 		defs = append(defs, imageDelegationDefinition())
 		for _, def := range defs {
-			if def.Name == "generate_media" {
+			if currentToolName(def.Name) == createMediaTool {
 				// The batch item references this same schema.
 				def.Parameters["properties"].(map[string]any)["crewLead"] = map[string]any{
 					"type": "string", "enum": []string{"main", artAgent, cameraAgent},

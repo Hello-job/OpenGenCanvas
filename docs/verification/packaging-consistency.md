@@ -4,7 +4,7 @@
 
 ## 现场原因
 
-现有记录中，两次`canvas_arrange_nodes`失败代码均为`canvas_revision_changed`。
+现有记录中，两次`ogc_arrange_canvas`失败代码均为`canvas_revision_changed`。
 第一次读取revision193，随后保存到196；第二次读取196，随后保存到200。
 该时间段保存回执没有节点增删改，只有视口平移和缩放。
 之后一次模型请求未得到确认，使整个运行转为`agent_result_uncertain`，已成功生成的素材仍在。

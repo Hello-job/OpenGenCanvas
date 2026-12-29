@@ -72,4 +72,4 @@ consistent letter spacing, each spelled exactly "{WORDMARK}", no symbols, no ext
 
 ## 在 OpenGenCanvas 中制作
 
-沿用用户确认的素材和本轮所选模型，通过 generate_media 或 generate_media_batch 出图。文中的目录是素材组织示例，按会话产物 ID 复用素材，用 save_session_file 保存文件。需要拼版、拆图或取色时先核对 skill_capabilities，在可用的隔离环境中处理。按实际回执列出已完成和待补的成果。
+沿用用户确认的素材和本轮所选模型，通过 ogc_create_media 或 ogc_create_media_batch 出图。文中的目录是素材组织示例，按会话产物 ID 复用素材，用 save_session_file 保存文件。需要拼版、拆图或取色时先核对 skill_capabilities，在可用的隔离环境中处理。按实际回执列出已完成和待补的成果。

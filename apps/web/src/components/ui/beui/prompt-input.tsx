@@ -16,6 +16,7 @@ import {
   useState,
 } from 'react'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { SPRING_SWAP } from '@opengencanvas/ui/lib/beui/ease'
 import { cn } from '@opengencanvas/ui/lib/utils'
 
@@ -43,6 +44,7 @@ export interface PromptInputProps extends Omit<
   submitVariant?: 'primary' | 'brand'
   submitClassName?: string
   submitLabel?: string
+  submitTooltip?: boolean
 }
 
 export function PromptInput({
@@ -66,6 +68,7 @@ export function PromptInput({
   submitVariant = 'primary',
   submitClassName,
   submitLabel,
+  submitTooltip = false,
   disabled,
   placeholder = '描述创作要求',
   'aria-label': ariaLabel = '创作要求',
@@ -79,6 +82,7 @@ export function PromptInput({
   const [internalValue, setInternalValue] = useState(defaultValue)
   const currentValue = value ?? internalValue
   const canSubmit = Boolean(currentValue.trim()) && !disabled && !loading && !submitDisabled
+  const SubmitButton = submitTooltip ? IconButton : Button
 
   const resizeTextarea = useCallback(() => {
     const textarea = textareaRef.current
@@ -189,7 +193,7 @@ export function PromptInput({
       >
         {!compact && leadingAction}
 
-        <Button
+        <SubmitButton
           type={loading ? 'button' : 'submit'}
           variant={loading ? 'primary' : submitVariant}
           size="icon"
@@ -221,7 +225,7 @@ export function PromptInput({
               )}
             </motion.span>
           </AnimatePresence>
-        </Button>
+        </SubmitButton>
       </div>
     </form>
   )

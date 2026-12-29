@@ -3,10 +3,10 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import { AgentOperationFeed } from '@/pages/agent/components/run/agent-operation-feed'
+import { RunActivityList } from '@/pages/agent/components/run/run-activity-list'
 import { ToolChips } from '@/components/ui/beautiful-ui/tool-chips'
 import { agentFeed } from '@/pages/agent/utils/feed'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 it('shows one skill disclosure and preserves its open state while more files arrive', async () => {
@@ -32,7 +32,7 @@ it('shows one skill disclosure and preserves its open state while more files arr
     const items = agentFeed(detail, [], []).flatMap((segment) =>
       segment.kind === 'operations' ? segment.items : [],
     )
-    return <AgentOperationFeed items={items} userId="user" stale={false} />
+    return <RunActivityList items={items} userId="user" stale={false} />
   }
   try {
     await act(async () => root.render(render(2)))
@@ -53,18 +53,18 @@ it('shows one skill disclosure and preserves its open state while more files arr
   }
 })
 
-function canvasRead(id: number, details?: Record<string, unknown>): AgentFeedRecord {
+function canvasRead(id: number, details?: Record<string, unknown>): RunTimelineEntry {
   return {
     id: String(id),
     role: 'tool',
-    step: { id, name: 'canvas_get_state', outcome: 'success', result: { details } },
-  } as unknown as AgentFeedRecord
+    step: { id, name: 'ogc_read_canvas', outcome: 'success', result: { details } },
+  } as unknown as RunTimelineEntry
 }
 
 it('shows actual read counts without nested controls or repeated receipts, including old records', () => {
   const host = document.createElement('div')
   host.innerHTML = renderToStaticMarkup(
-    <AgentOperationFeed
+    <RunActivityList
       items={[
         canvasRead(1, { nodes: [{ id: 'one' }], totalNodes: 25 }),
         canvasRead(2, { nodes: [], totalNodes: 0 }),
@@ -88,7 +88,7 @@ it('keeps failed reads visible without requiring expansion', () => {
   item.step.errorCode = 'canvas_node_not_found'
   const host = document.createElement('div')
   host.innerHTML = renderToStaticMarkup(
-    <AgentOperationFeed items={[item]} userId="user" stale={false} />,
+    <RunActivityList items={[item]} userId="user" stale={false} />,
   )
   expect(host.textContent).toContain('节点')
   expect(host.querySelector('.text-error')).not.toBeNull()

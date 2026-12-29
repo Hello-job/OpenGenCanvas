@@ -55,7 +55,7 @@ func TestCanvasNodeReadProjectionPreservesExistingContent(t *testing.T) {
 	}
 	// The read support must not extend the Agent's writable node type contract.
 	for _, definition := range canvasDefinitions() {
-		if definition.Name != "canvas_apply_ops" {
+		if definition.Name != "ogc_propose_edits" {
 			continue
 		}
 		properties := definition.Parameters["properties"].(map[string]any)

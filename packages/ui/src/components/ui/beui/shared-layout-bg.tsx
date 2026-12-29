@@ -38,6 +38,8 @@ export interface SharedLayoutBgProps extends Omit<HTMLAttributes<HTMLElement>, '
   pillContainerClassName?: string
   /** Move the highlight without animating its size. */
   positionOnly?: boolean
+  /** Clear hover on exit even when a clicked link keeps DOM focus. */
+  clearOnMouseLeave?: boolean
 }
 
 const variants: Variants = {
@@ -62,6 +64,7 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(funct
     pillClassName,
     pillContainerClassName,
     positionOnly = false,
+    clearOnMouseLeave = false,
     inset = 20,
     ...props
   },
@@ -137,8 +140,8 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(funct
 
   const handleMouseLeave = (event: MouseEvent<HTMLElement>) => {
     hovering.current = false
-    // Keep the pill on a focused item so keyboard position stays visible.
-    if (!event.currentTarget.contains(document.activeElement)) setActiveId(null)
+    if (clearOnMouseLeave || !event.currentTarget.contains(document.activeElement))
+      setActiveId(null)
     onMouseLeave?.(event)
   }
 

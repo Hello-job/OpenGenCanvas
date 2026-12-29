@@ -247,9 +247,9 @@ func TestConnectorIntegration(t *testing.T) {
 				args = map[string]any{"title": "外部委托草稿", "content": "根据用户确认完成的创作草稿。"}
 			}
 			if strings.Contains(userText, "连接画布") {
-				name, args = "canvas_get_state", map[string]any{}
+				name, args = "ogc_read_canvas", map[string]any{}
 				if count == 1 {
-					name = "canvas_apply_ops"
+					name = "ogc_propose_edits"
 					var current agent.Run
 					if e := db.ORM.Where("user_id = ? AND status = 'running'", "connector-test-user").First(&current).Error; e != nil {
 						return nil, e
@@ -272,9 +272,11 @@ func TestConnectorIntegration(t *testing.T) {
 					if strings.Contains(userText, "未知结果") {
 						prompt = "ambiguous"
 					}
-					name, args = "generate_media", map[string]any{"kind": kind, "prompt": prompt, "modelId": selections[kind].ID}
+					name, args = "ogc_create_media", map[string]any{
+						"kind": kind, "prompt": prompt, "modelId": selections[kind].ID,
+					}
 					if strings.Contains(userText, "批量") {
-						name = "generate_media_batch"
+						name = "ogc_create_media_batch"
 						args = map[string]any{"items": []any{args, map[string]any{"kind": kind, "prompt": prompt + " 第二张", "modelId": selections[kind].ID}}}
 					}
 				}

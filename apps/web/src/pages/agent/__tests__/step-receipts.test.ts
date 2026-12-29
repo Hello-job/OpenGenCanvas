@@ -5,7 +5,7 @@ import {
   operationFailed,
 } from '@/pages/agent/utils/operation-presentation'
 import { agentFeed } from '@/pages/agent/utils/feed'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 describe('Agent step receipts', () => {
@@ -42,12 +42,12 @@ describe('Agent step receipts', () => {
   it('never treats an admission receipt as completed generation', () => {
     const item = {
       id: '1',
-      step: { name: 'generate_media', outcome: 'pending' },
+      step: { name: 'ogc_create_media', outcome: 'pending' },
       media: { status: 'approved', kind: 'image', generation: { status: 'processing' } },
-    } as AgentFeedRecord
+    } as RunTimelineEntry
     expect(operationPending(item)).toBe(true)
     expect(operationSummary(item)).toBe('图片生成中')
-    const failed = { ...item, operation: { status: 'conflict' } } as AgentFeedRecord
+    const failed = { ...item, operation: { status: 'conflict' } } as RunTimelineEntry
     expect(operationFailed(failed)).toBe(true)
     expect(operationSummary(failed)).toBe('画布保存冲突')
   })

@@ -52,9 +52,8 @@ export function useRepaintController(
     let disposed = false,
       canvas: Canvas | undefined,
       source: HTMLImageElement | undefined
-    let removeKeyboard = () => {}
-    let frame: number | undefined,
-      pointerDown = false
+    let removeListeners = () => {}
+    let frame: number | undefined, pointerDown: PointerEvent | undefined
     let start: { x: number; y: number } | undefined, rect: Rect | undefined
     const width = Math.max(1, Math.round(640 * Math.min(1, ratio))),
       height = Math.max(1, Math.round(640 * Math.min(1, 1 / ratio)))
@@ -76,6 +75,12 @@ export function useRepaintController(
       mask.globalCompositeOperation =
         toolRef.current === 'erase' ? 'destination-out' : 'source-over'
       mask.drawImage(canvas.upperCanvasEl, 0, 0, width, height)
+      // A stationary press has no path on Fabric's preview layer until the first move.
+      if (start && !rect && canvas.freeDrawingBrush) {
+        mask.beginPath()
+        mask.arc(start.x, start.y, canvas.freeDrawingBrush.width / 2, 0, Math.PI * 2)
+        mask.fill()
+      }
       context.save()
       context.globalAlpha = 0.7
       context.globalCompositeOperation = 'destination-out'
@@ -147,10 +152,14 @@ export function useRepaintController(
           committed()
         })
         canvas.on('mouse:down', ({ e }) => {
-          if (!canvas || lockedRef.current) return
-          pointerDown = true
-          if (toolRef.current !== 'rect') return
+          if (!canvas || lockedRef.current || !('pointerId' in e) || !e.isPrimary || e.button !== 0)
+            return
+          pointerDown = e
           start = canvas.getScenePoint(e)
+          if (toolRef.current !== 'rect') {
+            schedule()
+            return
+          }
           rect = new fabric.Rect({
             originX: 'left',
             originY: 'top',
@@ -169,8 +178,32 @@ export function useRepaintController(
           canvas.add(rect)
           schedule()
         })
+        // Fabric listens for pointerup on the document, but not for interrupted gestures.
+        const finishStroke = () => {
+          if (!pointerDown) return
+          const { pointerId, pointerType, clientX, clientY } = pointerDown
+          document.dispatchEvent(
+            new PointerEvent('pointerup', {
+              pointerId,
+              pointerType,
+              isPrimary: true,
+              clientX,
+              clientY,
+            }),
+          )
+        }
+        const cancelPointer = (event: PointerEvent) => {
+          if (pointerDown?.pointerId === event.pointerId) finishStroke()
+        }
+        document.addEventListener('pointercancel', cancelPointer)
+        window.addEventListener('blur', finishStroke)
+        canvas.on('mouse:move:before', ({ e }) => {
+          if ('pointerId' in e && pointerDown?.pointerId === e.pointerId && !(e.buttons & 1))
+            finishStroke()
+        })
         canvas.on('mouse:move', ({ e }) => {
           if (!pointerDown || lockedRef.current) return
+          if (!rect) start = undefined
           if (canvas && rect && start) {
             const p = canvas.getScenePoint(e)
             rect.set({
@@ -184,15 +217,16 @@ export function useRepaintController(
           }
           schedule()
         })
-        canvas.on('mouse:up', () => {
-          pointerDown = false
+        canvas.on('mouse:up', ({ e }) => {
+          if (!('pointerId' in e) || pointerDown?.pointerId !== e.pointerId) return
+          pointerDown = undefined
+          start = undefined
           if (!canvas || !rect) return
           if (lockedRef.current || rect.width < 2 || rect.height < 2) canvas.remove(rect)
           else {
             rect.set({ fill: '#fff', stroke: null, strokeWidth: 0, strokeDashArray: null })
             record(rect)
           }
-          start = undefined
           rect = undefined
           committed()
         })
@@ -255,7 +289,11 @@ export function useRepaintController(
         }
         canvas.upperCanvasEl.setAttribute('aria-label', '重绘蒙版绘图区（方向键移动，空格涂抹）')
         canvas.upperCanvasEl.addEventListener('keydown', drawByKeyboard)
-        removeKeyboard = () => canvas?.upperCanvasEl.removeEventListener('keydown', drawByKeyboard)
+        removeListeners = () => {
+          document.removeEventListener('pointercancel', cancelPointer)
+          window.removeEventListener('blur', finishStroke)
+          canvas?.upperCanvasEl.removeEventListener('keydown', drawByKeyboard)
+        }
         render()
         setReady(true)
       })
@@ -264,7 +302,7 @@ export function useRepaintController(
       })
     return () => {
       disposed = true
-      removeKeyboard()
+      removeListeners()
       if (frame !== undefined) cancelAnimationFrame(frame)
       repaint.current = () => {}
       if (canvas) void canvas.dispose()

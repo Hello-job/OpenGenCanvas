@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { Check, CircleAlert, Clock3, LoaderCircle, Minus } from 'lucide-react'
 import { AgentDisclosure, AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
-import { AgentOperationDetails } from '@/pages/agent/components/run/agent-operation-feed'
+import { RunActivityDetails } from '@/pages/agent/components/run/run-activity-list'
 import { RecoveredToolHistory } from '@/pages/agent/components/run/recovered-tool-history'
 import { executionProgress, type ExecutionRow } from '@/pages/agent/utils/execution-progress'
 import { recoveredToolSteps } from '@/pages/agent/utils/tool-recovery'
@@ -58,7 +58,7 @@ function ProgressRow({ row, stale }: { row: ExecutionRow; stale: boolean }) {
       <AgentDisclosure id={id} open={open}>
         {open && (
           <div className="pb-2 pl-5">
-            <AgentOperationDetails item={row.item} />
+            <RunActivityDetails item={row.item} />
           </div>
         )}
       </AgentDisclosure>

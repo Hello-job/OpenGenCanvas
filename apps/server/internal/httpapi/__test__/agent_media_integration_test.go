@@ -285,14 +285,20 @@ func TestAgentMediaIntegration(t *testing.T) {
 		index := 0
 		service.Client = &http.Client{Transport: imageTransport(func(r *http.Request) (*http.Response, error) {
 			body, _ := io.ReadAll(r.Body)
-			if !bytes.Contains(body, []byte("generate_media")) {
+			if !bytes.Contains(body, []byte(v8CreateMedia)) {
 				return nil, errors.New("missing media contract")
 			}
 			delta := map[string]any{"content": "请求已记录，请查看下方生成卡片。"}
 			finish := "stop"
 			if index < count {
 				index++
-				delta = map[string]any{"tool_calls": []any{map[string]any{"index": 0, "id": fmt.Sprintf("media_%d", index), "type": "function", "function": map[string]any{"name": "generate_media", "arguments": mustJSON(map[string]any{"kind": kind, "prompt": prompt})}}}}
+				delta = map[string]any{"tool_calls": []any{map[string]any{
+					"index": 0, "id": fmt.Sprintf("media_%d", index), "type": "function",
+					"function": map[string]any{
+						"name":      v8CreateMedia,
+						"arguments": mustJSON(map[string]any{"kind": kind, "prompt": prompt}),
+					},
+				}}}
 				finish = "tool_calls"
 			} else if ending == "cancel" {
 				if _, e := service.Stop(ctx, "media-test-user", run.ID); e != nil {
@@ -696,7 +702,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 		if bytes.Contains(body, []byte("候选图片模型 B")) && !bytes.Contains(body, []byte("候选已改名")) {
 			candidateDataSeen = true
 		}
-		name := "generate_media"
+		name := "ogc_create_media"
 		args := map[string]any{"kind": "image", "prompt": "按能力自动选模"}
 		switch stage {
 		case 0:
@@ -868,7 +874,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 				}
 				if strings.Contains(prompt, "累计读取验收") {
 					if stage < 2 {
-						name, args = "canvas_get_state", map[string]any{"offset": stage * 100}
+						name, args = "ogc_read_canvas", map[string]any{"offset": stage * 100}
 					}
 				} else if strings.Contains(prompt, "包装选项验收") {
 					name, args, err = packagingFixtureAction(ctx, service, active, stage)
@@ -899,7 +905,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 					}
 				} else if strings.Contains(prompt, "批量验收") {
 					if stage == 0 {
-						name = "canvas_get_state"
+						name = "ogc_read_canvas"
 					}
 					if stage == 1 {
 						items := []any{}
@@ -910,13 +916,13 @@ func TestAgentMediaIntegration(t *testing.T) {
 							}
 							items = append(items, item)
 						}
-						name, args = "generate_media_batch", map[string]any{"items": items}
+						name, args = "ogc_create_media_batch", map[string]any{"items": items}
 					}
 				} else if stage == 0 {
-					name = "canvas_get_state"
+					name = "ogc_read_canvas"
 				} else if strings.Contains(prompt, "修改") {
 					if stage == 1 {
-						name = "canvas_apply_ops"
+						name = "ogc_propose_edits"
 						ops := []any{map[string]any{"type": "add_node", "nodeType": "text", "name": "商品说明", "content": "商品说明已由 Agent 修改"}}
 						for _, n := range doc.Nodes {
 							if n.Type == "text" {
@@ -936,7 +942,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 					}
 				} else if strings.Contains(prompt, "只排列") {
 					if stage == 1 {
-						name = "canvas_arrange_nodes"
+						name = "ogc_arrange_canvas"
 						args = map[string]any{"revision": doc.Canvas.Revision, "nodeIds": active.MediaOptions.Context.SelectedNodeIDs, "layout": "horizontal"}
 					}
 				} else {
@@ -951,13 +957,13 @@ func TestAgentMediaIntegration(t *testing.T) {
 						count = 4
 					}
 					if stage <= count {
-						name = "generate_media"
+						name = "ogc_create_media"
 						args = map[string]any{"kind": "image", "prompt": fmt.Sprintf("%s #%d", prompt, stage)}
 						if active.MediaOptions.ImageModels != nil && len(*active.MediaOptions.ImageModels) > 0 {
 							args.(map[string]any)["modelId"] = (*active.MediaOptions.ImageModels)[0].ID
 						}
 					} else if stage == count+1 {
-						name = "canvas_get_state"
+						name = "ogc_read_canvas"
 					} else if stage == count+2 {
 						rows, err := service.MediaRequests(ctx, "media-test-user", active.SessionID)
 						if err != nil {
@@ -969,7 +975,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 								ids = append(ids, *row.CanvasNodeID)
 							}
 						}
-						name = "canvas_arrange_nodes"
+						name = "ogc_arrange_canvas"
 						args = map[string]any{"revision": doc.Canvas.Revision, "nodeIds": ids, "layout": "grid"}
 					}
 				}
@@ -1007,9 +1013,9 @@ func TestAgentMediaIntegration(t *testing.T) {
 				if name != "" {
 					if stage == 0 {
 						emit(map[string]any{"content": "我会先查看画布中的素材，再处理这次请求。"}, nil)
-					} else if name == "generate_media_batch" {
+					} else if name == "ogc_create_media_batch" {
 						emit(map[string]any{"content": "接下来准备四张不同场景的商品图，整组一起确认。"}, nil)
-					} else if name == "canvas_apply_ops" {
+					} else if name == "ogc_propose_edits" {
 						emit(map[string]any{"content": "接下来更新商品说明，再核对保存的正文。"}, nil)
 					}
 					emit(delta, nil)

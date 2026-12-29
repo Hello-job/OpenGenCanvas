@@ -48,14 +48,7 @@ it('switches the current composer and its backdrop together, including by keyboa
     )
   }
   await act(async () => root.render(<Home />))
-  expect(tabs().map((tab) => tab.getAttribute('aria-label'))).toEqual([
-    'Agent',
-    '图片',
-    '视频',
-    '数字人',
-    '音乐',
-    '音频',
-  ])
+  expect(tabs().map((tab) => tab.getAttribute('aria-label'))).toEqual(['Agent', '图片', '视频'])
   const tint = () => host.querySelector('.creation-horizon')!.className
   const initial = tint()
   await act(async () => tabs()[1].click())
@@ -80,12 +73,26 @@ it('keeps Agent out of team spaces and blocks mode changes while busy', async ()
       </CreationStage>,
     )
   await act(async () => render(false))
-  expect(tabs()).toHaveLength(5)
+  expect(tabs().map((tab) => tab.getAttribute('aria-label'))).toEqual(['图片', '视频'])
   expect(tabs()[0]).toBe(selected())
-  expect(tabs().some((tab) => tab.getAttribute('aria-label') === 'Agent')).toBe(false)
   await act(async () => selected().click())
   await act(async () => render(true))
   expect(tabs().every((tab) => tab.disabled)).toBe(true)
   await act(async () => tabs()[1].click())
   expect(onChange).not.toHaveBeenCalled()
+})
+
+it('keeps linked tools accessible without adding them to the home tabs', async () => {
+  const onChange = vi.fn<(mode: CreationMode) => void>()
+  await act(async () =>
+    root.render(
+      <CreationStage mode="digitalHuman" personal locked={false} onChange={onChange}>
+        <textarea />
+      </CreationStage>,
+    ),
+  )
+  expect(tabs().map((tab) => tab.getAttribute('aria-label'))).toEqual(['Agent', '图片', '视频'])
+  expect(host.querySelector('section[aria-label="数字人"] textarea')).not.toBeNull()
+  await act(async () => tabs()[2].click())
+  expect(onChange).toHaveBeenCalledWith('video')
 })

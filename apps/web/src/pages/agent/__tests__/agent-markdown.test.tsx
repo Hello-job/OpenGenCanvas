@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { AgentMarkdown } from '@/pages/agent/components/conversation/agent-markdown'
-import { AgentMessageBody } from '@/pages/agent/components/conversation/agent-message-body'
+import { RequestBodyContent } from '@/pages/agent/components/conversation/request-body-content'
 
 function render(text: string) {
   const doc = document.createElement('div')
@@ -48,17 +48,17 @@ describe('agent Markdown integration', () => {
       <AgentMarkdown
         nodes={nodes}
         onFocusNode={vi.fn<(id: string) => void>()}
-      >{`目标 @[node: ${id}] 和 \`${id}\`。\n\n[文档](https://example.com/${id})\n\n\`\`\`txt\n${id}\n\`\`\`\n\n@[node: missing] [未知](#agent-node:missing) [损坏](#agent-node:%ZZ)`}</AgentMarkdown>,
+      >{`目标 @[node: ${id}] 和 \`${id}\`。\n\n[文档](https://example.com/${id})\n\n\`\`\`txt\n${id}\n\`\`\`\n\n@[node: missing] [未知](#ogc-node:missing) [损坏](#ogc-node:%ZZ)`}</AgentMarkdown>,
     )
-    expect(doc.querySelectorAll('[data-agent-node-id]')).toHaveLength(2)
-    expect(doc.querySelector('[data-agent-node-id]')?.textContent).toContain('图片节点商品场景图')
-    expect(doc.querySelector('[data-agent-node-id] img')?.getAttribute('src')).toBe(
+    expect(doc.querySelectorAll('[data-ogc-node-id]')).toHaveLength(2)
+    expect(doc.querySelector('[data-ogc-node-id]')?.textContent).toContain('图片节点商品场景图')
+    expect(doc.querySelector('[data-ogc-node-id] img')?.getAttribute('src')).toBe(
       '/api/v1/image-assets/asset',
     )
     expect(doc.querySelector(`a[href="https://example.com/${id}"]`)).not.toBeNull()
     expect(doc.querySelector('pre')?.textContent).toContain(id)
     expect(doc.textContent).toContain('@[node: missing]')
-    expect(doc.querySelectorAll('a[href^="#agent-node:"]')).toHaveLength(2)
+    expect(doc.querySelectorAll('a[href^="#ogc-node:"]')).toHaveLength(2)
   })
 
   it('keeps user text literal and image references intact', () => {
@@ -69,7 +69,7 @@ describe('agent Markdown integration', () => {
     ]
     const doc = document.createElement('div')
     doc.innerHTML = renderToStaticMarkup(
-      createElement(AgentMessageBody, { text, content: { parts } }),
+      createElement(RequestBodyContent, { text, content: { parts } }),
     )
     expect(doc.querySelector('strong')).toBeNull()
     expect(doc.textContent).toContain('**原文**')

@@ -30,7 +30,7 @@ func TestCreationContextTools(t *testing.T) {
 				}
 			}
 			for _, name := range []string{
-				"save_creative_draft", "generate_media", "generate_media_batch", "get_media_result",
+				"save_creative_draft", "ogc_create_media", "ogc_create_media_batch", "get_media_result",
 				"request_user_input", "get_todo_list", "feishu_read_document",
 			} {
 				if !names[name] {

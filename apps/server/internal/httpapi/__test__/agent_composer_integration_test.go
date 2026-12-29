@@ -261,7 +261,13 @@ func TestAgentComposerIntegration(t *testing.T) {
 		pixelOrder.Store(colors)
 		bodyText := "data: " + string(mustComposerJSON(map[string]any{"choices": []any{map[string]any{"index": 0, "delta": map[string]string{"content": "已读取附件并收到图片。"}, "finish_reason": nil}}})) + "\n\ndata: " + string(mustComposerJSON(map[string]any{"choices": []any{map[string]any{"index": 0, "delta": map[string]any{}, "finish_reason": "stop"}}})) + "\n\ndata: [DONE]\n\n"
 		if proposeMedia.Load() && !hasTool {
-			delta := map[string]any{"tool_calls": []any{map[string]any{"index": 0, "id": "composer_generate", "type": "function", "function": map[string]any{"name": "generate_media", "arguments": `{"kind":"image","prompt":"Two reference composition"}`}}}}
+			delta := map[string]any{"tool_calls": []any{map[string]any{
+				"index": 0, "id": "composer_generate", "type": "function",
+				"function": map[string]any{
+					"name":      "ogc_create_media",
+					"arguments": `{"kind":"image","prompt":"Two reference composition"}`,
+				},
+			}}}
 			bodyText = "data: " + string(mustComposerJSON(map[string]any{"choices": []any{map[string]any{"index": 0, "delta": delta, "finish_reason": nil}}})) + "\n\ndata: " + string(mustComposerJSON(map[string]any{"choices": []any{map[string]any{"index": 0, "delta": map[string]any{}, "finish_reason": "tool_calls"}}})) + "\n\ndata: [DONE]\n\n"
 		}
 		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": []string{"text/event-stream"}}, Body: io.NopCloser(strings.NewReader(bodyText))}, nil

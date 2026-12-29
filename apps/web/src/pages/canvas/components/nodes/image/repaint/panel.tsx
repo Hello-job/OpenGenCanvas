@@ -60,6 +60,8 @@ export function RepaintPanel({
   ]
   return (
     <InlineImageTool
+      // Fabric finishes each stroke in its document-level pointerup listener.
+      documentPointerEnd
       label={`局部${label}`}
       busy={busy}
       onClose={onClose}

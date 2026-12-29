@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { CanvasReadActivity } from '@/pages/agent/components/run/canvas-read-activity'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 
 it('transitions from working to a single disclosure with snapshot counts and future-type fallback', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -11,8 +11,8 @@ it('transitions from working to a single disclosure with snapshot counts and fut
   const root = createRoot(host)
   const item = {
     id: 'read',
-    step: { name: 'canvas_get_state', outcome: 'pending' },
-  } as AgentFeedRecord
+    step: { name: 'ogc_read_canvas', outcome: 'pending' },
+  } as RunTimelineEntry
   try {
     await act(async () => root.render(<CanvasReadActivity item={item} live />))
     expect(host.querySelector('[aria-busy="true"]')).not.toBeNull()
@@ -37,7 +37,7 @@ it('transitions from working to a single disclosure with snapshot counts and fut
           },
         },
       },
-    } as AgentFeedRecord
+    } as RunTimelineEntry
     await act(async () => root.render(<CanvasReadActivity item={completed} live={false} />))
     expect(host.querySelector('[class~="motion-safe:animate-spin"]')).toBeNull()
     expect(host.textContent).toContain('6 / 60 个节点')

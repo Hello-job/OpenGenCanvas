@@ -7,7 +7,7 @@ import {
 } from '@/pages/agent/utils/composer'
 import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
-export function AgentMessageBody({
+export function RequestBodyContent({
   content,
   text,
   imageUrl,

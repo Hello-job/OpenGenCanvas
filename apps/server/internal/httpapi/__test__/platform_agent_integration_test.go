@@ -125,7 +125,13 @@ func verifyAgentRuntimePolicy(t *testing.T, db *database.DB, crypto *storefront.
 			if mode == "media" {
 				calls = []any{}
 				for i := range 2 {
-					calls = append(calls, map[string]any{"index": i, "id": fmt.Sprintf("policy_media_%d", i), "type": "function", "function": map[string]any{"name": "generate_media", "arguments": `{"kind":"image","prompt":"fixture","parameters":{}}`}})
+					calls = append(calls, map[string]any{
+						"index": i, "id": fmt.Sprintf("policy_media_%d", i), "type": "function",
+						"function": map[string]any{
+							"name":      v8CreateMedia,
+							"arguments": `{"kind":"image","prompt":"fixture","parameters":{}}`,
+						},
+					})
 				}
 			}
 			delta = map[string]any{"tool_calls": calls}

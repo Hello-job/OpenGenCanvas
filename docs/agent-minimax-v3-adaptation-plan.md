@@ -36,7 +36,7 @@ MiniMax 的二进制，也不照搬其本地资源存储结构。
 | 人工问答与审批 | `continuations.go` 的结构化提问；媒体/画布现有审批 | 不重新开发通用 HITL；补成果审阅合同 |
 | 媒体批量生成与交付等待 | `media*.go`、`worker.go` | 保留生成、归档、画布提交各自状态；未知计费请求不重发 |
 | SSE 与恢复 | `events.go`、HTTP `stream.go`、`use-agent-session-stream.ts` | 扩展父子事件关系，保留去重、快照和重连 |
-| 活动、成果、提问与 TODO UI | `run-content.tsx`、`agent-operation-feed.tsx`、`session-todos.tsx` | 在现有组件上做分组与子任务展现 |
+| 活动、成果、提问与 TODO UI | `run-content.tsx`、`run-activity-list.tsx`、`session-todos.tsx` | 在现有组件上做分组与子任务展现 |
 | 长期记忆与会话压缩 | runtime `memory.ts`、`compaction.ts`；Go `memory*.go` | 修改写入策略与作用域，保留可用检索和压缩 |
 | 隔离代码执行 | `skill_runtime_tools.go`、`internal/skillruntime/sandbox.go` | 在临时脚本执行之上增加持久代码工程 |
 
@@ -97,7 +97,7 @@ Run、委派、工具调用、媒体生成任务、TODO、成果版本各有独�
 ### 5. UI 改为按业务活动组织
 
 当前 feed 已合并部分画布读取和 Skill 读取，成功的部分内部工具也会隐藏，不应推倒重写。
-但 AgentOperationFeed 仍逐 item 创建单项 ToolChips；RunContent 把 reasoning 从原位置收集到尾部显示。
+但 RunActivityList 仍逐 item 创建单项 ToolChips；RunContent 把 reasoning 从原位置收集到尾部显示。
 
 建议在现有 feed 投影中按稳定关联 ID、连续性和业务目的合并活动：读取素材、准备生成、
 生成与归档、修改画布、代码执行。默认展示紧凑标题与真实状态，展开查看公开步骤及结果。

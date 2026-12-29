@@ -537,7 +537,7 @@ Goose 00013 为原 `canvas_nodes` type check 增加 group/storyboard；成员与
 
 ### Agent 媒体执行与审批（2026-10-26）
 
-tools-v4 新增受控 `generate_media/get_media_result`；前端输入区以 Beui PromptInput、Combobox、MorphPopover、Tabs、Radio 选择推理模型、Skill、媒体型号与手动/自动模式。Goose 00014 持久化每轮选项、审批请求与视频素材。审批状态、媒体业务任务、River 作业和事件同事务提交；图片执行沿用现有模块，视频只开放经审阅的 APIMart Seedance 1.5 Pro 文生视频。Agent 媒体目录独立于画布目录，画布视频执行未开放。结果只进入会话，停止 Agent 不撤销已接受的媒体任务。当前能力及配置消费规则以 [媒体合同](agent-media.md) 为准；早期“仅文字工具”的说明是历史阶段。
+tools-v4 新增受控 `ogc_create_media/get_media_result`；前端输入区以 Beui PromptInput、Combobox、MorphPopover、Tabs、Radio 选择推理模型、Skill、媒体型号与手动/自动模式。Goose 00014 持久化每轮选项、审批请求与视频素材。审批状态、媒体业务任务、River 作业和事件同事务提交；图片执行沿用现有模块，视频只开放经审阅的 APIMart Seedance 1.5 Pro 文生视频。Agent 媒体目录独立于画布目录，画布视频执行未开放。结果只进入会话，停止 Agent 不撤销已接受的媒体任务。当前能力及配置消费规则以 [媒体合同](agent-media.md) 为准；早期“仅文字工具”的说明是历史阶段。
 
 ## 2026-10-26 模型目录精简与归档
 
@@ -579,7 +579,7 @@ Worker 继续不写节点。页面在既有任务身份/节点存在保护下保
 
 ### 2026-10-29：Agent 整组媒体请求
 
-独立多图由 `generate_media_batch` 一次提出，复用单项模型/输入校验；Goose 00027 将媒体 Step → 请求改为一对多，仍以每个 MediaRequest.ID 作为计费请求幂等键。画布准备汇合成一个 CanvasOperation/增量 Batch，不增加第二份可写画布。`batch-decision` 验证完整请求集合，在一个数据库/River 事务内接受整组，Worker 并发仍受供应商连接和队列配置约束。工具完成需整组生成终态和成功结果的画布保存回执；页面一次批准、逐项显示实际状态，未知项不自动重发。详见 [媒体合同](agent-media.md) 与 [验收记录](verification/agent-media-batch.md)。
+独立多图由 `ogc_create_media_batch` 一次提出，复用单项模型/输入校验；Goose 00027 将媒体 Step → 请求改为一对多，仍以每个 MediaRequest.ID 作为计费请求幂等键。画布准备汇合成一个 CanvasOperation/增量 Batch，不增加第二份可写画布。`batch-decision` 验证完整请求集合，在一个数据库/River 事务内接受整组，Worker 并发仍受供应商连接和队列配置约束。工具完成需整组生成终态和成功结果的画布保存回执；页面一次批准、逐项显示实际状态，未知项不自动重发。详见 [媒体合同](agent-media.md) 与 [验收记录](verification/agent-media-batch.md)。
 
 ## Agent 上下文与记忆
 

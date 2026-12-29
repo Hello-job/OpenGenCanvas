@@ -35,8 +35,8 @@ ID 使用 `eachlabs-` 命名空间；上游已带该前缀的 ID 不重复添加
 参考中的格式、尺寸和时长只作为创作意图，实际执行以本轮目录的字段与输入限制为准。
 
 - 读取：现有已认证技能目录、选择器和后台展示配置自动消费注册项；不增加前端入口或契约字段。
-- 生成：先 `list_available_models`，再使用 `generate_media(kind,prompt,modelId,parameters)`；
-  独立多输出使用 `generate_media_batch`，图片节点使用真实 `referenceNodeIds`。
+- 生成：先 `list_available_models`，再使用 `ogc_create_media(kind,prompt,modelId,parameters)`；
+  独立多输出使用 `ogc_create_media_batch`，图片节点使用真实 `referenceNodeIds`。
 - 修改与保存：本会话草稿沿用 `get_session_artifact` / `save_creative_draft`；生成版本另建输出，
   画布使用正式审批、租约、revision 与增量保存流程。
 - 权限与错误：不直接请求 Eachlabs 或供应商；后台启用范围、用户所选模型、预算与执行权限继续由 Go 校验。

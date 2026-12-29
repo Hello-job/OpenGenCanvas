@@ -207,7 +207,7 @@ func TestSkillMigrationPersistence(t *testing.T) {
 	step := Step{RunID: r.ID, Attempt: 1, MaxAttempts: 1,
 		Kind:      "tool",
 		CallID:    "audio",
-		Name:      "generate_media",
+		Name:      "ogc_create_media",
 		Status:    "sending",
 		Outcome:   "pending",
 		InputHash: "fixture"}

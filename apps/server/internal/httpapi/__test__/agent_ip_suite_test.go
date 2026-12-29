@@ -119,7 +119,7 @@ func (f *imageAcceptanceHTTP) ipReply(messages []harnessChatMessage, calls int) 
 		}
 		return imageHarnessToolCall(
 			calls,
-			"generate_media",
+			"ogc_create_media",
 			map[string]any{"kind": "image", "modelId": f.selection.ID, "prompt": prompt},
 		), "tool_calls"
 	}

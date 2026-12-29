@@ -21,7 +21,7 @@ func exerciseStandaloneCreation(t *testing.T, ctx context.Context, service *agen
 	client := service.Client
 	defer func() { service.Client = client }()
 	for index, name := range []string{
-		"", "canvas_get_state", "canvas_read_text", "canvas_apply_ops", "canvas_arrange_nodes", "canvas_get_operation",
+		"", "ogc_read_canvas", "canvas_read_text", "ogc_propose_edits", "ogc_arrange_canvas", "canvas_get_operation",
 	} {
 		t.Run("standalone "+name, func(t *testing.T) {
 			input := agent.Input{RequestID: fmt.Sprintf("a9e00000-0000-4000-8000-%012d", index+1),
@@ -47,7 +47,8 @@ func exerciseStandaloneCreation(t *testing.T, ctx context.Context, service *agen
 					return nil, err
 				}
 				for _, tool := range payload.Tools {
-					if strings.HasPrefix(tool.Function.Name, "canvas_") {
+					if strings.HasPrefix(tool.Function.Name, "canvas_") || tool.Function.Name == "ogc_read_canvas" ||
+						tool.Function.Name == "ogc_propose_edits" || tool.Function.Name == "ogc_arrange_canvas" {
 						t.Error("standalone creation exposed canvas tool", tool.Function.Name)
 					}
 				}

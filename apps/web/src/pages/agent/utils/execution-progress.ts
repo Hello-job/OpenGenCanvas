@@ -1,4 +1,5 @@
-import { agentFeed, type AgentFeedRecord } from '@/pages/agent/utils/feed'
+import { isCanvasEdit, isMediaCreation } from '@/pages/agent/utils/tool-names'
+import { agentFeed, type RunTimelineEntry } from '@/pages/agent/utils/feed'
 import { agentRunActive, agentStatus, stepTitle } from '@/pages/agent/utils/presentation'
 import {
   operationFailed,
@@ -17,13 +18,13 @@ export type ExecutionRow = {
   title: string
   state: ExecutionState
   status: string
-  item: AgentFeedRecord
+  item: RunTimelineEntry
 }
 
 function mediaState(request: AgentMediaRequest, operation?: AgentCanvasOperation): ExecutionState {
   if (['cancelled', 'rejected'].includes(request.status)) return 'cancelled'
   if (
-    operationFailed({ step: { outcome: 'success' }, media: request, operation } as AgentFeedRecord)
+    operationFailed({ step: { outcome: 'success' }, media: request, operation } as RunTimelineEntry)
   )
     return 'attention'
   if (request.status === 'pending' && request.permissionMode === 'manual') return 'waiting'
@@ -33,7 +34,7 @@ function mediaState(request: AgentMediaRequest, operation?: AgentCanvasOperation
 }
 
 function rowState(
-  item: AgentFeedRecord,
+  item: RunTimelineEntry,
   detail: AgentRunDetail,
 ): Pick<ExecutionRow, 'state' | 'status'> {
   const media = item.mediaBatch ?? (item.media ? [item.media] : [])
@@ -84,13 +85,9 @@ function rowState(
     }
   if (item.step.outcome === 'cancelled') return { state: 'cancelled', status: '已取消' }
   if (
-    [
-      'generate_media',
-      'generate_media_batch',
-      'canvas_apply_ops',
-      'canvas_arrange_nodes',
-      'request_user_input',
-    ].includes(item.step.name) &&
+    (isMediaCreation(item.step.name) ||
+      isCanvasEdit(item.step.name) ||
+      item.step.name === 'request_user_input') &&
     !item.operation
   )
     return { state: agentRunActive(detail.run) ? 'waiting' : 'attention', status: '结果待核对' }

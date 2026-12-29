@@ -47,7 +47,7 @@ func exerciseMediaBatch(t *testing.T, ctx context.Context, s *agent.Service, c *
 			var calls atomic.Int32
 			s.Client = &http.Client{Transport: imageTransport(func(r *http.Request) (*http.Response, error) {
 				stage := calls.Add(1) - 1
-				name, args := "canvas_get_state", map[string]any{}
+				name, args := "ogc_read_canvas", map[string]any{}
 				if stage == 1 {
 					items := []any{}
 					count := 4
@@ -61,7 +61,7 @@ func exerciseMediaBatch(t *testing.T, ctx context.Context, s *agent.Service, c *
 						}
 						items = append(items, map[string]any{"kind": "image", "modelId": selection.ID, "prompt": prompt})
 					}
-					name, args = "generate_media_batch", map[string]any{"items": items}
+					name, args = "ogc_create_media_batch", map[string]any{"items": items}
 				}
 				delta, finish := map[string]any{"content": "整组结果已核对。"}, "stop"
 				if stage < 2 {
@@ -110,7 +110,7 @@ func exerciseMediaBatch(t *testing.T, ctx context.Context, s *agent.Service, c *
 							t.Fatalf("missing batch lifecycle: submit=%v save=%v wait=%v count=%d calls=%d", submitted, saved, observedWait, len(rows), decisionCalls)
 						}
 						for _, step := range detail.Steps {
-							if step.Name == "generate_media_batch" {
+							if step.Name == "ogc_create_media_batch" {
 								var receipt struct {
 									IsError bool `json:"isError"`
 									Details struct {

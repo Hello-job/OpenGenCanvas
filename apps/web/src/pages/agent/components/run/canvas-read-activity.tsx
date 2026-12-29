@@ -9,7 +9,7 @@ import {
   operationSummary,
 } from '@/pages/agent/utils/operation-presentation'
 import { cn } from '@opengencanvas/ui/lib/utils'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 import type { NodeKind } from '@/pages/canvas/editor/document'
 
 const labels = {
@@ -23,7 +23,7 @@ const labels = {
   storyboard: '分镜',
 } satisfies Record<NodeKind, string>
 
-export function CanvasReadActivity({ item, live }: { item: AgentFeedRecord; live: boolean }) {
+export function CanvasReadActivity({ item, live }: { item: RunTimelineEntry; live: boolean }) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const summary = canvasReadSummary(item.step, item.canvasReadSteps)

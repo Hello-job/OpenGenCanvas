@@ -121,9 +121,9 @@ func exerciseAgentContinuations(t *testing.T, ctx context.Context, s *agent.Serv
 			name = "request_user_input"
 			args = map[string]any{"questions": []agent.Question{{ID: "ratio", Title: "选择构图", Options: []agent.QuestionOption{{ID: "wide", Label: "横向"}, {ID: "square", Label: "方形"}}, AllowCustom: true}}}
 		case 3, 7:
-			name = "canvas_get_state"
+			name = v8ReadCanvas
 		case 4, 5:
-			name = "generate_media"
+			name = v8CreateMedia
 			args = map[string]any{"kind": "image", "prompt": fmt.Sprintf("验收商品场景 %d", n-3)}
 		case 6:
 			rows, err := s.MediaRequests(ctx, run.UserID, run.SessionID)
@@ -149,7 +149,7 @@ func exerciseAgentContinuations(t *testing.T, ctx context.Context, s *agent.Serv
 			for _, r := range rows {
 				ids = append(ids, *r.CanvasNodeID)
 			}
-			name = "canvas_arrange_nodes"
+			name = v8ArrangeCanvas
 			args = map[string]any{"revision": doc.Canvas.Revision, "nodeIds": ids, "layout": "horizontal"}
 		case 9:
 			list, err := s.Todos(ctx, run.UserID, run.SessionID)

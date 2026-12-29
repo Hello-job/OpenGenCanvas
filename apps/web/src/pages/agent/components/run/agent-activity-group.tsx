@@ -6,13 +6,13 @@ import {
   operationFailed,
   operationPending,
 } from '@/pages/agent/utils/operation-presentation'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 
 export function AgentActivityGroup({
   items,
   children,
 }: {
-  items: AgentFeedRecord[]
+  items: RunTimelineEntry[]
   children: ReactNode
 }) {
   const id = useId()

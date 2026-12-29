@@ -328,7 +328,12 @@ func agentMemoryScenario(t *testing.T, billing bool) {
 	fail = false
 	// Compression keeps the encrypted originals and cannot cut at a tool receipt.
 	r := newRun("memory-user", c1)
-	must(s.message(db.ORM, r.ID, "assistant", raw(map[string]any{}), raw(map[string]any{"role": "assistant", "content": []any{map[string]any{"type": "toolCall", "id": "read", "name": "canvas_get_state", "arguments": map[string]any{}}}})))
+	must(s.message(db.ORM, r.ID, "assistant", raw(map[string]any{}), raw(map[string]any{
+		"role": "assistant",
+		"content": []any{map[string]any{
+			"type": "toolCall", "id": "read", "name": "ogc_read_canvas", "arguments": map[string]any{},
+		}},
+	})))
 	must(s.message(db.ORM, r.ID, "toolResult", raw(map[string]any{}), raw(map[string]any{"role": "toolResult", "toolCallId": "read", "content": []any{map[string]string{"type": "text", "text": "canvas data"}}})))
 	must(s.message(db.ORM, r.ID, "user", raw(map[string]any{}), raw(map[string]any{"role": "user", "content": "new request"})))
 	contextBefore, e := s.modelContext(ctx, r)

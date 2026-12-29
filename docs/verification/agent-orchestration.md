@@ -49,7 +49,7 @@
 
 ## UI 与静态检查
 
-- 定向 Vitest：5 个文件、27 项通过（feed、events、RunContent、AgentOperationFeed、AgentDelegationCard）。另有本轮前段运行的相关既有测试，最终口径只计本次明确记录的 27 项。
+- 定向 Vitest：5 个文件、27 项通过（feed、events、RunContent、RunActivityList、AgentDelegationCard）。另有本轮前段运行的相关既有测试，最终口径只计本次明确记录的 27 项。
 - Web `tsc --noEmit` 通过；本次 13 个改动前端文件 Oxfmt / Oxlint 检查通过。
 - Go 相关包测试编译和 `go vet` 包括 `internal/httpapi/__test__`；固定版本 golangci-lint 按仓库既有基线检查本次增量，不扩充基线。仓库既有行长/复杂度问题不作为本次已清理结果。
 - 正式 `/canvas/{id}` 路由，使用独立测试用户、测试 API 和真实 React UI。打开历史会话看到真实 code 子任务与文件，审阅获取对应 result.txt，接受后主任务完成；刷新后状态和接受记录保留，子步骤可展开，没有重复子卡或待答弹层。

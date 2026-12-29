@@ -75,7 +75,7 @@ it('uses the canvas message and tool surfaces without exposing scene payloads or
     />,
   )
   for (const host of [canvas, director]) {
-    expect(host.querySelector('[data-from="user"] .agent-message-user')).not.toBeNull()
+    expect(host.querySelector('[data-from="user"] .ogc-request-bubble')).not.toBeNull()
     expect(
       host.querySelector('[data-from="assistant"] [data-slot="agent-response"] strong')
         ?.textContent,

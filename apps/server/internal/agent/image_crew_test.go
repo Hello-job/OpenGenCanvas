@@ -19,7 +19,7 @@ func TestAgentRoleImageCrew(t *testing.T) {
 				declared = true
 			case "submit_image_direction":
 				t.Fatal("director can forge delivery")
-			case "generate_media", "generate_media_batch":
+			case "ogc_create_media", "ogc_create_media_batch":
 				if strings.Contains(string(raw(tool.Parameters)), "crewLead") != crew {
 					t.Fatal("unscoped lead parameter", tool.Name)
 				}

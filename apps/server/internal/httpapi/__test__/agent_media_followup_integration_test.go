@@ -74,7 +74,9 @@ func exerciseMediaFollowup(t *testing.T, ctx context.Context, s *agent.Service, 
 	var calls atomic.Int32
 	s.Client = &http.Client{Transport: imageTransport(func(*http.Request) (*http.Response, error) {
 		stage := int(calls.Add(1)) - 1
-		names := []string{"canvas_get_state", "generate_media_batch", "canvas_apply_ops", "generate_media", "generate_media"}
+		names := []string{
+			"ogc_read_canvas", "ogc_create_media_batch", "ogc_propose_edits", "ogc_create_media", "ogc_create_media",
+		}
 		item := map[string]any{"kind": "image", "modelId": model.ID, "prompt": "模型试图改变原提示词", "parameters": map[string]any{"unexpected": "value"}}
 		args := []any{map[string]any{}, map[string]any{"items": []any{item, item}}, map[string]any{"revision": original.Canvas.Revision, "operations": []any{map[string]any{"type": "add_node", "nodeType": "text", "content": "不应创建"}}}, item, item}
 		delta, finish := map[string]any{"content": "仅第二张完成。"}, "stop"
@@ -188,7 +190,7 @@ func exerciseMediaFollowup(t *testing.T, ctx context.Context, s *agent.Service, 
 			focused := false
 			for _, step := range detail.Steps {
 				codes[step.ErrorCode]++
-				if step.Name == "canvas_get_state" {
+				if step.Name == "ogc_read_canvas" {
 					var result struct {
 						Details struct {
 							ReadMode string

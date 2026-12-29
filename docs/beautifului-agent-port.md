@@ -9,7 +9,7 @@
 | LoadingState | RunExecution | Run 的实际状态和 startedAt；不以组件挂载时间充当运行耗时 |
 | ThinkingState | RunContent | 持久化 reasoningText；运行中与完成后均默认收起，仅由用户点击切换 |
 | ApprovalCard + GlideMenu | QuestionCard | 真实问题、选项 ID、自定义文本和服务端回答回执 |
-| ToolChips | AgentOperationFeed / CanvasOperationCard | 工具、生成、画布保存的真实回执；详情中保留授权节点定位 |
+| ToolChips | RunActivityList / CanvasOperationCard | 工具、生成、画布保存的真实回执；详情中保留授权节点定位 |
 | TaskRows（List） | SessionTodos | 服务端 Todo、摘要、依赖和产物；保留继续任务入口 |
 | StreamingText 的正文/操作布局 | AgentResponse | 原有 Markdown 流、授权节点引用与后续指令填入 |
 | RecommendationCard 的内容/操作区 | ConfirmationCard → 媒体 / 画布批准 | 原有审批服务、费用和删除提示、提交锁定和错误恢复 |

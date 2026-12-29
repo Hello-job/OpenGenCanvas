@@ -6,7 +6,7 @@ import {
   operationTargets,
   operationCategory,
 } from '@/pages/agent/utils/operation-presentation'
-import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
+import type { RunTimelineEntry } from '@/pages/agent/utils/feed'
 import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 const request = {
@@ -22,9 +22,9 @@ const record = (media: AgentMediaRequest) =>
   ({
     id: 'step',
     role: 'tool',
-    step: { name: 'generate_media', outcome: 'pending' },
+    step: { name: 'ogc_create_media', outcome: 'pending' },
     media,
-  }) as AgentFeedRecord
+  }) as RunTimelineEntry
 
 describe('operation receipts', () => {
   it('waits for canvas save after generation, including after reloading a completed tool', () => {
@@ -52,8 +52,8 @@ describe('operation receipts', () => {
     const item = {
       id: 'read',
       role: 'tool',
-      step: { name: 'canvas_get_state', outcome: 'success' },
-    } as AgentFeedRecord
+      step: { name: 'ogc_read_canvas', outcome: 'success' },
+    } as RunTimelineEntry
     expect(operationCategory(item)).toBe('read')
     expect(operationTargets(item)).toEqual([])
     expect(operationTargets(record(request))).toEqual([{ id: 'node', title: '查看图片' }])
