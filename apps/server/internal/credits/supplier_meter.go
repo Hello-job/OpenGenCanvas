@@ -4,8 +4,8 @@ import (
 	"math/big"
 	"strings"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
 )
 
 type SupplierMeter struct {

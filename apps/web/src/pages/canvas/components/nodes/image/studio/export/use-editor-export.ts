@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import type { EditorHistoryEntry } from '../document/types'
 import { renderEditorDocument, type LoadEditorImage } from '../fabric/render-document'

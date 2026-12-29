@@ -23,7 +23,10 @@ function colors(css: string) {
   )
 }
 
-const theme = readFileSync(new URL(import.meta.resolve('@openmera/ui/styles/theme.css')), 'utf8')
+const theme = readFileSync(
+  new URL(import.meta.resolve('@opengencanvas/ui/styles/theme.css')),
+  'utf8',
+)
 const [base, overrides] = theme.split(/:root\[data-theme=['"]light['"]\]/)
 const dark = colors(base)
 const light = { ...dark, ...colors(overrides) }

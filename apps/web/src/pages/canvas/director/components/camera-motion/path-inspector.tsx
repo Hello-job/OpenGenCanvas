@@ -1,15 +1,15 @@
 import { Trash2 } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
-import { Switch } from '@openmera/ui/components/ui/beui/switch'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Switch } from '@opengencanvas/ui/components/ui/beui/switch'
 import type { DirectorCameraPath } from '@/types/director'
 import { VectorInput } from '@/pages/canvas/director/components/vector-input'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'

@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from 'react'
 import { FileText, Pencil, Terminal } from 'lucide-react'
 import { AgentDisclosure, AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
 import { LoaderGrid } from '@/components/ui/beautiful-ui/loading-state'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type ToolStep = {
   id: string

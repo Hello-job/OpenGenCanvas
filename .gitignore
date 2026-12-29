@@ -10,7 +10,8 @@ dist/
 *.tsbuildinfo
 __pycache__/
 *.pyc
-apps/server/openmera
+apps/server/opengencanvas
+apps/server/opengencanvas-agent
 apps/web/src/routeTree.gen.ts
 
 # Local configuration and runtime data

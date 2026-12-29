@@ -17,13 +17,13 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/teams"
 )
 
 func TestTeamsIntegration(t *testing.T) {
@@ -32,8 +32,8 @@ func TestTeamsIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL is required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
-		t.Fatal("isolated openmera_auth_test_* database required")
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
+		t.Fatal("isolated opengencanvas_auth_test_* database required")
 	}
 	ctx := context.Background()
 	db, err := database.Open(ctx, dsn)
@@ -82,7 +82,7 @@ func TestTeamsIntegration(t *testing.T) {
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, req)

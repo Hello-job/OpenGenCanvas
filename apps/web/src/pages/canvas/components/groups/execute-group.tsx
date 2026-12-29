@@ -1,17 +1,17 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useStore } from 'zustand'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { estimateCredits, getCredits } from '@openmera/client/services/api/credits'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { estimateCredits, getCredits } from '@opengencanvas/client/services/api/credits'
 import { combineEstimates } from '@/services/api/media-estimates'
 import { useCanvasEditor, PersistenceContext } from '../context'
 import { ImageGenerationContext } from '../nodes/image/execution-context'
 import { executionLayers, submitAndWait } from '../../editor/groups/execution'
 import { canvasEstimateRequest, imageInput } from '../../editor/image/generation'
 import type { CanvasDocument } from '../../editor/document'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 async function estimateGroup(
   doc: CanvasDocument,

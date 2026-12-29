@@ -16,15 +16,16 @@ import (
 
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
 )
 
 type styleTransport func(*http.Request) (*http.Response, error)
@@ -35,6 +36,28 @@ func (f styleTransport) RoundTrip(r *http.Request) (*http.Response, error) { ret
 // The transport captures the final provider payload and returns a definitive rejection; no paid call is made.
 func TestSkillStyleGenerationIntegration(t *testing.T) {
 	exerciseStyleGeneration(t, "brand-system-builder", "natural-skincare")
+}
+
+func listFixtureModel(t *testing.T, f *orchestrationFixture, modelID string) {
+	t.Helper()
+	db := f.s.DB.ORM
+	const actor = "style-fixture-publisher"
+	requireOrchestration(t, db.Where("id = ?", actor).FirstOrCreate(&auth.User{
+		ID: actor, Email: actor + "@example.test", PasswordHash: "fixture", Role: "admin",
+	}).Error)
+	pricing := credits.Service{DB: db, Models: f.s.Models}
+	def, err := f.s.Models.ChannelDefinition(f.ctx, modelID)
+	requireOrchestration(t, err)
+	action := "generation"
+	if def.Kind == "chat" {
+		action = "inference"
+	}
+	_, err = pricing.ChangeListings(f.ctx, actor, credits.ListingBatch{Items: []credits.ListingChange{{
+		ModelID: modelID, ChannelVersion: def.ChannelVersion, ConnectionVersion: def.ConnectionVersion,
+		TemplateRevision: def.Revision, Strategy: "manual",
+		Rules: []credits.Rule{{Action: action, Unit: "request", Rate: "2000", When: map[string]any{}}},
+	}}}, false)
+	requireOrchestration(t, err)
 }
 
 func exerciseStyleGeneration(t *testing.T, skillID, styleID string) {
@@ -52,6 +75,8 @@ func exerciseStyleGeneration(t *testing.T, skillID, styleID string) {
 		ConnectionID: conn.ID, TemplateID: "apimart:seedream-4.5", Enabled: &yes,
 	})
 	requireOrchestration(t, err)
+	listFixtureModel(t, f, f.model.ID)
+	listFixtureModel(t, f, m.ID)
 	catalog, err := s.Models.Public(ctx)
 	requireOrchestration(t, err)
 	var selected MediaSelection

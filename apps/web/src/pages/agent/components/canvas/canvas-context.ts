@@ -1,7 +1,7 @@
 import { agentMessages } from '@/i18n/messages/agent'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { AgentMediaOptions } from '@openmera/client/types/agent'
+import type { AgentMediaOptions } from '@opengencanvas/client/types/agent'
 
 export function createCanvasContextOperation(
   editor: CanvasEditor,

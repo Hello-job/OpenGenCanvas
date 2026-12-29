@@ -3,7 +3,6 @@ package credits
 import (
 	"context"
 	"errors"
-	"log/slog"
 	"time"
 
 	"gorm.io/gorm"
@@ -252,11 +251,16 @@ func (s *Service) scheduledBills(ctx context.Context) error {
 	return failures
 }
 
-func (s *Service) RunPayments(ctx context.Context, logger *slog.Logger) {
-	go paymentLoop(ctx, logger, time.Hour, s.scheduledBills, "payment reconciliation cycle failed")
-	paymentLoop(ctx, logger, time.Minute, s.pollOrders, "payment query cycle failed")
+func (s *Service) RunPayments(ctx context.Context, failed func(string)) {
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		paymentLoop(ctx, failed, time.Hour, s.scheduledBills, "payment_reconciliation")
+	}()
+	paymentLoop(ctx, failed, time.Minute, s.pollOrders, "payment_poll")
+	<-done
 }
-func paymentLoop(ctx context.Context, logger *slog.Logger, interval time.Duration,
+func paymentLoop(ctx context.Context, failed func(string), interval time.Duration,
 	fn func(context.Context) error, msg string) {
 	timer := time.NewTicker(interval)
 	defer timer.Stop()
@@ -265,8 +269,8 @@ func paymentLoop(ctx context.Context, logger *slog.Logger, interval time.Duratio
 		case <-ctx.Done():
 			return
 		case <-timer.C:
-			if fn(ctx) != nil {
-				logger.Warn(msg)
+			if fn(ctx) != nil && ctx.Err() == nil {
+				failed(msg)
 			}
 		}
 	}

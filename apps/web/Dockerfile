@@ -16,7 +16,7 @@ COPY packages/client/ packages/client/
 COPY scripts/sync-ui-assets.mjs scripts/sync-ui-assets.mjs
 ARG PUBLIC_URL
 ARG ADMIN_PUBLIC_URL
-RUN PUBLIC_URL="$PUBLIC_URL" ADMIN_PUBLIC_URL="$ADMIN_PUBLIC_URL" pnpm --filter @openmera/web build
+RUN PUBLIC_URL="$PUBLIC_URL" ADMIN_PUBLIC_URL="$ADMIN_PUBLIC_URL" pnpm --filter @opengencanvas/web build
 
 FROM node:24-alpine
 WORKDIR /app

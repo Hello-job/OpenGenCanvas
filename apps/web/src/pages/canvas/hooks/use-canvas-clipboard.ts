@@ -23,7 +23,9 @@ export function useCanvasClipboard(
     if (!graph.nodes.length) return
     clipboard.current = structuredClone(graph)
     try {
-      await navigator.clipboard.writeText(JSON.stringify({ format: 'openmera-graph-v1', ...graph }))
+      await navigator.clipboard.writeText(
+        JSON.stringify({ format: 'opengencanvas-graph-v1', ...graph }),
+      )
       setNotice('节点已复制')
     } catch {
       setNotice('已复制，可在当前画布粘贴')
@@ -33,7 +35,7 @@ export function useCanvasClipboard(
     let graph = clipboard.current
     const parsed = parseClipboardGraph(text, store.read().catalog)
     if (parsed) graph = parsed
-    else if (text && text.length <= 200_000 && !text.includes('openmera-'))
+    else if (text && text.length <= 200_000 && !text.includes('opengencanvas-'))
       graph = {
         edges: [],
         nodes: [

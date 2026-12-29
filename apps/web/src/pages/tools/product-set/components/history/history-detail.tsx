@@ -1,17 +1,17 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Image, X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   productBatchTitle,
   productBatchProgress,
   productHistoryTime,
 } from '@/lib/product-set/history'
-import { productShotLabel } from '@openmera/client/lib/product-set/tools'
+import { productShotLabel } from '@opengencanvas/client/lib/product-set/tools'
 import { imageToolTaskActive, imageToolStatus } from '@/lib/image-tool/generation'
 import { getProductHistoryItem, getImageToolInput } from '@/lib/image-tool/services/image-tool'
 import { CreationDetail } from '@/components/media/image-creations/creation-detail'
@@ -20,9 +20,9 @@ import type {
   ImageToolTask,
   ImageToolReuse,
   ProductHistoryBatch,
-} from '@openmera/client/types/image-tool'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/types/image-tool'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 export function ProductHistoryDetail({
   initialBatch,

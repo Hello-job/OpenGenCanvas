@@ -1,9 +1,9 @@
 import { PreviewVideo } from './video/playback'
 import { videoCinemaMessages as m } from '@/i18n/messages/video-cinema'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { cinemaMotionDirections, cinemaMotions } from '@/constants/cinema-kit'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type Motion = (typeof cinemaMotions)[number]
 const shots: Record<Motion, string[]> = {

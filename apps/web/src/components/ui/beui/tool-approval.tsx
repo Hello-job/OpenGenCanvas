@@ -4,10 +4,10 @@
 import { Check, CircleAlert, LoaderCircle, ShieldCheck, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { AgentDisclosure, AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
-import { EASE_OUT, SPRING_PRESS } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_PRESS } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type ToolApprovalStatus =
   | 'pending'

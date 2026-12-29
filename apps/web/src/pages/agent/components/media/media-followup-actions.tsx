@@ -1,11 +1,11 @@
 import { useContext, useState } from 'react'
 import { Ellipsis } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { mediaFollowupLabels, mediaFollowupModes } from '@/pages/agent/utils/media-followup'
 import { MediaFollowupContext } from '@/pages/agent/components/media/media-followup-context'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 export function MediaFollowupActions({
   request,

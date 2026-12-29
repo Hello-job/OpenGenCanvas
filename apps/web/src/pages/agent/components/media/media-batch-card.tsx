@@ -1,17 +1,17 @@
 import { agentMessages } from '@/i18n/messages/agent'
 import { PersistenceContext } from '@/pages/canvas/components/context'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useContext, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { CanvasAgentBridgeContext } from '@/pages/agent/components/canvas/canvas-agent-bridge-context'
 import { ToolApproval } from '@/components/ui/beui/tool-approval'
 import { ImageIcon, Video } from 'lucide-react'
-import { Button, ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
+import { Button, ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { MediaGenerationPreview } from '@/pages/agent/components/media/media-generation-preview'
 import { MediaRequestCard } from '@/pages/agent/components/media/media-request-card'
 import { decideAgentMediaBatch } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { AgentMediaRequest, AgentCanvasOperation } from '@openmera/client/types/agent'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { AgentMediaRequest, AgentCanvasOperation } from '@opengencanvas/client/types/agent'
 
 export function MediaBatchCard({
   requests,

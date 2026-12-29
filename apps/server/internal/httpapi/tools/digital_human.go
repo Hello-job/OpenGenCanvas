@@ -3,11 +3,11 @@ package toolsapi
 import (
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/models"
 )
 
 func registerDigitalHuman(r *gin.Engine, csrf, authenticated gin.HandlerFunc, s *generation.Service) {

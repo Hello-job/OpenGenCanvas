@@ -1,4 +1,4 @@
-import type { AgentRunDetail, AgentStep } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 type RecordValue = Record<string, unknown>
 function record(value: unknown): RecordValue | undefined {

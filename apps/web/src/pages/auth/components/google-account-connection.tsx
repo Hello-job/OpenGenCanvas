@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { GoogleSignIn } from '@/pages/auth/components/google-sign-in'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { getGoogleLink, unlinkGoogle, type GoogleLink } from '@/services/api/google-auth'
-import { disableGoogleAutoSignIn } from '@openmera/client/lib/auth/google-identity'
-import { usePanelNavigationGuard } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { disableGoogleAutoSignIn } from '@opengencanvas/client/lib/auth/google-identity'
+import { usePanelNavigationGuard } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 
 export function GoogleAccountConnection() {
   const confirmAction = useAppConfirmation()

@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // The children-based variant of shadcn/ui FieldError (MIT).
 export function FieldError({ children, className, ...props }: ComponentProps<'div'>) {

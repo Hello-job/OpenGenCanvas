@@ -26,8 +26,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from 'react'
-import { EASE_OUT, SPRING_LAYOUT, SPRING_SWAP } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_LAYOUT, SPRING_SWAP } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type Variant = 'pill' | 'underline' | 'segment'
 /** Whether trigger icons show on every tab or only on the selected one. */

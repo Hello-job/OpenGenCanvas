@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestMediaSelectionsPreserveExplicitEmpty(t *testing.T) {
@@ -93,5 +93,16 @@ func TestSkillMatchRespectsLockedRatio(t *testing.T) {
 	in := mediaToolInput{Kind: "image", Parameters: map[string]any{"ratio": "16:9"}}
 	if got := matchSkillModel([]models.PublicModel{model}, o, in, 0); got != "portrait" {
 		t.Fatal(got)
+	}
+}
+
+func TestOrdinaryRunRequiresExplicitMediaChoice(t *testing.T) {
+	selections := []MediaSelection{{ID: "one"}, {ID: "two"}}
+	for _, run := range []Run{{}, {SkillID: "selected", ExecutionSource: "connector"}} {
+		input := mediaToolInput{Kind: "image"}
+		if model, code := selectRunMediaModel(&run, &input, nil, selections, 0); model != nil ||
+			code != "media_model_choice_required" {
+			t.Fatal("ambiguous selection accepted", model, code)
+		}
 	}
 }

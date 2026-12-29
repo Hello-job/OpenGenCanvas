@@ -11,12 +11,12 @@ import (
 
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
 )
 
 // Real PostgreSQL, queue writes and dispatch; the upstream is simulated and never billed.
@@ -34,6 +34,8 @@ func TestImageParametersGenerationIntegration(t *testing.T) {
 		ConnectionID: conn.ID, TemplateID: "apimart:seedream-4.5", Enabled: &yes,
 	})
 	requireOrchestration(t, err)
+	listFixtureModel(t, f, f.model.ID)
+	listFixtureModel(t, f, m.ID)
 	catalog, err := s.Models.Public(ctx)
 	requireOrchestration(t, err)
 	selected := MediaSelection{ID: m.ID, ImageParameters: &ImageParameters{Ratio: "16:9", Resolution: "4K"}}
@@ -94,7 +96,7 @@ func TestImageParametersGenerationIntegration(t *testing.T) {
 			}
 		})
 	}
-	t.Run("node owns background", func(t *testing.T) {
+	t.Run("pixel size model", func(t *testing.T) {
 		conn, err := s.Models.SaveConnection(
 			ctx,
 			"",
@@ -117,6 +119,7 @@ func TestImageParametersGenerationIntegration(t *testing.T) {
 			},
 		)
 		requireOrchestration(t, err)
+		listFixtureModel(t, f, published.ID)
 		catalog, err := s.Models.Public(ctx)
 		requireOrchestration(t, err)
 		selection := MediaSelection{ID: published.ID, ImageParameters: &ImageParameters{Background: "opaque"}}
@@ -130,12 +133,22 @@ func TestImageParametersGenerationIntegration(t *testing.T) {
 			f,
 			selection,
 			"existing node",
-			map[string]any{"size": "1024x1024", "quality": "medium", "background": "transparent"},
+			map[string]any{"size": "1024x1536", "quality": "medium", "background": "transparent"},
 			map[string]any{"background": "opaque"},
-			map[string]any{"background": "transparent"},
+			map[string]any{"background": "transparent", "size": "1024x1536"},
 		)
 		selection.ImageParameters.Background = "transparent"
-		proposeSelectedImage(t, f, selection, "new node", nil, map[string]any{}, map[string]any{"background": "opaque"})
+		proposeSelectedImage(t, f, selection, "new node", nil, map[string]any{"ratio": "3:2"},
+			map[string]any{"background": "opaque", "size": "1536x1024"})
+		t.Run("mixed ratio batch", func(t *testing.T) {
+			selection.ImageParameters = nil
+			testImageSizeBatch(t, f, selection, func(taskID string) any {
+				sent = nil
+				worker := generation.Worker{Service: s.Media}
+				_ = worker.Work(ctx, &river.Job[generation.Args]{Args: generation.Args{TaskID: taskID}})
+				return sent["size"]
+			})
+		})
 	})
 }
 
@@ -220,4 +233,113 @@ func proposeSelectedImage(t *testing.T, f *orchestrationFixture, selected MediaS
 	}
 	return request, &CanvasSubmission{Revision: request.Revision, CanvasRevision: saved.Canvas.Revision,
 		SessionID: access.SessionID, LeaseGeneration: access.Generation}
+}
+
+func testImageSizeBatch(t *testing.T, f *orchestrationFixture, selected MediaSelection, dispatch func(string) any) {
+	t.Helper()
+	s, ctx := f.s, f.ctx
+	canvasID, pageID := id(), id()
+	_, err := s.Media.Canvases.Create(ctx, f.user, canvasID, "Mixed image ratios")
+	requireOrchestration(t, err)
+	lease, err := s.Media.Canvases.Claim(ctx, f.user, canvasID, canvas.LeaseInput{SessionID: pageID})
+	requireOrchestration(t, err)
+	options := MediaOptions{PermissionMode: "manual", ImageModels: &[]MediaSelection{selected},
+		Context: &canvas.AgentContext{CanvasID: canvasID}}
+	run, err := s.Accept(ctx, f.user, Input{RequestID: id(), ModelID: f.model.ID,
+		ModelRevision: "chat-v1:1", Text: "按各自设计的比例生成角色、道具和场景图", MediaOptions: &options})
+	requireOrchestration(t, err)
+	db := s.DB.ORM
+	// Reproduce a six-image budget on this run only. Leave the platform defaults intact.
+	var snap snapshot
+	requireOrchestration(t, s.Models.OpenExecution(run.ID, run.EncryptedSnapshot, &snap))
+	if !strings.Contains(executionSystemPrompt(snap, run), "parameters.ratio") {
+		t.Fatal("missing per-image sizing instructions")
+	}
+	snap.Policy.Task.AgentMediaRequests = 6
+	sealed, err := s.Models.SealExecution(run.ID, snap)
+	requireOrchestration(t, err)
+	requireOrchestration(t, db.Model(&run).Updates(map[string]any{
+		"status": "running", "encrypted_snapshot": sealed}).Error)
+	submit := func(items []map[string]any) json.RawMessage {
+		t.Helper()
+		call := f.proposal(t, run, "generate_media_batch", map[string]any{"items": items})
+		var result json.RawMessage
+		requireOrchestration(t, db.Transaction(func(tx *gorm.DB) error {
+			var err error
+			result, err = s.tool(tx, run.ID, call.CallID, call.Name, call.Arguments)
+			return err
+		}))
+		return result
+	}
+	plan := []struct{ name, ratio, size string }{
+		{"角色三视图", "3:2", "1536x1024"}, {"角色全身", "2:3", "1024x1536"},
+		{"角色特写", "3:4", "768x1024"}, {"道具", "1:1", "1024x1024"},
+		{"远景", "16:9", "1536x864"}, {"竖屏场景", "9:16", "864x1536"},
+	}
+	items := make([]map[string]any, len(plan))
+	want := map[string]string{}
+	for i, p := range plan {
+		items[i] = map[string]any{"kind": "image", "modelId": selected.ID, "name": p.name,
+			"prompt": p.name, "parameters": map[string]any{"ratio": p.ratio}}
+		want[p.name] = p.size
+	}
+	delete(items[1], "parameters")
+	failure := modelMediaToolResult("generate_media_batch", submit(items))
+	if !strings.Contains(string(failure), "/items/1/parameters") || !strings.Contains(string(failure), "recoveryHint") {
+		t.Fatalf("missing item diagnostic: %s", failure)
+	}
+	for _, table := range []any{&MediaRequest{}, &CanvasOperation{}} {
+		var count int64
+		requireOrchestration(t, db.Model(table).Where("run_id = ?", run.ID).Count(&count).Error)
+		if count != 0 {
+			t.Fatalf("incomplete batch left %d %T records", count, table)
+		}
+	}
+	items[1]["parameters"] = map[string]any{"ratio": plan[1].ratio}
+	result := submit(items)
+	var op CanvasOperation
+	if err := db.First(&op, "run_id = ?", run.ID).Error; err != nil {
+		t.Fatalf("batch was not prepared: %s (%v)", result, err)
+	}
+	op.Batch.Access = canvas.Access{SessionID: pageID, Generation: lease.Generation}
+	saved, err := s.Media.Canvases.Save(ctx, f.user, canvasID, op.Batch)
+	requireOrchestration(t, err)
+	_, err = s.DecideCanvasOperation(ctx, f.user, op.ID, "applied", "")
+	requireOrchestration(t, err)
+	doc, err := s.Media.Canvases.Get(ctx, f.user, canvasID)
+	requireOrchestration(t, err)
+	if len(doc.Nodes) != len(plan) {
+		t.Fatal("incomplete canvas")
+	}
+	for _, n := range doc.Nodes {
+		if n.Data.Generation == nil || n.Data.Generation.Parameters["size"] != want[n.Name] {
+			t.Fatalf("wrong canvas size for %q: %+v", n.Name, n.Data.Generation)
+		}
+	}
+	var requests []MediaRequest
+	requireOrchestration(t, db.Where("run_id = ?", run.ID).Find(&requests).Error)
+	if len(requests) != len(plan) {
+		t.Fatal("incomplete batch")
+	}
+	decision := MediaBatchDecision{Approve: true, Canvas: &CanvasSubmission{CanvasRevision: saved.Canvas.Revision,
+		SessionID: pageID, LeaseGeneration: lease.Generation}}
+	for _, r := range requests {
+		if r.Parameters["size"] != want[r.Prompt] || r.GenerationTaskID != nil {
+			t.Fatal("invalid proposal", r.Parameters)
+		}
+		decision.Requests = append(decision.Requests, MediaBatchItem{ID: r.ID, Revision: r.Revision})
+	}
+	approved, err := s.DecideMediaBatch(ctx, f.user, requests[0].ID, decision)
+	requireOrchestration(t, err)
+	if len(approved) != len(plan) {
+		t.Fatal("incomplete submission")
+	}
+	for _, r := range approved {
+		if r.GenerationTaskID == nil {
+			t.Fatal("missing generation task")
+		}
+		if got := dispatch(*r.GenerationTaskID); got != want[r.Prompt] {
+			t.Fatalf("provider received %v for %s, want %s", got, r.Prompt, want[r.Prompt])
+		}
+	}
 }

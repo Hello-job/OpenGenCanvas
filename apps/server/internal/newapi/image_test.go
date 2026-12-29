@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 func TestGatewayImageResponse(t *testing.T) {

@@ -3,7 +3,7 @@ package apimart
 import (
 	"context"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 const (

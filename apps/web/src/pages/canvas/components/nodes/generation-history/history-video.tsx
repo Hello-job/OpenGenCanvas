@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play, ImageOff } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import type { MediaAsset } from '@/types/media'
 

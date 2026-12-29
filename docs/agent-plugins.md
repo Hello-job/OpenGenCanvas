@@ -86,7 +86,7 @@ python3 tests/integration/test-feishu.py --http-only
 python3 tests/integration/test-feishu.py --agent-only
 ```
 
-脚本创建并销毁独立 `openmera_auth_test_*` PostgreSQL 数据库。HTTP 测试使用正式导出路由，
+脚本创建并销毁独立 `opengencanvas_auth_test_*` PostgreSQL 数据库。HTTP 测试使用正式导出路由，
 接受任务使用真实 River 入队但不启动模型 Worker；Agent 测试通过正式工具准入、加密快照和回执链路执行。
 仅飞书 HTTP 由测试 transport 模拟，不增加生产鉴权绕过。迁移测试在事务隔离 schema 中验证回填及 Down/Up。
 本阶段没有页面改动，不做浏览器验收；上述测试不代表真实飞书账号或真实模型端到端验证。

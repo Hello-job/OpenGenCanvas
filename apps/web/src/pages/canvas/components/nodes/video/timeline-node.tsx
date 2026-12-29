@@ -3,7 +3,7 @@ import { lazy, Suspense, useContext, useEffect, useMemo, useState } from 'react'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { Clapperboard } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { videoEditorMessages as copy } from '@/i18n/messages/video-editor'
 import {
   formatClock,

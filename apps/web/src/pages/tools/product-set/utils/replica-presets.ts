@@ -1,6 +1,6 @@
-import { productToolDefaults } from '@openmera/client/lib/product-set/tools'
-import { catalogSearch } from '@openmera/client/lib/tool-catalog'
-import type { ProductSetSelection } from '@openmera/client/types/image-tool'
+import { productToolDefaults } from '@opengencanvas/client/lib/product-set/tools'
+import { catalogSearch } from '@opengencanvas/client/lib/tool-catalog'
+import type { ProductSetSelection } from '@opengencanvas/client/types/image-tool'
 import { marketingToolMessages as copy } from '@/i18n/messages/marketing-tools'
 
 export type ReplicaPreset = keyof typeof copy.replicas

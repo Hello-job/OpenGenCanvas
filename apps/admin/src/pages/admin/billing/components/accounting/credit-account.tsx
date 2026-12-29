@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { PanelNavigationGuardContext } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { CreditLedger } from '@openmera/ui/components/credits/credit-ledger'
+import { PanelNavigationGuardContext } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { CreditLedger } from '@opengencanvas/ui/components/credits/credit-ledger'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 
 export function AdminCreditAccount({

@@ -27,7 +27,10 @@ func TestNativeOSSAndCOSClients(t *testing.T) {
 			if e != nil {
 				t.Fatal(e)
 			}
-			cfg := Config{Provider: provider, Region: "cn-hangzhou", Bucket: "fixture-bucket", PathPrefix: "openmera", TransferTimeoutSeconds: 10, AccessKeyID: "test-access-id", AccessKeySecret: "test-secret-value"}
+			cfg := Config{Provider: provider, Region: "cn-hangzhou",
+				Bucket: "fixture-bucket", PathPrefix: "opengencanvas",
+				TransferTimeoutSeconds: 10,
+				AccessKeyID:            "test-access-id", AccessKeySecret: "test-secret-value"}
 			if provider == "cos" {
 				cfg.Region = "ap-guangzhou"
 				cfg.Bucket = "fixture-123456789"
@@ -91,10 +94,10 @@ func TestNativeOSSAndCOSClients(t *testing.T) {
 			})}
 			ctx := context.Background()
 			data := []byte("storage fixture")
-			if e = store.putCloud(ctx, cfg, "openmera/test", "text/plain", data); e != nil {
+			if e = store.putCloud(ctx, cfg, "opengencanvas/test", "text/plain", data); e != nil {
 				t.Fatal(e)
 			}
-			out, e := store.getCloud(ctx, cfg, "openmera/test", "", "")
+			out, e := store.getCloud(ctx, cfg, "opengencanvas/test", "", "")
 			if e != nil {
 				t.Fatal(e)
 			}
@@ -103,7 +106,7 @@ func TestNativeOSSAndCOSClients(t *testing.T) {
 			if !bytes.Equal(got, data) {
 				t.Fatal("object content changed")
 			}
-			out, e = store.getCloud(ctx, cfg, "openmera/test", "bytes=1-3", "")
+			out, e = store.getCloud(ctx, cfg, "opengencanvas/test", "bytes=1-3", "")
 			if e != nil {
 				t.Fatal(e)
 			}
@@ -112,7 +115,7 @@ func TestNativeOSSAndCOSClients(t *testing.T) {
 			if string(got) != "tor" || out.StatusCode != 206 {
 				t.Fatal("range delivery failed")
 			}
-			if e = store.deleteCloud(ctx, cfg, "openmera/test"); e != nil {
+			if e = store.deleteCloud(ctx, cfg, "opengencanvas/test"); e != nil {
 				t.Fatal(e)
 			}
 			if calls != 4 || len(objects) != 0 {
@@ -123,7 +126,10 @@ func TestNativeOSSAndCOSClients(t *testing.T) {
 }
 
 func TestCloudConfigRejectsUnsupportedProvidersAndUnsafeNames(t *testing.T) {
-	base := Config{Provider: "oss", Region: "cn-hangzhou", Bucket: "test-bucket", PathPrefix: "openmera", TransferTimeoutSeconds: 120, AccessKeyID: "id", AccessKeySecret: "secret"}
+	base := Config{Provider: "oss", Region: "cn-hangzhou",
+		Bucket: "test-bucket", PathPrefix: "opengencanvas",
+		TransferTimeoutSeconds: 120,
+		AccessKeyID:            "id", AccessKeySecret: "secret"}
 	for _, change := range []func(*Config){
 		func(c *Config) { c.Provider = "s3" }, func(c *Config) { c.Provider = "cos" },
 		func(c *Config) { c.Region = "cn-hangzhou.attacker.test" }, func(c *Config) { c.Bucket = "localhost:8080" },

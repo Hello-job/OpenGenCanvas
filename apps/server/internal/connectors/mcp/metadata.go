@@ -2,7 +2,7 @@ package connectormcp
 
 import (
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/connectors"
 )
 
 // RegisterMetadata publishes OAuth discovery without exposing user or token data.

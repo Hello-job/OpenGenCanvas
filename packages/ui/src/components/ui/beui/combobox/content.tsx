@@ -13,9 +13,9 @@ import { createPortal } from 'react-dom'
 import {
   usePopoverPortalPosition,
   type VirtualAnchor,
-} from '@openmera/ui/components/ui/beui/popover-position'
-import { cn } from '@openmera/ui/lib/utils'
-import { useComboboxContext } from '@openmera/ui/components/ui/beui/combobox/context'
+} from '@opengencanvas/ui/components/ui/beui/popover-position'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { useComboboxContext } from '@opengencanvas/ui/components/ui/beui/combobox/context'
 
 type Side = 'top' | 'bottom'
 type Align = 'start' | 'center' | 'end'

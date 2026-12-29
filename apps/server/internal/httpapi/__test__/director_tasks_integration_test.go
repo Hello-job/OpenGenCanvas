@@ -18,20 +18,20 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	studioapi "openmera.local/server/internal/httpapi/studio"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	studioapi "opengencanvas.local/server/internal/httpapi/studio"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/studio"
 )
 
 func TestDirectorTasksIntegration(t *testing.T) {
@@ -40,7 +40,7 @@ func TestDirectorTasksIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	timeout := 90 * time.Second
@@ -114,7 +114,7 @@ func TestDirectorTasksIntegration(t *testing.T) {
 		}
 		req.Header.Set("Origin", accounts.PublicURL)
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
 		if out.Code != want {
@@ -339,7 +339,8 @@ func TestDirectorTasksIntegration(t *testing.T) {
 		}
 		geometryStorage, e := storage.NewLocal(geometryDirectory)
 		must(e)
-		service.Studios = &studio.Service{DB: db.ORM, Storage: geometryStorage, Sandbox: studio.Sandbox{Docker: "docker", Image: "openmera-scene-runtime:local"}}
+		service.Studios = &studio.Service{DB: db.ORM, Storage: geometryStorage,
+			Sandbox: studio.Sandbox{Docker: "docker", Image: "opengencanvas-scene-runtime:local"}}
 		studioapi.Register(router, accounts, service.Studios, service)
 		testDirectorGeometry(t, ctx, db, service, canvases, model, doc, request, token, other)
 	})

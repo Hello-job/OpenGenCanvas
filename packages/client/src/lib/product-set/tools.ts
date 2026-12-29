@@ -1,9 +1,9 @@
-import type { ProductSetSelection, ImageToolTask } from '@openmera/client/types/image-tool'
+import type { ProductSetSelection, ImageToolTask } from '@opengencanvas/client/types/image-tool'
 import {
   defaultProductSet,
   productShotTypes,
   selectableShots,
-} from '@openmera/client/lib/product-set/options'
+} from '@opengencanvas/client/lib/product-set/options'
 
 export type ProductTool = NonNullable<ProductSetSelection['tool']>
 export const productTools = [

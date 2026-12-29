@@ -3,9 +3,9 @@ import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { cinemaStylePresets } from '@/constants/cinema-kit'
 import { parseClipboardNode } from '@/pages/canvas/editor/clipboard'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
-import { previewSize } from '@openmera/client/lib/models/parameters'
+import { previewSize } from '@opengencanvas/client/lib/models/parameters'
 import { builtinModels } from '@tests/fixtures/models'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 
 const task = (nodeId: string, id = '11111111-1111-4111-8111-111111111111'): ImageTask => ({
   id,
@@ -168,7 +168,7 @@ describe('image generation boundaries', () => {
     expect(store.images.read().nodeTasks[copy.id]).toBeUndefined()
     const parsed = parseClipboardNode(
       JSON.stringify({
-        format: 'openmera-node-v1',
+        format: 'opengencanvas-node-v1',
         node: {
           ...copy,
           data: { ...copy.data, result: { ...copy.data.result, url: 'https://evil.example.com/' } },

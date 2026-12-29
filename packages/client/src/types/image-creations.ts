@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export type ImageTemplate = components['schemas']['ImageTemplate']
 export type ImageCreation = components['schemas']['ImageCreation']

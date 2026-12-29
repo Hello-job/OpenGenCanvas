@@ -1,14 +1,18 @@
 import { replaceEqualDeep } from '@tanstack/react-query'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { ImageAsset, ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
+import type {
+  ImageAsset,
+  ImageTask,
+  ImageTaskInput,
+} from '@opengencanvas/client/types/image-generation'
 import type { RepaintUploadInput } from '@/types/image-assets'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import type { GenerationSettings } from '@openmera/client/lib/models/parameters'
+import type { GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
 import { imageResultPosition } from '@/pages/canvas/editor/image/result-position'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
 import { validateRepaintSettings } from './settings'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 
 // A dialog owns a single upload, result node and generation request. Each retry resumes the
 // failed stage; it never regenerates IDs or resubmits an accepted billable request.

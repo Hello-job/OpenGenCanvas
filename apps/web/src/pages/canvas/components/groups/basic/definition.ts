@@ -1,5 +1,5 @@
 import { groupTools } from './tools'
-import { GroupIcon } from '@openmera/ui/components/icons/product-icons'
+import { GroupIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { groupPolicy } from '@/pages/canvas/editor/groups/policy'
 import { defineNodeView } from '@/pages/canvas/components/nodes/registry'
 import { GroupNode } from './group-node'

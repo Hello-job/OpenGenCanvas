@@ -1,10 +1,10 @@
-import type { AgentInput } from '@openmera/client/types/agent'
+import type { AgentInput } from '@opengencanvas/client/types/agent'
 import { parseAgentInput } from './submission'
 
 export type AgentProjectDraft = { input: AgentInput; autoSubmit: boolean }
 
 export const agentProjectDraftKey = (userId: string, canvasId: string) =>
-  `openmera:agent-project-draft:${userId}:${canvasId}`
+  `opengencanvas:agent-project-draft:${userId}:${canvasId}`
 
 export function readAgentProjectDraft(
   userId: string,

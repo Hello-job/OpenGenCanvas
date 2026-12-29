@@ -11,11 +11,11 @@ import (
 
 	"github.com/riverqueue/river"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
 )
 
 func manifestAudioReferenceResponse(t *testing.T, req *http.Request) (*http.Response, error) {

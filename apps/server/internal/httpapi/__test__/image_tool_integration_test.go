@@ -23,25 +23,25 @@ import (
 
 	"github.com/pressly/goose/v3"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	toolsapi "openmera.local/server/internal/httpapi/tools"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	toolsapi "opengencanvas.local/server/internal/httpapi/tools"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/teams"
 )
 
 func TestImageToolIntegration(t *testing.T) { imageToolScenario(t, "full") }
@@ -60,7 +60,7 @@ func imageToolScenario(t *testing.T, scenario string) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()
@@ -228,7 +228,7 @@ func imageToolScenario(t *testing.T, scenario string) {
 		}
 		if csrf {
 			req.Header.Set("Origin", publicURL)
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 			req.Header.Set("Content-Type", "application/json")
 		}
 		out := httptest.NewRecorder()
@@ -255,7 +255,7 @@ func imageToolScenario(t *testing.T, scenario string) {
 		must(form.Close())
 		req := httptest.NewRequest("POST", "/api/v1/tools/image-generator/references", &body)
 		req.Header.Set("Origin", publicURL)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.Header.Set("Content-Type", form.FormDataContentType())
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[actor]})
 		out := httptest.NewRecorder()
@@ -572,7 +572,7 @@ func imageToolScenario(t *testing.T, scenario string) {
 		must(db.ORM.Exec(`CREATE FUNCTION recovery_fixture_reject() RETURNS trigger LANGUAGE plpgsql
             AS $$ BEGIN RAISE EXCEPTION 'fixture recovery rollback'; END $$`).Error)
 		must(db.ORM.Exec(`CREATE TRIGGER recovery_fixture_rollback BEFORE INSERT ON river_job
-            FOR EACH ROW WHEN (NEW.kind='openmera.image.reconcile.v1')
+            FOR EACH ROW WHEN (NEW.kind='opengencanvas.image.reconcile.v1')
             EXECUTE FUNCTION recovery_fixture_reject()`).Error)
 		request("POST", reconcilePath, lookup, "owner", true, 500)
 		if waitTask(taskID, "uncertain").Status != "uncertain" {
@@ -591,7 +591,7 @@ func imageToolScenario(t *testing.T, scenario string) {
 			t.Fatal("lookup did not recover and archive the original task without POST")
 		}
 		var recoveryJobs int64
-		must(db.ORM.Table("river_job").Where("args->>'taskId'=? AND kind='openmera.image.reconcile.v1'", taskID).
+		must(db.ORM.Table("river_job").Where("args->>'taskId'=? AND kind='opengencanvas.image.reconcile.v1'", taskID).
 			Count(&recoveryJobs).Error)
 		if recoveryJobs != 1 {
 			t.Fatal("repeated lookup queued duplicate jobs")

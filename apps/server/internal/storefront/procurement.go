@@ -3,7 +3,7 @@ package storefront
 import (
 	"context"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // A draft unified sale can be evaluated before its first price is published.

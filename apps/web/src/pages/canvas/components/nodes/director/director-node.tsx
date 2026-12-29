@@ -3,7 +3,7 @@ import { canvasMessages } from '@/i18n/messages/canvas'
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
 import { memo, lazy, Suspense, useContext, useEffect, useState } from 'react'
 import { CanvasNodeShell } from '@/pages/canvas/components/canvas-node-shell'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { defineNodeView, type NodeViewProps } from '@/pages/canvas/components/nodes/registry'
 import { directorPolicy } from '@/pages/canvas/editor/nodes/director'
 import {

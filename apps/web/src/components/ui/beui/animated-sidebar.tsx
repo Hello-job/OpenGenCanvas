@@ -11,10 +11,10 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react'
-import { Button, type ButtonProps } from '@openmera/ui/components/ui/beui/button/base'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button, type ButtonProps } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const MOBILE_QUERY = '(max-width: 767px)'
 const SidebarContext = createContext<{

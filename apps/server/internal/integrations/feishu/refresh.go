@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func (s *Service) access(ctx context.Context, user string, capabilities ...string) (connection, tokenResponse, error) {

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, type RefObject } from 'react'
-import type { AgentRun } from '@openmera/client/types/agent'
+import type { AgentRun } from '@opengencanvas/client/types/agent'
 import { agentRunActive } from '@/pages/agent/utils/presentation'
 
 export const CanvasMeetingContext = createContext<{

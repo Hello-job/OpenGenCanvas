@@ -1,6 +1,6 @@
-import type { GoogleIdentity } from '@openmera/client/types/google-identity'
+import type { GoogleIdentity } from '@opengencanvas/client/types/google-identity'
 
-const signedOutKey = 'openmera.google-signed-out'
+const signedOutKey = 'opengencanvas.google-signed-out'
 let loading: Promise<GoogleIdentity> | undefined
 
 export function googleAutoSignInAllowed() {

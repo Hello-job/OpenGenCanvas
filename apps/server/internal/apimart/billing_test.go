@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestReceiptRequiresUniqueConsumption(t *testing.T) {

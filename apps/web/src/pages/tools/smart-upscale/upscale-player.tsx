@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { formatVideoTime } from '@/lib/media/video/frame'
 import type { VideoAsset } from '@/types/video-tool'
 

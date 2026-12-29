@@ -1,11 +1,17 @@
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
-import { APIError } from '@openmera/client/services/api/auth'
+import { observeBrowserErrors } from '@opengencanvas/client/services/browser-errors'
+import { migrateBrowserStorage } from '@opengencanvas/client/services/browser-storage-upgrade'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { createRouter } from '@tanstack/react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { routeTree } from '@/routeTree.gen'
-import { ConfirmationProvider } from '@openmera/ui/components/ui/confirmation-provider'
+import { ConfirmationProvider } from '@opengencanvas/ui/components/ui/confirmation-provider'
 
 export function getRouter() {
+  if (typeof window !== 'undefined') {
+    observeBrowserErrors('admin')
+    migrateBrowserStorage()
+  }
   // Created per router/request. Never share a server-side user's cache globally.
   const queryClient = new QueryClient({
     defaultOptions: {

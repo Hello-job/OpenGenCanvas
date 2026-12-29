@@ -1,0 +1,62 @@
+# Use together with compose.yaml and compose.workers.yaml.
+x-telemetry: &telemetry
+  environment:
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+services:
+  server: *telemetry
+  worker-media: *telemetry
+  worker-agent: *telemetry
+  worker-system: *telemetry
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=14d
+    volumes:
+      - ./deploy/monitoring:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    ports: ['127.0.0.1:9090:9090']
+    restart: unless-stopped
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    volumes:
+      - ${ALERTMANAGER_CONFIG:-./deploy/monitoring/alertmanager.yml}:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    ports: ['127.0.0.1:9093:9093']
+    restart: unless-stopped
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.130.0
+    command: ['--config=/etc/otelcol-contrib/collector.yml']
+    volumes:
+      - ./deploy/monitoring/collector.yml:/etc/otelcol-contrib/collector.yml:ro
+    restart: unless-stopped
+  loki:
+    image: grafana/loki:3.5.2
+    command: ['-config.file=/etc/loki/local-config.yaml']
+    volumes:
+      - loki-data:/tmp/loki
+    restart: unless-stopped
+  jaeger:
+    image: jaegertracing/all-in-one:1.68.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: 'true'
+      MEMORY_MAX_TRACES: '20000'
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Run make env first}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+    volumes:
+      - ./deploy/monitoring/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/monitoring/dashboards:/var/lib/ogc-dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ['127.0.0.1:3032:3000']
+    restart: unless-stopped
+volumes:
+  prometheus-data:
+  alertmanager-data:
+  loki-data:
+  grafana-data:

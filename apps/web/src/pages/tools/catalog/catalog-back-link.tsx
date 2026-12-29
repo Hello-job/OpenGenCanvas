@@ -1,6 +1,6 @@
 import { Link, useSearch } from '@tanstack/react-router'
 import { ArrowLeft } from 'lucide-react'
-import type { CatalogGroup } from '@openmera/client/lib/tool-catalog'
+import type { CatalogGroup } from '@opengencanvas/client/lib/tool-catalog'
 
 export function CatalogBackLink({
   scopeId,

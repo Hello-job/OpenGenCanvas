@@ -3,8 +3,8 @@ import { act, createRef, useImperativeHandle } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, afterEach, it, expect, vi } from 'vitest'
-import { getEcommerceConfiguration } from '@openmera/client/services/api/ecommerce'
-import { estimateCredits } from '@openmera/client/services/api/credits'
+import { getEcommerceConfiguration } from '@opengencanvas/client/services/api/ecommerce'
+import { estimateCredits } from '@opengencanvas/client/services/api/credits'
 import { planProductSet } from '@/lib/product-set/services/product-set'
 import {
   createImageToolTasks,
@@ -22,10 +22,10 @@ import {
   type ReplicaPreset,
 } from '../utils/replica-presets'
 
-vi.mock('@openmera/client/services/api/ecommerce', () => ({
+vi.mock('@opengencanvas/client/services/api/ecommerce', () => ({
   getEcommerceConfiguration: vi.fn<typeof getEcommerceConfiguration>(),
 }))
-vi.mock('@openmera/client/services/api/credits', () => ({
+vi.mock('@opengencanvas/client/services/api/credits', () => ({
   estimateCredits: vi.fn<typeof estimateCredits>(),
 }))
 vi.mock('@/lib/product-set/services/product-set', () => ({

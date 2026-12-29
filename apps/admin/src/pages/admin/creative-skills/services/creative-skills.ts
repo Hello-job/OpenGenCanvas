@@ -1,5 +1,5 @@
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { AdminCreativeSkill, SkillPresentationInput } from '@openmera/client/types/agent'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { AdminCreativeSkill, SkillPresentationInput } from '@opengencanvas/client/types/agent'
 
 export const getAdminCreativeSkills = () =>
   accountRequest<{ skills: AdminCreativeSkill[] }>('admin/agent/skills')

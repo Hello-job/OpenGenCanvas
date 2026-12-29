@@ -1,0 +1,16 @@
+-- +goose Up
+-- Keep the pgvector rows and their object identities on existing installations.
+ALTER TABLE openmera_memories RENAME TO opengencanvas_memories;
+ALTER TABLE openmera_memories_entities RENAME TO opengencanvas_memories_entities;
+ALTER TABLE opengencanvas_memories RENAME CONSTRAINT openmera_memories_pkey TO opengencanvas_memories_pkey;
+ALTER TABLE opengencanvas_memories_entities RENAME CONSTRAINT openmera_memories_entities_pkey TO opengencanvas_memories_entities_pkey;
+ALTER INDEX openmera_memories_scope RENAME TO opengencanvas_memories_scope;
+ALTER INDEX openmera_memories_entities_scope RENAME TO opengencanvas_memories_entities_scope;
+
+-- +goose Down
+ALTER INDEX opengencanvas_memories_entities_scope RENAME TO openmera_memories_entities_scope;
+ALTER INDEX opengencanvas_memories_scope RENAME TO openmera_memories_scope;
+ALTER TABLE opengencanvas_memories_entities RENAME CONSTRAINT opengencanvas_memories_entities_pkey TO openmera_memories_entities_pkey;
+ALTER TABLE opengencanvas_memories RENAME CONSTRAINT opengencanvas_memories_pkey TO openmera_memories_pkey;
+ALTER TABLE opengencanvas_memories_entities RENAME TO openmera_memories_entities;
+ALTER TABLE opengencanvas_memories RENAME TO openmera_memories;

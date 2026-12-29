@@ -6,7 +6,7 @@ import {
   useState,
   type PointerEvent,
 } from 'react'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import { createTimelineDraft } from '../store/timeline-draft'
 import { ClipActionsContext, useI18n } from '../video-editor-context'
 import type { EditClip, VideoEditDocument } from '../types'

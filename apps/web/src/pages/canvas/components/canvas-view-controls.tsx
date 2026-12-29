@@ -1,15 +1,15 @@
-import { FieldError } from '@openmera/ui/components/ui/field-error'
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
 import { useState } from 'react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { useViewport } from '@xyflow/react'
 import { LayoutGrid, MapPinned, Magnet, Workflow } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { useCanvasZoom } from '@/pages/canvas/hooks/use-canvas-zoom'
 import { canvasMaxZoom, canvasMinZoom } from '@/constants/canvas'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function CanvasViewControls({
   canArrange,

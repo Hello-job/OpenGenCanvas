@@ -7,11 +7,11 @@ import (
 	"log/slog"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
 )
 
 func testPluginRunAcceptance(t *testing.T, f *feishuFixture) {

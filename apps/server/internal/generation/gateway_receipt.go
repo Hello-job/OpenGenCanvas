@@ -7,9 +7,9 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
 )
 
 func gatewayMediaCandidates(db *gorm.DB) *gorm.DB {

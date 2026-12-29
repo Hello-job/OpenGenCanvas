@@ -28,6 +28,12 @@ func (s *Service) runtimeTool(ctx context.Context, rid string, request rpc) (jso
 	paused := false
 	err = s.DB.ORM.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var err error
+		if request.ParallelCallID != "" {
+			paused, err = s.dispatchPair(tx, rid, request)
+			if err != nil || paused {
+				return err
+			}
+		}
 		result, err = s.tool(tx, rid, request.CallID, request.Name, request.Arguments)
 		if errors.Is(err, errPaused) {
 			paused = true

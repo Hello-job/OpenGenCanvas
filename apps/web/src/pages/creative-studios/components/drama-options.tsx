@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { studioCover } from '../studio-presets'
 const styles = [
   ['真人', '都市写实', 'mm-half-narrated-live-action-short-drama'],

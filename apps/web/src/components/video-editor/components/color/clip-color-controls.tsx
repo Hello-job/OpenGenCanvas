@@ -1,6 +1,6 @@
 import { useContext, useRef, useState } from 'react'
 import { Blend, Contrast, Box, Minus, Plus, RotateCcw, Upload, X } from 'lucide-react'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import { colorDragType } from '../../hooks/use-color-track'
 import { builtinGrades } from '../../utils/builtin-grades'
 import { GradePresetCard } from './grade-preset-card'
@@ -10,7 +10,7 @@ import {
   DialogContent,
   DialogTitle,
 } from '@/components/video-editor/components/controls/dialog'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Tabs,
   TabsList,

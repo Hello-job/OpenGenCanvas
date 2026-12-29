@@ -7,7 +7,7 @@ import {
   operationCategory,
 } from '@/pages/agent/utils/operation-presentation'
 import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 const request = {
   id: 'media',

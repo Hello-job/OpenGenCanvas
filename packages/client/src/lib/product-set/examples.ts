@@ -1,4 +1,4 @@
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 
 export const shotExampleCovers = {
   white: '/ecommerce-examples/bottle-1.webp',
@@ -66,7 +66,7 @@ export const productExamples: Record<ProductTool, ProductExample[]> = {
       name: '风格参考 2',
       inputs: [
         {
-          src: '/marketing/mera/product-v1.webp',
+          src: '/marketing/opengencanvas/product-v1.webp',
           label: '商品原图',
           width: 1122,
           height: 1402,
@@ -212,7 +212,7 @@ export const productExamples: Record<ProductTool, ProductExample[]> = {
       name: '风格参考 2',
       inputs: [
         {
-          src: '/marketing/mera/product-v1.webp',
+          src: '/marketing/opengencanvas/product-v1.webp',
           label: '商品原图 1',
           width: 1122,
           height: 1402,
@@ -350,7 +350,7 @@ export const productExamples: Record<ProductTool, ProductExample[]> = {
       name: '风格参考 1',
       inputs: [
         {
-          src: '/marketing/mera/product-v1.webp',
+          src: '/marketing/opengencanvas/product-v1.webp',
           label: '参考构图',
           width: 1122,
           height: 1402,
@@ -458,7 +458,7 @@ export const productExamples: Record<ProductTool, ProductExample[]> = {
       ],
       outputs: [
         {
-          src: '/marketing/mera/product-v1.webp',
+          src: '/marketing/opengencanvas/product-v1.webp',
           label: '质感示例',
           width: 1122,
           height: 1402,

@@ -3,32 +3,32 @@ import { walletCopy } from '../../i18n/messages/billing'
 import { WalletCommerce } from './commerce'
 import { TestRecharge } from './test-recharge'
 import { CreditTableSurface } from './table-surface'
-import { cn } from '@openmera/ui/lib/utils'
-import { usePanelNavigationGuard } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { usePanelNavigationGuard } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useBlocker } from '@tanstack/react-router'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@openmera/ui/components/ui/beui/tabs'
-import { CreditExecutions } from '@openmera/ui/components/credits/executions'
-import { Input } from '@openmera/ui/components/ui/input'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@opengencanvas/ui/components/ui/beui/tabs'
+import { CreditExecutions } from '@opengencanvas/ui/components/credits/executions'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { X } from 'lucide-react'
-import { getCredits, listCreditStatements } from '@openmera/client/services/api/credits'
-import { getTeam } from '@openmera/client/services/api/teams'
-import { useCreditTransfer } from '@openmera/client/hooks/use-credit-transfer'
-import { formatCredits, parseCredits, creditKinds } from '@openmera/client/lib/credits/amount'
-import { billingModeLabels } from '@openmera/client/lib/credits/execution'
+import { getCredits, listCreditStatements } from '@opengencanvas/client/services/api/credits'
+import { getTeam } from '@opengencanvas/client/services/api/teams'
+import { useCreditTransfer } from '@opengencanvas/client/hooks/use-credit-transfer'
+import { formatCredits, parseCredits, creditKinds } from '@opengencanvas/client/lib/credits/amount'
+import { billingModeLabels } from '@opengencanvas/client/lib/credits/execution'
 
 export function CreditLedger({
   userId,

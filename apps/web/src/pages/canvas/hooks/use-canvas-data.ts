@@ -1,7 +1,7 @@
 import { skipToken, useQuery } from '@tanstack/react-query'
 import { useRef, useEffect } from 'react'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 const emptyModels: ModelTemplate[] = []
 export function useCanvasModels(editor: CanvasEditor) {

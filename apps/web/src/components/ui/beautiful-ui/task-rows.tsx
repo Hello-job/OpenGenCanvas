@@ -1,6 +1,6 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 // Adapted from Beautiful UI task-rows.tsx (MIT, Shane Levine, 2026).
 // Source registry and controlled-state adaptations: docs/beautifului-agent-port.md.
 import { useId, useState, type ReactNode } from 'react'

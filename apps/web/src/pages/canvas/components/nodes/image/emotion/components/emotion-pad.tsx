@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
 import { canvasEmotionPresets } from '../utils/presets'
 import type { CanvasEmotionPreset, EmotionPadPosition } from '../types'

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { FluidSlider } from '@/components/video-editor/components/controls/range-slider-fluid'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { useI18n } from '../../video-editor-context'
 
 export function EditNumberField({

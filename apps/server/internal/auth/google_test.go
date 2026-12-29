@@ -19,7 +19,7 @@ import (
 	"time"
 
 	"google.golang.org/api/idtoken"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/database"
 )
 
 const testGoogleClient = "123456789-test-client.apps.googleusercontent.com"
@@ -57,7 +57,7 @@ func googleFixture(t *testing.T) (*Service, func(string, string, map[string]any)
 		t.Skip("TEST_DATABASE_URL is required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated auth database required")
 	}
 	db, err := database.Open(t.Context(), dsn)

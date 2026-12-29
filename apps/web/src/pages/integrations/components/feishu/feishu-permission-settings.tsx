@@ -1,9 +1,9 @@
 import { integrationsMessages } from '@/i18n/messages/integrations'
 import { useEffect, useState } from 'react'
-import type { components } from '@openmera/contracts'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import type { components } from '@opengencanvas/contracts'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { FeishuPermissionPicker } from '@/pages/integrations/components/feishu/feishu-permission-picker'
 import type { useFeishuPermissions } from '@/pages/integrations/hooks/use-feishu-permissions'
 

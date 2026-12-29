@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 	"strings"
 	"time"
 
@@ -320,7 +320,7 @@ func (s *Service) mediaWaitState(tx *gorm.DB, r Run, ids []string) ([]MediaReque
 			if s.Media == nil {
 				return nil, "", ErrUnavailable
 			}
-			task, e := s.Media.Get(tx.Statement.Context, r.UserID, *req.GenerationTaskID)
+			task, e := s.Media.GetTx(tx, r.UserID, *req.GenerationTaskID)
 			if e != nil {
 				return nil, "", e
 			}

@@ -62,7 +62,7 @@ func (s Sandbox) Build(ctx context.Context, source string) (BuiltScene, error) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	name := "openmera-scene-" + NewID()
+	name := "opengencanvas-scene-" + NewID()
 	// No host mounts, daemon socket, network, environment credentials, root user,
 	// capabilities, writable rootfs or inherited entry point supplied by a client.
 	cmd := exec.CommandContext(ctx, s.Docker, "run", "--rm", "--pull=never", "--name", name, "--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges", "--pids-limit=32", "--memory=512m", "--memory-swap=512m", "--cpus=1", "--user=65534:65534", "--tmpfs=/tmp:rw,noexec,nosuid,size=16m", "--log-driver=none", "-i", s.Image)

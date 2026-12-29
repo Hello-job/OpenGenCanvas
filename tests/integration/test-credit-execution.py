@@ -37,7 +37,7 @@ def check_gateway_dependencies():
         ['go', 'list', '-deps', './internal/gateway', './internal/httpapi/gateway'],
         cwd=root / 'apps/server', env=env, text=True,
     )
-    forbidden = {'openmera.local/server/internal/' + name for name in ('credits', 'sales', 'storefront')}
+    forbidden = {'opengencanvas.local/server/internal/' + name for name in ('credits', 'sales', 'storefront')}
     leaked = forbidden.intersection(graph.splitlines())
     if leaked:
         raise SystemExit('Gateway imports business packages: ' + ', '.join(sorted(leaked)))
@@ -53,6 +53,7 @@ checks = [
     ('./internal/httpapi/__test__', '^TestAgentBillingIntegration$'),
     ('./internal/httpapi/__test__', '^TestAgentEnforcedCreditIntegration$'),
     ('./internal/httpapi/__test__', '^TestAgentMeteredCreditIntegration$'),
+    ('./internal/httpapi/__test__', '^TestAgentAstraIntegration$'),
     ('./internal/httpapi/__test__', '^TestAgentGatewayCreditIntegration$'),
     ('./internal/httpapi/__test__', '^TestProviderPricingIntegration$'),
     ('./internal/httpapi/__test__', '^TestAdminModelTrialIntegration$'),
@@ -72,6 +73,7 @@ checks = [
     ('./internal/httpapi/__test__', '^TestDirectorTasksIntegration$'),
     ('./internal/httpapi/__test__', '^TestStudioIntegration$'),
     ('./internal/httpapi/__test__', '^TestCreditsIntegration$'),
+    ('./internal/database', '^TestCanvasImagePriceUpgrade$'),
     ('./internal/database', '^TestResourceScopesMigrationPreservesPersonalData$'),
 ]
 
@@ -99,7 +101,7 @@ if any(package == './internal/gateway' for package, _ in checks):
     check_gateway_dependencies()
 
 for package, pattern in checks:
-    name = 'openmera_auth_test_' + uuid.uuid4().hex[:12]
+    name = 'opengencanvas_auth_test_' + uuid.uuid4().hex[:12]
     sql('CREATE DATABASE "' + name + '"')
     try:
         env['TEST_DATABASE_URL'] = urlunsplit((url.scheme, url.netloc, '/' + name, url.query, url.fragment))

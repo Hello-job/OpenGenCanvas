@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
 )
 
 func testMemorySettingsAdmin(t *testing.T, db *database.DB, accounts *auth.Service, user, modelID, connectionID string, request func(string, string, any, string, bool, int) *httptest.ResponseRecorder) {

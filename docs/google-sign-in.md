@@ -9,7 +9,7 @@
 | `GOOGLE_CLIENT_ID` | Google Cloud Web OAuth 客户端；部署环境变量，本地忽略的 `.env` | 默认空，表示关闭；非空须为完整 `数字-标识.apps.googleusercontent.com`，最多 256 字符 | 修改环境后重启 Go API；`config.Load` 校验，`auth.ConfigureGoogle` 初始化验证器，`auth/options` 只公开 Client ID |
 | `PUBLIC_URL` | 既有服务端配置 | 继续使用现有合法 origin 校验 | 决定 CSRF origin、Session 与 challenge Cookie 的 Secure 属性。本地默认主页为 `http://127.0.0.1:3030`，独立预览使用 `http://localhost:3032` |
 
-先运行正式 `openmera migrate`，再启动 API。Goose `00061_google_login.sql` 增加身份与 challenge 表，启动 readiness 检查其列；不使用 AutoMigrate。Compose 已向 API 传递可选 Client ID。Client ID 是公开标识，本流程不需要 Client Secret、Google Access Token 或 Refresh Token。
+先运行正式 `opengencanvas migrate`，再启动 API。Goose `00061_google_login.sql` 增加身份与 challenge 表，启动 readiness 检查其列；不使用 AutoMigrate。Compose 已向 API 传递可选 Client ID。Client ID 是公开标识，本流程不需要 Client Secret、Google Access Token 或 Refresh Token。
 
 Google 控制台的“已获授权的 JavaScript 来源”须包含实际页面 origin；localhost、127.0.0.1、不同端口分别配置，生产使用实际 HTTPS origin。本实现采用 JavaScript credential 回调，不使用服务端 OAuth redirect URI。
 
@@ -36,7 +36,7 @@ Google 控制台的“已获授权的 JavaScript 来源”须包含实际页面 
 | `POST /api/v1/auth/google/link` | 登录后提交 credential；核对 challenge 对应用户和当前 Session，禁止占用其他用户身份 |
 | `DELETE /api/v1/auth/google/link` | 登录后解除自身绑定并撤销本地 Session |
 
-所有写接口继承 JSON、精确 Origin 和 `X-OpenMera-Request` 校验；Google challenge／登录／绑定写入另有数据库限流。`google_identities` 只存 subject、用户 ID、Google 邮箱与创建时间。`google_auth_challenges` 只存 token/nonce 摘要、用途、绑定用户/Session 摘要和 5 分钟期限；不持久化 Google credential。
+所有写接口继承 JSON、精确 Origin 和 `X-OpenGenCanvas-Request` 校验；Google challenge／登录／绑定写入另有数据库限流。`google_identities` 只存 subject、用户 ID、Google 邮箱与创建时间。`google_auth_challenges` 只存 token/nonce 摘要、用途、绑定用户/Session 摘要和 5 分钟期限；不持久化 Google credential。
 
 nonce 由随机 HttpOnly Cookie 的领域隔离 SHA-256 派生。同浏览器、同用途和绑定 Session 的未过期 challenge 可复用，期限不顺延；Web Locks 串行创建初始 Cookie，防止多标签页覆盖。旧算法、不同用途或过期 challenge 不复用。服务端从不依赖前端锁授权。
 

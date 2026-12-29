@@ -1,11 +1,11 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 import { useRef, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, FolderOpen, Upload, X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { cn } from '@openmera/ui/lib/utils'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { useAnimatedSidebar } from '@/components/ui/beui/animated-sidebar'
 import { VisualAssetLibraryDialog } from '@/components/platform/visual-asset-library-dialog'
 import { ImageLibraryDialog } from '@/components/platform/image-library-dialog'
@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu'
 import type { EditSource } from './smart-edit-page'
-import { smartEditExamples } from '@openmera/client/lib/tool-media'
+import { smartEditExamples } from '@opengencanvas/client/lib/tool-media'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 export function SmartEditEntry({

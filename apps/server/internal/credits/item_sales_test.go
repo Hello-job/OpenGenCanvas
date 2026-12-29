@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/sales"
 )
 
 func TestIndividualItemCurrencies(t *testing.T) {

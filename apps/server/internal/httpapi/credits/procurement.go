@@ -5,7 +5,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/credits"
 )
 
 func registerProcurement(api *gin.RouterGroup, s *credits.Service) {

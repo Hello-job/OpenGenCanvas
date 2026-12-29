@@ -14,17 +14,17 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/studio"
 )
 
 func TestCameraSubjectsBuildAndPersistence(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Skip("isolated PostgreSQL required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
@@ -43,7 +43,8 @@ func TestCameraSubjectsBuildAndPersistence(t *testing.T) {
 	must(err)
 	store, err := storage.New(db.ORM, cipher, t.TempDir(), "")
 	must(err)
-	service := &studio.Service{DB: db.ORM, Storage: store, Sandbox: studio.Sandbox{Docker: "docker", Image: "openmera-scene-runtime:local"}}
+	service := &studio.Service{DB: db.ORM, Storage: store,
+		Sandbox: studio.Sandbox{Docker: "docker", Image: "opengencanvas-scene-runtime:local"}}
 	owner := studio.NewID()
 	must(db.ORM.Create(&auth.User{ID: owner, Email: owner + "@example.test", PasswordHash: "fixture", Role: "user"}).Error)
 	project, err := service.Create(ctx, owner, studio.NewID(), "Camera conditions fixture")

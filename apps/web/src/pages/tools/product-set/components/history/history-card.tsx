@@ -1,14 +1,14 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { Image, CircleAlert } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   productBatchTitle,
   productBatchProgress,
   productHistoryTime,
 } from '@/lib/product-set/history'
 import { imageToolTaskActive } from '@/lib/image-tool/generation'
-import { cn } from '@openmera/ui/lib/utils'
-import type { ProductHistoryBatch } from '@openmera/client/types/image-tool'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { ProductHistoryBatch } from '@opengencanvas/client/types/image-tool'
 
 export function ProductHistoryCard({
   batch,

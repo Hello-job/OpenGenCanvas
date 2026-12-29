@@ -15,9 +15,9 @@ import {
   useRef,
   useState,
 } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { SPRING_SWAP } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { SPRING_SWAP } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export interface PromptInputProps extends Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,

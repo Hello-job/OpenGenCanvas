@@ -1,5 +1,5 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 // Tamen's top drawing toolbar, checkerboard preview and bottom prompt/controls layout.
 import { InlineImageTool } from '@/pages/canvas/components/tools/inline-image-tool'
 import { useInlineImageFrame } from '@/pages/canvas/hooks/use-inline-image-frame'
@@ -9,9 +9,9 @@ import type {
   RepaintController,
   RepaintTool,
 } from '@/pages/canvas/hooks/use-image-repaint-controller'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function RepaintPanel({
   label,

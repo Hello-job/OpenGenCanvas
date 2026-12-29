@@ -5,7 +5,7 @@ import {
   systemThemeQuery,
   themePreference,
   themeStorageKey,
-} from '@openmera/ui/lib/theme'
+} from '@opengencanvas/ui/lib/theme'
 
 export function ThemeSync({
   defaultPreference = 'system',

@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 const directorCommandsProtocol = "director-commands-v1"

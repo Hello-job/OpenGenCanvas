@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func placementNode(id string, x, y, w, h float64) canvas.Node {

@@ -16,5 +16,5 @@ Agent 原先只把生成提示词写入 canvas node 的 `data.prompt`，新建�
 - Go 定向测试通过：图片和视频的新建/更新保留 PromptParts、缺失显式编号时补齐已绑定引用、拒绝伪造未知素材绑定。
 - 真实隔离 PostgreSQL 通过：图片和视频分别生成准备批次，正式 Save/Get 回读两个引用标签均指向原素材；Canvas.Execution 输入的提示词与实际素材 ID 一致。原内部风格参考、归属、事务和生成输入校验测试继续通过。没有真实付费上游请求。
 - Web 类型检查、修改文件 Oxfmt/Oxlint、Go lint、Go 构建通过。没有运行全量回归。
-- 本地后端已更新为 `.runtime/openmera-prompt-references-v2`；仅在无活跃任务时重启。
+- 本地后端已更新为 `.runtime/opengencanvas-prompt-references-v2`；仅在无活跃任务时重启。
 - 正式画布浏览器验证：已有提示词出现可访问的“图片 1”标签；两次提及绑定同一个真实节点。检查中发现只读状态切换会触发更新，已关闭该事件并撤销本次检查产生的唯一内容更新；重新选择节点时 Undo 仍禁用，确认查看不会再次写入。没有点击生成或删除用户素材。

@@ -1,5 +1,9 @@
 import type { CanvasDocument, CanvasNode } from '@/pages/canvas/editor/document'
-import { modelIssues, validValue, type ModelTemplate } from '@openmera/client/lib/models/parameters'
+import {
+  modelIssues,
+  validValue,
+  type ModelTemplate,
+} from '@opengencanvas/client/lib/models/parameters'
 import {
   scriptAssetMedia,
   scriptCharacterMedia,

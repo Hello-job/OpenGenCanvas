@@ -1,12 +1,12 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useContext, useState } from 'react'
 import { Download, ImagePlus, ImageOff } from 'lucide-react'
 import { ReferenceFocusContext } from '@/pages/canvas/components/context'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button, ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button, ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useAgentImageResult } from '@/pages/agent/hooks/use-agent-image-result'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 export function AgentImageResult({
   request,

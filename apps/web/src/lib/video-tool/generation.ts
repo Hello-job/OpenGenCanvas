@@ -1,6 +1,6 @@
 import type { VideoToolInput, VideoToolReuse } from '@/types/video-tool'
 import { imageToolIssue } from '@/lib/image-tool/generation'
-import type { GenerationSettings, ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { GenerationSettings, ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 export function videoToolIssue(
   model: ModelTemplate | undefined,

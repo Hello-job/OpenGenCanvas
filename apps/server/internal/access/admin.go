@@ -4,7 +4,7 @@ import (
 	"errors"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/auth"
+	"opengencanvas.local/server/internal/auth"
 )
 
 func Admin(tx *gorm.DB, actor string) error {

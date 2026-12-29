@@ -1,7 +1,7 @@
 import { teamsMessages } from '@/i18n/messages/teams'
 import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 
 export function useTeamAction(userId: string) {
   const client = useQueryClient()

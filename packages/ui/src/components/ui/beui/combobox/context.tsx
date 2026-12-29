@@ -14,8 +14,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
-import { useActiveOption } from '@openmera/ui/components/ui/beui/combobox/use-active-option'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { useActiveOption } from '@opengencanvas/ui/components/ui/beui/combobox/use-active-option'
 
 export type RegisteredItem = {
   value: string

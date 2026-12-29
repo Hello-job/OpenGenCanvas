@@ -1,5 +1,5 @@
 import { videoGeneratorMessages as messages } from '@/i18n/messages/video-generator'
-import type { GenerationSettings, ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { GenerationSettings, ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import type { VideoAsset } from '@/types/video-tool'
 export const remakeModes = [
   {

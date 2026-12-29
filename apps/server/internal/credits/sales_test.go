@@ -3,10 +3,10 @@ package credits
 import (
 	"testing"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
 )
 
 func TestGatewaySampleAndSales(t *testing.T) {

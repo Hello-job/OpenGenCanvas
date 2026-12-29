@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import type { ProjectExportActions } from '@/components/video-editor/components/workspace/edit-export-menu'
 import type { VideoEditDocument } from '@/components/video-editor/types'
 import { previewDuration } from '@/components/video-editor/utils/timeline'

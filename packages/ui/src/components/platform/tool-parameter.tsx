@@ -3,15 +3,15 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { RatioSymbol } from '@opengencanvas/ui/components/ui/ratio-symbol'
 import {
   parameterLabel,
   type ParameterField,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
-import { cn } from '@openmera/ui/lib/utils'
+} from '@opengencanvas/client/lib/models/parameters'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function ToolParameter({
   field,

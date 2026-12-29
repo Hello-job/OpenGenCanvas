@@ -1,5 +1,5 @@
 import { StatusBadge } from '@/pages/admin/components/status-badge'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import {
   AdminToolbar,
   AdminSearch,
@@ -18,10 +18,10 @@ import { Pencil, Sparkles } from 'lucide-react'
 import { skillCategoryOptionIcon } from '@/pages/admin/components/option-icons'
 import { useState, type FormEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input, Textarea } from '@/components/ui/beui/input'
 import { FormSelect as Select } from '@/components/ui/form-select'
-import { Switch } from '@openmera/ui/components/ui/beui/switch'
+import { Switch } from '@opengencanvas/ui/components/ui/beui/switch'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { AdminField } from '@/pages/admin/components/form-fields'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
@@ -35,8 +35,8 @@ import { Pagination } from '@/pages/admin/components/pagination'
 import { useAdminCreativeSkills } from './hooks/use-admin-creative-skills'
 import { updateSkillPresentation } from './services/creative-skills'
 import { skillCategories, skillCategoryLabel } from './constants/creative-skills'
-import { SkillCover } from '@openmera/ui/components/skills/skill-cover'
-import type { AdminCreativeSkill, SkillPresentationInput } from '@openmera/client/types/agent'
+import { SkillCover } from '@opengencanvas/ui/components/skills/skill-cover'
+import type { AdminCreativeSkill, SkillPresentationInput } from '@opengencanvas/client/types/agent'
 
 export function CreativeSkillsAdmin() {
   const query = useAdminCreativeSkills()

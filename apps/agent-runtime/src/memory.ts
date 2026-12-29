@@ -60,7 +60,7 @@ export function createMemory(start: MemoryStart, rpc: RPC): Memory {
     vectorStore: {
       provider: 'pgvector',
       config: {
-        collectionName: 'openmera_memories',
+        collectionName: 'opengencanvas_memories',
         connectionString: start.databaseURL,
         dimension: start.dimensions,
         embeddingModelDims: start.dimensions,

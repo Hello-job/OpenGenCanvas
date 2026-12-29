@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState, type PointerEvent } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Dialog, DialogContent, DialogTitle } from '@/pages/canvas/components/nodes/image/studio/ui'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import { canvasToBlob } from '../export/download'
 
 type Point = { x: number; y: number }

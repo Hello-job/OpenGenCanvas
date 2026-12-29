@@ -5,8 +5,8 @@ import (
 	"errors"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/scope"
 )
 
 // River is redelivering the original job. Never start a new process under the old

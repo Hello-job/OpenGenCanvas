@@ -2,6 +2,11 @@ import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { Link } from '@tanstack/react-router'
 import { modelFlow as flow } from '@/i18n/messages/model-flow'
 import { listings as t } from '@/i18n/messages/listings'
+import { estimatePlugins } from '@/i18n/messages/estimate-plugins'
+import {
+  EstimatePluginDialog,
+  hasEstimatePluginEditor,
+} from './components/estimate-plugins/estimate-plugin-dialog'
 import { offerMessages as modes } from '@/i18n/messages/channel-offers'
 import { usePlatformSetting } from '@/pages/admin/settings/hooks/use-platform-setting'
 import { ListingEditor, PurchaseSummary } from './components/listings/listing-editor'
@@ -14,10 +19,10 @@ import {
 } from './utils/listing'
 import { newOffer } from './utils/listing-rules'
 import { submitListings } from './services/listings'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { FormSelect } from '@/components/ui/form-select'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import { gatewayPriceLabel } from './components/credit-prices/gateway-price-editor'
 import {
   AdminToolbar,
@@ -33,7 +38,7 @@ import {
   TableHeader,
   TableRowHeader,
 } from '@/components/ui/table'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { useState } from 'react'
 import { GlobalPricingDialog } from './components/credit-prices/global-pricing-dialog'
 import { useCreditPrices, usePricingPolicy } from './hooks/use-credit-prices'
@@ -42,16 +47,17 @@ import { PriceEditor } from './components/credit-prices/credit-price-editor'
 import { priceScopeName } from '@/pages/admin/metering/components/price-rule-scope'
 import { PriceRateSummary } from './components/supplier-pricing/supplier-rate-fields'
 import { Pencil, Wallet } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { Pagination } from '@/pages/admin/components/pagination'
-import type { CreditPriceModel } from '@openmera/client/types/credits'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
 
 export function CreditPricesAdmin({ userId }: { userId: string }) {
   const query = useCreditPrices(userId)
   const policy = usePricingPolicy()
   const [settings, setSettings] = useState(false)
+  const [pluginModel, setPluginModel] = useState<CreditPriceModel>()
   const [editor, setEditor] = useState<CreditPriceModel[]>()
   const [tab, setTab] = useState('all')
   const [checked, setChecked] = useState<string[]>([])
@@ -353,6 +359,19 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
                 </TableCell>
                 <TableCell className="max-md:col-span-2">
                   <div className="flex justify-end gap-1">
+                    {item.estimatePlugin && hasEstimatePluginEditor(item.estimatePlugin.id) && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={query.isFetching || query.isError || saving}
+                        aria-label={estimatePlugins.edit(item.model.name, item.connectionName)}
+                        onClick={() => setPluginModel(item)}
+                      >
+                        {item.estimatePlugin.enabled
+                          ? estimatePlugins.label
+                          : estimatePlugins.disabled}
+                      </Button>
+                    )}
                     {item.provider !== 'logical' && (
                       <>
                         {item.enabled && (
@@ -394,6 +413,16 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
           </TableBody>
         </Table>
       </AdminTablePanel>
+      {pluginModel?.estimatePlugin && (
+        <EstimatePluginDialog
+          item={pluginModel}
+          initial={pluginModel.estimatePlugin}
+          close={() => {
+            setPluginModel(undefined)
+            void query.refetch()
+          }}
+        />
+      )}
       {settings && policy.data && (
         <GlobalPricingDialog
           initial={policy.data}

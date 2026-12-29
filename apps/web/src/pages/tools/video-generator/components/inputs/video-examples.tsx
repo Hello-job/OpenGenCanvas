@@ -1,10 +1,10 @@
 import { videoGeneratorMessages } from '@/i18n/messages/video-generator'
 import { useState } from 'react'
 import type { RemakeMode } from '@/lib/video-tool/workflows'
-import { videoExampleFile, videoExamples } from '@openmera/client/lib/video-examples'
+import { videoExampleFile, videoExamples } from '@opengencanvas/client/lib/video-examples'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const [product, portrait, scene, collage, beauty, architecture] = videoExamples
 const remakeExamples = {

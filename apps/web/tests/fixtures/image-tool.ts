@@ -1,4 +1,4 @@
-import type { ImageToolReuse } from '@openmera/client/types/image-tool'
+import type { ImageToolReuse } from '@opengencanvas/client/types/image-tool'
 
 export const imageToolReuse: ImageToolReuse = {
   task: {

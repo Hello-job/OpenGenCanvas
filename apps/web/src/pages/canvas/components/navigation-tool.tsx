@@ -1,9 +1,9 @@
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { Hand, MousePointer2 } from 'lucide-react'
 import { useState } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type NavigationTool = 'move' | 'hand'
 

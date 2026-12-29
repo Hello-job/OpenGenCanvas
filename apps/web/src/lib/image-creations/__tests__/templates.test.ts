@@ -3,8 +3,8 @@ import {
   templatePrefix,
   templateValues,
   templateVariableIssue,
-} from '@openmera/client/lib/image-creations/templates'
-import type { ImageTemplate } from '@openmera/client/types/image-creations'
+} from '@opengencanvas/client/lib/image-creations/templates'
+import type { ImageTemplate } from '@opengencanvas/client/types/image-creations'
 
 const template: ImageTemplate = {
   id: 'campaign',

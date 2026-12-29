@@ -4,11 +4,13 @@ import { createRoot, type Root } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AccountCreditLink } from '@/components/auth/account-credit-link'
-import { getCredits } from '@openmera/client/services/api/credits'
-import type { CreditOverview } from '@openmera/client/types/credits'
+import { getCredits } from '@opengencanvas/client/services/api/credits'
+import type { CreditOverview } from '@opengencanvas/client/types/credits'
 
-vi.mock('@openmera/client/services/api/credits', () => ({ getCredits: vi.fn<typeof getCredits>() }))
-vi.mock('@openmera/ui/components/ui/beui/tooltip', () => ({
+vi.mock('@opengencanvas/client/services/api/credits', () => ({
+  getCredits: vi.fn<typeof getCredits>(),
+}))
+vi.mock('@opengencanvas/ui/components/ui/beui/tooltip', () => ({
   Tooltip: ({ children }: { children: ReactNode }) => children,
 }))
 const select = vi.fn<(scopeId: string) => void>()

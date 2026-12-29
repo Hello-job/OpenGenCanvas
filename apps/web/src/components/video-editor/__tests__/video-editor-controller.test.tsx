@@ -728,6 +728,6 @@ it('pastes linked media onto separate rows when linkage was disabled after copyi
   expect(session.doc.tracks?.[colorCopy.trackId]?.hidden).toBe(true)
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

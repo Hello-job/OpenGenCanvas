@@ -5,11 +5,11 @@ import (
 	"database/sql"
 	"encoding/base64"
 	"errors"
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/credits"
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 const VideoToolSource = "video-generator"

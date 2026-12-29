@@ -1,4 +1,4 @@
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 import type {
   StudioBuildResult,
   StudioDocument,

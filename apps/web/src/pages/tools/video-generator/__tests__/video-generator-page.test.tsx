@@ -9,11 +9,11 @@ import {
 import { createRoot, type Root } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { VideoGeneratorPage } from '@/pages/tools/video-generator/video-generator-page'
 import { listVideoToolTasks } from '@/lib/video-tool/services/video-tool'
 import type { getImageToolModels } from '@/lib/image-tool/services/image-tool'
-import type { listScopes } from '@openmera/client/services/api/teams'
+import type { listScopes } from '@opengencanvas/client/services/api/teams'
 import type { useImageToolReferences } from '@/lib/media/hooks/use-image-tool-references'
 import { builtinModels } from '@tests/fixtures/models'
 import { imageToolReuse } from '@tests/fixtures/image-tool'
@@ -39,7 +39,9 @@ vi.mock('@/lib/video-tool/services/video-tool', () => ({
 vi.mock('@/lib/image-tool/services/image-tool', () => ({
   getImageToolModels: vi.fn<typeof getImageToolModels>(),
 }))
-vi.mock('@openmera/client/services/api/teams', () => ({ listScopes: vi.fn<typeof listScopes>() }))
+vi.mock('@opengencanvas/client/services/api/teams', () => ({
+  listScopes: vi.fn<typeof listScopes>(),
+}))
 vi.mock('@/components/media/references/image-reference-picker', () => ({
   ImageToolReferences: ({
     references,

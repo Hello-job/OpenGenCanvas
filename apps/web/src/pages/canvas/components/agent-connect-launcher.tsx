@@ -2,7 +2,7 @@ import { useContext, useState } from 'react'
 import { useStore } from 'zustand'
 import { useNavigate } from '@tanstack/react-router'
 import { Plug } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { PersistenceContext, useCanvasEditor } from '@/pages/canvas/components/context'
 import { AgentConnectDialog } from '@/pages/connections/components/agent-connect-dialog'
 

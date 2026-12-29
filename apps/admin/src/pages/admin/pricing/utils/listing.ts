@@ -1,5 +1,5 @@
-import type { CreditPriceModel } from '@openmera/client/types/credits'
-import type { components } from '@openmera/contracts'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
+import type { components } from '@opengencanvas/contracts'
 import { buildOffer, offerOptions, type OfferDraft } from './listing-rules'
 import { listings as t } from '@/i18n/messages/listings'
 type Change = components['schemas']['ListingChange']

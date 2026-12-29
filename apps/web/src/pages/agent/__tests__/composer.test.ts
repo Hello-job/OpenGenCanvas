@@ -8,7 +8,7 @@ import {
   renderAgentPrompt,
   parseAgentParts,
 } from '@/pages/agent/utils/composer'
-import type { AgentPromptPart } from '@openmera/client/types/agent'
+import type { AgentPromptPart } from '@opengencanvas/client/types/agent'
 
 const image = {
   type: 'image' as const,

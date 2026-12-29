@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react'
 import { Check, Crop, RotateCcw } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectContent,

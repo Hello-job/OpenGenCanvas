@@ -4,7 +4,7 @@ import { Position, useConnection } from '@xyflow/react'
 import { CanvasConnectionHandle } from '@/pages/canvas/components/canvas-connection-handle'
 import { OutputContext, useCanvasEditor } from '@/pages/canvas/components/context'
 import { connectionSources } from '@/pages/canvas/editor/document'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function GroupConnectionHandle({ nodeId, selected }: { nodeId: string; selected: boolean }) {
   const editor = useCanvasEditor()

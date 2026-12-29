@@ -1,0 +1,9 @@
+route:
+  receiver: local
+  group_by: [alertname, job, queue]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+receivers:
+  # Alerts appear in the local UI. Configure a private receiver for on-call delivery.
+  - name: local

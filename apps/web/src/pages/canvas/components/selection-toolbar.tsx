@@ -1,6 +1,6 @@
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { canGroupSelection } from '@/pages/canvas/editor/groups/membership'
 import { selectionGroupTools } from './groups/selection-tools'
 import { useGroupDownload } from '../hooks/use-group-download'
@@ -21,8 +21,8 @@ import {
 } from 'lucide-react'
 import { useCanvasEditor } from './context'
 import { CanvasMenu, MenuItem, type MenuPosition } from './context-menu'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import type { SelectionLayout } from '@/pages/canvas/editor/selection'
 
 export function SelectionToolbar({ execute }: { execute: (tool: string, id?: string) => void }) {

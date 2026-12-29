@@ -1,4 +1,4 @@
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { ComponentProps } from 'react'
 
 // These tiles use HTML drag-and-drop. Motion's onDrag handlers receive a pan gesture.

@@ -269,7 +269,7 @@ Go 管理员发布目录已在下节接入，正式画布不再使用前端内�
 | 原生语音模板 | [同步语音](https://platform.minimax.io/docs/api-reference/speech-t2a-http)：`speech-2.8-hd`，非流式，WAV/24 kHz/单声道，语速默认 1、范围 0.5–2、步长 0.05。文本限制 3000 字，低于上游 10000 字上限以控制同步响应时间 | 嵌入 `audio_catalog.json`；发布模型和覆盖值仍由现有后台版本保存，目录修订进入任务快照 | `generation.submitAudio`；模拟上游 + PostgreSQL/River 验证请求体及真实 WAV 归档 |
 | 官方音色 | [音色查询](https://platform.minimax.io/docs/api-reference/voice-management-get)：仅请求 `system`，不导入共享供应商账户的其他私有音色；默认 `Chinese (Mandarin)_Reliable_Executive` | `audio_voices` 缓存 1 小时。刷新不生成；移出上游列表的系统音色软移除，保留历史引用 | 当前启用模型筛选；参数覆盖不能增加 GPT 官方枚举以外的音色 |
 | 克隆样本 | [上传](https://platform.minimax.io/docs/api-reference/voice-cloning-uploadcloneaudio)：上游接受 MP3/M4A/WAV，本项目开放 MP3、PCM16 WAV；真实时长 10–300 秒、20 MiB 以内 | 授权音频对象和 `audio_assets`、`audio_voice_samples` 回执同事务；按账户和相同 requestId/来源/字节恢复，计入上传与存储配额 | 服务端完整帧/RIFF 区块校验，不信任扩展名、MIME 或客户端时长 |
-| 私有克隆 | [克隆](https://platform.minimax.io/docs/api-reference/voice-cloning-clone)：须确认声音使用权；每账户最多 50 个未移除的私有条目 | `audio_voices` 保存账户、连接、模型修订、授权确认时间、源素材、本地名称、版本和状态；运行策略与密钥加密快照。与 `openmera.voice-clone.v1` River 作业同事务 | 同账户幂等；共享任务创建频率、活动媒体数、连接并发与熔断。上传文件 ID 检查点不经浏览器；克隆 POST 未知不重发 |
+| 私有克隆 | [克隆](https://platform.minimax.io/docs/api-reference/voice-cloning-clone)：须确认声音使用权；每账户最多 50 个未移除的私有条目 | `audio_voices` 保存账户、连接、模型修订、授权确认时间、源素材、本地名称、版本和状态；运行策略与密钥加密快照。与 `opengencanvas.voice-clone.v1` River 作业同事务 | 同账户幂等；共享任务创建频率、活动媒体数、连接并发与熔断。上传文件 ID 检查点不经浏览器；克隆 POST 未知不重发 |
 | 试听 | 用户点击「生成试听（计费）」；固定预览文本和当前模型默认参数，不在克隆时隐式携带 `text` | 普通 `image_tasks(kind=audio,voice_preview=true)` 冻结音色、模型与策略，沿用资源预留、归档和账户幂等。成功音频重复播放无新请求 | 打开、收藏、选用或保存不会生成。返回的已归档音频使用现有授权下载接口 |
 | 收藏和维护 | 收藏默认关闭；私有名称 1–100 字；重命名/移除提交当前版本 | `audio_voice_favorites` 按账户保存；私有元数据 CAS，409 重读后人工核对。移除只软删本地条目，避免远端删除破坏已接受任务 | 外账户读写、系统音色改名/移除均拒绝。已有音频可继续读取 |
 

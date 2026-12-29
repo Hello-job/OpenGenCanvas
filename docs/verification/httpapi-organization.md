@@ -2,7 +2,7 @@
 
 ## 实现
 
-按用户要求将 `apps/server/internal/httpapi` 的正式路由按 accounts、teams、agent、canvas、media、models、platform、credits、connectors、studio 拆为独立 Go 包。根只保留路由引擎创建、日志/恢复/健康检查和账号/团队基础装配；`cmd/openmera/main.go` 明确组装其他领域。
+按用户要求将 `apps/server/internal/httpapi` 的正式路由按 accounts、teams、agent、canvas、media、models、platform、credits、connectors、studio 拆为独立 Go 包。根只保留路由引擎创建、日志/恢复/健康检查和账号/团队基础装配；`cmd/opengencanvas/main.go` 明确组装其他领域。
 
 跨业务实际共用的严格 JSON 请求解析、Cookie/CSRF/账号中间件、范围参数解析、错误映射和素材响应移至 shared；领域服务、权限、队列、数据库和保存逻辑未搬进 HTTP 层。账号 Cookie 设置与 Studio 私有素材响应提取为各自包内私有函数，避免排版后超过既有函数长度上限。
 
@@ -19,7 +19,7 @@ Go 默认 `./...` 忽略下划线目录，因此 Makefile test/check、Go qualit
 
 ## 真实数据库验证
 
-所有测试使用自动创建/清理的 `openmera_auth_test_*` 独立 PostgreSQL、真实 Goose 迁移，并启用 `-race`。涉及模型时使用测试供应商模拟，未运行真实付费供应商或浏览器服务夹具。
+所有测试使用自动创建/清理的 `opengencanvas_auth_test_*` 独立 PostgreSQL、真实 Goose 迁移，并启用 `-race`。涉及模型时使用测试供应商模拟，未运行真实付费供应商或浏览器服务夹具。
 
 通过的独立库回归：
 

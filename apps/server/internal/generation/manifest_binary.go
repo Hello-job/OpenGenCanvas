@@ -4,11 +4,11 @@ import (
 	"context"
 	"encoding/json"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
 )
 
 type manifestAudioCheckpoint struct {

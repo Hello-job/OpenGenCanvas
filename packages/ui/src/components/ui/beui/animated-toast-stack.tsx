@@ -7,7 +7,7 @@ import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState
 import { createPortal } from 'react-dom'
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
 
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type ToastStatus = 'neutral' | 'info' | 'loading' | 'success' | 'error'
 export type ToastPosition =

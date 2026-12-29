@@ -1,6 +1,6 @@
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import { Eraser, Square } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { EditorSession } from '../use-editor-session'
 import type { EditorElement } from '../document/types'
 import { usePropertyMenu } from './use-property-menu'

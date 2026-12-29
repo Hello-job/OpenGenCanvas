@@ -4,21 +4,21 @@ import {
   ImageIcon as Image,
   TextIcon as Type,
   VideoIcon as Video,
-} from '@openmera/ui/components/icons/product-icons'
+} from '@opengencanvas/ui/components/icons/product-icons'
 import { RefreshCw, Download, Maximize2, MoreHorizontal } from 'lucide-react'
 import { memo, lazy, Suspense, useEffect, useState } from 'react'
 import { useStore } from 'zustand'
 import { NodeToolbar, Position, useReactFlow } from '@xyflow/react'
 import { CanvasNodeShell } from '@/pages/canvas/components/canvas-node-shell'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { defineNodeView, type NodeViewProps } from '@/pages/canvas/components/nodes/registry'
 import { scriptPolicy } from '@/pages/canvas/editor/nodes/script'
 import { useScriptNode } from '@/pages/canvas/hooks/use-script-node'

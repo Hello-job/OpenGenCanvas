@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"math/big"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
 )
 
 const tokensPerRate = 1_000_000

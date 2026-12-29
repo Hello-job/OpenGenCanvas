@@ -177,7 +177,7 @@ function scan(sourceRoot, pattern = './...') {
   ) {
     patterns.push('./internal/httpapi/__test__')
   }
-  const reportDirectory = mkdtempSync(join(tmpdir(), 'openmera-go-lint-'))
+  const reportDirectory = mkdtempSync(join(tmpdir(), 'opengencanvas-go-lint-'))
   const report = join(reportDirectory, 'issues.json')
   try {
     const result = command(
@@ -247,7 +247,7 @@ function lint(sourceRoot, { audit = false, prune = false, editor = false } = {})
 }
 
 function staged() {
-  const snapshot = mkdtempSync(join(tmpdir(), 'openmera-go-staged-'))
+  const snapshot = mkdtempSync(join(tmpdir(), 'opengencanvas-go-staged-'))
   try {
     const paths = requireSuccess(
       command('git', ['ls-files', '-z', '--', 'apps/server', configName, baselineName]),

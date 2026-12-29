@@ -9,7 +9,7 @@ import type {
   SavedCanvas,
 } from '@/types/canvas'
 import type { CanvasDocument } from './document'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { nodePolicies } from './nodes/builtins'
 import { remapScript } from './script/document'
 

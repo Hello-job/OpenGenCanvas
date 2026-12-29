@@ -6,11 +6,11 @@ import {
 } from './document'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import type { ScriptDocument } from '@/types/script'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { MediaAsset } from '@/types/media'
 
 export type ScriptImageTarget = { assetId?: string; shotId?: string }
-export const scriptImageDragType = 'application/x-openmera-script-image'
+export const scriptImageDragType = 'application/x-opengencanvas-script-image'
 
 export function isScriptImage(asset: MediaAsset): asset is ImageAsset {
   return ['image/png', 'image/jpeg', 'image/webp'].includes(asset.contentType)

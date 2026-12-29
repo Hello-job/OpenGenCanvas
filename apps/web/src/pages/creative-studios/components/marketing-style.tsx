@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { CreationDialog } from '@/components/platform/creation-dialog'
 import { studioCover } from '../studio-presets'
 

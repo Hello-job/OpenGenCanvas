@@ -1,4 +1,4 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 import { layerURL, type LayerComposition } from './document'
 
 // Decode every referenced layer or fail. Missing assets must never become a successful partial merge.

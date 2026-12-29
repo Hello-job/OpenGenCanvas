@@ -25,7 +25,7 @@
 
 ## 真实 PostgreSQL、River 与模拟上游
 
-每轮新建独立 `openmera_auth_test_*` 数据库，运行当前 Goose/River 迁移并在结束后删除，没有迁移开发数据库。使用 `-race` 执行：
+每轮新建独立 `opengencanvas_auth_test_*` 数据库，运行当前 Goose/River 迁移并在结束后删除，没有迁移开发数据库。使用 `-race` 执行：
 
 - `TestAudioGenerationIntegration`：真实 HTTP 路由、事务队列、Worker、存储和账户权限；模拟上游返回完整 WAV/MP3 文件。
 - `TestAudioToolsIntegration`、`TestModelsIntegration`：音频素材/裁剪、配置权限、CAS、模板覆盖与私密配置回归。

@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
   return (

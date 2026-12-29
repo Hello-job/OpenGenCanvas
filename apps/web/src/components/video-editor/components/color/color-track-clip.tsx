@@ -6,8 +6,8 @@ import {
   ContextMenuContent,
   ContextMenuItem,
 } from '@/components/video-editor/components/controls/context-menu'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { MIN_CLIP_DURATION, clipDuration } from '../../utils/timeline'
 import { measureTrackGaps } from '../timeline/timeline-track-drop'
 import type { ClipDrag } from '../../hooks/use-clip-gesture'

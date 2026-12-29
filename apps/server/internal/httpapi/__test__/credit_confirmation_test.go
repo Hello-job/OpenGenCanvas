@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/credits"
 )
 
 // Model an explicit approval only for scenarios expecting successful acceptance.
@@ -25,7 +25,7 @@ func approveTestSubmission(
 	if json.Unmarshal(first.Body.Bytes(), &challenge) != nil || challenge.Error != "credit_confirmation_required" {
 		return first
 	}
-	if req.Header.Get("X-OpenMera-Credit-Confirmation") == "" && challenge.Message != "请更新客户端并重新确认积分" {
+	if req.Header.Get("X-OpenGenCanvas-Credit-Confirmation") == "" && challenge.Message != "请更新客户端并重新确认积分" {
 		t.Fatal("missing upgrade guidance for legacy submission")
 	}
 	if challenge.Confirmation.Amount <= 0 || challenge.Confirmation.Count < 1 || challenge.Confirmation.ID == "" {
@@ -33,7 +33,7 @@ func approveTestSubmission(
 	}
 	next := req.Clone(req.Context())
 	next.Body = io.NopCloser(bytes.NewReader(raw))
-	next.Header.Set("X-OpenMera-Credit-Confirmation", challenge.Confirmation.ID)
+	next.Header.Set("X-OpenGenCanvas-Credit-Confirmation", challenge.Confirmation.ID)
 	out := httptest.NewRecorder()
 	handler.ServeHTTP(out, next)
 	return out

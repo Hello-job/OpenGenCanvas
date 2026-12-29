@@ -14,10 +14,10 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 // The current skill lets the provider formulate the choices at runtime.
@@ -138,7 +138,7 @@ func exercisePackagingSelection(t *testing.T, ctx context.Context, s *agent.Serv
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: cookie})
 		req.Header.Set("Origin", accounts.PublicURL)
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
 		if out.Code != want {

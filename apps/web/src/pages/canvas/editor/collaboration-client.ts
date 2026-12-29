@@ -1,5 +1,5 @@
 import { Centrifuge } from 'centrifuge'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import * as api from '@/pages/canvas/services/canvases'
 import type { CanvasAccess, CanvasCollaborationSync } from '@/types/canvas'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'

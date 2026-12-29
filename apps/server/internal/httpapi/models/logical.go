@@ -3,10 +3,10 @@ package modelsapi
 import (
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func registerLogical(admin *gin.RouterGroup, s *storefront.Service) {

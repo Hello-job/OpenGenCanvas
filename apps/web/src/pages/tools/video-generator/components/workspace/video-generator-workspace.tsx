@@ -1,7 +1,7 @@
 import { videoGeneratorMessages } from '@/i18n/messages/video-generator'
 import { mediaWorkspaceMessages } from '@/i18n/messages/media-workspace'
 import { VideoEntryDialog } from '../inputs/video-entry-dialog'
-import { findVideoWorkflow } from '@openmera/client/lib/tool-catalog'
+import { findVideoWorkflow } from '@opengencanvas/client/lib/tool-catalog'
 import { remakeModes, type RemakeMode } from '@/lib/video-tool/workflows'
 import { VideoInput } from '@/components/media/references/video-input'
 import { VideoExamples } from '../inputs/video-examples'
@@ -10,17 +10,17 @@ import { CatalogBackLink } from '@/pages/tools/catalog'
 import { useEffect, useState } from 'react'
 import { useIsFetching, useQueryClient } from '@tanstack/react-query'
 import { Clapperboard, GraduationCap, RotateCcw } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { CreationToolbar, type CreationLayout } from '@/components/platform/creation-toolbar'
 import { VideoAcademy } from '../academy/video-academy'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { VideoGeneratorForm } from '../generation/generation-form'
 import { ImageToolReferences } from '@/components/media/references/image-reference-picker'
 import { VideoToolCreations } from '../creations/creations'

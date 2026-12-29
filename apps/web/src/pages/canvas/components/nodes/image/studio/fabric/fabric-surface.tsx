@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type PointerEvent } from 'react'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import type { EditorSession } from '../use-editor-session'
 import { FabricEditorScene } from './fabric-scene'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 
 export function FabricSurface({
   doc,

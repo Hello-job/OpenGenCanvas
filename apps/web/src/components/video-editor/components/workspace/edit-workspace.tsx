@@ -7,9 +7,9 @@ import {
   Settings2,
   Type,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip as TooltipLabel } from '@openmera/ui/components/ui/beui/tooltip'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip as TooltipLabel } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { useI18n } from '../../video-editor-context'
 
 const sparkle = {

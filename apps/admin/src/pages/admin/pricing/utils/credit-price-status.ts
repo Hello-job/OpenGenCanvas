@@ -1,4 +1,4 @@
-import type { CreditPriceModel } from '@openmera/client/types/credits'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
 import { creditPriceMessages } from '@/i18n/messages/credit-prices'
 
 export function creditPriceStatus(item: CreditPriceModel) {

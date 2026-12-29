@@ -9,9 +9,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 const DigitalHumanSource = "digital-human"

@@ -23,25 +23,25 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	platformapi "openmera.local/server/internal/httpapi/platform"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestAgentComposerIntegration(t *testing.T) {
@@ -50,7 +50,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
@@ -192,7 +192,8 @@ func TestAgentComposerIntegration(t *testing.T) {
 	service.Client = &http.Client{Transport: imageTransport(func(req *http.Request) (*http.Response, error) {
 		calls.Add(1)
 		raw, _ := io.ReadAll(req.Body)
-		if strings.Contains(string(raw), "openmera-image:") || strings.Contains(string(raw), "composer-fixture-secret") {
+		if strings.Contains(string(raw), "opengencanvas-image:") ||
+			strings.Contains(string(raw), "composer-fixture-secret") {
 			t.Error("private marker leaked")
 		}
 		var body struct {
@@ -286,7 +287,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 		}
 		req.Header.Set("Origin", publicURL)
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
 		if out.Code != want {
@@ -308,7 +309,7 @@ func TestAgentComposerIntegration(t *testing.T) {
 		}
 		req.Header.Set("Origin", publicURL)
 		req.Header.Set("Content-Type", form.FormDataContentType())
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
 		if out.Code != want {
@@ -405,7 +406,14 @@ func TestAgentComposerIntegration(t *testing.T) {
 		t.Fatal("upload or replay created an extra provider request", calls.Load())
 	}
 	// A failed queue write must not leave an accepted run or message behind.
-	if err := db.ORM.Exec(`CREATE FUNCTION reject_composer_job() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.kind='openmera.agent.v1' THEN RAISE EXCEPTION 'fixture queue rejected'; END IF; RETURN NEW; END $$; CREATE TRIGGER reject_composer_job BEFORE INSERT ON river_job FOR EACH ROW EXECUTE FUNCTION reject_composer_job()`).Error; err != nil {
+	if err := db.ORM.Exec(`CREATE FUNCTION reject_composer_job()
+ RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN
+ IF NEW.kind='opengencanvas.agent.v1' THEN RAISE EXCEPTION 'fixture queue rejected'; END IF;
+ RETURN NEW;
+ END $$;
+ CREATE TRIGGER reject_composer_job BEFORE INSERT ON river_job
+ FOR EACH ROW EXECUTE FUNCTION reject_composer_job()`).Error; err != nil {
 		t.Fatal(err)
 	}
 	failed := input

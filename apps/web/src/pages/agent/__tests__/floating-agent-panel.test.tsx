@@ -5,15 +5,15 @@ import { QueryClient, useInfiniteQuery } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { FloatingAgentPanel } from '@/components/agent/floating-agent-panel'
 import { AgentHistoryPopover } from '@/pages/agent/components/workspace/agent-history-popover'
-import type { AgentSession } from '@openmera/client/types/agent'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import type { AgentSession } from '@opengencanvas/client/types/agent'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 
 let host: HTMLDivElement
 let root: Root

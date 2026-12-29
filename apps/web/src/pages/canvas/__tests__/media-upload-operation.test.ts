@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { createMediaUploadOperation } from '@/pages/canvas/editor/media/upload-operation'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import type { MediaUploadInput } from '@/types/media'
 

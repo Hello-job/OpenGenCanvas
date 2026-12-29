@@ -12,9 +12,9 @@ import (
 
 	xdraw "golang.org/x/image/draw"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
 )
 
 type imageOperationSnapshot struct {

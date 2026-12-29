@@ -6,7 +6,7 @@ import type {
   AgentMediaRequest,
   AgentCanvasOperation,
   AgentInteraction,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 const step = (id: number, name = 'canvas_get_state', outcome: AgentStep['outcome'] = 'success') =>
   ({
@@ -25,6 +25,46 @@ const detail = (steps: AgentStep[], interactions: AgentInteraction[] = []) =>
   }) as unknown as AgentRunDetail
 
 describe('Run activity timeline', () => {
+  it.each(['generate_media', 'generate_media_batch'])(
+    'keeps %s size corrections internal and shows submitted failures',
+    (name) => {
+      const invalid = { ...step(2, name, 'error'), errorCode: 'invalid_tool_arguments' }
+      const d = detail([invalid])
+      expect(agentFeed(d, [], [])).toHaveLength(1)
+      const issue = { path: '/parameters', rule: 'image_size', message: 'Missing size' }
+      invalid.result = { isError: true, details: { issues: [issue] } }
+      expect(agentFeed(d, [], [])).toHaveLength(0)
+      const failed = {
+        stepId: 2,
+        status: 'approved',
+        generation: { status: 'failed' },
+      } as AgentMediaRequest
+      expect(agentFeed(d, [failed], [])[0]).toMatchObject({ item: { media: failed } })
+    },
+  )
+  it.each(['canvas_apply_ops', 'canvas_arrange_nodes'])(
+    'omits stale %s proposals before and after rereading without hiding save conflicts',
+    (name) => {
+      const stale = { ...step(2, name, 'error'), errorCode: 'canvas_revision_changed' }
+      const d = detail([step(1, 'read_skill_file'), stale])
+      const visible = () =>
+        agentFeed(d, [], []).flatMap((segment) =>
+          segment.kind === 'operations' ? segment.items.map((item) => item.step.id) : [],
+        )
+      expect(visible()).toEqual([1])
+      d.steps.push(step(3))
+      expect(visible()).toEqual([1, 3])
+      d.run.status = 'succeeded'
+      expect(visible()).toEqual([1, 3])
+      const conflict = { stepId: 2, status: 'conflict' } as AgentCanvasOperation
+      expect(agentFeed(d, [], [conflict])[1]).toMatchObject({
+        kind: 'message',
+        item: { operation: conflict },
+      })
+      d.steps[1] = { ...stale, errorCode: 'canvas_read_only' }
+      expect(visible()).toEqual([1, 2, 3])
+    },
+  )
   it('folds adjacent skill files across empty model checkpoints with a stable key', () => {
     const first = step(1, 'read_skill_file')
     const pending = step(3, 'read_skill_file', 'pending')

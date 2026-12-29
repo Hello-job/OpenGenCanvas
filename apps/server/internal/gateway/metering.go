@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"slices"
 
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
 )
 
 func ProgramSchema(m models.PricingDefinition) metering.Schema {

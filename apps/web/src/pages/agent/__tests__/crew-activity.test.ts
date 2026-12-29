@@ -4,7 +4,7 @@ import type {
   AgentMediaRequest,
   AgentRunDetail,
   AgentTodoList,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 import {
   canvasChanges,
   canvasReceipt,

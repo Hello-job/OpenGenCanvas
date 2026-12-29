@@ -1,6 +1,6 @@
 package agent
 
-import "openmera.local/server/internal/canvas"
+import "opengencanvas.local/server/internal/canvas"
 
 // Budget the whole RPC envelope, including duplicated details and JSON escaping.
 func boundedCanvasState(state map[string]any, paginate bool) (any, string, error) {

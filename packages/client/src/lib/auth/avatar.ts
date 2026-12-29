@@ -1,4 +1,4 @@
-import { defaultAvatarColors } from '@openmera/client/constants/avatars'
+import { defaultAvatarColors } from '@opengencanvas/client/constants/avatars'
 
 export function defaultAvatarSrc(userId: string) {
   let hash = 2166136261

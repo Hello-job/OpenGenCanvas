@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { createDigitalHumanTask, getDigitalHumanRequest } from '@/services/api/digital-human'
 
 type Input = Parameters<typeof createDigitalHumanTask>[0]
 type Task = Awaited<ReturnType<typeof createDigitalHumanTask>>
 
 export function useDigitalHumanSubmission(userId: string, scopeId: string) {
-  const key = 'openmera:digital-human:pending:' + userId + ':' + scopeId
+  const key = 'opengencanvas:digital-human:pending:' + userId + ':' + scopeId
   const client = useQueryClient()
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)

@@ -39,7 +39,7 @@ func SampleVideo(ctx context.Context, input io.Reader, count int) ([]VideoFrame,
 	}
 	ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
 	defer cancel()
-	dir, err := os.MkdirTemp("", "openmera-script-video-*")
+	dir, err := os.MkdirTemp("", "opengencanvas-script-video-*")
 	if err != nil {
 		return nil, err
 	}

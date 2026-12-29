@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
-import type { CreativeSkill } from '@openmera/client/types/agent'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import type { CreativeSkill } from '@opengencanvas/client/types/agent'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { workbenchMediaMessages as messages } from '@/i18n/messages/workbench-media'
 
 // Reserve room for the full skill catalog at every width.

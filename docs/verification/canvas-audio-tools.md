@@ -23,7 +23,7 @@
 
 ## 真实 PostgreSQL
 
-每轮从当前迁移新建独立 `openmera_auth_test_*` 数据库，结束后删除；未改开发数据库。以 `-race` 运行 `TestAudioToolsIntegration`、`TestMediaUploadIntegration`；另运行 `TestImageGenerationIntegration`（包含正式画布持久化验收）与 `TestImageOperationsIntegration`（包括分层、扩图、多输出与未知 POST），均通过。
+每轮从当前迁移新建独立 `opengencanvas_auth_test_*` 数据库，结束后删除；未改开发数据库。以 `-race` 运行 `TestAudioToolsIntegration`、`TestMediaUploadIntegration`；另运行 `TestImageGenerationIntegration`（包含正式画布持久化验收）与 `TestImageOperationsIntegration`（包括分层、扩图、多输出与未知 POST），均通过。
 
 新增用例检查未登录/CSRF/跨账户拒绝、旧 revision 409、旧租约 423、失配/删除来源拒绝、真实 WAV 元数据、音频配额计数、同请求恢复及不同字节 409。故意令素材索引插入失败，验证节点、边、revision 与回执整体回滚；令上传回执插入失败，验证素材行和上传使用量回滚。接管后可恢复旧已提交裁剪回执，不能接受旧代次的新上传。WAV Range 返回 206，下载为 `.wav`，其他账户返回 404；本地操作没有生成任务。
 

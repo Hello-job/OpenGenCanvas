@@ -1,10 +1,10 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { Camera, ChevronDown } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { cn } from '@openmera/ui/lib/utils'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
 import {
   ActiveToolWorkspaceContext,
   useToolWorkspace,

@@ -12,7 +12,7 @@ import (
 	"strings"
 
 	xdraw "golang.org/x/image/draw"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storage"
 )
 
 // Each output has one target. Its position is stable across retries and version history.

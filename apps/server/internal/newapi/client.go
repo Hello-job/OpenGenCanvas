@@ -10,7 +10,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/outbound"
 	"regexp"
 	"strings"
 	"time"

@@ -6,7 +6,7 @@ import type {
   AgentMediaRequest,
   AgentCanvasOperation,
   AgentInteraction,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 const step = (id: number, name: string, outcome: AgentStep['outcome'] = 'success') =>
   ({ id, name, kind: 'tool', outcome, callId: `call-${id}` }) as AgentStep

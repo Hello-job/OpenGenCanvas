@@ -5,9 +5,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func registerConnectionDeletion(admin *gin.RouterGroup, service *storefront.Service) {

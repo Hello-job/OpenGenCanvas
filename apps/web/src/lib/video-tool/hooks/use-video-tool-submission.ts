@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { createVideoToolTask, getVideoToolRequest } from '../services/video-tool'
 import { readVideoToolPending } from '@/lib/video-tool/generation'
 import type { VideoToolInput, VideoToolTask } from '@/types/video-tool'
@@ -11,7 +11,7 @@ export function useVideoToolSubmission(
   context?: 'marketing' | 'redraw' | 'workbench' | 'retake',
 ) {
   const client = useQueryClient()
-  const key = `openmera:video-tool:pending:${userId}:${scopeId}${context ? ':' + context : ''}`
+  const key = `opengencanvas:video-tool:pending:${userId}:${scopeId}${context ? ':' + context : ''}`
   const [result, setResult] = useState<VideoToolTask>()
   const [pending, setPending] = useState<VideoToolInput | null>(null)
   const [busy, setBusy] = useState(false)

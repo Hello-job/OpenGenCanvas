@@ -12,9 +12,9 @@
 ## 自动检查
 
 - 改动代码和新规范 Oxfmt 格式检查通过（组件来源文档保留原历史段落排版）；改动 TSX 的 Oxlint（含无效禁用检查）通过。
-- `pnpm --filter @openmera/web typecheck` 通过。
+- `pnpm --filter @opengencanvas/web typecheck` 通过。
 - 定向 Vitest：6 个文件、23 项通过，覆盖主题、侧栏、FormSelect、模板库、图片与视频页面。
-- `pnpm --filter @openmera/web build` 通过。构建仍输出依赖中的 `use client` 模块指令警告；没有因警告修改依赖或扩大本轮范围。
+- `pnpm --filter @opengencanvas/web build` 通过。构建仍输出依赖中的 `use client` 模块指令警告；没有因警告修改依赖或扩大本轮范围。
 - React Best Practices 复查：本轮未新增请求、状态、Effect、订阅或模块导入；变化集中在共享样式与外观变体。
 
 ## 正式路由浏览器检查

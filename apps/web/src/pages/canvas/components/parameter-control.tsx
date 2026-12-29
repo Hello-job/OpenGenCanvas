@@ -1,20 +1,20 @@
 import { ImageSizeControls } from '@/components/media/image-size-controls'
-import { FieldError } from '@openmera/ui/components/ui/field-error'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
 import { useEffect, useId, useState } from 'react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Input } from '@openmera/ui/components/ui/input'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { RangeSlider, type RangeSliderProps } from '@/components/ui/beui/range-slider'
 import { canvasMessages } from '@/i18n/messages/canvas'
-import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
-import { cn } from '@openmera/ui/lib/utils'
+import { RatioSymbol } from '@opengencanvas/ui/components/ui/ratio-symbol'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   imageSizeOptions,
   parameterLabel,
   validValue,
   type ParameterField,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 
 function ParameterNumber({
   field,

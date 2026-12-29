@@ -1,5 +1,5 @@
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 
 export const selectableOutputs = (task: ImageTask) =>
   (task.kind === 'audio' ? [] : (task.outputs ?? [])).filter(

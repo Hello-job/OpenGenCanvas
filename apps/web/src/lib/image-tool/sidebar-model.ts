@@ -1,5 +1,5 @@
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { modelIconFamily } from '@openmera/client/lib/models/icons'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { modelIconFamily } from '@opengencanvas/client/lib/models/icons'
 
 export function isSeedreamModel(model: ModelTemplate) {
   return model.kind === 'image' && modelIconFamily(model) === 'seed'

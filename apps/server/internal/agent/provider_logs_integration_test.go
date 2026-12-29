@@ -14,16 +14,16 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
 )
 
 type lateLogCase struct {

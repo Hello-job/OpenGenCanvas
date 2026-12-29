@@ -3,7 +3,7 @@ import type {
   AgentMediaRequest,
   AgentRunDetail,
   AgentTodoList,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 import { isMediaTaskActionActive, mediaTaskActionLabel } from '@/lib/media/task-actions'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { agentRunActive, agentStatus, stepStatus, stepTitle } from './presentation'

@@ -6,17 +6,17 @@ import { TemplateReplicaDialog } from '../templates/template-replica-dialog'
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, GraduationCap, Image, PanelsTopLeft } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 import { CreationToolbar, type CreationLayout } from '@/components/platform/creation-toolbar'
 import { ImageAcademy } from '../academy/image-academy'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { useImageCreationEditor } from '@/lib/image-creations'
 import { CreationEditorForm } from '../generation/creation-editor-form'
 import { TemplateGallery } from '../templates/template-gallery'
@@ -24,9 +24,9 @@ import { TemplateExamplesDialog, TemplatePickerDialog } from '../templates/templ
 import { CreationLibrary } from '@/components/media/image-creations/creation-library'
 import { CreationVersionDetail } from '@/components/media/image-creations/creation-version-detail'
 import { ImageToolCreations } from '../creations/creations'
-import { productTools, type ProductTool } from '@openmera/client/lib/product-set/tools'
+import { productTools, type ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 import { creationResult } from '@/lib/image-creations/results'
-import type { ImageCreation, ImageTemplate } from '@openmera/client/types/image-creations'
+import type { ImageCreation, ImageTemplate } from '@opengencanvas/client/types/image-creations'
 import type { User } from '@/lib/auth'
 import type { StudioProduct } from '../../types'
 

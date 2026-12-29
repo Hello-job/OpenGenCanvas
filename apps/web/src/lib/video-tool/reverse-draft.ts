@@ -2,7 +2,7 @@
 let transientDraft: { key: string; value: string } | undefined
 
 function draftKey(userId: string, scopeId: string, requestId: string) {
-  return 'openmera:video-reverse:draft:' + JSON.stringify([userId, scopeId, requestId])
+  return 'opengencanvas:video-reverse:draft:' + JSON.stringify([userId, scopeId, requestId])
 }
 
 export function readReverseDraft(

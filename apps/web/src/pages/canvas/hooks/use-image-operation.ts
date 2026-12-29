@@ -1,5 +1,5 @@
-import type { GenerationSettings } from '@openmera/client/lib/models/parameters'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import type { GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { useReactFlow } from '@xyflow/react'

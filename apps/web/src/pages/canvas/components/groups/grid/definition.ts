@@ -1,5 +1,5 @@
 import { storyboardTools } from './tools'
-import { StoryboardIcon } from '@openmera/ui/components/icons/product-icons'
+import { StoryboardIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { storyboardPolicy } from '@/pages/canvas/editor/storyboard/policy'
 import { defineNodeView } from '@/pages/canvas/components/nodes/registry'
 import { StoryboardNode } from './storyboard-node'

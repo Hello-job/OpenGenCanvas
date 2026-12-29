@@ -1,6 +1,6 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
 import type { CSSProperties, PointerEvent, KeyboardEvent } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   layerURL,
   type ImageLayer,

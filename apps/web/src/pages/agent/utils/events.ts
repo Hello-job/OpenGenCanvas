@@ -1,4 +1,4 @@
-import type { AgentEvent, AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentEvent, AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 export function applyAgentDelta(detail: AgentRunDetail | undefined, event: AgentEvent) {
   if (!detail || detail.run.id !== event.runId || event.sequence <= detail.run.eventCursor)

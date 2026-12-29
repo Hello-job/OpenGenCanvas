@@ -1,24 +1,24 @@
 import { marketingToolMessages as copy } from '@/i18n/messages/marketing-tools'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { GenerationCredits } from '@/components/credits/generation-credits'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { ProductToolFields } from './tool-fields'
-import { productTools } from '@openmera/client/lib/product-set/tools'
-import { ProductOption as Option } from '@openmera/ui/components/product-set/option'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
+import { ProductOption as Option } from '@opengencanvas/ui/components/product-set/option'
 import { Minus, Plus, ShoppingBag, Sparkles } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { ToolParameter } from '@openmera/ui/components/platform/tool-parameter'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { ToolParameter } from '@opengencanvas/ui/components/platform/tool-parameter'
 import { ImageToolReferences } from '@/components/media/references/image-reference-picker'
 import {
   productPlatforms,
   productLanguages,
   productShotTypes,
-} from '@openmera/client/lib/product-set/options'
+} from '@opengencanvas/client/lib/product-set/options'
 import type { useProductSet } from '../../hooks/use-product-set'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type Workspace = ReturnType<typeof useProductSet>
 

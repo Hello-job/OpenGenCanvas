@@ -1,4 +1,4 @@
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const brand = 'OpenGenCanvas'
 
@@ -11,7 +11,7 @@ export function BrandLogo({
   className?: string
   alt?: string
 }) {
-  const mark = `${import.meta.env.BASE_URL}brand/mera-mark.svg`
+  const mark = `${import.meta.env.BASE_URL}brand/opengencanvas-mark.svg`
   const style = cn('h-auto shrink-0 light:brightness-0', compact ? 'w-7' : 'w-36', className)
   if (compact) {
     return <img src={mark} width={142} height={108} alt={alt} className={style} />

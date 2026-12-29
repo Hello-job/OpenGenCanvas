@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { catalogGroups } from '@openmera/client/lib/tool-catalog'
+import { catalogGroups } from '@opengencanvas/client/lib/tool-catalog'
 import { catalogDescriptions } from '@/i18n/messages/tool-catalog'
 import { catalogEntries, findUtility } from '../catalog-entries'
 

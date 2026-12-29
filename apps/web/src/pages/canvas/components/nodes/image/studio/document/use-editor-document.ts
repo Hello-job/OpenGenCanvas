@@ -5,7 +5,7 @@ import { DEFAULT_CANVAS } from './canvas-presets'
 import { useImageEditorHistory } from './use-image-editor-history'
 import type { EditorElement, EditorHistoryEntry, PenDraft } from './types'
 import { openEditorDocument } from './open-editor-document'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import type { EditorImages } from '../media/use-editor-images'
 
 export function useEditorDocument(

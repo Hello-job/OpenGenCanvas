@@ -12,7 +12,7 @@ import {
   compatibleScriptOutputModels,
   scriptOutputEligibility,
 } from '@/pages/canvas/editor/script/output-options'
-import { selectModel, type ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { selectModel, type ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
 import { pruneMembers, replaceGroupMembers } from '@/pages/canvas/editor/groups/membership'
 import { groupPolicy } from '@/pages/canvas/editor/groups/policy'

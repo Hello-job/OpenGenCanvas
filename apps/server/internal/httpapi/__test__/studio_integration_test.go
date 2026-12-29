@@ -21,18 +21,18 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	studioapi "openmera.local/server/internal/httpapi/studio"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	studioapi "opengencanvas.local/server/internal/httpapi/studio"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/studio"
 )
 
 const studioFixtureSource = `const scene=new THREE.Scene();const box=new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshStandardMaterial({color:'#a8b8c8'}));box.position.y=.5;box.name='Cube';box.userData.studioId='cube';scene.add(box);const camera=new THREE.PerspectiveCamera(45,16/9,.01,100);camera.position.set(3,2,5);camera.lookAt(0,.5,0);camera.name='Camera';camera.userData.studioId='camera';scene.add(camera);const clip=new THREE.AnimationClip('Spin',1,[new THREE.QuaternionKeyframeTrack('Cube.quaternion',[0,.5,1],[0,0,0,1,0,1,0,0,0,0,0,-1])]);return {scene,animations:[clip]}`
@@ -43,7 +43,7 @@ func TestStudioIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	timeout := 120 * time.Second
@@ -96,7 +96,8 @@ func TestStudioIntegration(t *testing.T) {
 	service.Queue = queue
 	store, e := storage.NewLocal(t.TempDir())
 	must(e)
-	studios := &studio.Service{DB: db.ORM, Storage: store, Sandbox: studio.Sandbox{Docker: "docker", Image: "openmera-scene-runtime:local"}}
+	studios := &studio.Service{DB: db.ORM, Storage: store,
+		Sandbox: studio.Sandbox{Docker: "docker", Image: "opengencanvas-scene-runtime:local"}}
 	service.Studios = studios
 	router := httpapi.New(func(context.Context) error { return nil }, logger, accounts)
 	registerModelRoutes(router, accounts, modelService)
@@ -112,7 +113,7 @@ func TestStudioIntegration(t *testing.T) {
 		}
 		req.Header.Set("Origin", accounts.PublicURL)
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
 		if out.Code != want {
@@ -281,7 +282,7 @@ func TestStudioIntegration(t *testing.T) {
 	runInput := agent.Input{RequestID: studio.NewID(), ModelID: model.ID, ModelRevision: "chat-v1:1", Studio: &agent.StudioInput{ProjectID: id, ProjectRevision: 2, Prompt: "创建一个旋转方体"}}
 	request("POST", "/api/v1/agent/runs", runInput, other, 404)
 	image := studios.Sandbox.Image
-	studios.Sandbox.Image = "openmera-no-such-scene-image:test"
+	studios.Sandbox.Image = "opengencanvas-no-such-scene-image:test"
 	request("POST", "/api/v1/agent/runs", runInput, token, 503)
 	studios.Sandbox.Image = image
 	must(db.ORM.Exec(`CREATE FUNCTION studio_queue_failure() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'studio queue rollback'; END $$`).Error)

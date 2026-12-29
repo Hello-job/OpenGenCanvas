@@ -1,11 +1,11 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 // Tamen annotation layout: floating tool row above the source image, with inline canvas editing.
 import { InlineImageTool } from '@/pages/canvas/components/tools/inline-image-tool'
 import { useInlineImageFrame } from '@/pages/canvas/hooks/use-inline-image-frame'
 import { Brush, MousePointer2, Square, Type, Undo2, Redo2, X, Trash2 } from 'lucide-react'
-import { IconButton, PrimaryButton } from '@openmera/ui/components/ui/button'
+import { IconButton, PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import type { AnnotationController, AnnotationTool } from '@/types/image-annotation'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function AnnotationPanel({
   nodeId,

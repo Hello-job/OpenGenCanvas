@@ -10,10 +10,10 @@ import (
 	"regexp"
 	"strings"
 
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 type Error struct {

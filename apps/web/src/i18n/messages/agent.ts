@@ -151,6 +151,7 @@ const runError: Record<string, string> = {
   agent_result_uncertain: '执行结果需要核对',
   credit_run_limit: '本轮剩余额度不足，请新开一轮调整上限',
   credit_insufficient: '可用积分不足',
+  credit_conversation_busy: '有其他对话正在生成，请等回复完成后再试。',
   pricing_unavailable: '当前模型或动作尚未定价',
   credit_ledger_inconsistent: '积分账本核对异常，请联系管理员',
   agent_upstream_rejected: '上游拒绝了本次请求',
@@ -162,6 +163,25 @@ const runError: Record<string, string> = {
 }
 
 export const agentMessages = {
+  chatModel: {
+    title: '对话模型',
+    selected: (name: string) => `对话模型：${name}`,
+    bound: (name: string) => `本会话对话模型：${name || '暂不可用'}`,
+    unavailable: '本会话对话模型暂不可用',
+    reasoning: '思考强度',
+    currentReasoning: (level: string) => `思考强度：${level}`,
+    reset: '重置思考强度',
+    invalid: '已失效',
+    levels: {
+      'provider-default': '默认',
+      minimal: '极低',
+      low: '低',
+      medium: '中',
+      high: '高',
+      xhigh: '极高',
+      max: '最高',
+    },
+  },
   sessionTitle: {
     image: '图片创作',
     file: '附件创作',
@@ -295,13 +315,10 @@ export const agentMessages = {
     uploadFailed: '上传失败',
     fileRequirements: '请选择有效的 PNG、JPEG、WebP 图片或 PDF、DOCX、TXT、MD 文档',
     imageTooLarge: '图片大小不能超过 30 MB',
-    noDocuments: '当前模型无法引用文档',
     documentCount: (n: number) =>
       n === 0 ? '当前模型无法引用文档' : '每条消息最多引用 ' + n + ' 个文档',
     singleSize: (mb: number) => '单个文档不能超过 ' + mb + ' MB',
     totalSize: (mb: number) => '每条消息的文档总大小不能超过 ' + mb + ' MB',
-    fileUsage: (used: number, count: number) => '文档 ' + used + ' / ' + count,
-    fileSizes: (single: number, total: number) => '单个 ' + single + ' MB · 合计 ' + total + ' MB',
     reading: '正在读取文档大小，请稍候',
     unnamedImage: (number: number) => `图片 ${number}`,
     unnamedFile: '文件',

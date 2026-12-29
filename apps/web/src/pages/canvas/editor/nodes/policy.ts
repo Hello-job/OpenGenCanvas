@@ -1,5 +1,5 @@
 import type { CanvasNode, NodeKind } from '../document'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import type { SavedNode, SavedEdge } from '@/types/canvas'
 
 // Pure per-type rules. No React, task store, HTTP or save scheduler in this interface.

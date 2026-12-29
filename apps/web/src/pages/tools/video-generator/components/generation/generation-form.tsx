@@ -1,20 +1,20 @@
 import { GenerationCredits } from '@/components/credits/generation-credits'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useState, type ReactNode } from 'react'
 import { CircleHelp, Expand, Sparkles, X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { ToolTabs } from '@/components/platform/tool-tabs'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
 import { VideoToolParameters } from '@/components/media/generation/video-parameters'
 import type {
   GenerationSettings,
   ModelTemplate,
   ParameterValue,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 
 export function VideoGeneratorForm({
   workflowTitle,

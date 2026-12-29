@@ -1,5 +1,17 @@
 # Agent 失败接续与记忆写入验收（2026-11-09）
 
+## Astra 工具请求被拒绝
+
+2026-12-29。本机两次普通问候均在第一步收到 HTTP 400。两条模型调用和对应整轮订单均已释放，实扣为零。即使用户只问候，主 Agent 也会声明可用工具。用一条固定短文本和一个内置工具定义复现，官方 GPT-6.3 Astra 在 Chat Completions 下分别拒绝默认和低思考强度，错误参数均为 `reasoning_effort`。
+
+仅对官方 Astra 且带函数工具的请求使用 [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses)。按实际派发渠道适配输入，保留已选择的思考强度和可见工具。使用 `store=false`，后续工具步骤从同一轮的加密快照取回上游返回的加密推理项。前端和 Node 运行时不接收这些私有项。收到终态后才交付完整工具参数，沿用原有权限检查和用量结算。
+
+- 静态检查通过 Go 格式、Agent 包的 `go vet` 和改动文件空白检查。
+- 构建通过本机服务端程序构建。本次未改前端。
+- 本地 [单元测试](../../apps/server/internal/agent/astra_test.go)覆盖渠道隔离、图片输入、思考强度、工具结果、截断、流式文本与缓存用量。[集成测试](../../apps/server/internal/httpapi/__test__/astra_agent_test.go)使用隔离 PostgreSQL、真实 River 和 Node，通过正式 HTTP 创建运行，模拟上游请求一次模型列表工具并读回结果，第二次调用返回文本，私有项未出现在会话详情中。可用 `CREDIT_EXECUTION_CHECK=AgentAstraIntegration python3 tests/integration/test-credit-execution.py` 复验。
+- 真实供应商共三次短请求，前两次复现拒绝。第三次通过项目的请求和流式响应转换，带相同工具定义收到 HTTP 200、正文 OK、输入 480 Token 和输出 5 Token。未发送用户历史，未执行真实工具。真实渠道仅验证短请求，完整工具往返使用模拟上游。
+- 本机确认队列空闲后更新 8088 API 和 Worker。Chrome 从 3030 登录并读取两款模型的实际报价，预占均为零。浏览器在创建运行前拦截提交，未新增付费请求。未部署线上环境。
+
 ## 变更
 
 - 同会话失败、取消、中断、受阻及结果未知的历史轮次，生成不含私有思考或可执行工具调用的历史数据消息，带入原需求、附件文字与当前已确认回执。来源限定账户/会话；支持压缩边界，原始消息不修改。

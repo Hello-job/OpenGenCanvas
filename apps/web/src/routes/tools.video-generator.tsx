@@ -3,7 +3,7 @@ import {
   findVideoWorkflow,
   shortcutResourceId,
   type VideoWorkflow,
-} from '@openmera/client/lib/tool-catalog'
+} from '@opengencanvas/client/lib/tool-catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { requireUser } from '@/lib/auth'
 import { remakeModes, type RemakeMode } from '@/lib/video-tool/workflows'

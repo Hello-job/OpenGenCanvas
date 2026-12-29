@@ -3,9 +3,9 @@ import {
   ecommerceConfigurationIssue,
   ecommerceModelEligible,
   ecommerceSettings,
-} from '@openmera/client/lib/product-set/configuration'
+} from '@opengencanvas/client/lib/product-set/configuration'
 import { builtinModels } from '@tests/fixtures/models'
-import type { EcommercePublicConfig } from '@openmera/client/types/ecommerce'
+import type { EcommercePublicConfig } from '@opengencanvas/client/types/ecommerce'
 
 const config: EcommercePublicConfig = {
   tool: 'product-set',

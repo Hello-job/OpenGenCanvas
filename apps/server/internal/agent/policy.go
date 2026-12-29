@@ -1,6 +1,6 @@
 package agent
 
-import "openmera.local/server/internal/platform"
+import "opengencanvas.local/server/internal/platform"
 
 func runPolicy(snap snapshot) platform.Policy {
 	if snap.Policy == nil {

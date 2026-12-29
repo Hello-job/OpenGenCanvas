@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/httpapi"
-	integrationsapi "openmera.local/server/internal/httpapi/integrations"
-	"openmera.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/httpapi"
+	integrationsapi "opengencanvas.local/server/internal/httpapi/integrations"
+	"opengencanvas.local/server/internal/integrations/feishu"
 )
 
 func (p *feishuProvider) accountRequest(r *http.Request) (*http.Response, error) {

@@ -4,13 +4,13 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 const listingPath = "/api/v1/admin/retail/listings"

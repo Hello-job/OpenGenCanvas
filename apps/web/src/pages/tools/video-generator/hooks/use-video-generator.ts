@@ -26,10 +26,10 @@ import {
   type GenerationSettings,
   type ParameterValue,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import type { VideoAsset, VideoToolReuse } from '@/types/video-tool'
 import { uploadDigitalHumanAudio } from '@/services/api/digital-human'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export function useVideoGenerator({
   userId,

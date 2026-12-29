@@ -10,7 +10,7 @@ import {
   ScanFace,
   Video,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { creationModes, type CreationMode } from '@/lib/workbench/modes'
 import { workbenchMediaMessages } from '@/i18n/messages/workbench-media'
 import {

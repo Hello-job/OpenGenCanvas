@@ -1,5 +1,5 @@
 import { Diamond } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { DirectorSceneObject } from '@/types/director'
 import { useDirectorDeskSessionStore as session } from '@/pages/canvas/director/store/director-session'
 

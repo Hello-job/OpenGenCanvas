@@ -12,7 +12,7 @@ import {
   normalizeCharacterMotionPath,
 } from '@/pages/canvas/director/utils/character-route'
 import { snapDirectorTimelineTime } from '@/pages/canvas/director/utils/camera-motion-timeline'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type DragState = {
   mode: 'move' | 'left' | 'right'

@@ -1,4 +1,4 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { GenerationCredits } from '@/components/credits/generation-credits'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { hashKey, useQuery } from '@tanstack/react-query'
@@ -9,12 +9,12 @@ import {
   selectModel,
   type GenerationSettings,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
-import type { ImageToolReuse, ImageToolTask } from '@openmera/client/types/image-tool'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+} from '@opengencanvas/client/lib/models/parameters'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
+import type { ImageToolReuse, ImageToolTask } from '@opengencanvas/client/types/image-tool'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { sidebarImageModel } from '@/lib/image-tool/sidebar-model'
 import { SidebarImageParameters } from '@/components/media/generation/image-parameters'
 import { ChoiceChip } from './drama-options'

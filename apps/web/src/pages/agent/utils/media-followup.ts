@@ -1,4 +1,4 @@
-import type { AgentMediaOptions, AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaOptions, AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 export type MediaFollowupMode = NonNullable<AgentMediaOptions['followup']>['mode']
 

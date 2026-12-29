@@ -22,7 +22,7 @@ cd apps/server
 go test ./internal/agent/skills \
   -run 'Test(PackagingProductVisualsFrozenSources|ReviewedCatalogResolution|OldCatalogIsRetired|WebCatalogExcludesClientWorkflows)$' \
   -count=1
-go build -o ../../.runtime/openmera-packaging-product-visuals ./cmd/openmera
+go build -o ../../.runtime/opengencanvas-packaging-product-visuals ./cmd/opengencanvas
 ```
 
 ## 本地运行与浏览器

@@ -2,13 +2,13 @@
 
 2026-11-18 · H6c
 
-`make agent-cli` 在 macOS 成功构建 `.runtime/openmera-agent`，终端帮助可用。CLI 包通过 Go vet 和仓库固定版本 golangci-lint，HTTP 黑盒测试包通过 Go vet。
+`make agent-cli` 在 macOS 成功构建 `.runtime/opengencanvas-agent`，终端帮助可用。CLI 包通过 Go vet 和仓库固定版本 golangci-lint，HTTP 黑盒测试包通过 Go vet。
 
-`make install-agent-cli` 在本机安装到 `~/.local/bin`。在仓库外的 `/tmp` 用新 zsh 验证了命令名解析和 `openmera-agent --help`。
+`make install-agent-cli` 在本机安装到 `~/.local/bin`。在仓库外的 `/tmp` 用新 zsh 验证了命令名解析和 `opengencanvas-agent --help`。
 
 ```sh
 make agent-cli
-OPENMERA_CLI_TEST_BINARY="$PWD/.runtime/openmera-agent" GIN_MODE=release \
+OPENGENCANVAS_CLI_TEST_BINARY="$PWD/.runtime/opengencanvas-agent" GIN_MODE=release \
   python3 tests/integration/test-connectors.py
 ```
 
@@ -42,8 +42,8 @@ H6e。交互终端原先等到运行完成或暂停才显示回复。现在生�
 
 H6f。打开交互终端并提交一条需要分段返回的回复，原客户端每 750 毫秒查询任务快照。现在 Go API 监听已提交的 `agent_events`，在 SSE 连接上发送正文片段，断开后依据 `Last-Event-ID` 补齐。
 
-- `OPENMERA_CLI_TEST_BINARY="$PWD/.runtime/openmera-agent" GIN_MODE=release python3 tests/integration/test-connectors.py` 通过。正式 OAuth/MCP 和 SSE 路由使用隔离 PostgreSQL、River 和 Node/Pi，模型响应为模拟。模型暂停时终端提前显示首段，首段刷新后测试主动断开 HTTP。CLI 重连发送游标，继续显示后半段，整轮只有一次自动终态查询，用户手动 `/status` 另计。PostgreSQL 运行态期间任务状态查询为零。
+- `OPENGENCANVAS_CLI_TEST_BINARY="$PWD/.runtime/opengencanvas-agent" GIN_MODE=release python3 tests/integration/test-connectors.py` 通过。正式 OAuth/MCP 和 SSE 路由使用隔离 PostgreSQL、River 和 Node/Pi，模型响应为模拟。模型暂停时终端提前显示首段，首段刷新后测试主动断开 HTTP。CLI 重连发送游标，继续显示后半段，整轮只有一次自动终态查询，用户手动 `/status` 另计。PostgreSQL 运行态期间任务状态查询为零。
 - 正式 SSE 路由验证 Cookie 单独访问返回 401，其他 OAuth 授权返回 404，非法和超前游标分别返回 400 和 409。终端正文测试覆盖推送与最终保存文本去重及终端控制字符过滤。
 - 生成了对应的 OpenAPI TypeScript 契约。Go CLI、连接器测试和相关包 Go vet 通过，后端与 CLI 构建成功。
 - 2026-11-18 已在本机业务数据库执行 Goose `00067`、`00068`，核对新增的三个验收表及 `agent_media_requests.image_acceptance` 列。构建 Node runtime 和 Go，空闲时重新启动原 `127.0.0.1:8088` 的 Go API/River Worker，`127.0.0.1:3030` 网关探针返回 `ready`。
-- `make install-agent-cli` 更新 `~/.local/bin/openmera-agent`，在仓库外访问本机目录返回 `runEventStream=true`。正式网关匿名访问 SSE 返回 401。使用 CLI 的原 OAuth 授权回放一个已完成 Run 得到 8 个有序正文事件及 `succeeded`，携带首段 `Last-Event-ID` 重连后收到剩余 7 段及终态。本机证据来自既有任务回放，生成期间的即时推送由上面的隔离测试验证。
+- `make install-agent-cli` 更新 `~/.local/bin/opengencanvas-agent`，在仓库外访问本机目录返回 `runEventStream=true`。正式网关匿名访问 SSE 返回 401。使用 CLI 的原 OAuth 授权回放一个已完成 Run 得到 8 个有序正文事件及 `succeeded`，携带首段 `Last-Event-ID` 重连后收到剩余 7 段及终态。本机证据来自既有任务回放，生成期间的即时推送由上面的隔离测试验证。

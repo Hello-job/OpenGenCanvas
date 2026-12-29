@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 // TargetCanvas applies the consent boundary. Ownership is still checked by the

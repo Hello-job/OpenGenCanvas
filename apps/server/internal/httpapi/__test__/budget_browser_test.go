@@ -9,15 +9,15 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	platformapi "openmera.local/server/internal/httpapi/platform"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // The browser approves two independent two-image batches in one billed run.

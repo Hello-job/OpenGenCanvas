@@ -2,15 +2,15 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ThemeSync } from '@openmera/ui/components/theme-sync'
-import { useTheme } from '@openmera/ui/hooks/use-theme'
+import { ThemeSync } from '@opengencanvas/ui/components/theme-sync'
+import { useTheme } from '@opengencanvas/ui/hooks/use-theme'
 import {
   setTheme,
   themeInitScript,
   themeStorageKey,
   createThemeInitScript,
   type ThemePreference,
-} from '@openmera/ui/lib/theme'
+} from '@opengencanvas/ui/lib/theme'
 
 let root: Root
 let host: HTMLDivElement

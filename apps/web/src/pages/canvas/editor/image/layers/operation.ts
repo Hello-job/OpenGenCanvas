@@ -2,8 +2,8 @@ import { replaceEqualDeep } from '@tanstack/react-query'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import { createImageEditOperation } from '@/pages/canvas/editor/image/edit-operation'
-import type { components } from '@openmera/contracts'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { components } from '@opengencanvas/contracts'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { LayerComposition } from './document'
 
 export function createLayerMergeOperation(

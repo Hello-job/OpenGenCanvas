@@ -10,12 +10,12 @@ import {
   Headphones,
   Workflow,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { Cta, PreviewVideo, SectionHeading } from '@/pages/marketing/components/primitives'
 import { containerClass, displayClass, media, models } from '@/pages/marketing/content'
 import { categories, tools, marketingMessages as messages } from '@/i18n/messages/marketing'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 function ModelCard({ model, duplicate }: { model: (typeof models)[number]; duplicate: boolean }) {
   const [hovered, setHovered] = useState(false)
@@ -79,7 +79,7 @@ export function Models() {
         className="mb-12 lg:mb-12"
       />
       <div className="group [scrollbar-width:none] overflow-x-auto motion-reduce:overflow-x-auto">
-        <div className="flex w-max animate-[mera-marquee_85s_linear_infinite] gap-2 group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <div className="flex w-max animate-[opengencanvas-marquee_85s_linear_infinite] gap-2 group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
           {[0, 1].map((copy) =>
             models.map((model) => (
               <ModelCard key={`${model.name}-${copy}`} model={model} duplicate={copy === 1} />

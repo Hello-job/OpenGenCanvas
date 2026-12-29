@@ -7,8 +7,11 @@ import type {
   ReactNode,
   Ref,
 } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
-import { mergeRefs, useComboboxContext } from '@openmera/ui/components/ui/beui/combobox/context'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import {
+  mergeRefs,
+  useComboboxContext,
+} from '@opengencanvas/ui/components/ui/beui/combobox/context'
 
 export interface ComboboxTriggerProps {
   children: ReactNode

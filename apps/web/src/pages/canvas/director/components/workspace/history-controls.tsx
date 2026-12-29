@@ -1,8 +1,12 @@
 import { Redo2, Undo2 } from 'lucide-react'
 import { useEffect } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { isDirectorShortcutTarget } from '@/pages/canvas/director/utils/pilot-input'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 

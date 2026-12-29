@@ -6,9 +6,9 @@ import (
 	"errors"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
 )
 
 type ExternalSession struct {

@@ -8,8 +8,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 // Cursor publications are ephemeral. The proxy stamps identity and checks the

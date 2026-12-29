@@ -3,8 +3,8 @@ import {
   videoWorkflows,
   dedicatedImageTools,
   type CatalogGroup,
-} from '@openmera/client/lib/tool-catalog'
-import { productTools } from '@openmera/client/lib/product-set/tools'
+} from '@opengencanvas/client/lib/tool-catalog'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
 import { marketingToolMessages as marketing } from '@/i18n/messages/marketing-tools'
 import { catalogMessages as copy, utilityNames } from '@/i18n/messages/tool-catalog'
 

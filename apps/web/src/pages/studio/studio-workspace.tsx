@@ -1,6 +1,6 @@
 import { studioMessages } from '@/i18n/messages/studio'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
@@ -35,11 +35,11 @@ import {
   Video,
   X,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { FloatingAgentPanel, FloatingAgentHeader } from '@/components/agent/floating-agent-panel'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Input } from '@openmera/ui/components/ui/input'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { useStudioProject } from '@/pages/studio/hooks/use-studio-project'
 import { useStudioAgent } from '@/pages/studio/hooks/use-studio-agent'
 import { StudioViewport } from '@/pages/studio/components/viewport/viewport'
@@ -57,12 +57,12 @@ import {
   uploadStudioAsset,
 } from '@/pages/studio/services/studios'
 import { removeStudioDraft } from '@/services/studio-drafts'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { demoStudioSource, studioActor } from '@/pages/studio/scene/document'
 import type { StudioRuntime } from '@/pages/studio/rendering/runtime'
 import type { StudioAsset, StudioEntity } from '@/types/studio'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
-import { cn } from '@openmera/ui/lib/utils'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob),

@@ -7,7 +7,7 @@ import { AgentOperationFeed } from '@/pages/agent/components/run/agent-operation
 import { ToolChips } from '@/components/ui/beautiful-ui/tool-chips'
 import { agentFeed } from '@/pages/agent/utils/feed'
 import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
-import type { AgentRunDetail, AgentStep } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 it('shows one skill disclosure and preserves its open state while more files arrive', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })

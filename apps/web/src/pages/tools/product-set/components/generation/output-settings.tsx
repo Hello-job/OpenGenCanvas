@@ -1,7 +1,7 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
-import { parameterLabel } from '@openmera/client/lib/models/parameters'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { RatioSymbol } from '@opengencanvas/ui/components/ui/ratio-symbol'
+import { parameterLabel } from '@opengencanvas/client/lib/models/parameters'
 import type { ImageCreationEditor } from '@/lib/image-creations'
 import { ChevronDown } from 'lucide-react'
 

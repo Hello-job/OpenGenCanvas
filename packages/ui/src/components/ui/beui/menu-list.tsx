@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ComponentProps, type ReactNode } from 'react'
-import { SharedLayoutBg } from '@openmera/ui/components/ui/beui/shared-layout-bg'
-import { cn } from '@openmera/ui/lib/utils'
+import { SharedLayoutBg } from '@opengencanvas/ui/components/ui/beui/shared-layout-bg'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Wrap rows without changing their buttons, labels, radio inputs or business callbacks.
 export function MenuList({

@@ -4,17 +4,17 @@ import { useStore } from 'zustand'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useReactFlow } from '@xyflow/react'
 import { Images, Film, Music } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { PersistenceContext, useCanvasEditor } from '@/pages/canvas/components/context'
 import { listMediaAssets } from '@/services/api/media-assets'
 import type { MediaKind, MediaLibraryItem } from '@/types/media'

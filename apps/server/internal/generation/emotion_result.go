@@ -8,8 +8,8 @@ import (
 	"image/png"
 
 	xdraw "golang.org/x/image/draw"
-	"openmera.local/server/internal/imagetools"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/storage"
 )
 
 type emotionSnapshot struct {

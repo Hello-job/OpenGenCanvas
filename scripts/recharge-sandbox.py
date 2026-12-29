@@ -22,7 +22,7 @@ db = urlsplit(settings['DATABASE_URL'])
 if db.hostname not in ('localhost', '127.0.0.1', '::1'):
     raise SystemExit('This local sandbox requires a loopback PostgreSQL server.')
 env = {k: os.environ[k] for k in ('HOME','PATH','TMPDIR','LANG') if k in os.environ}
-db_name = 'openmera_recharge_test'
+db_name = 'opengencanvas_recharge_test'
 pg = {**env, 'PGHOST': db.hostname, 'PGPORT': str(db.port or 5432),
       'PGDATABASE': unquote(db.path[1:]), 'PGUSER': unquote(db.username or ''),
       'PGPASSWORD': unquote(db.password or ''),
@@ -39,12 +39,12 @@ def secret_file(name, value):
         f.write(value + '\n')
     return file
 
-if not run(['psql','-XAtc',"SELECT 1 FROM pg_database WHERE datname='openmera_recharge_test'"],
+if not run(['psql','-XAtc',"SELECT 1 FROM pg_database WHERE datname='opengencanvas_recharge_test'"],
            env=pg, capture_output=True).stdout.strip():
     run(['createdb', db_name], env=pg)
 api = 'http://127.0.0.1:8099'
 web = 'http://localhost:3049'
-env.update(DATABASE_URL=db._replace(path='/'+db_name).geturl(), OPENMERA_TEST_RECHARGE='true',
+env.update(DATABASE_URL=db._replace(path='/'+db_name).geturl(), OPENGENCANVAS_TEST_RECHARGE='true',
            HTTP_ADDR='127.0.0.1:8099', PUBLIC_URL=web, ADMIN_PUBLIC_URL='http://localhost:3050',
            API_INTERNAL_URL=api, API_PROXY_TARGET=api,
            NEW_API_CONSOLE_URL='http://127.0.0.1:3048' if args.gateway else '',
@@ -52,9 +52,9 @@ env.update(DATABASE_URL=db._replace(path='/'+db_name).geturl(), OPENMERA_TEST_RE
            MODEL_ENCRYPTION_KEY=secret_file('encryption-key',base64.b64encode(secrets.token_bytes(32)).decode()).read_text().strip())
 if args.gateway:
     env.update(gateway_environment(root, runtime, settings.get('NEW_API_IMAGE') or
-                                   'openmera-new-api:v1.0.0-rc.52-1', secret_file))
-binary = runtime / 'openmera'
-run(['go','build','-o',str(binary),'./cmd/openmera'],cwd=root/'apps/server',env=env)
+                                   'opengencanvas-new-api:v1.0.0-rc.52-1', secret_file))
+binary = runtime / 'opengencanvas'
+run(['go','build','-o',str(binary),'./cmd/opengencanvas'],cwd=root/'apps/server',env=env)
 run([binary,'migrate'],env=env)
 if args.gateway:
     run([binary, 'import-legacy-gateway'], env=env)

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { canvasPreview } from '@/pages/canvas/editor/preview'
 import type { SavedNode } from '@/types/canvas'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 const node: SavedNode = {
   id: 'node',

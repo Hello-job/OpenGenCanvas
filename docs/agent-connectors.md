@@ -49,14 +49,14 @@ ChatGPT 桌面和 Claude 桌面使用官方支持的预填链接；ChatGPT 网�
 以 Claude Code 为例，将下面的地址替换为实际部署地址：
 
 ```sh
-claude mcp add --transport http mera https://your-domain.example/api/v1/mcp
+claude mcp add --transport http opengencanvas https://your-domain.example/api/v1/mcp
 ```
 
 Codex CLI 和桌面端可共用配置。本机开发环境可使用 `http://localhost:3030/api/v1/mcp`：
 
 ```sh
-codex mcp add mera --url http://localhost:3030/api/v1/mcp
-codex mcp login mera --oauth-client-registration dcr --scopes agent:read,agent:run
+codex mcp add opengencanvas --url http://localhost:3030/api/v1/mcp
+codex mcp login opengencanvas --oauth-client-registration dcr --scopes agent:read,agent:run
 ```
 
 若添加时已完成授权，无需再次 login。若服务器尚未更新导致注册返回 HTTP 400，更新并重启 Go 后只需重试 login，已有服务器配置无需重加。注册接受 Codex 的 `application_type: native`（以及 `web`）；该元数据只描述客户端，不改变 HTTPS/loopback 回调、公共客户端认证或 PKCE 规则。授权后在桌面端重启 MCP 连接，再进行只读工具测试。
@@ -71,7 +71,7 @@ codex mcp login mera --oauth-client-registration dcr --scopes agent:read,agent:r
 
 ## OpenGenCanvas CLI
 
-`openmera-agent` 可在 macOS 和 Linux 从源码安装，通过正式 MCP 入口委托现有 Agent。`make install-agent-cli` 默认安装到 `~/.local/bin`，将该目录加入 `PATH` 后可在任意目录运行。可用 `AGENT_CLI_BIN_DIR` 指定其他 `PATH` 目录。开发时可用 `make agent-cli` 单独构建到 `.runtime/`。
+`opengencanvas-agent` 可在 macOS 和 Linux 从源码安装，通过正式 MCP 入口委托现有 Agent。`make install-agent-cli` 默认安装到 `~/.local/bin`，将该目录加入 `PATH` 后可在任意目录运行。可用 `AGENT_CLI_BIN_DIR` 指定其他 `PATH` 目录。开发时可用 `make agent-cli` 单独构建到 `.runtime/`。
 
 使用已经运行的 OpenGenCanvas 实例，执行任务前需启用至少一个 Agent 模型。
 
@@ -79,14 +79,14 @@ codex mcp login mera --oauth-client-registration dcr --scopes agent:read,agent:r
 make install-agent-cli
 # 本地开发默认使用 http://127.0.0.1:3030
 # 连接部署实例时，设置为该实例的 PUBLIC_URL 或完整 MCP 地址
-# export OPENMERA_URL=https://openmera.example
-openmera-agent login
-openmera-agent
+# export OPENGENCANVAS_URL=https://opengencanvas.example
+opengencanvas-agent login
+opengencanvas-agent
 ```
 
 `login` 会打印授权链接，在运行 CLI 的同一台机器上用浏览器打开并完成 OpenGenCanvas 授权。默认申请读取及执行权限，`login --read-only` 只申请读取权限。OAuth 回调绑定本机随机端口，同时校验 state、issuer 和 S256 PKCE。`logout` 在服务端撤销该连接后清理本地凭据。重新授权会建立新连接，CLI 的会话和产物访问仍限于原授权。 [RFC 8252](https://www.rfc-editor.org/rfc/rfc8252) · [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636) · [RFC 9207](https://www.rfc-editor.org/rfc/rfc9207)
 
-在 `>` 后直接输入消息，按回车提交。当前会话可连续追问，仍由 OpenGenCanvas 服务端执行。`openmera-agent`、`openmera-agent chat` 和 `/new` 都会进入新对话，第一次发送时创建独立会话。生成中的公开正文通过 SSE 推到终端。连接断开时，客户端携带 `Last-Event-ID` 重连并补齐尚未显示的片段。服务端确认这一轮结束或暂停后，CLI 读取一次正式结果，显示追问和产物。同一终端用 `/status` 核对原请求，`/stop` 请求停止，`/help` 查看命令，`/exit`、`Ctrl+D` 或 `Ctrl+C` 回到 shell。
+在 `>` 后直接输入消息，按回车提交。当前会话可连续追问，仍由 OpenGenCanvas 服务端执行。`opengencanvas-agent`、`opengencanvas-agent chat` 和 `/new` 都会进入新对话，第一次发送时创建独立会话。生成中的公开正文通过 SSE 推到终端。连接断开时，客户端携带 `Last-Event-ID` 重连并补齐尚未显示的片段。服务端确认这一轮结束或暂停后，CLI 读取一次正式结果，显示追问和产物。同一终端用 `/status` 核对原请求，`/stop` 请求停止，`/help` 查看命令，`/exit`、`Ctrl+D` 或 `Ctrl+C` 回到 shell。
 
 新版交互 CLI 提交前检查 `list_agent_capabilities.runEventStream`。启用时同时更新 Go API、Agent Worker 和 CLI。推流本身复用已有 `agent_events` 表和 OAuth 授权，使用独立 PostgreSQL 监听连接接收同事务提交通知，再从事件日志按游标读取并发送。SSE 路径为 `/api/v1/connectors/runs/{requestId}/stream`，正文只对原授权可见，每轮最多 64 KiB。保活检查授权与连接状态，任务更新由提交事件触发。相关协议见 [PostgreSQL LISTEN](https://www.postgresql.org/docs/current/sql-listen.html)、[PostgreSQL NOTIFY](https://www.postgresql.org/docs/current/sql-notify.html)和 [SSE 规范](https://html.spec.whatwg.org/multipage/server-sent-events.html)。
 
@@ -95,21 +95,21 @@ openmera-agent
 `run` 和查询命令把 JSON 写到 stdout，授权链接、请求 ID 和错误写到 stderr。`run` 默认选择目录中第一个启用的模型，也可用 `--model` 和 `--model-revision` 指定模型及修订。使用 `--canvas ID` 指定目标画布，`--session ID --revision N` 继续同一连接的会话，`N` 取自 `status` 返回的 `sessionRevision`。`run -` 从 stdin 读取提示词。选技能、图片/视频模型和选区时，可将下方 `start_agent_run` 合同的完整 JSON 传给 `run --input`，其中 `requestId` 由调用方提供。
 
 ```sh
-openmera-agent models
-openmera-agent canvases --query "商品图"
-openmera-agent run --wait "为这款产品写三条不同风格的广告文案"
-openmera-agent status --request-id REQUEST_ID
-openmera-agent status --wait RUN_ID
-openmera-agent sessions
-openmera-agent artifact ARTIFACT_ID
-openmera-agent stop RUN_ID
+opengencanvas-agent models
+opengencanvas-agent canvases --query "商品图"
+opengencanvas-agent run --wait "为这款产品写三条不同风格的广告文案"
+opengencanvas-agent status --request-id REQUEST_ID
+opengencanvas-agent status --wait RUN_ID
+opengencanvas-agent sessions
+opengencanvas-agent artifact ARTIFACT_ID
+opengencanvas-agent stop RUN_ID
 ```
 
 `--wait` 在成功、失败或需要人工处理时输出最新结果并结束。退出码 `0` 表示运行成功，退出码 `1` 时查看 stderr，有返回结果时可从 JSON 的 `run.status`、`run.errorCode` 和 `interactions` 确认原因。`Ctrl+C` 取消本地等待，停止服务端任务使用 `stop`。有待回答问题时，将新 `requestId`、问题的 `interactionId` 和 `revision`（作为 `expectedRevision`）与 `answers` 按 `answer_agent_question` 的合同以 JSON 传给 `answer`，随后可再次使用 `status --wait`。
 
 `run` 提交前打印 `requestId`，使用提示词参数时也打印所选模型 ID 和修订。响应丢失时先用 `status --request-id` 核对。确需重提交时，使用相同请求 ID、原模型 ID 和版本及原参数，或者重用原 JSON 请求。CLI 不自动重发提交，模型和会话修订冲突由服务端返回。
 
-CLI 按服务 origin 保存各自的 OAuth 凭据，默认目录由系统用户配置路径和 `openmera-agent` 子目录组成，`OPENMERA_AGENT_CONFIG_DIR` 可指定其他私有目录。凭据文件权限为 `0600`，目录为 `0700`，令牌仅通过 HTTPS 或本机 HTTP 与已配置实例交换。刷新串行处理并原子落盘，刷新结果无法确认时会要求重新授权。服务端权限、配额和资源归属沿用下方合同。
+CLI 按服务 origin 保存各自的 OAuth 凭据，默认目录由系统用户配置路径和 `opengencanvas-agent` 子目录组成，`OPENGENCANVAS_AGENT_CONFIG_DIR` 可指定其他私有目录。凭据文件权限为 `0600`，目录为 `0700`，令牌仅通过 HTTPS 或本机 HTTP 与已配置实例交换。刷新串行处理并原子落盘，刷新结果无法确认时会要求重新授权。服务端权限、配额和资源归属沿用下方合同。
 
 ## 工具合同
 
@@ -182,6 +182,6 @@ python3 tests/integration/test-connectors.py
 python3 tests/integration/test-connectors.py --with-web-regression
 ```
 
-测试脚本只在独立的 `openmera_auth_test_*` PostgreSQL 数据库运行，结束删除测试库。真实数据库、River 与 Node runtime 都参与，只有供应商 HTTP 被模拟；测试覆盖 OAuth PKCE/资源/客户端绑定、拒绝和重复确认、授权码重放、令牌轮换重放、跨账户/跨授权隔离、只读权限、任务幂等、事务回滚、问答原 Run 恢复、持久产物、公开内容脱敏与撤销；并覆盖无网页的图片/批量图片/视频生成及自动入画布、并发租约冲突、输入变更/节点删除保护、未知计费结果与网页人工确认回归。未提供生产鉴权绕过。
+测试脚本只在独立的 `opengencanvas_auth_test_*` PostgreSQL 数据库运行，结束删除测试库。真实数据库、River 与 Node runtime 都参与，只有供应商 HTTP 被模拟；测试覆盖 OAuth PKCE/资源/客户端绑定、拒绝和重复确认、授权码重放、令牌轮换重放、跨账户/跨授权隔离、只读权限、任务幂等、事务回滚、问答原 Run 恢复、持久产物、公开内容脱敏与撤销；并覆盖无网页的图片/批量图片/视频生成及自动入画布、并发租约冲突、输入变更/节点删除保护、未知计费结果与网页人工确认回归。未提供生产鉴权绕过。
 
 可设置 `CONNECTOR_UI_FIXTURE_ADDR=127.0.0.1:8097` 和 `CONNECTOR_UI_PUBLIC_URL=http://127.0.0.1:3037` 启动限时浏览器测试后端；它仍使用正式路由和授权，模拟供应商仅在 Go 测试中存在。前端设置 API_PROXY_TARGET/API_INTERNAL_URL 指向该测试后端，使用独立端口，避免操作现有业务数据库。当前自动执行验收见 [外部执行验收](verification/agent-external-execution.md)，初版记录保留在 `docs/verification/agent-connectors.md`。

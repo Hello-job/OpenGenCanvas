@@ -1,5 +1,5 @@
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { components, paths } from '@openmera/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { components, paths } from '@opengencanvas/contracts'
 
 export type AgentConnection = components['schemas']['AgentConnection']
 export type ConnectionConsent = components['schemas']['AgentConnectionConsent']

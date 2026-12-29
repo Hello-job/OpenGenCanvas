@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { CropUploadInput } from '@/types/image-assets'
 import {
   createGridSplitOperation,

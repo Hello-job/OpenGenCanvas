@@ -12,12 +12,12 @@
 
     @static_oss {
         method GET HEAD
-        path_regexp ^/(marketing/openmera|tool-covers|tool-examples|image-templates)/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(webp|png|mp4)$
-        expression `{env.OPENMERA_STATIC_OSS_ORIGIN}.startsWith("https://")`
+        path_regexp ^/(tool-covers|tool-examples|image-templates)/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(webp|png|mp4)$
+        expression `{env.OPENGENCANVAS_STATIC_OSS_ORIGIN}.startsWith("https://")`
     }
     handle @static_oss {
-        reverse_proxy {$OPENMERA_STATIC_OSS_ORIGIN:web:3000} {
-            rewrite {env.OPENMERA_STATIC_OSS_PREFIX}{uri}
+        reverse_proxy {$OPENGENCANVAS_STATIC_OSS_ORIGIN:web:3000} {
+            rewrite {env.OPENGENCANVAS_STATIC_OSS_PREFIX}{uri}
             header_up Host {upstream_hostport}
             header_up -Authorization
             header_up -Cookie

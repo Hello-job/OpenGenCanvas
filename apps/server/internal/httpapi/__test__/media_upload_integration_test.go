@@ -19,16 +19,16 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
 )
 
 func TestMediaUploadIntegration(t *testing.T) {
@@ -37,7 +37,7 @@ func TestMediaUploadIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -111,7 +111,7 @@ func TestMediaUploadIntegration(t *testing.T) {
 		}
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		out := httptest.NewRecorder()
 		r.ServeHTTP(out, req)
@@ -148,7 +148,7 @@ func TestMediaUploadIntegration(t *testing.T) {
 			"DELETE", "/api/v1/media-assets/uploads/"+in.RequestID+"/parts",
 			strings.NewReader("{}"))
 		req.Header.Set("Origin", accounts.PublicURL)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.Header.Set("Content-Type", "application/json")
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 		out := httptest.NewRecorder()

@@ -1,5 +1,5 @@
 import { AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { ListChecks } from 'lucide-react'
 // Adapted from Beautiful UI thinking-state.tsx (MIT, Shane Levine, 2026).
 // Source registry and controlled-state adaptations: docs/beautifului-agent-port.md.

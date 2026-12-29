@@ -2,7 +2,7 @@
 
 ## 范围与环境
 
-正式 TanStack Start 页面、Go API、Pi 1.4.0 子进程、PostgreSQL、River 与本地文件归档；使用临时 `openmera_auth_test_*` 数据库和测试账户。所有推理/媒体上游均由测试 Transport 截获，不会联系真实供应商或产生供应商费用。页面没有鉴权绕过、模拟保存响应或 localStorage 画布。
+正式 TanStack Start 页面、Go API、Pi 1.4.0 子进程、PostgreSQL、River 与本地文件归档；使用临时 `opengencanvas_auth_test_*` 数据库和测试账户。所有推理/媒体上游均由测试 Transport 截获，不会联系真实供应商或产生供应商费用。页面没有鉴权绕过、模拟保存响应或 localStorage 画布。
 
 ## 通过的检查
 

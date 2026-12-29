@@ -6,8 +6,8 @@ import { ChevronDown, ListTodo } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { AgentDisclosure } from '@/components/ui/beui/agent-disclosure'
-import { EASE_OUT, SPRING_LAYOUT, SPRING_SWAP } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_LAYOUT, SPRING_SWAP } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type TodoItemStatus =
   | 'pending'

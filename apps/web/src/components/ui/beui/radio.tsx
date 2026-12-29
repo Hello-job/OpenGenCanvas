@@ -14,8 +14,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { SPRING_LAYOUT, SPRING_PRESS } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { SPRING_LAYOUT, SPRING_PRESS } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type RadioCtx = {
   value: string

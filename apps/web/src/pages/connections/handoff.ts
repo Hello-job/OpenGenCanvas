@@ -29,12 +29,16 @@ export function agentSetup(client: AgentClientId, mcpUrl: string) {
   if (client === 'claude')
     return {
       label: connectionsMessages.copyClaudeCommand,
-      content: `claude mcp add --transport http --scope user mera ${quoted}`,
+      content: `claude mcp add --transport http --scope user opengencanvas ${quoted}`,
     }
   if (client === 'chatgpt') return { label: connectionsMessages.copyMcpAddress, content: resource }
   return {
     label: connectionsMessages.copyMcpConfiguration,
-    content: JSON.stringify({ mcpServers: { mera: { type: 'http', url: resource } } }, null, 2),
+    content: JSON.stringify(
+      { mcpServers: { opengencanvas: { type: 'http', url: resource } } },
+      null,
+      2,
+    ),
   }
 }
 
@@ -45,7 +49,7 @@ export function agentHandoff(client: AgentClientId, mcpUrl: string, canvas: Hand
   const canvasUrl = new URL(`/canvas/${canvas.id}`, resource.origin).href
   const setup = agentSetup(client, mcpUrl)
   const prompt = [
-    '请通过 mera MCP 继续处理这张 OpenGenCanvas 画布。',
+    '请通过 opengencanvas MCP 继续处理这张 OpenGenCanvas 画布。',
     `MCP 服务：${mcpUrl}`,
     `画布数据：${JSON.stringify({ canvasId: canvas.id, name: canvas.name, url: canvasUrl })}`,
     '先检查连接，调用 list_agent_capabilities 并用上述 canvasId 调用 get_project_context，读完后等待我给出具体任务。此时不要生成媒体、修改画布或自动发送后续请求。',

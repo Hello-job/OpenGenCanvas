@@ -200,6 +200,6 @@ it('steps to the adjacent frame when playback stops between two frames', async (
   expect(session.time).toBeCloseTo(1)
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

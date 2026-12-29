@@ -55,6 +55,16 @@ func runBudgetID(r Run) string {
 	}
 	return r.ID
 }
+
+// Sibling runs own separate row locks. Serialize only admission to the shared
+// step budget, releasing this transaction lock before any upstream request.
+func lockStepBudget(tx *gorm.DB, r Run) error {
+	if r.ParentRunID == nil {
+		return nil // Root holds its own row lock and sleeps while children work.
+	}
+	return tx.Exec("SELECT pg_advisory_xact_lock(hashtextextended(?, 127))", runBudgetID(r)).Error
+}
+
 func executionSteps(tx *gorm.DB, r Run, kind string) *gorm.DB {
 	return tx.Model(&Step{}).Where("kind = ? AND run_id IN (?)", kind,
 		tx.Model(&Run{}).Select("id").Where("id = ? OR root_run_id = ?", runBudgetID(r), runBudgetID(r)))
@@ -116,6 +126,9 @@ func (s *Service) runOrchestrationTool(tx *gorm.DB,
 	return s.completeTool(tx, r, step, name, code, result)
 }
 func checkModelBudget(tx *gorm.DB, r Run, snap snapshot) error {
+	if err := lockStepBudget(tx, r); err != nil {
+		return err
+	}
 	var total int64
 	if err := executionSteps(tx, r, "model").Count(&total).Error; err != nil {
 		return err
@@ -126,11 +139,19 @@ func checkModelBudget(tx *gorm.DB, r Run, snap snapshot) error {
 	return nil
 }
 func remainingExecution(tx *gorm.DB, r Run, snap snapshot) (time.Duration, error) {
-	var consumed int64
+	var budget struct{ Consumed, Active int64 }
 	err := tx.Model(&Run{}).Where("id=? OR root_run_id=?", runBudgetID(r), runBudgetID(r)).
-		Select("COALESCE(SUM(execution_milliseconds),0)").Scan(&consumed).Error
+		Select("COALESCE(SUM(execution_milliseconds),0) AS consumed, " +
+			"COUNT(*) FILTER (WHERE parent_run_id IS NOT NULL AND status IN ('queued','running')) AS active").
+		Scan(&budget).Error
 	limit := time.Duration(runPolicy(snap).Task.AgentRunTimeoutSeconds) * time.Second
-	return limit - time.Duration(consumed)*time.Millisecond, err
+	remaining := limit - time.Duration(budget.Consumed)*time.Millisecond
+	if r.ParentRunID != nil && budget.Active > 1 && remaining > 0 {
+		// Divide unspent execution time across this wave. Unused time remains
+		// available to the parent when both finished segments are accounted.
+		remaining /= time.Duration(budget.Active)
+	}
+	return remaining, err
 }
 func mainOrchestrationDefinitions(defs []toolDefinition) []toolDefinition {
 	for i := range defs {

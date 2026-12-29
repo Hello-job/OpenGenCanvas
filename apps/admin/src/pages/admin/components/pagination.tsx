@@ -1,5 +1,5 @@
 import { adminMessages as messages } from '@/i18n/messages/admin'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 export function Pagination({

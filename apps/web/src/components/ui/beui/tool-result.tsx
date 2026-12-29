@@ -3,8 +3,8 @@ import { ChevronDown, CircleCheck, CircleX, CircleHelp, LoaderCircle, Ban } from
 import { motion, useReducedMotion } from 'motion/react'
 import { useId, useState, type ReactNode } from 'react'
 import { AgentDisclosure } from '@/components/ui/beui/agent-disclosure'
-import { SPRING_SWAP } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { SPRING_SWAP } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type ToolResultStatus =
   | 'running'

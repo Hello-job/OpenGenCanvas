@@ -9,13 +9,13 @@ import { getImageDraft, saveImageDraft } from '@/lib/image-creations/services/im
 import type { getImageToolModels, getImageStyles } from '@/lib/image-tool/services/image-tool'
 import { createImageToolTasks } from '@/lib/image-tool/services/image-tool'
 import { resolveTargets } from '@/lib/image-tool/dedicated-tools'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { estimateCredits } from '@openmera/client/services/api/credits'
-import type { getEcommerceConfiguration } from '@openmera/client/services/api/ecommerce'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { estimateCredits } from '@opengencanvas/client/services/api/credits'
+import type { getEcommerceConfiguration } from '@opengencanvas/client/services/api/ecommerce'
 import type { useBlocker } from '@tanstack/react-router'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { builtinModels } from '@tests/fixtures/models'
-import type { ImageTemplate } from '@openmera/client/types/image-creations'
+import type { ImageTemplate } from '@opengencanvas/client/types/image-creations'
 
 vi.mock('@tanstack/react-router', () => ({ useBlocker: vi.fn<typeof useBlocker>() }))
 vi.mock('@/lib/image-creations/services/image-creations', () => ({
@@ -28,10 +28,10 @@ vi.mock('@/lib/image-tool/services/image-tool', () => ({
   getImageStyles: vi.fn<typeof getImageStyles>(),
   createImageToolTasks: vi.fn<typeof createImageToolTasks>(),
 }))
-vi.mock('@openmera/client/services/api/credits', () => ({
+vi.mock('@opengencanvas/client/services/api/credits', () => ({
   estimateCredits: vi.fn<typeof estimateCredits>(),
 }))
-vi.mock('@openmera/client/services/api/ecommerce', () => ({
+vi.mock('@opengencanvas/client/services/api/ecommerce', () => ({
   getEcommerceConfiguration: vi.fn<typeof getEcommerceConfiguration>(),
 }))
 

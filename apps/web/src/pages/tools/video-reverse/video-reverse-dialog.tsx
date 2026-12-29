@@ -1,14 +1,14 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
-import { modelChoices } from '@openmera/client/lib/models/parameters'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { modelChoices } from '@opengencanvas/client/lib/models/parameters'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ScanEye } from 'lucide-react'
-import { APIError, apiErrorMessage } from '@openmera/client/services/api/auth'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Select, SelectContent, SelectTrigger } from '@openmera/ui/components/ui/beui/select'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { APIError, apiErrorMessage } from '@opengencanvas/client/services/api/auth'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Select, SelectContent, SelectTrigger } from '@opengencanvas/ui/components/ui/beui/select'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { MediaToolDialog } from '@/components/platform/media-tool-dialog'
 import { agentErrorMessage } from '@/pages/agent'
 import {
@@ -76,7 +76,7 @@ export function VideoReversePanel({
   const lock = useRef(false)
   const [pending, setPending] = useState<VideoReverseInput>()
   const storageKey = (id: string) =>
-    'openmera:video-reverse:pending:' + JSON.stringify([userId, scopeId, id])
+    'opengencanvas:video-reverse:pending:' + JSON.stringify([userId, scopeId, id])
   const catalog = useQuery({
     queryKey: ['video-reverse-models', userId, scopeId],
     queryFn: ({ signal }) => getVideoReverseModels(signal),

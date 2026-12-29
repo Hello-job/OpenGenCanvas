@@ -6,9 +6,10 @@ import (
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/legacy"
+	"opengencanvas.local/server/internal/platform"
 	"time"
 )
 
@@ -16,7 +17,8 @@ type VoiceArgs struct {
 	VoiceID string `json:"voiceId"`
 }
 
-func (VoiceArgs) Kind() string { return "openmera.voice-clone.v1" }
+func (VoiceArgs) Kind() string            { return "opengencanvas.voice-clone.v1" }
+func (a VoiceArgs) KindAliases() []string { return legacy.JobKinds(a.Kind()) }
 
 type VoiceWorker struct {
 	river.WorkerDefaults[VoiceArgs]

@@ -1,4 +1,4 @@
-import { loginHref } from '@openmera/client/lib/auth/login-redirect'
+import { loginHref } from '@opengencanvas/client/lib/auth/login-redirect'
 import { Pencil, Plus, Power, KeyRound, Users } from 'lucide-react'
 import {
   Table,
@@ -22,14 +22,14 @@ import {
 import { AdminCreditAccount } from '@/pages/admin/billing/components/accounting/credit-account'
 import { AdminActions } from '@/pages/admin/components/actions-menu'
 import { NewUserEditor, UserRoleEditor } from './components/user-editor'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, useRef } from 'react'
-import type { components } from '@openmera/contracts'
-import { APIError } from '@openmera/client/services/api/auth'
+import type { components } from '@opengencanvas/contracts'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import {
   listAdminUsers,
   createAdminUser,
@@ -40,7 +40,7 @@ import type { User } from '@/lib/auth'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 import { Pagination } from '@/pages/admin/components/pagination'
-import { UserAvatar } from '@openmera/ui/components/auth/user-avatar'
+import { UserAvatar } from '@opengencanvas/ui/components/auth/user-avatar'
 
 type PermissionChange = Omit<components['schemas']['UserUpdate'], 'version'>
 

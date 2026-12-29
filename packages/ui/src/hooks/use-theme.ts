@@ -4,7 +4,7 @@ import {
   themeChangeEvent,
   themePreference,
   type ResolvedTheme,
-} from '@openmera/ui/lib/theme'
+} from '@opengencanvas/ui/lib/theme'
 
 function subscribe(callback: () => void) {
   window.addEventListener(themeChangeEvent, callback)

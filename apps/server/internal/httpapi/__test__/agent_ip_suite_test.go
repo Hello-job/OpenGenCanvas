@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent"
 )
 
 // Simulate the original premature stop. Only completion feedback can trigger the

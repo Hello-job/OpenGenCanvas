@@ -3,7 +3,7 @@ package gateway
 import (
 	"math"
 	"net/url"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 	"reflect"
 	"strconv"
 )

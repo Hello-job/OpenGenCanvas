@@ -4,13 +4,13 @@ import { createRoot, type Root } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { UsersAdmin } from '@/pages/admin/users/users-page'
-import { ConfirmationProvider } from '@openmera/ui/components/ui/confirmation-provider'
-import * as authApi from '@openmera/client/services/api/auth'
+import { ConfirmationProvider } from '@opengencanvas/ui/components/ui/confirmation-provider'
+import * as authApi from '@opengencanvas/client/services/api/auth'
 import type { User } from '@/lib/auth'
 
 vi.mock('@tanstack/react-router', () => ({ useBlocker: vi.fn<() => void>() }))
 
-vi.mock('@openmera/client/services/api/auth', async (importOriginal) => ({
+vi.mock('@opengencanvas/client/services/api/auth', async (importOriginal) => ({
   ...(await importOriginal<typeof authApi>()),
   accountRequest: vi.fn<typeof accountRequest>(),
 }))

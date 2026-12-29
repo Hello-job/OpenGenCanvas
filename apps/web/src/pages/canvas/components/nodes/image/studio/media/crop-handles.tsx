@@ -1,4 +1,4 @@
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { ImageElement } from '../document/types'
 import type { EditorSession } from '../use-editor-session'
 

@@ -5,7 +5,7 @@ import { type CSSProperties, type ReactNode, type Ref, useCallback, useState } f
 import {
   type TooltipSide,
   useTooltipPosition,
-} from '@openmera/ui/components/ui/beui/tooltip/use-position'
+} from '@opengencanvas/ui/components/ui/beui/tooltip/use-position'
 
 type PositionProps = Parameters<typeof useTooltipPosition>[0]
 

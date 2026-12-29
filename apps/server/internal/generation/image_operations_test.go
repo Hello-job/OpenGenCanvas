@@ -5,7 +5,7 @@ import (
 	"image"
 	"image/color"
 	"image/png"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 	"testing"
 )
 

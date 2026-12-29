@@ -1,4 +1,4 @@
-import type { AgentStep } from '@openmera/client/types/agent'
+import type { AgentStep } from '@opengencanvas/client/types/agent'
 
 /** Counts belong to this persisted read, never the current mutable editor document. */
 export function canvasReadSummary(step: AgentStep, pages?: AgentStep[]) {

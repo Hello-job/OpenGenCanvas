@@ -1,13 +1,13 @@
 import type { GatewayItem } from '@/pages/admin/metering/types'
 import { Input } from '@/components/ui/beui/input'
-import type { Parameters } from '@openmera/client/lib/models/parameters'
+import type { Parameters } from '@opengencanvas/client/lib/models/parameters'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 export function ParameterPicker({
   model,
   values,

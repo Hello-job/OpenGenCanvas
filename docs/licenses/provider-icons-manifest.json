@@ -24,6 +24,22 @@
       "source": "https://metaso.cn/apple-touch-icon.png",
       "sha256": "4b7ad3e6babf39cca0e5685c1d5adfae7d9b618a7aac2118d319671d96879a20",
       "license": "Official website favicon; brand rights retained, not covered by Lobe Icons MIT"
+    },
+    "dmxapi.png": {
+      "source": "https://www.dmxapi.cn/favicon.ico",
+      "sha256": "b05c40e5ca3abbe832501724a8fc73416edfd7fe6c9dbb3e9e449e9753f9886e",
+      "license": "Official website favicon; brand rights retained, not covered by Lobe Icons MIT",
+      "note": "128x128 PNG entry from the official ICO resource."
+    },
+    "openrouter.png": {
+      "source": "https://openrouter.ai/favicon/glyph.png",
+      "sha256": "e6ce76bf956ac68569a7b1456fe0310fb9cc22bc1bc0fd8defd5daae099480b8",
+      "license": "Official website favicon; brand rights retained, not covered by Lobe Icons MIT"
+    },
+    "siliconflow.png": {
+      "source": "https://www.siliconflow.cn/favicon.ico",
+      "sha256": "34b69206516f4f999c5fd6b4e41171dd2d356248ec13f6136e098c416319ae68",
+      "license": "Official website favicon; brand rights retained, not covered by Lobe Icons MIT"
     }
   }
 }

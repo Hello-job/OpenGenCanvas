@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef } from 'react'
-import type { Confirm, ConfirmationOptions } from '@openmera/ui/hooks/use-confirmation'
+import type { Confirm, ConfirmationOptions } from '@opengencanvas/ui/hooks/use-confirmation'
 
 export const ConfirmationContext = createContext<Confirm | null>(null)
 

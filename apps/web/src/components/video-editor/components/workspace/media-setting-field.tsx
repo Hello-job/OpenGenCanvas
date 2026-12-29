@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { useSlider } from '@/components/video-editor/hooks/use-slider'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function MediaSettingField({
   label,

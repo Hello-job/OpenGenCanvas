@@ -267,7 +267,7 @@ def check_image_remake(page):
     bad['requestId'], bad['creation']['id'] = str(uuid.uuid4()), str(uuid.uuid4())
     bad['creation']['remakeReference']['assetId'] = task['inputAssetIds'][1]
     rejected = page.request.post(IMAGE_WEB + '/api/v1/tools/image-generator/tasks', data=bad,
-                                 headers={'Origin':IMAGE_WEB, 'X-OpenMera-Request':'1'})
+                                 headers={'Origin':IMAGE_WEB, 'X-OpenGenCanvas-Request':'1'})
     assert rejected.status == 400
     button(page, '查看第1张详情').click()
     detail = page.get_by_role('dialog', name='作品', exact=True)
@@ -341,7 +341,7 @@ def check_sibling_tools(page):
             bad['requestId'],bad['creation']['id']=str(uuid.uuid4()),str(uuid.uuid4())
             bad['creation']['targets'][1]=bad['creation']['targets'][0]
             rejected=page.request.post(IMAGE_WEB+'/api/v1/tools/image-generator/tasks',data=bad,
-                headers={'Origin':IMAGE_WEB,'X-OpenMera-Request':'1'})
+                headers={'Origin':IMAGE_WEB,'X-OpenGenCanvas-Request':'1'})
             assert rejected.status==400,(slug,rejected.status,rejected.text()[:100])
         packed=download(page,button(page,'下载整组'))
         with zipfile.ZipFile(io.BytesIO(packed)) as archive:
@@ -444,7 +444,7 @@ if __name__ == '__main__':
         browser = playwright.chromium.launch(channel='chrome', headless=True)
         context = browser.new_context(viewport={'width': 1440, 'height': 940}, accept_downloads=True)
         response = context.request.post(base + '/api/v1/auth/login', headers={
-            'Origin': base, 'X-OpenMera-Request': '1',
+            'Origin': base, 'X-OpenGenCanvas-Request': '1',
         }, data={'email': account + '@example.test', 'password': password})
         assert response.ok, f'隔离服务登录失败 ({response.status})'
         page = context.new_page()

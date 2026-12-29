@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { NodeToolbar, Position, useReactFlow } from '@xyflow/react'
 import { ScanFace, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   useCanvasEditor,
   useCanvasNodeWritable,

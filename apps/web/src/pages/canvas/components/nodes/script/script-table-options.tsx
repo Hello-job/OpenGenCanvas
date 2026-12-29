@@ -1,13 +1,13 @@
 import { useId, useState } from 'react'
 import { Columns3, Eye, EyeOff, Filter, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import {
   scriptTableFields,
   type ScriptTableView,

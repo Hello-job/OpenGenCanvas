@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { NodeToolbar, Position, useReactFlow } from '@xyflow/react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
 import { useCanvasEditor, PersistenceContext } from '@/pages/canvas/components/context'
 import {
   DropdownMenu,

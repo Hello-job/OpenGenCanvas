@@ -1,5 +1,5 @@
 // Test-only pre-publication capabilities. Production catalogs come from Go.
-import type { ParameterField, ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ParameterField, ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 const choices = (
   key: string,
   label: string,

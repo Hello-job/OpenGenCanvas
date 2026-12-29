@@ -1,6 +1,6 @@
 import { requestErrors } from '../../i18n/messages/request-errors'
-import type { CreditConfirmation } from '@openmera/client/types/credits'
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import type { CreditConfirmation } from '@opengencanvas/client/types/credits'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 export const apiErrorMessage = (code: string) => messages[code] || '操作失败，请重试'
 export class APIError extends Error {
   constructor(
@@ -51,6 +51,7 @@ const messages: Record<string, string> = {
   credit_version_changed: '积分或定价已有变更，请重新载入核对',
   credit_run_limit: '本轮剩余额度不足，请减少生成数量或新开一轮调整上限',
   credit_insufficient: '可用积分不足，不能占用在途额度',
+  credit_conversation_busy: '有其他对话正在生成，请等回复完成后再试。',
   credit_ledger_inconsistent: '积分账本核对异常，已暂停操作',
   pricing_unavailable: '此模型或参数组合尚未配置有效价格',
   pricing_metered: '按实际 Token 用量计费',
@@ -263,12 +264,12 @@ export async function accountRequest<T = void>(
       cache: 'no-store',
       headers:
         method === 'GET'
-          ? { 'X-OpenMera-Credit-Scale': '1000000' }
+          ? { 'X-OpenGenCanvas-Credit-Scale': '1000000' }
           : {
-              'X-OpenMera-Credit-Scale': '1000000',
+              'X-OpenGenCanvas-Credit-Scale': '1000000',
               'Content-Type': 'application/json',
-              'X-OpenMera-Request': '1',
-              ...(method === 'POST' ? { 'X-OpenMera-Credit-Confirmation': approval } : {}),
+              'X-OpenGenCanvas-Request': '1',
+              ...(method === 'POST' ? { 'X-OpenGenCanvas-Credit-Confirmation': approval } : {}),
             },
       body: payload,
     })

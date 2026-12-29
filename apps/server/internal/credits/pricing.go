@@ -12,13 +12,13 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func definition(tx *gorm.DB, service *storefront.Service, id string) (models.PricingDefinition, error) {
@@ -174,6 +174,13 @@ func (s *Service) Prices(ctx context.Context, actor string) ([]PriceModel, error
 			item := PriceModel{GatewayItem: m, Listed: listing.Enabled, ListingVersion: listing.Version}
 			if err := item.readPublishedPrice(tx); err != nil {
 				return err
+			}
+			if plugin := item.estimatePlugin(); plugin != nil {
+				setting, err := loadEstimatePlugin(tx, item.Model.ID, plugin)
+				if err != nil {
+					return err
+				}
+				item.EstimatePlugin = &setting
 			}
 			out = append(out, item)
 		}

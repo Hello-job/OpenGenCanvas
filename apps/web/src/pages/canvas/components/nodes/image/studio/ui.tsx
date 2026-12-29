@@ -1,8 +1,8 @@
 import type { ComponentProps, ReactNode } from 'react'
-import * as DialogBase from '@openmera/ui/components/ui/dialog'
-import * as SelectBase from '@openmera/ui/components/ui/beui/select'
-import { Tooltip, TooltipProvider as Provider } from '@openmera/ui/components/ui/beui/tooltip'
-import { cn } from '@openmera/ui/lib/utils'
+import * as DialogBase from '@opengencanvas/ui/components/ui/dialog'
+import * as SelectBase from '@opengencanvas/ui/components/ui/beui/select'
+import { Tooltip, TooltipProvider as Provider } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { cn } from '@opengencanvas/ui/lib/utils'
 export const Dialog = DialogBase.Root,
   DialogTitle = DialogBase.Title
 export function DialogDescription(p: ComponentProps<'p'>) {

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 
 export function InlineReferencePreview({
   editor,

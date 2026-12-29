@@ -10,9 +10,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/studio"
 )
 
 func registerDirectorImports(api *gin.RouterGroup, s *studio.Service, user func(*gin.Context) string) {

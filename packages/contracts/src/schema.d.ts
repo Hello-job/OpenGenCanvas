@@ -582,6 +582,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/credits/prices/{modelId}/estimate-plugin": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["updateModelEstimatePlugin"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/credits/prices/{modelId}/gateway": {
         parameters: {
             query?: never;
@@ -624,6 +640,38 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["quoteModelSupplierCost"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/relay-plugins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRelayPlugins"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/relay-plugins/{id}/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["installRelayPlugin"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1364,6 +1412,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/system/browser-errors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["recordBrowserError"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/system/status": {
         parameters: {
             query?: never;
@@ -1405,7 +1469,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON and X-OpenMera-Request: 1. Bind intent requires a current account session. Issues a five-minute HttpOnly challenge cookie and nonce. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON and X-OpenGenCanvas-Request: 1. Bind intent requires a current account session. Issues a five-minute HttpOnly challenge cookie and nonce. */
         post: operations["googleChallenge"];
         delete?: never;
         options?: never;
@@ -1440,9 +1504,9 @@ export interface paths {
         /** @description Current account only. Returns linked email, never subject, tokens or nonce. */
         get: operations["googleLink"];
         put?: never;
-        /** @description Current account only. Requires exact Origin, JSON, X-OpenMera-Request: 1 and a bind challenge belonging to the same active session. Identity and nonce consumption commit atomically. */
+        /** @description Current account only. Requires exact Origin, JSON, X-OpenGenCanvas-Request: 1 and a bind challenge belonging to the same active session. Identity and nonce consumption commit atomically. */
         post: operations["linkGoogle"];
-        /** @description Current account only. Requires exact Origin, JSON and X-OpenMera-Request: 1. Unlinks identity and revokes all local sessions atomically, then expires the session cookie. */
+        /** @description Current account only. Requires exact Origin, JSON and X-OpenGenCanvas-Request: 1. Unlinks identity and revokes all local sessions atomically, then expires the session cookie. */
         delete: operations["unlinkGoogle"];
         options?: never;
         head?: never;
@@ -1458,7 +1522,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request: 1. No cross-origin access. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request: 1. No cross-origin access. */
         post: operations["login"];
         delete?: never;
         options?: never;
@@ -1475,7 +1539,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request: 1. No cross-origin access. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request: 1. No cross-origin access. */
         post: operations["logout"];
         delete?: never;
         options?: never;
@@ -1508,7 +1572,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request: 1. No cross-origin access. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request: 1. No cross-origin access. */
         post: operations["changePassword"];
         delete?: never;
         options?: never;
@@ -1525,7 +1589,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request: 1. No cross-origin access. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request: 1. No cross-origin access. */
         post: operations["forgotPassword"];
         delete?: never;
         options?: never;
@@ -1542,7 +1606,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request: 1. No cross-origin access. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request: 1. No cross-origin access. */
         post: operations["resetPassword"];
         delete?: never;
         options?: never;
@@ -1559,7 +1623,7 @@ export interface paths {
         };
         get: operations["listUsers"];
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request: 1. No cross-origin access. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request: 1. No cross-origin access. */
         post: operations["createUser"];
         delete?: never;
         options?: never;
@@ -1580,7 +1644,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        /** @description Updates role or disabled status using the version from the user list. Omitted fields are preserved. Requires a configured Origin, JSON, and X-OpenMera-Request. */
+        /** @description Updates role or disabled status using the version from the user list. Omitted fields are preserved. Requires a configured Origin, JSON, and X-OpenGenCanvas-Request. */
         patch: operations["updateUser"];
         trace?: never;
     };
@@ -1593,7 +1657,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request: 1. No cross-origin access. */
+        /** @description Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request: 1. No cross-origin access. */
         post: operations["adminResetPassword"];
         delete?: never;
         options?: never;
@@ -1690,7 +1754,7 @@ export interface paths {
         };
         get: operations["listConnections"];
         put?: never;
-        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
+        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
         post: operations["createConnection"];
         delete?: never;
         options?: never;
@@ -1706,7 +1770,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
+        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
         put: operations["updateConnection"];
         post?: never;
         /** @description Permanently remove the live channel and its credentials. Retain frozen task snapshots and historical references. Requires the latest deletion preview. */
@@ -2143,7 +2207,7 @@ export interface paths {
         };
         get: operations["listPublishedModels"];
         put?: never;
-        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
+        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
         post: operations["publishModel"];
         delete?: never;
         options?: never;
@@ -2159,7 +2223,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
+        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
         put: operations["updatePublishedModel"];
         post?: never;
         /** @description Archive the selected binding at its current version. Historical tasks retain their model reference. */
@@ -2177,7 +2241,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
+        /** @description Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request: 1 required. Version conflicts return 409. No upstream generation request is sent. */
         put: operations["reorderModels"];
         post?: never;
         delete?: never;
@@ -5152,6 +5216,8 @@ export interface components {
             release: boolean;
         };
         CreditExecutionReceipt: {
+            /** @description Inference settled directly per call. The price ceiling is not a wallet hold. */
+            payPerUse?: boolean;
             /** @description Optional total Agent turn ceiling in millionths of a credit across inference and media. */
             runLimit?: string;
             id: string;
@@ -5173,6 +5239,8 @@ export interface components {
             reason: string;
         };
         CreditExecution: {
+            /** @description Inference settled directly per call. The price ceiling is not a wallet hold. */
+            payPerUse?: boolean;
             details?: components["schemas"]["CreditExecution"][];
             /** @description Unit from the frozen user quote. */
             pricingUnit?: string;
@@ -5648,6 +5716,51 @@ export interface components {
         };
         GatewayProviderCatalog: {
             providers: components["schemas"]["GatewayCatalogProvider"][];
+        };
+        RelayCatalog: {
+            /** @description Only true in shadow billing mode. */
+            canPublish: boolean;
+            plugins: components["schemas"]["RelayPlugin"][];
+        };
+        RelayPlugin: {
+            id: string;
+            name: string;
+            /** Format: uri */
+            baseUrl: string;
+            builtin: boolean;
+            /** @description Default selection for new connections. */
+            recommended?: boolean;
+            /**
+             * Format: byte
+             * @description Base64 PNG for local plugins
+             */
+            logoPng?: string;
+            revision: string;
+            models: {
+                /** @description Unique binding key used by the installation result. */
+                id: string;
+                /** @description Accepted upstream IDs when different from the binding key. */
+                directoryIds?: string[];
+                name: string;
+                /** @enum {string} */
+                kind: "chat" | "image" | "video" | "audio";
+            }[];
+        };
+        RelayInstallInput: {
+            /** @description Matches the reviewed server-side plugin snapshot. */
+            revision: string;
+            apiKey: string;
+            /** @description Explicitly list each action at one credit per request in shadow mode. */
+            publish: boolean;
+        };
+        RelayInstallResult: {
+            /** Format: uuid */
+            connectionId: string;
+            installed: string[];
+            skipped: string[];
+            /** @description Directory entries with no reviewed preset. */
+            unsupported?: number;
+            published: boolean;
         };
         GatewayCatalogKeyInput: {
             apiKey: string;
@@ -6131,7 +6244,35 @@ export interface components {
             accountPricing: boolean;
             tokenMetering: boolean;
         };
+        /** @description Canvas-only GPT Image 2.6 preview in whole credits. Each step adds to the preceding tier. */
+        GPTImageTierConfig: {
+            /** @description Low quality 1K. Zero selects the dynamic channel estimate. */
+            base: number;
+            mediumStep: number;
+            highStep: number;
+            xhighStep: number;
+            maxStep: number;
+            resolutionStep: number;
+        };
+        GPTImageTierPlugin: {
+            /** @enum {string} */
+            id: "gpt-image-2.6-tiers";
+            config: components["schemas"]["GPTImageTierConfig"];
+        };
+        /** @description Per-channel model display settings. The server selects a registered plugin from the model and published price. */
+        CreditEstimatePluginSettings: {
+            /** Format: int64 */
+            version: number;
+            enabled: boolean;
+        } & components["schemas"]["GPTImageTierPlugin"];
+        CreditEstimatePlugin: components["schemas"]["CreditEstimatePluginSettings"];
+        CreditEstimatePluginUpdate: components["schemas"]["CreditEstimatePluginSettings"] & {
+            templateRevision: string;
+            /** Format: int64 */
+            priceVersion: number;
+        };
         CreditPriceModel: components["schemas"]["GatewayItem"] & {
+            estimatePlugin?: components["schemas"]["CreditEstimatePlugin"];
             listed?: boolean;
             listingVersion?: number;
             /** Format: int64 */
@@ -6202,6 +6343,8 @@ export interface components {
             billingMode?: "shadow" | "enforced";
             budgetPreview?: string;
             budgetCeiling?: string;
+            /** @description Minimum available balance for pay-per-use Agent admission in minor units. No funds are reserved for this estimate. */
+            minimumBalance?: string;
             firstCall?: string;
             available?: string;
             runLimit?: string;
@@ -6212,6 +6355,8 @@ export interface components {
             reserveOnly?: boolean;
             /** @description Integer minor units. 1000000 minor units = 1 credit; never use floating point arithmetic. */
             amount: string;
+            /** @description Display-only image resolution tier estimate in minor units. Never used for holds or settlement. */
+            imageTierEstimate?: string;
             imageOutput?: components["schemas"]["CreditImageOutput"];
             videoTokens?: components["schemas"]["CreditVideoTokenEstimate"];
             estimated?: boolean;
@@ -10855,7 +11000,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -10890,7 +11035,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -11018,7 +11163,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -11052,7 +11197,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -11084,7 +11229,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -11120,7 +11265,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -11159,7 +11304,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -11274,7 +11419,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -11310,7 +11455,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -11340,7 +11485,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -11375,7 +11520,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -11408,7 +11553,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -11531,7 +11676,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -11593,7 +11738,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 modelId: string;
@@ -11788,7 +11933,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -12024,7 +12169,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 modelId: string;
@@ -12055,11 +12200,46 @@ export interface operations {
             503: components["responses"]["Error"];
         };
     };
+    updateModelEstimatePlugin: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
+            };
+            path: {
+                modelId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditEstimatePluginUpdate"];
+            };
+        };
+        responses: {
+            /** @description Updated the selected channel model estimate plugin only. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditEstimatePlugin"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            422: components["responses"]["Error"];
+            503: components["responses"]["Error"];
+        };
+    };
     publishGatewayCreditPrice: {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 modelId: string;
@@ -12094,7 +12274,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 modelId: string;
@@ -12127,7 +12307,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 modelId: string;
@@ -12156,6 +12336,64 @@ export interface operations {
             409: components["responses"]["Error"];
             422: components["responses"]["Error"];
             502: components["responses"]["Error"];
+        };
+    };
+    listRelayPlugins: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Server-installed relay plugins and current publication policy. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RelayCatalog"];
+                };
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
+    installRelayPlugin: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelayInstallInput"];
+            };
+        };
+        responses: {
+            /** @description Verified channel and matched upstream model identifiers. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RelayInstallResult"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            422: components["responses"]["Error"];
+            502: components["responses"]["Error"];
+            503: components["responses"]["Error"];
         };
     };
     listGatewayCatalog: {
@@ -12210,7 +12448,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scope: "media" | "agent";
@@ -12246,7 +12484,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scope: "media" | "agent";
@@ -12282,7 +12520,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scope: "media" | "agent";
@@ -12343,7 +12581,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -12374,7 +12612,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -12405,7 +12643,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -12440,7 +12678,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -13632,6 +13870,44 @@ export interface operations {
             400: components["responses"]["Error"];
         };
     };
+    recordBrowserError: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    app: "web" | "admin";
+                    /** @enum {string} */
+                    kind: "error" | "unhandledrejection";
+                };
+            };
+        };
+        responses: {
+            /** @description Browser error counted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid error category */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
     systemStatus: {
         parameters: {
             query?: never;
@@ -13839,7 +14115,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -13871,7 +14147,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -13923,7 +14199,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -13953,7 +14229,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -13983,7 +14259,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -14041,7 +14317,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -14073,7 +14349,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -14113,7 +14389,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -14197,7 +14473,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -14241,7 +14517,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -14277,7 +14553,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -14332,7 +14608,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -14365,7 +14641,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -14400,7 +14676,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -15306,7 +15582,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -15339,7 +15615,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -15374,7 +15650,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -15406,7 +15682,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -15439,7 +15715,7 @@ export interface operations {
                 protocol?: "openai" | "gemini";
             };
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -15472,7 +15748,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -15607,7 +15883,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -15636,7 +15912,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -15721,8 +15997,8 @@ export interface operations {
             query?: never;
             header: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -15781,8 +16057,8 @@ export interface operations {
             query?: never;
             header: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -15844,7 +16120,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -15951,7 +16227,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -16091,7 +16367,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -16169,7 +16445,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -16864,7 +17140,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -17071,8 +17347,8 @@ export interface operations {
             query?: never;
             header: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -17133,8 +17409,8 @@ export interface operations {
             query?: never;
             header: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -17253,8 +17529,8 @@ export interface operations {
             query?: never;
             header: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -17289,7 +17565,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -17319,7 +17595,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -17349,7 +17625,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -17379,7 +17655,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: string;
@@ -17409,7 +17685,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -18557,7 +18833,7 @@ export interface operations {
                 scopeId?: string;
             };
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -18627,7 +18903,7 @@ export interface operations {
                 scopeId?: string;
             };
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -18665,7 +18941,7 @@ export interface operations {
                 scopeId?: string;
             };
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -18703,7 +18979,7 @@ export interface operations {
                 scopeId?: string;
             };
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 id: components["parameters"]["UserID"];
@@ -19076,7 +19352,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -19532,7 +19808,7 @@ export interface operations {
             query?: never;
             header?: {
                 /** @description Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result. */
-                "X-OpenMera-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
+                "X-OpenGenCanvas-Credit-Confirmation"?: components["parameters"]["CreditConfirmationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -20042,7 +20318,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -20277,7 +20553,7 @@ export interface operations {
                 receipt?: 1;
             };
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -20323,7 +20599,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -20382,7 +20658,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -20417,7 +20693,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -20476,7 +20752,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -20509,7 +20785,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 orderId: string;
@@ -20538,7 +20814,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -20597,7 +20873,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 orderId: string;
@@ -20630,7 +20906,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 reportId: string;
@@ -20692,7 +20968,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 batchId: string;
@@ -20751,7 +21027,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 orderId: string;
@@ -20813,7 +21089,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -20846,7 +21122,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 codeId: string;
@@ -20904,7 +21180,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path?: never;
             cookie?: never;
@@ -20935,7 +21211,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 scopeId: string;
@@ -20995,7 +21271,7 @@ export interface operations {
         parameters: {
             query?: never;
             header: {
-                "X-OpenMera-Request": components["parameters"]["MutationHeader"];
+                "X-OpenGenCanvas-Request": components["parameters"]["MutationHeader"];
             };
             path: {
                 orderId: string;

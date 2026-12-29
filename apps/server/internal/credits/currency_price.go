@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"openmera.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/gateway"
 )
 
 // CurrencySale retains the original money rate and the exchange terms of the price revision.

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { mediaFollowupModes } from '@/pages/agent/utils/media-followup'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 it('offers only safe per-output operations, excluding active, unknown and unsaved results', () => {
   const source = {

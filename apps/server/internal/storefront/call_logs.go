@@ -10,8 +10,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/models"
 )
 
 type CallLogFilter struct {

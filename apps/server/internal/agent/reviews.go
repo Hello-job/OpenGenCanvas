@@ -52,7 +52,7 @@ func (s *Service) ReviewPreview(ctx context.Context, user, iid string) (ReviewPr
 			if s.Media == nil || out.Media.GenerationTaskID == nil {
 				return ErrUnavailable
 			}
-			task, err := s.Media.Get(ctx, user, *out.Media.GenerationTaskID)
+			task, err := s.Media.GetTx(tx, user, *out.Media.GenerationTaskID)
 			if err != nil {
 				return err
 			}

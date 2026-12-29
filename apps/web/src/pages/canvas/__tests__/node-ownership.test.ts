@@ -13,7 +13,7 @@ import {
 import { createNodePolicyRegistry } from '@/pages/canvas/editor/nodes/policy'
 import { imagePolicy } from '@/pages/canvas/editor/nodes/image'
 import { videoPolicy } from '@/pages/canvas/editor/nodes/video'
-import type { ImageAsset, ImageTaskInput } from '@openmera/client/types/image-generation'
+import type { ImageAsset, ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 
 const asset: ImageAsset = {
   id: '11111111-1111-4111-8111-111111111111',
@@ -120,7 +120,7 @@ describe('node configuration and persistence ownership', () => {
       editor.read().nodes[1].data.generation,
     )
     const copied = parseClipboardNode(
-      JSON.stringify({ format: 'openmera-node-v1', node: editor.read().nodes[1] }),
+      JSON.stringify({ format: 'opengencanvas-node-v1', node: editor.read().nodes[1] }),
       builtinModels,
     )
     expect(copied?.data.result).toBeUndefined()

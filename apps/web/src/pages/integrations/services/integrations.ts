@@ -1,6 +1,6 @@
-import type { components } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { AgentFile } from '@openmera/client/types/agent'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { AgentFile } from '@opengencanvas/client/types/agent'
 
 type Schemas = components['schemas']
 export const getFeishuConnection = (signal?: AbortSignal) =>

@@ -1,5 +1,5 @@
 import { useContext, useRef, useState, type PointerEvent } from 'react'
-import { capturePointer, releasePointer } from '@openmera/ui/lib/beui/touch'
+import { capturePointer, releasePointer } from '@opengencanvas/ui/lib/beui/touch'
 import { ClipActionsContext } from '../video-editor-context'
 
 export function useClipMarquee(

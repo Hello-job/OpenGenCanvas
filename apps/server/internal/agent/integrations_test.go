@@ -19,11 +19,11 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/integrations/feishu"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestFeishuToolsRemainAvailableInExistingChats(t *testing.T) {
@@ -44,7 +44,7 @@ func TestFeishuToolsRemainAvailableInExistingChats(t *testing.T) {
 
 func TestAgentFeishuIntegration(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
-	if !strings.Contains(dsn, "/openmera_auth_test_") {
+	if !strings.Contains(dsn, "/opengencanvas_auth_test_") {
 		t.Skip("isolated PostgreSQL required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { newOffer, offerOptions, buildOffer } from '../utils/listing-rules'
-import type { CreditPriceModel } from '@openmera/client/types/credits'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
 function target(kind: string, tokenMetering = false, fields: unknown[] = [], audioMode?: string) {
   return offerOptions({
     model: { kind, fields, audioMode },

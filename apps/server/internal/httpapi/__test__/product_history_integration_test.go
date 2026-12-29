@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
 )
 
 func testProductHistoryIntegration(t *testing.T, db *database.DB, scopeID string,

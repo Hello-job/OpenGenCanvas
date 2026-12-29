@@ -2,11 +2,11 @@
 'use client'
 
 import { ChevronDown } from 'lucide-react'
-import { Button, type ButtonProps } from '@openmera/ui/components/ui/beui/button/base'
+import { Button, type ButtonProps } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { motion, type HTMLMotionProps, useReducedMotion } from 'motion/react'
 import type { CSSProperties } from 'react'
-import { EASE_OUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export interface AgentDisclosureProps extends Omit<HTMLMotionProps<'div'>, 'animate' | 'initial'> {
   open: boolean

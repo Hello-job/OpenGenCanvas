@@ -1,15 +1,15 @@
-import { Input } from '@openmera/ui/components/ui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import { useHydrated } from '@tanstack/react-router'
 import { useRef, useState, type FormEvent } from 'react'
-import { usePanelNavigationGuard } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { usePanelNavigationGuard } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import { PasswordFields } from '@/components/auth/password-fields'
-import { UserAvatar } from '@openmera/ui/components/auth/user-avatar'
+import { UserAvatar } from '@opengencanvas/ui/components/auth/user-avatar'
 import type { User } from '@/lib/auth'
-import { disableGoogleAutoSignIn } from '@openmera/client/lib/auth/google-identity'
+import { disableGoogleAutoSignIn } from '@opengencanvas/client/lib/auth/google-identity'
 
 export function AccountControls({ user }: { user: User }) {
   const hydrated = useHydrated()

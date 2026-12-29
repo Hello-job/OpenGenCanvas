@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 const (

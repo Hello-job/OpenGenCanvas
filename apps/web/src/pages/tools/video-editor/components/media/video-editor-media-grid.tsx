@@ -1,10 +1,10 @@
 import { Button as MediaButton } from '@/components/video-editor/components/controls/drag-button'
 import { useState } from 'react'
 import { AudioLines, Check, ChevronDown, Film, Grid2X2, Image, Plus } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useI18n } from '@/components/video-editor/video-editor-context'
 
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { VIDEO_EDITOR_MEDIA_DRAG_TYPE, type CanvasMediaItem } from './video-editor-canvas-media'
 
 export type MediaGridActions = {

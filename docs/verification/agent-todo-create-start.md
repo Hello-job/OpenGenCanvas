@@ -17,4 +17,4 @@
 
 ## 本地生效
 
-确认 Agent 和媒体均无活动任务后，保留原进程环境及工作目录，优雅重启 8088 API。新二进制 `.runtime/openmera-todo-create-start`，日志 `.runtime/todo-create-start-api.log`；健康接口返回 ready。没有修改数据库配置、供应商凭据、运行预算或提交生成请求。此次不涉及数据库结构迁移。
+确认 Agent 和媒体均无活动任务后，保留原进程环境及工作目录，优雅重启 8088 API。新二进制 `.runtime/opengencanvas-todo-create-start`，日志 `.runtime/todo-create-start-api.log`；健康接口返回 ready。没有修改数据库配置、供应商凭据、运行预算或提交生成请求。此次不涉及数据库结构迁移。

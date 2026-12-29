@@ -5,7 +5,7 @@ import (
 	"encoding/binary"
 	"encoding/json"
 	"math"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storage"
 	"strings"
 )
 

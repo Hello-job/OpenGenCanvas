@@ -1,13 +1,13 @@
-import { skillSeries } from '@openmera/client/i18n/messages/creative-skills'
+import { skillSeries } from '@opengencanvas/client/i18n/messages/creative-skills'
 import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input } from '@openmera/ui/components/ui/input'
-import { SkillCover } from '@openmera/ui/components/skills/skill-cover'
-import type { CreativeSkill } from '@openmera/client/types/agent'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { SkillCover } from '@opengencanvas/ui/components/skills/skill-cover'
+import type { CreativeSkill } from '@opengencanvas/client/types/agent'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const features = [
   ['短剧工作室', '/drama-studio', 'mm-short-drama-production'],

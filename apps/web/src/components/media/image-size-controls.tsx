@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/beui/radio'
-import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
-import { cn } from '@openmera/ui/lib/utils'
-import type { ImageSizeOption, ParameterValue } from '@openmera/client/lib/models/parameters'
+import { RatioSymbol } from '@opengencanvas/ui/components/ui/ratio-symbol'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { ImageSizeOption, ParameterValue } from '@opengencanvas/client/lib/models/parameters'
 
 const optionClassName =
   'min-h-8 w-auto items-center gap-1 rounded-lg border border-line px-2 py-1 text-center whitespace-nowrap data-[state=checked]:border-selection [&>svg:last-child]:hidden'

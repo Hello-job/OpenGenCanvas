@@ -1,8 +1,8 @@
 import { Box, Camera, Copy, Ellipsis, Eye, EyeOff, Pencil, Trash2, UserRound } from 'lucide-react'
 import { useRef, useState } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import type { DirectorSceneObject } from '@/types/director'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type DirectorSceneTreeObjectRowProps = {
   activeCamera: boolean

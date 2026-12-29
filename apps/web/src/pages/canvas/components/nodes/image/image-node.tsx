@@ -1,9 +1,9 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
 import { ImageActionToolbar } from './action-toolbar'
 import { Globe } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
 import {
   useToolWorkspace,
@@ -140,7 +140,7 @@ export const ImageNode = memo(function ImageNode(props: NodeViewProps) {
               <Globe className="size-3.5" />
             </IconButton>
           )}
-        <ImageTaskStatus nodeId={node.id} />
+        <ImageTaskStatus nodeId={node.id} emptyMedia={!result} />
         {!expanding && !node.data.layerComposition && (
           <NodeHistoryButton nodeId={node.id} name={node.name} kind="image" />
         )}

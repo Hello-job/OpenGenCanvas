@@ -10,15 +10,15 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/studio"
 )
 
 func TestChoreographyPersistence(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Skip("isolated PostgreSQL required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)

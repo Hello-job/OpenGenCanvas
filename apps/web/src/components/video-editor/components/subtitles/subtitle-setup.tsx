@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { TextPresets } from '../text/text-presets'
 import { SubtitleEntryDialog } from './subtitle-entry-dialog'
 import { subtitlePresets, type TitleStyle } from '../../utils/text-preset-styles'

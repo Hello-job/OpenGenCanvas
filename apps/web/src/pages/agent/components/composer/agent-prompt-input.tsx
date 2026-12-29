@@ -1,7 +1,7 @@
 import { agentMessages } from '@/i18n/messages/agent'
 import { documentLimitError } from '../../utils/document-limits'
-import { FieldError } from '@openmera/ui/components/ui/field-error'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   reorderAgentReferences,
   removeAgentReference,
@@ -50,13 +50,13 @@ import {
   ChevronRight,
   Settings,
 } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
 import { useQueries } from '@tanstack/react-query'
 import { EditorContext, ReferenceFocusContext } from '@/pages/canvas/components/context'
 import { PromptInput } from '@/components/ui/beui/prompt-input'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ReferencePicker } from '@/components/prompt/reference-picker'
 import { AgentImageReferences } from './agent-image-references'
 import { AgentSkillToken } from './agent-skill-token'
@@ -69,12 +69,12 @@ import {
   readAgentContent,
 } from '@/pages/agent/utils/composer'
 import { getAgentFile } from '@/pages/agent/services/agent-files'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type {
   AgentDocumentLimits,
   AgentPromptPart,
   CreativeSkill,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 
 const emptyDocument = createStore(() => ({ nodes: [] as CanvasNode[] }))
@@ -551,16 +551,6 @@ export function AgentPromptInput({
               <Upload className="size-3.5" />
               本地上传
             </Button>
-            <div className="grid gap-0.5 px-3 pb-2 text-xs text-muted-foreground tabular-nums">
-              {documentLimits && maxDocuments > 0 ? (
-                <>
-                  <span>{messages.fileUsage(fileParts.length, maxDocuments)}</span>
-                  <span>{messages.fileSizes(documentLimits.singleMB, documentLimits.totalMB)}</span>
-                </>
-              ) : (
-                messages.noDocuments
-              )}
-            </div>
             <Popover.Root open={appsMenu} onOpenChange={setAppsMenu}>
               <Popover.Trigger asChild>
                 <Button

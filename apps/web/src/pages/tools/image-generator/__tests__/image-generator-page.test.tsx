@@ -12,15 +12,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { ImageGeneratorPage } from '@/pages/tools/image-generator/image-generator-page'
 import type { ImageCreationEditor } from '@/lib/image-creations/hooks/use-image-creation-editor'
 import type { User } from '@/lib/auth'
-import type { ImageTemplate } from '@openmera/client/types/image-creations'
-import type { listScopes } from '@openmera/client/services/api/teams'
+import type { ImageTemplate } from '@opengencanvas/client/types/image-creations'
+import type { listScopes } from '@opengencanvas/client/services/api/teams'
 
 const state = vi.hoisted(() => ({ editor: undefined as unknown as ImageCreationEditor }))
 vi.mock('@/lib/image-creations/hooks/use-image-creation-editor', () => ({
   useImageCreationEditor: () => state.editor,
   freeImageTemplate: { id: 'free', revision: 'free-v1', name: '自由创作' },
 }))
-vi.mock('@openmera/client/services/api/teams', () => ({
+vi.mock('@opengencanvas/client/services/api/teams', () => ({
   listScopes: vi.fn<typeof listScopes>(),
 }))
 vi.mock('@/layouts/platform-layout', () => ({

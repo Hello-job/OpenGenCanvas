@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/models"
 )
 
 func exerciseAgentReasoning(t *testing.T, ctx context.Context, service *agent.Service,
@@ -29,6 +29,7 @@ func exerciseAgentReasoning(t *testing.T, ctx context.Context, service *agent.Se
 	if err != nil {
 		t.Fatal(err)
 	}
+	publishScenarioModel(t, service.Models, model.ID)
 	var catalog struct {
 		Models []models.ChatModel `json:"models"`
 	}

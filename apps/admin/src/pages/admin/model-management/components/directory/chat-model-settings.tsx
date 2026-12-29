@@ -1,6 +1,6 @@
 import { offerMessages as m } from '@/i18n/messages/channel-offers'
 import { compatibilityOptionIcon } from '@/pages/admin/components/option-icons'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { AdminDisclosure, AdminField } from '@/pages/admin/components/form-fields'
 import { Input } from '@/components/ui/beui/input'
 import { FormSelect as Select } from '@/components/ui/form-select'

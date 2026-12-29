@@ -2,9 +2,9 @@ package httpapitest
 
 import (
 	"net/http/httptest"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
 	"strconv"
 	"testing"
 )

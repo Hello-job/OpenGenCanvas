@@ -13,7 +13,7 @@ import {
   selectModel,
   previewSize,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { parseClipboardNode } from '@/pages/canvas/editor/clipboard'
 import { serializeCanvas } from '@/pages/canvas/editor/persistence'
@@ -131,6 +131,7 @@ describe('model capability state', () => {
     }
     const settings = selectModel(undefined, model)
     expect(settings.parameters.size).toBe('1152x2048')
+    expect(previewSize(settings, [model])).toEqual({ width: 270, height: 480 })
     expect(parameterSummary(model, settings)).toBe('9:16 · 2K')
     expect(parameterLabel(model.fields[0]!, '2160x3840')).toBe('9:16 · 4K')
     expect(parameterLabel(model.fields[0]!, 'auto')).toBe('自动')
@@ -139,6 +140,44 @@ describe('model capability state', () => {
       { value: '2160x3840', ratio: '9:16', resolution: '4K' },
       { value: 'auto', ratio: '自动', resolution: '自动' },
     ])
+  })
+
+  it('sizes pending image nodes from the requested pixels while keeping the output authoritative', () => {
+    const model: ModelTemplate = {
+      ...builtinModels[0],
+      fields: [
+        {
+          key: 'size',
+          label: '尺寸',
+          kind: 'choices',
+          default: '1024x1024',
+          options: [
+            { value: '1024x1024', label: '1:1', imageSize: { ratio: '1:1', resolution: '1K' } },
+            { value: '1024x768', label: '4:3', imageSize: { ratio: '4:3', resolution: '1K' } },
+            { value: 'auto', label: '自动' },
+          ],
+        },
+      ],
+    }
+    const store = createCanvasEditor([model])
+    store.commands.add('image', { x: 0, y: 0 })
+    const id = store.read().selectedId!
+    store.commands.edit(id, '角色设定')
+    expect(store.snapshot().nodes[0].size).toEqual({ width: 480, height: 480 })
+    store.commands.setParameter(id, 'size', '1024x768')
+    expect(store.snapshot().nodes[0].size).toEqual({ width: 480, height: 360 })
+    expect(imageInput(store.read(), [model], id).parameters.size).toBe('1024x768')
+    const settings = store.read().nodes[0].data.generation!
+    expect(previewSize(settings, [model], { width: 900, height: 1200 })).toEqual({
+      width: 360,
+      height: 480,
+    })
+    for (const size of ['auto', '123x456']) {
+      expect(previewSize({ ...settings, parameters: { size } }, [model])).toEqual({
+        width: 480,
+        height: 270,
+      })
+    }
   })
 
   it('selects the first published model of each node kind with its parameter defaults', () => {
@@ -383,7 +422,7 @@ describe('model capability state', () => {
     }
     node.data.generation.parameters.secret = 'untrusted'
     const parsed = parseClipboardNode(
-      JSON.stringify({ format: 'openmera-node-v1', node }),
+      JSON.stringify({ format: 'opengencanvas-node-v1', node }),
       builtinModels,
     )!
     expect(parsed.data.generation?.parameters.secret).toBeUndefined()
@@ -392,7 +431,7 @@ describe('model capability state', () => {
     invalid.data.generation.modelId = 'not-published'
     expect(
       parseClipboardNode(
-        JSON.stringify({ format: 'openmera-node-v1', node: invalid }),
+        JSON.stringify({ format: 'opengencanvas-node-v1', node: invalid }),
         builtinModels,
       ),
     ).toBeNull()

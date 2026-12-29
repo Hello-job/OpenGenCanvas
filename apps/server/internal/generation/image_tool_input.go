@@ -6,7 +6,7 @@ import (
 	"errors"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 type ImageToolReuse struct {

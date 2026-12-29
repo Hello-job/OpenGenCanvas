@@ -1,5 +1,25 @@
 # Agent 执行链路展示（2026-11-12）
 
+## 逐张提交设计画幅
+
+2026-12-28 · H0e。本地复现批次使用 GPT Image 2.6 Flare。角色设定稿描述了构图，未记录逐张的数值比例。六项 `generate_media_batch` 输入均缺少 `parameters`，请求、任务与归档图片均为 1024 × 1024。
+
+- 新运行向 Agent 提供模型的可选画幅。对有像素预设的模型，Agent 逐项传入 `parameters.ratio` 或精确的 `parameters.size`。前者按模型预设转换为像素尺寸，未指定分辨率时沿用模型默认档。已有节点可继承尺寸。批次缺失画幅时回滚提案，标出问题项，由 Agent 更正。前端保留真实提交回执。
+- 静态检查通过。Go 格式、Agent 包 vet、Web 改动文件格式与 lint、Web 类型检查均通过。
+- 构建通过。验证了 opengencanvas 和 opengencanvas-agent 两个 Go 入口及 Web 生产构建。
+- Web 定向测试 70 项通过。Chrome 在正式画布路由使用模拟接口复核了横版、竖版、方图占位和横版节点的 16:9 参数。运行中和刷新后均未展示尺寸补正错误，实际保存冲突仍可见。截图在本地 `.runtime/ratio-agent-qa/`。
+- [画幅转换](../../apps/server/internal/agent/image_sizing_test.go)和[批量工具提交](../../apps/server/internal/agent/image_parameters_integration_test.go)通过。隔离 PostgreSQL 中模拟 Agent 调用，第二项漏填时未留下请求或画布操作。补齐后核对 3:2、2:3、3:4、1:1、16:9、9:16 六张的画布保存、审批和模拟供应商收到的实际像素参数。真实写入 River，测试直接调用生成 worker，未验收队列自主消费、在线语言模型选图或付费出图。未重跑历史任务，未部署。
+
+## 画布版本过期与提示词引用
+
+2026-12-28 · H0e。画布 Agent 收到“先生成一张新年场景图，再用它制作视频”后，已重读画布，操作组仍显示“执行失败”。视频节点里自动补入的“图片 1”单独占了一行。用户希望只提示需要处理的失败，引用后直接接正文。
+
+- 过程列表忽略修改或排列提案因版本过期而被拒的步骤。真实画布操作回执仍优先展示。重读不计作保存成功，没有新增重试。原截图对应的最终保存结果未核实。
+- 自动补入的引用以空格连接正文。编辑器兼容旧数据中独立存放的换行分隔符，保留正文分段。打开节点不回写提示词。
+- 静态检查和构建通过。Web 通过类型、格式和 lint 检查及生产构建，Go 通过格式、Agent 包 vet 和两个服务入口构建。
+- 运行验收通过。修复前后使用同一组回归断言，见 [操作记录](../../apps/web/src/pages/agent/__tests__/feed.test.ts)、[编辑器](../../apps/web/src/pages/canvas/__tests__/prompt.test.ts)和[引用绑定](../../apps/server/internal/agent/media_prompt_test.go)。Web 定向测试 63 项通过。Chrome 在正式画布路由使用模拟接口，核对运行中、刷新后的历史、保存冲突、新旧提示词同排和手动回车。本地截图在 `.runtime/ref-inline-qa/`。
+- 隔离 PostgreSQL 上的 `TestSkillStyleGenerationIntegration` 使用已上架的测试模型，验证[保存后重读及生成输入](../../apps/server/internal/agent/media_prompt_integration_test.go)。风格生成用例写入 River 队列并直接调用 worker，供应商由模拟传输层代替。未验收队列自主消费、付费供应商或目标部署。
+
 ## 范围
 
 每轮 RunContent 将工具操作汇总为 RunProgress，显示真实当前活动、已完成项数与按时间排列的步骤。输出内容、媒体结果、问题卡和审批入口继续使用现有组件。任务清单的成功读取/更新纳入执行列表；失败回执即使 checkpoint 标记 success，也不能当成完成或隐藏。

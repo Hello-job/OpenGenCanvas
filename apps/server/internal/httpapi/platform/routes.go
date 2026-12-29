@@ -4,14 +4,14 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/toolmedia"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/toolmedia"
 )
 
 func Register(r *gin.Engine, accounts *auth.Service, policies *platform.Service,

@@ -11,8 +11,10 @@ import (
 
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/riverdriver/riverdatabasesql"
+	"github.com/riverqueue/river/rivertype"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/legacy"
 )
 
 // DiagnosticRun maps the existing Goose-managed table; no schema recreation.
@@ -28,7 +30,8 @@ type DiagnosticArgs struct {
 	RunID string `json:"runId"`
 }
 
-func (DiagnosticArgs) Kind() string { return "openmera.diagnostic.v1" }
+func (DiagnosticArgs) Kind() string            { return "opengencanvas.diagnostic.v1" }
+func (a DiagnosticArgs) KindAliases() []string { return legacy.JobKinds(a.Kind()) }
 
 type diagnosticWorker struct {
 	river.WorkerDefaults[DiagnosticArgs]
@@ -64,20 +67,28 @@ type Registration struct {
 }
 
 func NewWithQueues(db *database.DB, logger *slog.Logger, register ...Registration) (*river.Client[*sql.Tx], error) {
-	workers := river.NewWorkers()
-	river.AddWorker(workers, &diagnosticWorker{db: db.ORM})
 	queues := map[string]river.QueueConfig{river.QueueDefault: {MaxWorkers: 4}}
 	for _, add := range register {
-		add.Register(workers)
 		n := add.MaxWorkers
 		if n == 0 {
 			n = 4
 		}
 		queues[add.Queue] = river.QueueConfig{MaxWorkers: n}
 	}
+	return NewClient(db, logger, queues, nil, register...)
+}
+
+// Register every kind even on an insert-only API and on workers that enqueue
+// jobs for other queues. Only the selected queues are consumed by this process.
+func NewClient(db *database.DB, logger *slog.Logger, queues map[string]river.QueueConfig,
+	middleware []rivertype.Middleware, register ...Registration) (*river.Client[*sql.Tx], error) {
+	workers := river.NewWorkers()
+	river.AddWorker(workers, &diagnosticWorker{db: db.ORM})
+	for _, add := range register {
+		add.Register(workers)
+	}
 	return river.NewClient(riverdatabasesql.NewWithPgxListener(db.SQL, db.Listener), &river.Config{
-		Logger: logger, Workers: workers,
-		Queues: queues,
+		Logger: logger, Workers: workers, Queues: queues, Middleware: middleware,
 	})
 }
 

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { studioPrepared, studioMissingBuild } from '@/pages/studio/scene/prepared'
 import { applyStudioResult } from '@/pages/studio/scene/merge'
 import { emptyStudioDocument, studioEntity } from '@/pages/studio/scene/document'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 import type { StudioBuildResult } from '@/types/studio'
 
 const build: StudioBuildResult = {

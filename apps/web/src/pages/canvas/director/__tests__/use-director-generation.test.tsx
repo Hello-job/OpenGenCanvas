@@ -14,9 +14,9 @@ import {
   submitAgentRun,
   stopAgentRun,
 } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { AgentCatalog, AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentCatalog, AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 vi.mock('@/pages/agent/services/agent', () => ({
   getDirectorConversation: vi.fn<typeof getDirectorConversation>(),

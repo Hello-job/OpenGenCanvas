@@ -1,11 +1,11 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { listMediaAssets } from '@/services/api/media-assets'
 export function ImageLibraryDialog({
   userId,

@@ -3,11 +3,11 @@ import type { PollConfig } from '../../utils/manifest-poll'
 import { UsageFields } from './usage-fields'
 import { configMeters } from '@/pages/admin/metering/utils/program'
 import { offerMessages as messages } from '@/i18n/messages/channel-offers'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { Trash2 } from 'lucide-react'
 import { Input, Textarea } from '@/components/ui/beui/input'
 import { FormSelect as Select } from '@/components/ui/form-select'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { AdminDisclosure, AdminFieldGroup, AdminField } from '@/pages/admin/components/form-fields'
 import {
   customMediaDraft,

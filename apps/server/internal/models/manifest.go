@@ -1,7 +1,7 @@
 package models
 
 import (
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/metering"
 	"regexp"
 	"strings"
 )

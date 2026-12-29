@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 // Runs inside the real PostgreSQL/River fixture after its v8 recovery checks.

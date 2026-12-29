@@ -8,7 +8,7 @@ import { RunContent } from '@/pages/agent/components/run/run-content'
 import { directorToolActivity } from '@/pages/canvas/director/utils/agent-presentation'
 import type { DirectorConversationTurn } from '@/types/director'
 import type { DirectorGenerationController } from '@/pages/canvas/director/hooks/use-director-generation'
-import type { AgentRunDetail, AgentStep } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 function fixture(status = 'succeeded') {
   const turn = {

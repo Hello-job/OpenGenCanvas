@@ -3,7 +3,7 @@ import { AgentDisclosure, AgentDisclosureTrigger } from '@/components/ui/beui/ag
 import { ToolChips } from '@/components/ui/beautiful-ui/tool-chips'
 import { stepTitle } from '@/pages/agent/utils/presentation'
 import { toolSummary } from '@/pages/agent/utils/timeline'
-import type { AgentStep } from '@openmera/client/types/agent'
+import type { AgentStep } from '@opengencanvas/client/types/agent'
 
 export function RecoveredToolHistory({ steps }: { steps: AgentStep[] }) {
   const [open, setOpen] = useState(false)

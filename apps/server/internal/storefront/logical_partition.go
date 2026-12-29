@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"slices"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // All eligibility predicates compare finite choices, aligned interval bounds,

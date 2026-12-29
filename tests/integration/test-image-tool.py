@@ -28,7 +28,7 @@ admin = {
 def sql(command):
     subprocess.run(['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-q', '-c', command], env=admin, check=True)
 
-name = 'openmera_auth_test_' + uuid.uuid4().hex[:12]
+name = 'opengencanvas_auth_test_' + uuid.uuid4().hex[:12]
 check = env.get('IMAGE_TOOL_CHECK', 'TestImageToolIntegration')
 if check not in {'TestImageToolIntegration', 'TestImageReferencePricingIntegration', 'TestSelectedPosterIntegration'}:
     raise SystemExit('Unknown IMAGE_TOOL_CHECK')

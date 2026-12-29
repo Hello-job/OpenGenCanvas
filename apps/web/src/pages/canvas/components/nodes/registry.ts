@@ -6,7 +6,7 @@ import type { FlowNode } from '@/pages/canvas/editor/flow-projection'
 import type { ComponentType } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import type { CanvasNode, NodeKind } from '@/pages/canvas/editor/document'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 export type NodeViewProps = NodeProps<FlowNode> & {
   node: CanvasNode

@@ -1,5 +1,5 @@
-import { skillSeries } from '@openmera/client/i18n/messages/creative-skills'
-import type { CreativeSkill } from '@openmera/client/types/agent'
+import { skillSeries } from '@opengencanvas/client/i18n/messages/creative-skills'
+import type { CreativeSkill } from '@opengencanvas/client/types/agent'
 
 export const skillCategories = [
   { value: 'general', label: '通用' },

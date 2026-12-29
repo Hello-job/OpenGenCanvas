@@ -13,7 +13,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
 type skillPackage struct {

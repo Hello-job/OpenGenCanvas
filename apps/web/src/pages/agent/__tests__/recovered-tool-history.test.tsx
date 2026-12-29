@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it } from 'vitest'
 import { RecoveredToolHistory } from '@/pages/agent/components/run/recovered-tool-history'
-import type { AgentStep } from '@openmera/client/types/agent'
+import type { AgentStep } from '@opengencanvas/client/types/agent'
 
 it('keeps recovered errors collapsed and permits inspecting them with a native button', async () => {
   const container = document.createElement('div')

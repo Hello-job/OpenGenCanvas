@@ -3,7 +3,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/beui/radio'
 import { Cta } from '@/pages/marketing/components/primitives'
 import { containerClass, displayClass, headingClass } from '@/pages/marketing/content'
 import { creditOptions, marketingMessages as messages } from '@/i18n/messages/marketing'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function Pricing() {
   const [team, setTeam] = useState('individual')

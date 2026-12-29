@@ -6,9 +6,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/models"
 )
 
 func registerChannelDirectory(channels *gin.RouterGroup, service *models.Directory, upstream *apimart.Client) {

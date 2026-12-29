@@ -1,12 +1,12 @@
 import { useMemo } from 'react'
-import { studioSkill } from '@openmera/client/lib/creative-studios'
+import { studioSkill } from '@opengencanvas/client/lib/creative-studios'
 import {
   catalogSearch,
   findImageShortcut,
   shortcutResourceId,
   type CatalogGroup,
   type ImageShortcut,
-} from '@openmera/client/lib/tool-catalog'
+} from '@opengencanvas/client/lib/tool-catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { CanvasWorkspace } from '@/pages/canvas/canvas-page'
 export const Route = createFileRoute('/canvas/$canvasId')({

@@ -19,9 +19,9 @@ import {
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { DirectorCharacterTimelineTrackRow } from '@/pages/canvas/director/components/timeline/character-track-row'
 import { DirectorTimelineResizeHandle } from '@/pages/canvas/director/components/timeline/resize-handle'
 import { DirectorTimelineRuler } from '@/pages/canvas/director/components/timeline/ruler'

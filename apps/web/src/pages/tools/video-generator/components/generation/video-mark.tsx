@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { VideoMark } from '@/lib/video-tool/workflows'
 import type { VideoAsset } from '@/types/video-tool'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 export function VideoMarkPicker({
   asset,
   mark,

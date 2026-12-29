@@ -1,14 +1,14 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { dedicatedImageTools } from '@/lib/image-tool/dedicated-tools'
 import { useDeferredValue, useState } from 'react'
 import { Check, Expand, Image } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import type { ImageTemplate } from '@openmera/client/types/image-creations'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import type { ImageTemplate } from '@opengencanvas/client/types/image-creations'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
-import { templateCategories as categories } from '@openmera/client/lib/image-creations/templates'
+import { templateCategories as categories } from '@opengencanvas/client/lib/image-creations/templates'
 export function TemplateGallery({
   templates,
   selected,

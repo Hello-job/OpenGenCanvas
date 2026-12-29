@@ -4,34 +4,34 @@ import {
   ShotTypePicker,
   ProductToolFields,
 } from '@/pages/tools/product-set'
-import { imageSizeOptions } from '@openmera/client/lib/models/parameters'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { imageSizeOptions } from '@opengencanvas/client/lib/models/parameters'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { ImageSizeControls } from '@/components/media/image-size-controls'
 import { GenerationCredits } from '@/components/credits/generation-credits'
 import { useId } from 'react'
 import { ChevronDown, CircleHelp, FileText, Minus, Plus, RefreshCw } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { ProductOption } from '@openmera/ui/components/product-set/option'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { ProductOption } from '@opengencanvas/ui/components/product-set/option'
 import { ImageToolReferences } from '@/components/media/references/image-reference-picker'
 import { ImageStylePicker } from './style-picker'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
-import { ToolParameter } from '@openmera/ui/components/platform/tool-parameter'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { ToolParameter } from '@opengencanvas/ui/components/platform/tool-parameter'
 import {
   productPlatforms,
   productLanguages,
   defaultProductSet,
   selectShotTypes,
   productShotTypes,
-} from '@openmera/client/lib/product-set/options'
+} from '@opengencanvas/client/lib/product-set/options'
 import type { ImageCreationEditor } from '@/lib/image-creations'
-import type { ProductSetSelection } from '@openmera/client/types/image-tool'
-import { cn } from '@openmera/ui/lib/utils'
-import { Input } from '@openmera/ui/components/ui/input'
+import type { ProductSetSelection } from '@opengencanvas/client/types/image-tool'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { ToolTabs } from '@/components/platform/tool-tabs'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 
 export function CreationEditorForm({
   editor: e,

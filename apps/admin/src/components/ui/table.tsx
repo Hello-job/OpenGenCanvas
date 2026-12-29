@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const cell = 'border-b border-line px-2 py-1.5 align-middle'
 

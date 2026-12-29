@@ -22,7 +22,7 @@
 - `get_project_context` 成功：`canvasId=null`。当前用户授权为独立会话，没有绑定画布，不存在画布 revision。
 - `list_agent_sessions` 成功：首个页面为空（0 个会话）。
 
-Codex 测试进程正常结束（exit 0），服务端对应工具请求 HTTP 200。未调用 `start_agent_run`，未修改画布或触发媒体生成。事件及结果保存在忽略目录的 `.runtime/codex-openmera-smoke-*`。
+Codex 测试进程正常结束（exit 0），服务端对应工具请求 HTTP 200。未调用 `start_agent_run`，未修改画布或触发媒体生成。事件及结果保存在忽略目录的 `.runtime/codex-opengencanvas-smoke-*`。
 
 ## 边界与重试
 
@@ -31,7 +31,7 @@ Codex 测试进程正常结束（exit 0），服务端对应工具请求 HTTP 20
 用户失败前的 `mcp add` 已保存服务器配置。服务器更新后直接执行以下命令，在浏览器里登录、选择画布并授权即可，无需重新添加服务器：
 
 ```sh
-codex mcp login openmera --oauth-client-registration dcr --scopes agent:read,agent:run
+codex mcp login opengencanvas --oauth-client-registration dcr --scopes agent:read,agent:run
 ```
 
 运行产物位于忽略的 `.runtime/codex-mcp-registration-*.log`；验证过程没有打印 OAuth 授权地址、code、Token 或供应商凭据。

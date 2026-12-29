@@ -1,8 +1,8 @@
 import { scriptFieldClass } from '@/constants/canvas/script'
 import { ArrowDown, ArrowUp, Copy, Plus, Trash2 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Select } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Select } from '@opengencanvas/ui/components/ui/input'
 import {
   createScriptShot,
   changeScript,

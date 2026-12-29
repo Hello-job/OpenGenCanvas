@@ -1,6 +1,6 @@
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
 import { useRef } from 'react'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { useImageWorkspaceFit } from '@/pages/canvas/hooks/use-image-workspace-fit'
 import { PromptEditorFrame } from '@/pages/canvas/components/prompt-editor-frame'
@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { useCanvasModels } from '@/pages/canvas/hooks/use-canvas-data'
 import { VoiceLibrary } from './voice-library'
 import type { CanvasNode } from '@/pages/canvas/editor/document'

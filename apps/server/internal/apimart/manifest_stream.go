@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 const manifestStreamLimit = 64 * 1024 * 1024

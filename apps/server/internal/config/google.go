@@ -2,7 +2,7 @@ package config
 
 import (
 	"errors"
-	"openmera.local/server/internal/auth"
+	"opengencanvas.local/server/internal/auth"
 	"os"
 	"strings"
 )

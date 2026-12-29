@@ -5,8 +5,8 @@ import (
 	"crypto/rand"
 	"fmt"
 	"net/url"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
 	"os"
 	"reflect"
 	"strings"
@@ -71,7 +71,7 @@ func TestScriptGroupSourceIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)

@@ -38,7 +38,7 @@ def main():
     def request(path, body=None):
         req = urllib.request.Request(args.api + path,
             data=None if body is None else json.dumps(body, ensure_ascii=False).encode(),
-            headers={'Origin': args.origin, 'X-OpenMera-Request': '1', 'Content-Type': 'application/json'})
+            headers={'Origin': args.origin, 'X-OpenGenCanvas-Request': '1', 'Content-Type': 'application/json'})
         with api.open(req, timeout=45) as response:
             return json.load(response)
 

@@ -1,6 +1,6 @@
 import * as Context from '@radix-ui/react-context-menu'
 import * as Menu from '@radix-ui/react-dropdown-menu'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { ComponentProps } from 'react'
 export const ContextMenu = Context.Root,
   ContextMenuTrigger = Context.Trigger,

@@ -9,8 +9,8 @@ import (
 	"slices"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/integrations/feishu"
 )
 
 type Feishu struct{ Service *feishu.Service }

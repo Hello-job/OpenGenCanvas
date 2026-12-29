@@ -1,6 +1,6 @@
 // Adapted from Beautiful UI RecommendationCard's content/footer shell (MIT, 2026).
 // Real operation details and callbacks replace the demo confidence meter and acceptance state.
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 
 export function ConfirmationCard({
   title,

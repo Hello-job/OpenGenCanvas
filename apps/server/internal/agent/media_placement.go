@@ -4,7 +4,7 @@ import (
 	"math"
 	"sort"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 const mediaPlacementGap = 96.0

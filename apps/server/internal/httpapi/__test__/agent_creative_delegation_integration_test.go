@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
 )
 
 const creativeFixtureScript = "第一场，车站。迟暮说：车还没来。"

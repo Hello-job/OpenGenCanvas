@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/generation"
 )
 
 func TestCanvasNodeHistoryAgentReceipt(t *testing.T) {
@@ -21,7 +21,7 @@ func TestCanvasNodeHistoryAgentReceipt(t *testing.T) {
 		t.Skip("isolated PostgreSQL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	fixture := imageAcceptanceFixture{

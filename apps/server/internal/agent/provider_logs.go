@@ -6,9 +6,9 @@ import (
 	"strings"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
 )
 
 func (s *Service) receiptRoute(ctx context.Context, a models.RouteAttempt) (models.RuntimeConnection, error) {

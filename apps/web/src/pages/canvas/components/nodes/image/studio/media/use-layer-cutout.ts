@@ -11,7 +11,7 @@ import type { CanvasNode } from '@/pages/canvas/editor/document'
 import type { EditorDocument } from '../document/use-editor-document'
 import type { EditorPersistence } from '../document/use-editor-persistence'
 import type { EditorImages } from './use-editor-images'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 
 export function useLayerCutout(
   doc: EditorDocument,

@@ -1,8 +1,8 @@
 import { useStore, ViewportPortal } from '@xyflow/react'
 import { useShallow } from 'zustand/react/shallow'
 import { Check, Plus } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { ReferenceChoice } from '@/components/prompt/reference-picker'
 import { videoReferences as t } from '@/i18n/messages/video-references'
 

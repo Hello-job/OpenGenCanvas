@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/plugins"
 )
 
 func testFrozenPluginBindings(t *testing.T, s *Service, r Run, cookie string,

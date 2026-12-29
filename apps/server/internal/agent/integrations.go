@@ -6,7 +6,7 @@ import (
 	"errors"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/plugins"
 )
 
 const integrationPrompt = `Only use plugins and tools supplied for this run within the user's requested task.

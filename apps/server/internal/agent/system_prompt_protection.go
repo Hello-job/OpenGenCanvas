@@ -67,7 +67,7 @@ func localPromptRefusal(at time.Time) json.RawMessage {
 		Provider  string `json:"provider"`
 		Model     string `json:"model"`
 		Timestamp int64  `json:"timestamp"`
-	}{promptRefusalMessage(), "openai-completions", "openmera", "local", at.UnixMilli()})
+	}{promptRefusalMessage(), "openai-completions", "opengencanvas", "local", at.UnixMilli()})
 }
 
 // Require a substantial verbatim match, so ordinary creative prose and short phrases pass through.

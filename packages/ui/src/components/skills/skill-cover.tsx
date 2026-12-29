@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Image } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function SkillCover({
   url,

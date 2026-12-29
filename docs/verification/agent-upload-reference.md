@@ -21,4 +21,4 @@
 
 ## 本地生效
 
-确认 Agent/媒体无活动任务后保留原环境与工作目录，优雅重启后端为 `.runtime/openmera-agent-upload-reference`，8088 健康接口返回 ready。前端由现有 Vite 服务更新；无新增迁移。已被旧版本清空的引用不会自动覆盖恢复，旧 pending 请求仍需用户重新附加素材或修复引用后明确审批。
+确认 Agent/媒体无活动任务后保留原环境与工作目录，优雅重启后端为 `.runtime/opengencanvas-agent-upload-reference`，8088 健康接口返回 ready。前端由现有 Vite 服务更新；无新增迁移。已被旧版本清空的引用不会自动覆盖恢复，旧 pending 请求仍需用户重新附加素材或修复引用后明确审批。

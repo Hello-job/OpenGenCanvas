@@ -1,6 +1,6 @@
-import type { CreditPriceRule, CreditReceipt } from '@openmera/client/types/credits'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { APIError } from '@openmera/client/services/api/auth'
+import type { CreditPriceRule, CreditReceipt } from '@opengencanvas/client/types/credits'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 export const billingModeLabels: Record<CreditReceipt['mode'], string> = {
   shadow: '影子模式',
   enforced: '正式计费',
@@ -45,6 +45,7 @@ export function billingLabel(receipt: CreditReceipt) {
 }
 function receiptLabel(receipt: CreditReceipt) {
   if (receipt.mode === 'legacy_exempt') return '历史豁免'
+  if (receipt.payPerUse && receipt.state === 'reserved') return '按实际用量结算'
   if (receipt.state === 'uncertain' && receipt.reason === 'meter_usage_unavailable')
     return '用量待核对'
   if (receipt.state === 'uncertain' && receipt.reason === 'meter_reservation_exceeded')

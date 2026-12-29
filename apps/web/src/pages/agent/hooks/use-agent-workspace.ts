@@ -7,7 +7,7 @@ import {
   replaceEqualDeep,
 } from '@tanstack/react-query'
 import { agentSnapshotIsOlder } from '@/pages/agent/utils/events'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 import {
   getAgentCatalog,
   getAgentRun,

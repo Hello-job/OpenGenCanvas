@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function ErrorDialog({
   open,

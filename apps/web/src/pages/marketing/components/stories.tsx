@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { ShieldCheck, Settings, Images, Workflow, History, ListChecks } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Cta,
   PlayLabel,
@@ -17,7 +17,7 @@ import {
   teamFeatures,
   marketingMessages as messages,
 } from '@/i18n/messages/marketing'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function UseCases() {
   return (

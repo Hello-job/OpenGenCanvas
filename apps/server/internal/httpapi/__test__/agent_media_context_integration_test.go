@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func exerciseAgentMediaContext(

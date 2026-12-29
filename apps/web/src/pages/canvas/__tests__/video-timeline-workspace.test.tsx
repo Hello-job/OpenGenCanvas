@@ -2,7 +2,7 @@
 import { act, type ComponentProps } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { uploadCanvasMedia } from '@/services/api/media-assets'
 import { VideoEditorPanel } from '@/components/video-editor/components/workspace/video-editor-panel'
 import { readDraft, writeDraft } from '@/pages/tools/video-editor/runtime/drafts'

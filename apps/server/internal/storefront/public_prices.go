@@ -6,8 +6,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/sales"
 )
 
 type CatalogPrices func(*gorm.DB, *sales.Group, map[string]json.RawMessage) (map[string][]models.PublicPrice, error)

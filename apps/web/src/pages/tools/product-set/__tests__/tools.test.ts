@@ -5,10 +5,10 @@ import {
   productToolDefaults,
   productSelectionFromTask,
   validProductSelection,
-} from '@openmera/client/lib/product-set/tools'
+} from '@opengencanvas/client/lib/product-set/tools'
 import { detailPageLayout } from '@/lib/product-set/detail-export'
 import { imageToolReuse } from '@tests/fixtures/image-tool'
-import type { ImageToolTask } from '@openmera/client/types/image-tool'
+import type { ImageToolTask } from '@opengencanvas/client/types/image-tool'
 
 it('restores each tool recipe without batch-only metadata or loss of reference role', () => {
   for (const tool of productTools) {

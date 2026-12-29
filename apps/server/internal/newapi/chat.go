@@ -11,7 +11,7 @@ import (
 
 	"time"
 
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/metering"
 )
 
 func (c *Client) ChatBaseURL() string { return c.base }

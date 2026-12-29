@@ -1,6 +1,6 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import {
@@ -19,11 +19,11 @@ import { useGridSplitController } from '@/pages/canvas/hooks/use-grid-split-cont
 import { createGridSplitOperation } from '@/pages/canvas/editor/image/grid-split/operation'
 import { exportGridImages } from '@/pages/canvas/editor/image/grid-split/export-images'
 import { uploadCroppedImage } from '@/services/api/image-assets'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { GridMenu } from '@/pages/canvas/components/groups/grid/grid-menu'
 import { GridLines } from './grid-lines'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export default function GridSplitWorkspace({
   nodeId,

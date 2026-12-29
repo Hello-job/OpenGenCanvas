@@ -1,7 +1,7 @@
 import { agentMessages } from '@/i18n/messages/agent'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 export const sameParameters = (a: Record<string, unknown>, b: Record<string, unknown>) => {
   const keys = Object.keys(a)

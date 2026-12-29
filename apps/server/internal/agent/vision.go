@@ -10,11 +10,12 @@ import (
 	"image/color"
 	"image/draw"
 	"image/jpeg"
-	"openmera.local/server/internal/imagetools"
 	"strings"
 
 	xdraw "golang.org/x/image/draw"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/legacy"
+	"opengencanvas.local/server/internal/storage"
 )
 
 func (s *Service) visionPixels(ctx context.Context, user, assetID string) (string, error) {
@@ -158,7 +159,7 @@ func (s *Service) resolveVision(ctx context.Context, run Run, snap snapshot, bod
 			if err != nil {
 				return ErrInvalid
 			}
-			marker := string(decoded)
+			marker := legacy.VisionMarker(string(decoded))
 			if err := validateVisionMarker(marker, snap, allowed); err != nil {
 				return err
 			}

@@ -6,11 +6,11 @@ import {
   yuan,
   type PaymentOrder,
   type Report,
-} from '@openmera/client/services/api/commerce'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+} from '@opengencanvas/client/services/api/commerce'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import {
   EditorDialog,
   EditorBody,

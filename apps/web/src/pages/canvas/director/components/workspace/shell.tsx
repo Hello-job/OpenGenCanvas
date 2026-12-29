@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Boxes, MessageCircle } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { DirectorBottomToolbar } from '@/pages/canvas/director/components/workspace/bottom-toolbar'
 import { DirectorInspector } from '@/pages/canvas/director/components/scene/inspector'
 import {

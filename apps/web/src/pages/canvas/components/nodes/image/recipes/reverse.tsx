@@ -1,23 +1,23 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
-import { modelChoices } from '@openmera/client/lib/models/parameters'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { modelChoices } from '@opengencanvas/client/lib/models/parameters'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useState, useRef, useContext, useEffectEvent, useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useStore } from 'zustand'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useCanvasEditor, PersistenceContext } from '@/pages/canvas/components/context'
 import {
   useToolWorkspace,
   type ToolWorkspaceProps,
 } from '@/pages/canvas/components/tools/workspace-context'
 import { getAgentRequest, getVisionModelCatalog, submitAgentRun, publicText } from '@/pages/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { imageResultPosition } from '@/pages/canvas/editor/image/result-position'
 import { X } from 'lucide-react'
 import { NodeToolbar, Position, useReactFlow } from '@xyflow/react'
 import { useImageWorkspaceFit } from '@/pages/canvas/hooks/use-image-workspace-fit'
 import { InlineImageTool } from '@/pages/canvas/components/tools/inline-image-tool'
-import { Select, SelectTrigger, SelectContent } from '@openmera/ui/components/ui/beui/select'
+import { Select, SelectTrigger, SelectContent } from '@opengencanvas/ui/components/ui/beui/select'
 const marker = '[ImageTool:v1:reverse-prompt]\n'
 export default function ReverseWorkspace({ nodeId, onClose, onBusyChange }: ToolWorkspaceProps) {
   const panel = useRef<HTMLElement>(null)

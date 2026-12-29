@@ -4,7 +4,7 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { IMAGE_TOOL_ASPECT_RATIO_OPTIONS } from '@/pages/canvas/editor/image/crop/aspect-ratio'
 import type { CropAspectRatio } from '@/pages/canvas/hooks/use-canvas-crop-frame'
 export function CropAspectRatioSelect({

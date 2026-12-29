@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 // WriteContext is a fenced proof, never a grant of permission. Every mutation

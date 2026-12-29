@@ -5,7 +5,7 @@ import { useCanvasEditor, PersistenceContext } from '@/pages/canvas/components/c
 import { canvasToBlob } from '../export/download'
 import type { EditorImages } from '../media/use-editor-images'
 import type { EditorDocument } from './use-editor-document'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 export function useEditorPersistence(
   doc: EditorDocument,
   images: EditorImages,

@@ -1,6 +1,6 @@
 import React from 'react'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Check,
   Crop,
@@ -11,7 +11,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { ImageElement } from '../document/types'
 import type { EditorSession } from '../use-editor-session'
 import { usePropertyMenu } from './use-property-menu'

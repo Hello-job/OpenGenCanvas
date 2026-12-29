@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { expect, it, vi } from 'vitest'
 import { useTeamAction } from '@/pages/teams/hooks/use-team-action'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 
 async function fixture() {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })

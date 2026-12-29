@@ -2,7 +2,7 @@ package plugins
 
 import (
 	"gorm.io/gorm"
-	"openmera.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/integrations/feishu"
 )
 
 // NewBuiltin is the sole registration point for implemented adapters. Catalog entries cannot grant code execution.

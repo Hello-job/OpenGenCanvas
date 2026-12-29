@@ -1,7 +1,7 @@
 import { MeterItems } from '@/pages/admin/metering/components/meter-items'
 import { FormSelect } from '@/components/ui/form-select'
 import { Input } from '@/components/ui/beui/input'
-import type { CreditPriceModel, CreditPriceRule } from '@openmera/client/types/credits'
+import type { CreditPriceModel, CreditPriceRule } from '@opengencanvas/client/types/credits'
 type Item = NonNullable<CreditPriceRule['items']>[number]
 
 export function PriceChargeItems({

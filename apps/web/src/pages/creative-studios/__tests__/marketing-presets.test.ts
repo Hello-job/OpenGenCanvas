@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { marketingSearch, marketingPrompt, readMarketingPrompt } from '../utils/marketing-presets'
-import { studioSearch } from '@openmera/client/lib/creative-studios'
+import { studioSearch } from '@opengencanvas/client/lib/creative-studios'
 import { marketingToolMessages as copy } from '@/i18n/messages/marketing-tools'
 
 const scopeId = 'team:shop'

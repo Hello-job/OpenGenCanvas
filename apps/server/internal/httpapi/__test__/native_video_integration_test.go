@@ -11,8 +11,8 @@ import (
 
 	"github.com/riverqueue/river"
 
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
 )
 
 const nativeVideoTestKey = "native-credential-fixture"

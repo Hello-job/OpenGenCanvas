@@ -1,5 +1,5 @@
-import type { components } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 
 export type GoogleLink = components['schemas']['GoogleLink']
 export type AuthOptions = components['schemas']['AuthOptions']
@@ -17,7 +17,7 @@ export function beginGoogle(intent: 'login' | 'bind', signal: AbortSignal) {
     )
   // Serialize the first cookie creation across tabs; subsequent requests reuse it.
   return navigator.locks
-    ? navigator.locks.request('openmera.google.challenge', { signal }, request)
+    ? navigator.locks.request('opengencanvas.google.challenge', { signal }, request)
     : request()
 }
 export const completeGoogle = (intent: 'login' | 'bind', credential: string) =>

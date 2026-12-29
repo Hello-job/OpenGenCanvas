@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"slices"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 type coverageRule struct {

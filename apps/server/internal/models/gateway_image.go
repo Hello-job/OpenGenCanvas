@@ -8,7 +8,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/newapi"
 )
 
 const GatewayImageModel = "gemini-2.5-flash-image"

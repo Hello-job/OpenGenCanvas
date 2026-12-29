@@ -1,7 +1,7 @@
 import { mediaReferenceMessages } from '@/i18n/messages/media-references'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { ImageLibraryDialog } from '@/components/platform/image-library-dialog'
-import { AddImageIcon } from '@openmera/ui/components/icons/product-icons'
+import { AddImageIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -10,10 +10,10 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useRef, useState, type ReactNode } from 'react'
 import { FolderOpen, Star, RotateCcw, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import type { useImageToolReferences } from '@/lib/media/hooks/use-image-tool-references'
 import { ReferenceThumbnail } from './reference-thumbnail'
 

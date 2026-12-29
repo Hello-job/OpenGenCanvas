@@ -7,7 +7,7 @@ import { ScriptAssetImageCell } from '@/pages/canvas/components/nodes/script/ass
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { scriptImageDragType } from '@/pages/canvas/editor/script/image-binding'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 let root: Root, host: HTMLDivElement, cleanup: (() => void) | undefined
 beforeEach(() => {

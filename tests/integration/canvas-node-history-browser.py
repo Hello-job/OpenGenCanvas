@@ -11,7 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 WEB = 'http://127.0.0.1:3133'
-HEADERS = {'Origin': WEB, 'X-OpenMera-Request': '1'}
+HEADERS = {'Origin': WEB, 'X-OpenGenCanvas-Request': '1'}
 
 
 def read(request, path):
@@ -174,7 +174,7 @@ elif __name__ == '__main__':
                 verify_kind(page, media_kind, Path('/tmp'))
             except Exception:
                 print(page.url, page.locator('body').inner_text()[-1200:], flush=True)
-                page.screenshot(path='/tmp/openmera-node-history-failed.png')
+                page.screenshot(path='/tmp/opengencanvas-node-history-failed.png')
                 raise
             page.close()
         browser.close()

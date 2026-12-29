@@ -9,16 +9,16 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 const reverseVideoInstruction = "观察实际收到的视频或按时间排序的画面，提炼一段可直接用于视频生成的中文提示词。" +

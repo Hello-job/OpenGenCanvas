@@ -6,10 +6,10 @@ import {
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { listScopes } from '@openmera/client/services/api/teams'
-import { CreditLedger } from '@openmera/ui/components/credits/credit-ledger'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { listScopes } from '@opengencanvas/client/services/api/teams'
+import { CreditLedger } from '@opengencanvas/ui/components/credits/credit-ledger'
 import type { User } from '@/lib/auth'
 export function CreditsPage({ user, scopeId }: { user: User; scopeId?: string }) {
   const navigate = useNavigate()

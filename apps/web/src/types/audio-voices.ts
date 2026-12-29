@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 export type AudioVoice = components['schemas']['AudioVoice']
 export type VoiceCloneInput = components['schemas']['AudioVoiceCloneInput']
 export type VoicePreviewInput = components['schemas']['AudioVoicePreviewInput']

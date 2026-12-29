@@ -1,13 +1,13 @@
 import { agentMessages } from '@/i18n/messages/agent'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { getAgentRequest, submitAgentRun } from '@/pages/agent/services/agent'
 import {
   acceptanceUnknown,
   pendingAgentKey,
   readPendingAgent,
 } from '@/pages/agent/session/submission'
-import type { AgentInput, AgentRun, AgentPromptPart } from '@openmera/client/types/agent'
+import type { AgentInput, AgentRun, AgentPromptPart } from '@opengencanvas/client/types/agent'
 import { renderAgentPrompt, agentImages, validAgentImageOrder } from '@/pages/agent/utils/composer'
 
 export function useAgentSubmission(

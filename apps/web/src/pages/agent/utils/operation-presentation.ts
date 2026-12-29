@@ -2,7 +2,7 @@
 import { stepTitle } from '@/pages/agent/utils/presentation'
 import { toolSummary } from '@/pages/agent/utils/timeline'
 import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
-import type { AgentMediaRequest, AgentCanvasOperation } from '@openmera/client/types/agent'
+import type { AgentMediaRequest, AgentCanvasOperation } from '@opengencanvas/client/types/agent'
 
 const reads = ['get_', 'read_', 'list_', 'canvas_get_', 'canvas_read_', 'studio_read_']
 

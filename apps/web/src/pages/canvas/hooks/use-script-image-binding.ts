@@ -7,8 +7,8 @@ import {
   resetScriptCharacterImage,
   type ScriptImageTarget,
 } from '@/pages/canvas/editor/script/image-binding'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
-import { APIError } from '@openmera/client/services/api/auth'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 
 export function useScriptImageBinding(nodeId: string, target: ScriptImageTarget) {
   const editor = useCanvasEditor(),

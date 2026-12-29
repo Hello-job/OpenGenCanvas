@@ -1,6 +1,6 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { ArrowUp, ScanFace, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
 import { EmotionControls } from './emotion-controls'
 import { EmotionCharacterChip } from './emotion-character-chip'

@@ -1,5 +1,5 @@
 import type { JSONContent } from '@tiptap/core'
-import type { AgentPromptPart, CreativeSkill, AgentFile } from '@openmera/client/types/agent'
+import type { AgentPromptPart, CreativeSkill, AgentFile } from '@opengencanvas/client/types/agent'
 
 export function agentImages(parts: AgentPromptPart[], order?: string[]) {
   const byId = new Map<string, Extract<AgentPromptPart, { type: 'image' }>>()

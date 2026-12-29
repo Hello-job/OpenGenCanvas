@@ -10,7 +10,7 @@ import type {
   AgentRunDetail,
   AgentPromptPart,
   AgentMediaOptions,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 export type AgentConversationDraft = Pick<
   AgentInput,

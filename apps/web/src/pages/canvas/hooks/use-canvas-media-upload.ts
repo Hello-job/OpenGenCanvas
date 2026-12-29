@@ -1,4 +1,4 @@
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import { useReactFlow } from '@xyflow/react'

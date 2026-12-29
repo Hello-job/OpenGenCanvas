@@ -1,9 +1,9 @@
 import { useEffect, type ReactNode } from 'react'
-import { registerCreditConfirmation } from '@openmera/client/services/api/auth'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { ConfirmationDialog } from '@openmera/ui/components/ui/confirmation-dialog'
-import { ConfirmationContext } from '@openmera/ui/hooks/use-app-confirmation'
-import { useConfirmation } from '@openmera/ui/hooks/use-confirmation'
+import { registerCreditConfirmation } from '@opengencanvas/client/services/api/auth'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { ConfirmationDialog } from '@opengencanvas/ui/components/ui/confirmation-dialog'
+import { ConfirmationContext } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { useConfirmation } from '@opengencanvas/ui/hooks/use-confirmation'
 
 export function ConfirmationProvider({ children }: { children: ReactNode }) {
   const confirmation = useConfirmation()

@@ -1,12 +1,12 @@
 import { imageTemplateMessages as messages } from '@/i18n/messages/image-templates'
 import { Plus, Trash2, Info } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { Input, Textarea } from '@/components/ui/beui/input'
 
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import type { ImageTemplateVariable } from '@openmera/client/types/image-creations'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import type { ImageTemplateVariable } from '@opengencanvas/client/types/image-creations'
 
 export function TemplateVariablesEditor({
   value,

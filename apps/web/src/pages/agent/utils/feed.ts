@@ -8,7 +8,7 @@ import type {
   AgentMediaRequest,
   AgentCanvasOperation,
   AgentInteraction,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 export type AgentFeedRecord = {
   id: string
@@ -138,6 +138,21 @@ export function agentFeed(
       records.push({ ...item, role: approval || failed ? 'assistant' : 'tool', operation })
       continue
     }
+    // These proposals were rejected before submission. The agent can correct
+    // them internally. Actual request and canvas receipts take priority above.
+    if (
+      step.outcome === 'error' &&
+      step.errorCode === 'invalid_tool_arguments' &&
+      ['generate_media', 'generate_media_batch'].includes(step.name) &&
+      step.result?.details?.issues?.some((issue) => issue.rule === 'image_size')
+    )
+      continue
+    if (
+      step.outcome === 'error' &&
+      step.errorCode === 'canvas_revision_changed' &&
+      ['canvas_apply_ops', 'canvas_arrange_nodes'].includes(step.name)
+    )
+      continue
     const artifactId = (step.result?.details as Record<string, unknown> | undefined)?.artifactId
     if (typeof artifactId === 'string' && artifacts.has(artifactId)) {
       if (!displayedArtifacts.has(artifactId)) {

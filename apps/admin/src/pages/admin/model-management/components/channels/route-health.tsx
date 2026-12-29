@@ -1,6 +1,6 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import type { components } from '@openmera/contracts'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import type { components } from '@opengencanvas/contracts'
 import type { useRouteHealth } from '../../hooks/use-route-health'
 
 const causes: Record<string, string> = {

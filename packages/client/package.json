@@ -1,5 +1,5 @@
 {
-  "name": "@openmera/client",
+  "name": "@opengencanvas/client",
   "private": true,
   "type": "module",
   "exports": {
@@ -24,6 +24,8 @@
     "./lib/product-set/examples": "./src/lib/product-set/examples.ts",
     "./lib/product-set/options": "./src/lib/product-set/options.ts",
     "./lib/product-set/tools": "./src/lib/product-set/tools.ts",
+    "./services/browser-errors": "./src/services/browser-errors.ts",
+    "./services/browser-storage-upgrade": "./src/services/browser-storage-upgrade.ts",
     "./services/api/auth": "./src/services/api/auth.ts",
     "./services/api/commerce": "./src/services/api/commerce.ts",
     "./services/api/credits": "./src/services/api/credits.ts",
@@ -43,7 +45,7 @@
     "./lib/auth/login-redirect": "./src/lib/auth/login-redirect.ts"
   },
   "dependencies": {
-    "@openmera/contracts": "workspace:*",
+    "@opengencanvas/contracts": "workspace:*",
     "react": "19.3.1"
   },
   "devDependencies": {

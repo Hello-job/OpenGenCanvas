@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { callLogMessages as messages } from '@/i18n/messages/call-logs'
 import { duration } from '../../utils/format'
 

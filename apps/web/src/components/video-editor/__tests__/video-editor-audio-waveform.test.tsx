@@ -2,7 +2,7 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
-import { TooltipProvider } from '@openmera/ui/components/ui/beui/tooltip'
+import { TooltipProvider } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { AudioClipWaveform } from '../components/timeline/audio-clip-waveform'
 import { EditTimeline } from '../components/timeline/edit-timeline'
 import { TimelineClip } from '../components/timeline/timeline-clip'
@@ -542,7 +542,7 @@ it('moves an audio clip from its waveform or gain line and keeps vertical gain a
   }
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))
 

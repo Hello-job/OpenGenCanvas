@@ -1,4 +1,4 @@
-import type { ImageToolInput } from '@openmera/client/types/image-tool'
+import type { ImageToolInput } from '@opengencanvas/client/types/image-tool'
 
 export function imageCreationInputKey(value: ImageToolInput) {
   return JSON.stringify({

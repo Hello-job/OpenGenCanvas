@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"strconv"
 
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/metering"
 )
 
 // Image input and text input have different prices, including on cache hits.

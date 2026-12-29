@@ -4,8 +4,8 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useBlocker } from '@tanstack/react-router'
 import { TeamDialog } from '@/pages/teams/components/overview/team-dialog'
-import { PanelNavigationGuardContext } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { ConfirmationProvider } from '@openmera/ui/components/ui/confirmation-provider'
+import { PanelNavigationGuardContext } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { ConfirmationProvider } from '@opengencanvas/ui/components/ui/confirmation-provider'
 
 vi.mock('@tanstack/react-router', () => ({ useBlocker: vi.fn<typeof useBlocker>() }))
 let host: HTMLDivElement

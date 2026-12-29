@@ -11,12 +11,12 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/scope"
 )
 
 type MediaSelection struct {
@@ -249,8 +249,8 @@ func mediaDefinitions() []toolDefinition {
 				"permitted. " +
 				"Respect locked image ratio and resolution when present. " +
 				"Omit locked parameters. The server applies them to new and existing image nodes. " +
-				"Match image prompt composition to the supplied selected settings; " +
-				"do not invent different dimensions from skill defaults or creative assumptions. " +
+				"For models with imageRatios, set parameters.ratio for each new image " +
+				"(optional parameters.resolution), or supply parameters.size in WIDTHxHEIGHT pixels. " +
 				"Set name to the image purpose or shot title when creating an output; " +
 				"existing node names are preserved. " +
 				"Include name on EVERY batch item, not just the first image. " +
@@ -288,7 +288,7 @@ func mediaDefinitions() []toolDefinition {
 		{
 			"generate_media_batch", "批量生成媒体",
 			"Generate independent outputs together, one item per image with its " +
-				"own name and prompt. " +
+				"own name, prompt and planned parameters.ratio or exact parameters.size for models with imageRatios. " +
 				"All items are prepared atomically, share one manual approval and run " +
 				"concurrently within limits. " +
 				"Returns after every item settles and canvas results save. Never " +
@@ -323,7 +323,7 @@ func (s *Service) mediaTool(tx *gorm.DB, r *Run, step *Step, name string, args j
 			return nil, "", e
 		}
 		if req.GenerationTaskID != nil {
-			task, e := s.Media.Get(tx.Statement.Context, r.UserID, *req.GenerationTaskID)
+			task, e := s.Media.GetTx(tx, r.UserID, *req.GenerationTaskID)
 			if e != nil {
 				return nil, "", e
 			}
@@ -585,10 +585,11 @@ func (s *Service) proposeMedia(tx *gorm.DB, r *Run, step *Step, args json.RawMes
 	if e := tx.Model(&MediaRequest{}).Where("run_id = ?", r.ID).Count(&count).Error; e != nil {
 		return nil, "", e
 	}
-	policy, e := s.policyForRun(*r)
-	if e != nil {
+	var snap snapshot
+	if e := s.Models.OpenExecution(r.ID, r.EncryptedSnapshot, &snap); e != nil {
 		return nil, "", e
 	}
+	policy := runPolicy(snap)
 	if count >= int64(policy.Task.AgentMediaRequests) {
 		return nil, "media_request_limit", nil
 	}
@@ -625,28 +626,24 @@ func (s *Service) proposeMedia(tx *gorm.DB, r *Run, step *Step, args json.RawMes
 	if model == nil || model.Revision != selection.Revision {
 		return nil, "media_model_changed", nil
 	}
-	parameters := map[string]any{}
-	for _, field := range model.Fields {
-		parameters[field.Key] = field.Default
-	}
+	var nodeParams map[string]any
 	if target != nil && target.Data.Generation != nil {
-		for key, value := range target.Data.Generation.Parameters {
-			parameters[key] = value
-		}
+		nodeParams = target.Data.Generation.Parameters
 	}
-	for key, value := range in.Parameters {
-		if _, ok := parameters[key]; !ok {
-			return nil, "invalid_tool_arguments", nil
-		}
-		// An existing image node owns its background even if the tool supplies a default.
-		if in.Kind == "image" && key == "background" && target != nil && target.Data.Generation != nil {
-			if _, configured := target.Data.Generation.Parameters[key]; configured {
-				continue
-			}
-		}
-		parameters[key] = value
+	_, configuredSize := nodeParams["size"]
+	overrides, valid := imageSizingFor(*model).resolve(in.Parameters, snap.RequireImageSize && !configuredSize)
+	if !valid {
+		const code = "invalid_tool_arguments"
+		issue := toolIssue{Path: "/parameters", Rule: "image_size",
+			Message: "Missing or incompatible image dimensions."}
+		return toolErrorDetails(code, []toolIssue{issue},
+			"Nothing submitted. For each new image choose parameters.ratio from its model's imageRatios "+
+				"or supply parameters.size in pixels. Correct all items and resubmit together."), code, nil
 	}
-	applyImageParameters(in.Kind, *selection, parameters)
+	parameters, valid := mergeMediaParameters(in.Kind, model, *selection, nodeParams, overrides)
+	if !valid {
+		return nil, "invalid_tool_arguments", nil
+	}
 	// Validate now for the review card, then again on approval under the config lock.
 	execution,
 		e := s.Models.WithDB(tx).ResolveExecution(tx.Statement.Context,
@@ -1177,4 +1174,29 @@ func (s *Service) applyMediaFollowup(tx *gorm.DB, r *Run, source *MediaRequest,
 		}
 	}
 	return "", nil
+}
+
+func mergeMediaParameters(kind string, model *models.PublicModel, selection MediaSelection,
+	nodeParams, overrides map[string]any) (map[string]any, bool) {
+	parameters := map[string]any{}
+	for _, field := range model.Fields {
+		parameters[field.Key] = field.Default
+	}
+	for key, value := range nodeParams {
+		parameters[key] = value
+	}
+	for key, value := range overrides {
+		if _, ok := parameters[key]; !ok {
+			return nil, false
+		}
+		// An existing image node owns its background even if the tool supplies a default.
+		if kind == "image" && key == "background" {
+			if _, configured := nodeParams[key]; configured {
+				continue
+			}
+		}
+		parameters[key] = value
+	}
+	applyImageParameters(kind, selection, parameters)
+	return parameters, true
 }

@@ -1,23 +1,23 @@
 import { Clock3, Settings2, Video, Volume2, VolumeX } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { ParameterControl } from '@/pages/canvas/components/parameter-control'
-import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
+import { RatioSymbol } from '@opengencanvas/ui/components/ui/ratio-symbol'
 import { InlineSlider } from '@/components/ui/beui/range-slider-inline'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   parameterLabel,
   type GenerationSettings,
   type ParameterField,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 
 const outputKeys = ['resolution', 'duration', 'ratio', 'audio']
 const ratioOrder = ['1:1', '21:9', '16:9', '4:3', '3:4', '9:16']

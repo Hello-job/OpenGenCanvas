@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ModelTemplate, GenerationSettings } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate, GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
 import type { VideoAsset } from '@/types/video-tool'
 import {
   sourceVideoIssue,

@@ -1,10 +1,12 @@
 import { createStore } from 'zustand/vanilla'
-import type { ImageTaskInput } from '@openmera/client/types/image-generation'
+import type { ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 
 export type ImageSubmission = {
   input: ImageTaskInput
   pending: boolean
   error?: string
+  errorCode?: string
+  quotedAmount?: string
   retryable?: boolean
 }
 

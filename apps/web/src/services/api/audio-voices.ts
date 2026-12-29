@@ -1,5 +1,5 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
 import type {
   AudioVoice,
   VoiceCloneInput,
@@ -7,7 +7,7 @@ import type {
   VoiceSampleInput,
   VoiceSample,
 } from '@/types/audio-voices'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 export const listAudioVoices = (modelId: string, signal?: AbortSignal) =>
   accountRequest<{ voices: AudioVoice[] }>(
     `audio-voices?modelId=${encodeURIComponent(modelId)}`,
@@ -35,7 +35,7 @@ export async function uploadVoiceSample(input: VoiceSampleInput, blob: Blob): Pr
     method: 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: form,
   })
   if (!response.ok) {

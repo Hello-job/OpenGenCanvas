@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 type ImageOutput struct {

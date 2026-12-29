@@ -1,5 +1,5 @@
-import type { AgentStep } from '@openmera/client/types/agent'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
+import type { AgentStep } from '@opengencanvas/client/types/agent'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 
 const labels: Record<string, string> = {
   director_read_scene: '读取当前场景',

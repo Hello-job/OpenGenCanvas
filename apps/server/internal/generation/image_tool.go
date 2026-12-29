@@ -8,13 +8,13 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/credits"
 	"strings"
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
 )
 
 const ImageToolSource = "image-generator"

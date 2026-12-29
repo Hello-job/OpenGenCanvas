@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/pressly/goose/v3"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/database"
 )
 
 func TestChatConfigurationMigrationPreservesMedia(t *testing.T) {
@@ -20,7 +20,7 @@ func TestChatConfigurationMigrationPreservesMedia(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL is required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated test database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)

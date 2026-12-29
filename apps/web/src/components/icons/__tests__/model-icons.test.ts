@@ -1,6 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { modelIconSource } from '@openmera/client/lib/models/icons'
+import { modelIconSource } from '@opengencanvas/client/lib/models/icons'
 
 describe('model icon mapping', () => {
   it('covers the shipped LLM, image, video and audio catalogues with local assets', () => {

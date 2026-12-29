@@ -1,4 +1,4 @@
-import { FieldError } from '@openmera/ui/components/ui/field-error'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
 import {
   Children,
   isValidElement,
@@ -13,8 +13,8 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
-import { cn } from '@openmera/ui/lib/utils'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type Option = ComponentProps<'option'>
 type FormSelectProps = Omit<

@@ -1,4 +1,4 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { ScriptPromptDraftContext } from '@/pages/canvas/hooks/use-script-prompt-drafts'
 import { scriptFieldClass } from '@/constants/canvas/script'

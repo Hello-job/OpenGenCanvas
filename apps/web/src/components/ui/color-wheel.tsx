@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type KeyboardEvent } from 'react'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { colorWheelSwatches as SWATCHES } from '@/constants/group-palette'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const spectrum =
   'bg-[conic-gradient(#e94457,#ee574e,#f76f45,#f9953f,#f6c138,#dcdb36,#b5e937,#82ef41,#46f557,#1af379,#10f0ad,#0cedd9,#18dee8,#27caf6,#32affb,#3f94fe,#5579ff,#705efe,#9650fa,#c14cf2,#e347e2,#f246c1,#f746a4,#ef467e,#e94457)]'

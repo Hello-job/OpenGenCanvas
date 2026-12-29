@@ -2,7 +2,7 @@ package canvas
 
 import (
 	"gorm.io/gorm"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 // GenerationHistoryNode authorizes the canvas and returns only the saved identity

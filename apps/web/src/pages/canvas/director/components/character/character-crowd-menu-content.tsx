@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { DropdownMenuSubContent } from '@/components/ui/dropdown-menu'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 import {
   DEFAULT_DIRECTOR_CROWD_COLUMNS,

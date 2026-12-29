@@ -1,3 +1,4 @@
+import { openDraftDatabase } from './draft-database'
 import type { StudioDocument, StudioSaveInput } from '@/types/studio'
 
 export type StudioDraft = {
@@ -12,13 +13,7 @@ export type StudioDraft = {
   pending?: { input: StudioSaveInput; sequence: number }
   updatedAt: number
 }
-const open = () =>
-  new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open('openmera-studio-drafts', 1)
-    request.onupgradeneeded = () => request.result.createObjectStore('drafts', { keyPath: 'key' })
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
-  })
+const open = () => openDraftDatabase('studio-drafts')
 async function transaction<T>(
   mode: IDBTransactionMode,
   operation: (store: IDBObjectStore) => IDBRequest<T>,

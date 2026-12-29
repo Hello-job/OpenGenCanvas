@@ -1,5 +1,5 @@
 import type { CanvasDocument, CanvasNode } from './document'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { safeVectorSource } from './image/svg-source'
 import { isRecord } from './nodes/draft-data'
 import { nodePolicies } from './nodes/builtins'
@@ -9,7 +9,7 @@ export function parseClipboardNode(text: string, catalog: ModelTemplate[] = []):
   if (text.length > 200_000) return null
   try {
     const value = JSON.parse(text)
-    const n = value?.format === 'openmera-node-v1' ? value.node : null
+    const n = value?.format === 'opengencanvas-node-v1' ? value.node : null
     if (!n || typeof n.type !== 'string' || !nodePolicies.has(n.type) || typeof n.name !== 'string')
       return null
     const data = nodePolicies.get(n.type).clipboard(n.data, catalog)
@@ -112,7 +112,7 @@ export function parseClipboardGraph(
   try {
     const value = JSON.parse(text)
     if (
-      value?.format !== 'openmera-graph-v1' ||
+      value?.format !== 'opengencanvas-graph-v1' ||
       !Array.isArray(value.nodes) ||
       !Array.isArray(value.edges) ||
       !value.nodes.length ||
@@ -124,7 +124,7 @@ export function parseClipboardGraph(
     const ids = new Set<string>()
     for (const raw of value.nodes) {
       const node = parseClipboardNode(
-        JSON.stringify({ format: 'openmera-node-v1', node: raw }),
+        JSON.stringify({ format: 'opengencanvas-node-v1', node: raw }),
         catalog,
       )
       if (

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { createImageToolTasks, getImageToolRequest } from '../services/image-tool'
 import { readImageToolPending } from '@/lib/image-tool/generation'
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
-import type { ImageToolBatch, ImageToolInput } from '@openmera/client/types/image-tool'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
+import type { ImageToolBatch, ImageToolInput } from '@opengencanvas/client/types/image-tool'
 
 export function useImageToolSubmission(
   userId: string,
@@ -13,7 +13,7 @@ export function useImageToolSubmission(
   pendingContext?: string,
 ) {
   const client = useQueryClient()
-  const key = `openmera:${pendingContext ?? (typeof productSet === 'string' ? productSet : productSet ? 'product-set' : 'image-tool')}:pending:${userId}:${scopeId}`
+  const key = `opengencanvas:${pendingContext ?? (typeof productSet === 'string' ? productSet : productSet ? 'product-set' : 'image-tool')}:pending:${userId}:${scopeId}`
   const [result, setResult] = useState<ImageToolBatch>()
   const [pending, setPending] = useState<ImageToolInput | null>(null)
   const [busy, setBusy] = useState(false)

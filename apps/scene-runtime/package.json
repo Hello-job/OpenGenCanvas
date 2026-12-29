@@ -1,5 +1,5 @@
 {
-  "name": "@openmera/scene-runtime",
+  "name": "@opengencanvas/scene-runtime",
   "private": true,
   "type": "module",
   "scripts": {

@@ -14,9 +14,9 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 const creditPolicyKey = "credit_pricing"

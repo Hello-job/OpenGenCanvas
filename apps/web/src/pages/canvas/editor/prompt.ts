@@ -1,9 +1,9 @@
 import { videoReferences as videoMessages } from '@/i18n/messages/video-references'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { canConnect, type CanvasDocument, type CanvasNode } from './document'
 import { removeEdges } from './commands'
 import { inferPromptReferences } from './prompt-inference'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 export type PromptPart = components['schemas']['CanvasPromptPart']
 export type PromptReference = { node: CanvasNode; label: string; placeholder: string }
@@ -39,7 +39,20 @@ export function renderPrompt(parts: PromptPart[], references: PromptReference[])
 }
 
 export function promptParts(node: CanvasNode, references: PromptReference[] = []): PromptPart[] {
-  return node.data.promptParts ?? inferPromptReferences(node.data.prompt, references)
+  const parts = node.data.promptParts
+  if (!parts) return inferPromptReferences(node.data.prompt, references)
+  // Agent prefixes store their separator as a separate part (formerly a newline).
+  // Typed breaks belong to the body text and must survive editing.
+  for (let i = 1; parts[i - 1]?.type === 'reference'; i += 2) {
+    const separator = parts[i]
+    const body = parts[i + 1]
+    if (separator?.type !== 'text' || !body) break
+    if (body.type === 'text' && (separator.text === '\n' || separator.text === ' ')) {
+      return [...parts.slice(0, i), { type: 'text', text: ' ' + body.text }, ...parts.slice(i + 2)]
+    }
+    if (separator.text !== ' ') break
+  }
+  return parts
 }
 
 // Edges own ordering. Parts own the positions of mentions in the sentence. Both commit together.

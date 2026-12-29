@@ -1,6 +1,6 @@
 package agent
 
-import "openmera.local/server/internal/canvas"
+import "opengencanvas.local/server/internal/canvas"
 
 // Preserve explicit reference order, then include only one-hop neighbors. Never
 // traverse through a neighbor into the rest of the canvas.

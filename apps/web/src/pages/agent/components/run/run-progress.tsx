@@ -5,12 +5,12 @@ import { AgentOperationDetails } from '@/pages/agent/components/run/agent-operat
 import { RecoveredToolHistory } from '@/pages/agent/components/run/recovered-tool-history'
 import { executionProgress, type ExecutionRow } from '@/pages/agent/utils/execution-progress'
 import { recoveredToolSteps } from '@/pages/agent/utils/tool-recovery'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type {
   AgentRunDetail,
   AgentMediaRequest,
   AgentCanvasOperation,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 function ProgressRow({ row, stale }: { row: ExecutionRow; stale: boolean }) {
   const id = useId()

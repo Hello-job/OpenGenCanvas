@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "baseUrl": "https://openrouter.ai/api/v1",
+  "provider": "openai-compatible",
+  "models": [
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "GPT-4.1 mini",
+      "upstreamModel": "openai/gpt-4.1-mini",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://openrouter.ai/openai/gpt-4.1-mini",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "GPT-4.1",
+      "upstreamModel": "openai/gpt-4.1",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://openrouter.ai/openai/gpt-4.1",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "Claude Sonnet 4.6",
+      "upstreamModel": "anthropic/claude-sonnet-4.6",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://openrouter.ai/anthropic/claude-sonnet-4.6",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "Gemini 3.5 Flash",
+      "upstreamModel": "google/gemini-3.5-flash",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://openrouter.ai/google/gemini-3.5-flash",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    }
+  ]
+}

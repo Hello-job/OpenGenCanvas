@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectTrigger,

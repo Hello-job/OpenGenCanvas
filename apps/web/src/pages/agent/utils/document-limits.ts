@@ -1,4 +1,4 @@
-import type { AgentDocumentLimits } from '@openmera/client/types/agent'
+import type { AgentDocumentLimits } from '@opengencanvas/client/types/agent'
 import { agentMessages } from '@/i18n/messages/agent'
 
 export function documentLimitError(

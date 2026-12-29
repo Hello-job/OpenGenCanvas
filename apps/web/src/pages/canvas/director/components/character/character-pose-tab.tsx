@@ -1,12 +1,12 @@
 import { MousePointer2, RotateCcw } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Slider } from '@/pages/canvas/director/components/slider'
 import type { DirectorCharacterPoseId, DirectorSceneObject } from '@/types/director'
 import { directorCharacterPoses } from '@/pages/canvas/director/model-library/character-models'
 import { getDirectorCharacterPose } from '@/pages/canvas/director/presets/pose-presets'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const poseControlGroups = [
   {

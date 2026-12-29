@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function TableScrollRegion({
   label,

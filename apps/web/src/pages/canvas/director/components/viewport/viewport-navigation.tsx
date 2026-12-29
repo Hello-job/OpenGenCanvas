@@ -3,7 +3,7 @@ import { RotateCcw } from 'lucide-react'
 import { useEffect, type ComponentRef, type RefObject } from 'react'
 import { Euler, OrthographicCamera, PerspectiveCamera, Vector3 } from 'three'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DEFAULT_DIRECTOR_VIEW_SNAPSHOT,
   DIRECTOR_VIEW_TARGET,

@@ -2,11 +2,11 @@
 import { act, useState } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ConfirmationProvider } from '@openmera/ui/components/ui/confirmation-provider'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { ConfirmationProvider } from '@opengencanvas/ui/components/ui/confirmation-provider'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 
 let host: HTMLDivElement
 let root: Root

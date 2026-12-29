@@ -12,8 +12,8 @@ import (
 	"net/http"
 	"strings"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 type miniMaxResponse struct {

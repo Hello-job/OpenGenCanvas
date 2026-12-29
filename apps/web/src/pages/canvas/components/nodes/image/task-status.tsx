@@ -4,24 +4,42 @@ import { useCanvasEditor, useCanvasNodeWritable } from '@/pages/canvas/component
 import { useImageNodeTask } from '@/pages/canvas/hooks/use-canvas-image-data'
 import { taskErrorMessage, taskLabel, isActiveTask } from '@/pages/canvas/editor/image/generation'
 import { ImageGenerationContext } from './execution-context'
+import { NodeCreditShortfall } from '../node-credit-shortfall'
 import { BlueFlow } from '@/pages/canvas/components/blue-flow'
 import { PaintTarget, paintTaskKey } from '@/pages/canvas/components/crew/targets'
 import { ImageGeneration } from '@/components/ui/beui/image-generation'
 import { RotateCcw, Square } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import { isMediaTaskActionActive, mediaTaskActionLabel } from '@/lib/media/task-actions'
 import { requestMediaTaskAction } from '@/services/api/media-task-actions'
 
 // Shared by image, video, audio, and storyboard image nodes.
-export function ImageTaskStatus({ nodeId }: { nodeId: string }) {
+export function ImageTaskStatus({ nodeId, emptyMedia }: { nodeId: string; emptyMedia?: boolean }) {
   const editor = useCanvasEditor()
   const generation = useContext(ImageGenerationContext)
   const task = useImageNodeTask(editor, nodeId)
   const selected = useStore(editor.session, (state) => state.selectedId === nodeId)
   const writable = useCanvasNodeWritable(nodeId)
   const submission = useStore(editor.images.state, (s) => s.submissions[nodeId])
+  if (
+    emptyMedia &&
+    submission?.errorCode === 'credit_insufficient' &&
+    !submission.retryable &&
+    !submission.pending &&
+    !isActiveTask(task)
+  ) {
+    return (
+      <NodeCreditShortfall
+        key={submission.input.requestId}
+        scopeId={submission.input.scopeId}
+        amount={submission.quotedAmount}
+        hasHistory={!!task}
+        onClose={() => editor.images.dismissShortfall(nodeId, submission.input.requestId)}
+      />
+    )
+  }
   const status = submission?.pending
     ? '提交中'
     : task && task.status !== 'succeeded'

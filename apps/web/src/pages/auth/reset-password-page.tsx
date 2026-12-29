@@ -1,7 +1,7 @@
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import { AccountAccessLayout } from '@/layouts/account-access-layout'
 import { SignUp } from '@/pages/auth/components/easyui/sign-up'
 

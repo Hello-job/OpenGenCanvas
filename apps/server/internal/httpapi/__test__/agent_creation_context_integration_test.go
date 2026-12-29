@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent"
 )
 
 func exerciseStandaloneCreation(t *testing.T, ctx context.Context, service *agent.Service,

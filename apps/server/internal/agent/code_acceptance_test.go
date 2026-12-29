@@ -55,7 +55,7 @@ func harnessRoot(t *testing.T, f *orchestrationFixture) Run {
 }
 
 func harnessProgram(revision int64, newline bool) map[string]any {
-	text := "OpenMera orchestration OK"
+	text := "OpenGenCanvas workflow OK"
 	// The baseline is exactly 25 bytes; the original live regression added byte 26.
 	if newline {
 		text += "\n"

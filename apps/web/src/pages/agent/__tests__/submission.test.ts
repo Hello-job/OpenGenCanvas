@@ -4,7 +4,7 @@ import {
   pendingAgentKey,
   readPendingAgent,
 } from '@/pages/agent/session/submission'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 
 const input = {
   requestId: 'request-1',

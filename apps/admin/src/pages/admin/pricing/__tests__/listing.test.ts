@@ -7,7 +7,7 @@ import {
   preferredStrategy,
 } from '../utils/listing'
 import { newOffer } from '../utils/listing-rules'
-import type { CreditPriceModel } from '@openmera/client/types/credits'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
 const item = {
   model: { id: 'binding', revision: 'v1', kind: 'image', fields: [] },
   actions: ['generation'],

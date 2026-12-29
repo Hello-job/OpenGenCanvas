@@ -1,15 +1,19 @@
 import { Route, Waypoints } from 'lucide-react'
 import { useState } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { DIRECTOR_CAMERA_MOTION_PRESETS } from '@/pages/canvas/director/presets/camera-motion-presets'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 

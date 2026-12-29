@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 
 export function MediaToolDialog({
   title,

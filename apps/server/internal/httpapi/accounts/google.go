@@ -7,11 +7,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/httpapi/transport"
 )
 
-const googleCookie = "openmera_google_challenge"
+const googleCookie = "opengencanvas_google_challenge"
 
 func registerGoogle(api *gin.RouterGroup, s *auth.Service, authenticated gin.HandlerFunc) {
 	limited := func(c *gin.Context) {

@@ -1,4 +1,4 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import {
   ArrowUpRight,
@@ -12,11 +12,11 @@ import {
   Type,
   Undo2,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input } from '@openmera/ui/components/ui/input'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { formatVideoTime, resolveVideoFrameTime } from '@/lib/media/video/frame'
 import type { VideoAsset } from '@/types/video-tool'
 import {

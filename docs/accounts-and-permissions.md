@@ -27,8 +27,8 @@ make admin-recover ADMIN_EMAIL=you@example.com
 Compose 部署对应命令：
 
 ```sh
-docker compose exec server openmera admin init --email you@example.com
-docker compose exec server openmera admin recover --email you@example.com
+docker compose exec server opengencanvas admin init --email you@example.com
+docker compose exec server opengencanvas admin recover --email you@example.com
 ```
 
 自动化部署可使用 `--password-file /run/secrets/admin_password`，文件必须为普通文件且权限为 `0600` 或 `0400`。容器中需确保运行用户可读。不会从命令行密码参数、公开 HTTP 接口或内置密码初始化。
@@ -86,7 +86,7 @@ Start 请求中间件在 SSR 前向 Go 查询会话；客户端导航通过 Star
 - Argon2id：19 MiB 内存、2 次迭代、并行度 1、16 字节随机盐、32 字节哈希；每个 API 进程最多同时执行 4 个密码哈希，限制内存峰值。
 - 256-bit 随机会话令牌；PostgreSQL 保存 SHA-256 哈希，固定 7 天过期，不在浏览器持久化存储 JWT。
 - Cookie：`HttpOnly`、`SameSite=Lax`、`Path=/`、不设 Domain；`PUBLIC_URL` 为 HTTPS 时设 `Secure`。除 localhost/loopback 外，PUBLIC_URL 必须为 HTTPS。
-- 所有账户/管理写请求要求 `Origin` 与 `PUBLIC_URL` 完全一致，同时使用 JSON 和 `X-OpenMera-Request: 1`；不开放 CORS。登录和登出也受同样保护。
+- 所有账户/管理写请求要求 `Origin` 与 `PUBLIC_URL` 完全一致，同时使用 JSON 和 `X-OpenGenCanvas-Request: 1`；不开放 CORS。登录和登出也受同样保护。
 - 登录与改密表单声明 POST，服务端初始 HTML 禁用凭据输入和提交，React 接管后才启用。页面沿用受同源校验保护的 JSON 提交。
 - 请求体最多 8 KiB，拒绝未知 JSON 字段；日志不包含请求体、Cookie、密码、令牌或邮件内容。
 - PostgreSQL 共享限流窗口 15 分钟：登录每来源 IP 60 次、每邮箱 10 次；找回每 IP 10 次、每邮箱实际处理最多 3 次；兑换重置链接每 IP 30 次；改密码每账户 10 次。没有永久锁定，窗口到期恢复。成功登录时清理过期会话、链接和限流记录；高流量公开部署后需增加周期清理与网关限流。

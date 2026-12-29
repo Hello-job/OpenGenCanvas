@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it, vi } from 'vitest'
 import { MediaGenerationPreview } from '@/pages/agent/components/media/media-generation-preview'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 it('replaces four canvas loaders with real thumbnails and preserves the disclosure choice across completion', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })

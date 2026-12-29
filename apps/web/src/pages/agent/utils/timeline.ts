@@ -1,5 +1,5 @@
 import { agentErrorMessage, publicText } from '@/pages/agent/utils/presentation'
-import type { AgentRunDetail, AgentStep } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 export function responseForStep(detail: AgentRunDetail, step: AgentStep) {
   const direct = detail.messages.find(

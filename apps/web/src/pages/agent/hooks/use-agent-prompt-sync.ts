@@ -2,7 +2,7 @@ import { agentMessages } from '@/i18n/messages/agent'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { Editor } from '@tiptap/core'
 import { agentContent, agentImages, readAgentContent } from '@/pages/agent/utils/composer'
-import type { AgentFile, AgentPromptPart, CreativeSkill } from '@openmera/client/types/agent'
+import type { AgentFile, AgentPromptPart, CreativeSkill } from '@opengencanvas/client/types/agent'
 
 type PromptValue = { parts: string; skill: string; order: string }
 type PromptSyncOptions = {

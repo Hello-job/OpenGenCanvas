@@ -6,7 +6,7 @@ import {
   webHref,
   webLoginPath,
   adminHref,
-} from '@openmera/client/lib/auth/login-redirect'
+} from '@opengencanvas/client/lib/auth/login-redirect'
 
 it('preserves scoped workbench links, admin deep links and connector authorization destinations', () => {
   for (const path of [

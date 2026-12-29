@@ -1,5 +1,5 @@
 import { RunIssueCard } from '../conversation/run-issue-card'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { agentMessages } from '@/i18n/messages/agent'
 
 export function ContextLimitCard({

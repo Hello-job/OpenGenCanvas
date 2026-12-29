@@ -13,7 +13,7 @@ import {
   useState,
 } from 'react'
 import { PreviewRail, type PreviewRailItem } from '@/components/ui/beui/preview-rail'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const PREVIEW_TITLE_LENGTH = 56
 const PREVIEW_DESCRIPTION_LENGTH = 88

@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useVideoToolSubmission } from '@/lib/video-tool/hooks/use-video-tool-submission'
 import { createVideoToolTask, getVideoToolRequest } from '@/lib/video-tool/services/video-tool'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { VideoToolTask, VideoToolInput } from '@/types/video-tool'
 
 vi.mock('@/lib/video-tool/services/video-tool', () => ({
@@ -23,7 +23,7 @@ const input: VideoToolInput = {
   inputAssetIds: [],
   inputVideoAssetIds: [],
 }
-const storageKey = `openmera:video-tool:pending:tool-user:${input.scopeId}`
+const storageKey = `opengencanvas:video-tool:pending:tool-user:${input.scopeId}`
 const clients: QueryClient[] = []
 const roots: ReturnType<typeof createRoot>[] = []
 

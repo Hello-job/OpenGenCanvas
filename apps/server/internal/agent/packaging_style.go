@@ -4,7 +4,7 @@ import (
 	"errors"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
 // Earlier frozen packaging revisions used packaging_style to bind reference images.

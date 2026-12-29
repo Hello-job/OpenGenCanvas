@@ -1,5 +1,5 @@
 {
-  "name": "@openmera/ui",
+  "name": "@opengencanvas/ui",
   "private": true,
   "type": "module",
   "exports": {
@@ -72,7 +72,7 @@
   },
   "dependencies": {
     "@floating-ui/dom": "1.8.0",
-    "@openmera/client": "workspace:*",
+    "@opengencanvas/client": "workspace:*",
     "@radix-ui/react-dialog": "1.3.1",
     "@radix-ui/react-popover": "1.3.1",
     "@tanstack/react-query": "5.104.5",

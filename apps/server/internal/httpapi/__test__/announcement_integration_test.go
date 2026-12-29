@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	platformapi "openmera.local/server/internal/httpapi/platform"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func TestAnnouncementIntegration(t *testing.T) {
@@ -26,7 +26,7 @@ func TestAnnouncementIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
@@ -80,7 +80,7 @@ func TestAnnouncementIntegration(t *testing.T) {
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)

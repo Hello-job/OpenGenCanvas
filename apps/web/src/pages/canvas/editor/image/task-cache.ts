@@ -1,4 +1,4 @@
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import type { CanvasDocument } from '../document'
 import { compositionFromTask } from './layers/document'
 import { hasPinnedHistoryResult, selectedImageResult } from './outputs'

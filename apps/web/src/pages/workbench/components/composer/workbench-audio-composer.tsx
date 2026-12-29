@@ -1,18 +1,18 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { SlidersHorizontal } from 'lucide-react'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { selectModel, type GenerationSettings } from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { selectModel, type GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
 import { ParameterControl } from '@/pages/canvas/components/parameter-control'
 import { getImageToolModels } from '@/lib/image-tool/services/image-tool'
 import { prepareToolCanvas } from '@/services/api/tool-canvas'

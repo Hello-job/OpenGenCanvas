@@ -4,10 +4,10 @@ import {
   ImageIcon,
   VideoIcon,
   WorkbenchIcon,
-} from '@openmera/ui/components/icons/product-icons'
+} from '@opengencanvas/ui/components/icons/product-icons'
 import { Music, ScanFace } from 'lucide-react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
-import { cn } from '@openmera/ui/lib/utils'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { workbenchMediaMessages as messages } from '@/i18n/messages/workbench-media'
 import { creationModes, type CreationMode } from '@/lib/workbench/modes'
 import { AgentOrb } from '@/pages/agent/components/workspace/agent-orb'

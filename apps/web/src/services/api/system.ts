@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export async function getSystemStatus(
   signal?: AbortSignal,

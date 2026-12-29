@@ -419,6 +419,6 @@ it('moves an existing transition to a free cut in one undo step', async () => {
   expect(session.doc.clips).toEqual(initial.clips)
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

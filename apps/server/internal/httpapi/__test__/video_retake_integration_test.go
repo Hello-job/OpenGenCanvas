@@ -12,9 +12,9 @@ import (
 
 	"github.com/riverqueue/river"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
 )
 
 const retakeClipID = "40000400-6280-4c20-95a4-ab9b3ae36666"

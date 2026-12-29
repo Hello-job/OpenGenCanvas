@@ -12,8 +12,8 @@ import { useCanvasEditor } from '@/pages/canvas/components/context'
 import { canvasViewRegistry } from '@/pages/canvas/components/groups/registry'
 import { ToolWorkspaceContext, ActiveToolWorkspaceContext } from './workspace-context'
 import type { ToolWorkspaceOptions } from './workspace-context'
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 
 const workspaceDefinitions = canvasViewRegistry.list.flatMap((node) => node.workspaces ?? [])
 const workspaces = new Map(workspaceDefinitions.map((workspace) => [workspace.id, workspace]))

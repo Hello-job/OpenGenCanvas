@@ -2,7 +2,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
 import { RunContent } from '@/pages/agent/components/run/run-content'
-import type { AgentRunDetail, AgentStep } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 function render(
   steps: AgentStep[],

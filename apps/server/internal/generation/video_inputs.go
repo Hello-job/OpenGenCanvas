@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 func equalVideoIDs(a, b []string) bool {

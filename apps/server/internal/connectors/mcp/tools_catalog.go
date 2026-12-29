@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/connectors"
 )
 
 func registerCatalogTools(s *mcp.Server, d *connectors.Delegator) {

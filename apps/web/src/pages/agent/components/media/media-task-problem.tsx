@@ -1,8 +1,8 @@
 import { agentMessages } from '@/i18n/messages/agent'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { taskErrorMessage } from '@/pages/canvas/editor/image/generation'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 export function MediaTaskProblem({
   task,

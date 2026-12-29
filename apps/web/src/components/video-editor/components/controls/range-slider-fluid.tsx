@@ -10,10 +10,10 @@ import {
 } from 'motion/react'
 import { type ReactNode, useEffect } from 'react'
 
-import { SPRING_GLIDE, SPRING_PRESS } from '@openmera/ui/lib/beui/ease'
+import { SPRING_GLIDE, SPRING_PRESS } from '@opengencanvas/ui/lib/beui/ease'
 import { type SliderOptions, useSlider } from '@/components/video-editor/hooks/use-slider'
-import { TOUCH_GESTURE_CLASS } from '@openmera/ui/lib/beui/touch'
-import { cn } from '@openmera/ui/lib/utils'
+import { TOUCH_GESTURE_CLASS } from '@opengencanvas/ui/lib/beui/touch'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export interface FluidSliderProps extends SliderOptions {
   /** Text shown on the left of the track. */

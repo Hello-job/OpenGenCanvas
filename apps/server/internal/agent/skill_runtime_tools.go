@@ -8,11 +8,11 @@ import (
 	"unicode/utf8"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/skillruntime"
 )
 
 type skillOutput struct {

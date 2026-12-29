@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@openmera/ui/styles/theme.css';
+@import '@opengencanvas/ui/styles/theme.css';
 @import '@xyflow/react/dist/style.css' layer(components);
 @import './react-flow.css';
 

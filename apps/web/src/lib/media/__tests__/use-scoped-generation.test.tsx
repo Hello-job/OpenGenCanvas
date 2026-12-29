@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { builtinModels } from '@tests/fixtures/models'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
 import { act, createRef, useImperativeHandle } from 'react'
 import { createRoot } from 'react-dom/client'

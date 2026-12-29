@@ -3,7 +3,7 @@ import type { CanvasDocument } from './document'
 import type { PromptPart } from './prompt'
 import { scriptInputReferences } from './script/inputs'
 import type { CanvasSaveController } from './save-controller'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { uploadCanvasMedia } from '@/services/api/media-assets'
 import { captureVideoFrame } from '@/lib/media/video/frame-extraction'
 import {

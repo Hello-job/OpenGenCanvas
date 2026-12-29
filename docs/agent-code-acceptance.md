@@ -66,6 +66,6 @@ python3 tests/integration/test-agent-harness.py
 python3 tests/integration/test-agent-harness.py --run '^TestAgentCode'
 ```
 
-脚本构建 runtime，在独立 `openmera_auth_test_harness_*` 数据库执行正式迁移并最终删除数据库。Go 包串行执行，避免 HTTP Worker 领取仍在手动驱动的其他包夹具作业。不会调用真实模型供应商。
+脚本构建 runtime，在独立 `opengencanvas_auth_test_harness_*` 数据库执行正式迁移并最终删除数据库。Go 包串行执行，避免 HTTP Worker 领取仍在手动驱动的其他包夹具作业。不会调用真实模型供应商。
 
 固定用例：`tests/integration/fixtures/agent-harness/exact-file.json`；报告：`.runtime/agent-harness/report.json`。报告保留新任务实际回执和成果引用；测试数据库销毁后这些 ID 仅是本次测试证据，不是线上下载链接。详见[验收记录](verification/agent-code-acceptance.md)。

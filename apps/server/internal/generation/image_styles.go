@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
+
+	"opengencanvas.local/server/internal/legacy"
 )
 
 //go:embed image_styles.json
@@ -57,6 +59,11 @@ func loadImageStyles() []ImageStyle {
 		// Covers can be recompressed without invalidating an accepted recipe.
 		recipe := *style
 		recipe.PreviewURL = ""
+		// Revisions include the original source label. Preserve saved selections
+		// while storing and displaying the current product name on new tasks.
+		if recipe.SourceName == "OpenGenCanvas" {
+			recipe.SourceName = legacy.ProductName
+		}
 		raw, _ := json.Marshal(recipe)
 		sum := sha256.Sum256(raw)
 		style.Revision = hex.EncodeToString(sum[:])
@@ -65,8 +72,7 @@ func loadImageStyles() []ImageStyle {
 }
 
 func publicStyle(s ImageStyle) ImageStyle {
-	// Keep recipe revisions and historical snapshots stable across the brand rename.
-	if s.SourceName == "OpenMera" {
+	if s.SourceName == legacy.ProductName {
 		s.SourceName = "OpenGenCanvas"
 	}
 	s.PromptOverhead = len([]rune(strings.Replace(s.PromptTemplate, "{prompt}", "", 1)))

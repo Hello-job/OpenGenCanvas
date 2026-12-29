@@ -1,14 +1,8 @@
-import type { AgentInput } from '@openmera/client/types/agent'
+import { openDraftDatabase } from './draft-database'
+import type { AgentInput } from '@opengencanvas/client/types/agent'
 
 export type StudioRequestDraft = { key: string; input: AgentInput; createdAt: number }
-async function database() {
-  return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open('openmera-studio-requests', 1)
-    request.onupgradeneeded = () => request.result.createObjectStore('requests', { keyPath: 'key' })
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
-  })
-}
+const database = () => openDraftDatabase('studio-requests')
 export async function readStudioRequest(key: string): Promise<StudioRequestDraft | undefined> {
   const db = await database()
   try {

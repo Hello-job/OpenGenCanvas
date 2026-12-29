@@ -1,16 +1,20 @@
 import { Move3d, Rotate3d, Scaling } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 import type { DirectorTransformMode } from '@/types/director'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const transformItems: Array<{
   mode: DirectorTransformMode

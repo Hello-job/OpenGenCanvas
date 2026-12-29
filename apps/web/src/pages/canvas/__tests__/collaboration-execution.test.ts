@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest'
 import { createImageRuntime } from '@/pages/canvas/editor/image/runtime'
 import type { CanvasDocument } from '@/pages/canvas/editor/document'
 import type { SavedNode } from '@/types/canvas'
-import type { ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
+import type { ImageTask, ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 const input: ImageTaskInput = {
   requestId: 'request-a',
   nodeId: 'node',

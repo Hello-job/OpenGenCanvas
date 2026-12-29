@@ -2,7 +2,7 @@ package apimart
 
 import (
 	"context"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // Reviewed against APIMart's doubao-seedance-1-5-pro text-to-video contract.

@@ -8,8 +8,8 @@ import { ImageGenerationContext } from '@/pages/canvas/components/nodes/image/ex
 import type { ModelControls } from '@/pages/canvas/components/model-controls'
 import type { ScriptNodeController } from '@/pages/canvas/hooks/use-script-node'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
-import { selectModel, type GenerationSettings } from '@openmera/client/lib/models/parameters'
-import type { ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
+import { selectModel, type GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
+import type { ImageTask, ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 import { builtinModels } from '@tests/fixtures/models'
 
 vi.mock('@/pages/canvas/components/model-controls', () => ({

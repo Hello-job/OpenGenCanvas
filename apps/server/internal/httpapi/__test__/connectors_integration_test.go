@@ -25,21 +25,21 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/connectors"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	connectorsapi "openmera.local/server/internal/httpapi/connectors"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	connectorsapi "opengencanvas.local/server/internal/httpapi/connectors"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestConnectorIntegration(t *testing.T) {
@@ -48,7 +48,7 @@ func TestConnectorIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated test database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
@@ -75,7 +75,8 @@ func TestConnectorIntegration(t *testing.T) {
 				t.Error("connector fixture cleanup", table, e)
 			}
 		}
-		db.ORM.Exec("DELETE FROM river_job WHERE kind = 'openmera.agent.v1' AND args->>'runId' IN (SELECT id::text FROM agent_runs WHERE user_id LIKE 'connector-test-%')")
+		db.ORM.Exec(`DELETE FROM river_job WHERE kind = 'opengencanvas.agent.v1'
+ AND args->>'runId' IN (SELECT id::text FROM agent_runs WHERE user_id LIKE 'connector-test-%')`)
 		db.ORM.Exec("DELETE FROM agent_runs WHERE user_id LIKE 'connector-test-%'")
 		db.ORM.Exec("DELETE FROM agent_sessions WHERE user_id LIKE 'connector-test-%'")
 		db.ORM.Exec("DELETE FROM canvases WHERE owner_id LIKE 'connector-test-%'")
@@ -115,6 +116,7 @@ func TestConnectorIntegration(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
+	publishScenarioModel(t, modelService, model.ID)
 	path, _ := filepath.Abs("../../../../agent-runtime/dist/index.js")
 	s, e := agent.New(db, modelService, "node", path, "")
 	if e != nil {
@@ -131,6 +133,7 @@ func TestConnectorIntegration(t *testing.T) {
 		if e != nil {
 			t.Fatal(e)
 		}
+		publishScenarioModel(t, modelService, m.ID)
 		catalog, e := modelService.Public(ctx)
 		if e != nil {
 			t.Fatal(e)
@@ -291,7 +294,7 @@ func TestConnectorIntegration(t *testing.T) {
 		raw := fmt.Sprintf("data: %s\n\ndata: %s\n\ndata: [DONE]\n\n", mustJSON(map[string]any{"choices": []any{map[string]any{"index": 0, "delta": delta, "finish_reason": nil}}}), mustJSON(map[string]any{"choices": []any{map[string]any{"index": 0, "delta": map[string]any{}, "finish_reason": finish}}, "usage": map[string]int{"prompt_tokens": 20, "completion_tokens": 10, "total_tokens": 30}}))
 		return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": []string{"text/event-stream"}}, Body: io.NopCloser(strings.NewReader(raw))}, nil
 	})}
-	if binary := os.Getenv("OPENMERA_CLI_TEST_BINARY"); binary != "" {
+	if binary := os.Getenv("OPENGENCANVAS_CLI_TEST_BINARY"); binary != "" {
 		if e := queue.Start(ctx); e != nil {
 			t.Fatal(e)
 		}
@@ -314,7 +317,7 @@ func TestConnectorIntegration(t *testing.T) {
 		req.Header.Set("Content-Type", contentType)
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
@@ -491,7 +494,7 @@ func TestConnectorIntegration(t *testing.T) {
 	changed.Text = "changed"
 	call(main, "start_agent_run", changed, true)
 	var count int64
-	db.ORM.Table("river_job").Where("kind = ? AND args->>'runId' = ?", "openmera.agent.v1", run.ID).Count(&count)
+	db.ORM.Table("river_job").Where("kind = ? AND args->>'runId' = ?", "opengencanvas.agent.v1", run.ID).Count(&count)
 	if count != 1 {
 		t.Fatal("duplicate queue job")
 	}
@@ -571,7 +574,7 @@ func TestConnectorIntegration(t *testing.T) {
 	}
 	// A failure to record external ownership must roll back the accepted run AND River job.
 	var jobsBefore int64
-	if e = db.ORM.Table("river_job").Where("kind = ?", "openmera.agent.v1").Count(&jobsBefore).Error; e != nil {
+	if e = db.ORM.Table("river_job").Where("kind = ?", "opengencanvas.agent.v1").Count(&jobsBefore).Error; e != nil {
 		t.Fatal(e)
 	}
 	if e = db.ORM.Exec("CREATE FUNCTION connector_reject_link() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'fixture'; END $$").Error; e != nil {
@@ -589,7 +592,7 @@ func TestConnectorIntegration(t *testing.T) {
 	if count != 0 {
 		t.Fatal("orphan accepted run")
 	}
-	db.ORM.Table("river_job").Where("kind = ?", "openmera.agent.v1").Count(&count)
+	db.ORM.Table("river_job").Where("kind = ?", "opengencanvas.agent.v1").Count(&count)
 	if count != jobsBefore {
 		t.Fatal("queue job escaped rollback")
 	}

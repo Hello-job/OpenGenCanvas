@@ -10,7 +10,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/studio"
 )
 
 // Context is an observation from the editor, never an authorization or a writable document.

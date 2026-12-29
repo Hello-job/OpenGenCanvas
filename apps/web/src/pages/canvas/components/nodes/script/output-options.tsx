@@ -1,13 +1,13 @@
-import { FieldError } from '@openmera/ui/components/ui/field-error'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
 import type { CanvasDocument, CanvasNode } from '@/pages/canvas/editor/document'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { ParameterControl } from '@/pages/canvas/components/parameter-control'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { scriptMediaVersions } from '@/pages/canvas/editor/script/versions'
 import { scriptOutputEligibility } from '@/pages/canvas/editor/script/output-options'
 

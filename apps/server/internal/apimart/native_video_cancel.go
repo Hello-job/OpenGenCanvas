@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 func ValidNativeVideoCancelID(provider, id string) bool {

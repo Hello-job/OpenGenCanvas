@@ -1,6 +1,6 @@
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import { ArrowDownToLine, ArrowUpToLine, Maximize, Trash2 } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { EditorSession } from '../use-editor-session'
 import { TextProperties } from './text-properties'
 import { ShapeProperties } from './shape-properties'

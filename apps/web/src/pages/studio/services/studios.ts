@@ -1,5 +1,5 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
 import type {
   StudioSceneResponse,
   StudioAsset,
@@ -44,7 +44,7 @@ export async function uploadStudioAsset(
     method: 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body,
   })
   if (!response.ok) {

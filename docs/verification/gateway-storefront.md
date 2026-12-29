@@ -8,7 +8,7 @@
 | --- | --- |
 | OpenAPI 与客户端 | `pnpm contracts` 已重新生成类型。管理后台与 Web 的 TypeScript 检查通过，改动范围内的 Oxlint 通过 |
 | 前端单元测试 | 管理后台 25 项、Web 982 项通过。覆盖积分单价精度、免费、表达式、销售策略、明确关联的同款型号分组 |
-| 构建 | `pnpm --filter @openmera/admin build`、`pnpm --filter @openmera/web build`、服务端 `go build ./...` 通过 |
+| 构建 | `pnpm --filter @opengencanvas/admin build`、`pnpm --filter @opengencanvas/web build`、服务端 `go build ./...` 通过 |
 | 服务端静态检查 | `gateway`、`storefront`、`models`、`credits`、`httpapi/...` 和 `httpapi/__test__` 的 `go vet` 通过 |
 | Go 可读性 | `pnpm go:lint` 仍报告 267 项，包含函数长度、复杂度和超长行。网关、业务目录及网关 HTTP 与基础传输包无报告项。未放宽基线 |
 | 服务端全量检查 | `go test ./... ./internal/httpapi/__test__` 未全绿。`internal/agent/skills` 的 `TestDomesticResourceIntegrity` 报告 `mm-editable-product-motion-films/references/vendor-manifest.json` 与原始资源清单不一致。没有重写技能包或校验值。需数据库的场景另行验证 |

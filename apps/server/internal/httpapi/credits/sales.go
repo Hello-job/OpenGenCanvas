@@ -3,9 +3,9 @@ package creditsapi
 import (
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/sales"
 )
 
 func registerSales(api *gin.RouterGroup, s *credits.Service) {

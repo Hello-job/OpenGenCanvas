@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
 const codeAcceptanceRuntime = "pi-1.4.0:code-acceptance-v1"

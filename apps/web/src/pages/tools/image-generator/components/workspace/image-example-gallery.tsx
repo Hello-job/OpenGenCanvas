@@ -1,6 +1,6 @@
 import { imageGeneratorMessages } from '@/i18n/messages/image-generator'
-import { cn } from '@openmera/ui/lib/utils'
-import { imageGenerationExamples } from '@openmera/client/lib/tool-media'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { imageGenerationExamples } from '@opengencanvas/client/lib/tool-media'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 const examples = [

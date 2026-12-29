@@ -3,7 +3,7 @@ package credits
 import (
 	"encoding/json"
 
-	"openmera.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/gateway"
 )
 
 type PurchaseCoverage struct {

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"openmera.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/gateway"
 )
 
 // ItemMoney is independent of both the main selling currency and the supplier cost.

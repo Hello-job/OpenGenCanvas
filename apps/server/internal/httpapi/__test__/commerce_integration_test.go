@@ -14,13 +14,13 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestPaymentsIntegration(t *testing.T) {
@@ -29,7 +29,7 @@ func TestPaymentsIntegration(t *testing.T) {
 	if dsn == "" {
 		t.Skip("TEST_DATABASE_URL required")
 	}
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	must := func(err error) {
@@ -67,7 +67,7 @@ func TestPaymentsIntegration(t *testing.T) {
 		req := httptest.NewRequest(method, "/api/v1/"+path, bytes.NewReader(b))
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: sessions[role]})
 		req.Header.Set("Origin", accounts.PublicURL)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.Header.Set("Content-Type", "application/json")
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, req)

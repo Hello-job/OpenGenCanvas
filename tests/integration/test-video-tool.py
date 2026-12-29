@@ -28,7 +28,7 @@ admin = {
 def sql(command):
     subprocess.run(['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-q', '-c', command], env=admin, check=True)
 
-name = 'openmera_auth_test_' + uuid.uuid4().hex[:12]
+name = 'opengencanvas_auth_test_' + uuid.uuid4().hex[:12]
 sql('CREATE DATABASE "' + name + '"')
 try:
     env['TEST_DATABASE_URL'] = urlunsplit((url.scheme, url.netloc, '/' + name, url.query, url.fragment))

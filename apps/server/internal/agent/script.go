@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 type ScriptInput struct {

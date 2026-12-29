@@ -59,6 +59,11 @@
   --color-destructive: #ff6565;
   --color-soft: #c7c7c7;
   --color-warning: #dfb3a1;
+  --background-image-credit-shortfall: radial-gradient(
+    ellipse 78% 95% at 50% 3%,
+    #2b2b2c,
+    var(--color-card) 92%
+  );
   --color-error: #ff6565;
   --color-scrollbar: #737373;
   --color-admin-bg: #1a1a1a;
@@ -174,6 +179,11 @@
     --color-destructive: #b33d3d;
     --color-soft: #626262;
     --color-warning: #9a553b;
+    --background-image-credit-shortfall: radial-gradient(
+      ellipse 78% 95% at 50% 3%,
+      #f1f2f4,
+      var(--color-card) 92%
+    );
     --color-error: #b33d3d;
     --color-scrollbar: #c7c7c7;
     --color-admin-bg: #fafafa;

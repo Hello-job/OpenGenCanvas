@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { createScriptDocument, createScriptShot } from '@/pages/canvas/editor/script/document'
 import { videoFromScriptImageGroup } from '@/pages/canvas/editor/script/video-from-group'
-import { selectModel, type ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { selectModel, type ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
 import { builtinModels } from '@tests/fixtures/models'
 

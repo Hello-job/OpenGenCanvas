@@ -9,11 +9,11 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 type RouteSample struct {

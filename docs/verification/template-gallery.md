@@ -9,9 +9,9 @@
 ## 静态、测试与构建
 
 - 改动的 6 个 TS/TSX 文件 Oxfmt、Oxlint 通过；web `tsc --noEmit` 通过。
-- `pnpm --filter @openmera/web exec vitest run src/pages/tools/image-generator/__tests__/template-gallery.test.tsx src/lib/image-creations/__tests__/templates.test.ts`：9 项通过。
-- `pnpm --filter @openmera/web exec vitest run src/pages/tools/image-generator/__tests__/image-generator-page.test.tsx`：4 项通过。
-- `pnpm --filter @openmera/web exec vitest run src/lib/image-creations/__tests__/use-image-creation-draft.test.tsx src/lib/image-tool/__tests__/use-image-tool-submission.test.tsx`：9 项通过。
+- `pnpm --filter @opengencanvas/web exec vitest run src/pages/tools/image-generator/__tests__/template-gallery.test.tsx src/lib/image-creations/__tests__/templates.test.ts`：9 项通过。
+- `pnpm --filter @opengencanvas/web exec vitest run src/pages/tools/image-generator/__tests__/image-generator-page.test.tsx`：4 项通过。
+- `pnpm --filter @opengencanvas/web exec vitest run src/lib/image-creations/__tests__/use-image-creation-draft.test.tsx src/lib/image-tool/__tests__/use-image-tool-submission.test.tsx`：9 项通过。
 - web 生产构建通过，保留既有第三方 use-client/chunk 提示，没有修改依赖。
 - 首次使用 `pnpm ... test -- ...` 时参数没有过滤测试，额外执行了前端测试：728 通过、1 失败。失败是 `src/pages/integrations/__tests__/feishu-panel.test.tsx:155` 的“文档读取”选项未找到，与本次文件无引用关系；未修改该模块，也未重复全量回归。
 

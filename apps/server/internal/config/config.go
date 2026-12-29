@@ -5,33 +5,36 @@ import (
 	"net"
 	"net/mail"
 	"net/url"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/outbound"
 	"os"
 	"strconv"
 	"strings"
 )
 
 type Config struct {
-	SkillSandboxImage   string
-	GoogleClientID      string
-	FeishuAppID         string
-	FeishuAppSecret     string
-	RealtimeInternalURL string
-	RealtimeProxyKey    string
-	StudioDockerBin     string
-	StudioSandboxImage  string
-	AgentNodeBin        string
-	AgentRuntimePath    string
-	OutboundDNSURL      string
-	LocalStoragePath    string
-	ModelEncryptionKey  string
-	DatabaseURL         string
-	HTTPAddr            string
-	PublicURL           string
-	AdminPublicURL      string
-	SMTP                auth.SMTPConfig
-	TrustedProxies      []string
+	MetricsAddr, OTLPEndpoint string
+	Pool                      database.PoolConfig
+	SkillSandboxImage         string
+	GoogleClientID            string
+	FeishuAppID               string
+	FeishuAppSecret           string
+	RealtimeInternalURL       string
+	RealtimeProxyKey          string
+	StudioDockerBin           string
+	StudioSandboxImage        string
+	AgentNodeBin              string
+	AgentRuntimePath          string
+	OutboundDNSURL            string
+	LocalStoragePath          string
+	ModelEncryptionKey        string
+	DatabaseURL               string
+	HTTPAddr                  string
+	PublicURL                 string
+	AdminPublicURL            string
+	SMTP                      auth.SMTPConfig
+	TrustedProxies            []string
 
 	AgentTitleConnectionID string
 	AgentTitleModel        string
@@ -39,6 +42,12 @@ type Config struct {
 
 func Load() (Config, error) {
 	c := Config{AgentNodeBin: os.Getenv("AGENT_NODE_BIN"), AgentRuntimePath: os.Getenv("AGENT_RUNTIME_PATH"), OutboundDNSURL: strings.TrimSpace(os.Getenv("OUTBOUND_DNS_URL")), LocalStoragePath: os.Getenv("LOCAL_STORAGE_PATH"), ModelEncryptionKey: os.Getenv("MODEL_ENCRYPTION_KEY"), DatabaseURL: os.Getenv("DATABASE_URL"), HTTPAddr: os.Getenv("HTTP_ADDR")}
+	if err := configureTelemetry(&c); err != nil {
+		return Config{}, err
+	}
+	if err := configurePool(&c); err != nil {
+		return Config{}, err
+	}
 	c.StudioDockerBin = strings.TrimSpace(os.Getenv("STUDIO_DOCKER_BIN"))
 	c.AgentTitleConnectionID = strings.TrimSpace(os.Getenv("AGENT_TITLE_CONNECTION_ID"))
 	c.AgentTitleModel = strings.TrimSpace(os.Getenv("AGENT_TITLE_MODEL"))
@@ -124,7 +133,7 @@ func Load() (Config, error) {
 func configureSandboxes(c *Config) error {
 	c.SkillSandboxImage = strings.TrimSpace(os.Getenv("SKILL_SANDBOX_IMAGE"))
 	if c.SkillSandboxImage == "" {
-		c.SkillSandboxImage = "openmera-skill-runtime:local"
+		c.SkillSandboxImage = "opengencanvas-skill-runtime:local"
 	}
 	if strings.HasPrefix(c.SkillSandboxImage, "-") || strings.ContainsAny(c.SkillSandboxImage, " \t\r\n") {
 		return errors.New("invalid SKILL_SANDBOX_IMAGE")
@@ -134,7 +143,7 @@ func configureSandboxes(c *Config) error {
 	}
 	c.StudioSandboxImage = strings.TrimSpace(os.Getenv("STUDIO_SANDBOX_IMAGE"))
 	if c.StudioSandboxImage == "" {
-		c.StudioSandboxImage = "openmera-scene-runtime:local"
+		c.StudioSandboxImage = "opengencanvas-scene-runtime:local"
 	}
 	if strings.HasPrefix(c.StudioSandboxImage, "-") || strings.ContainsAny(c.StudioSandboxImage, " \t\r\n") {
 		return errors.New("invalid STUDIO_SANDBOX_IMAGE")

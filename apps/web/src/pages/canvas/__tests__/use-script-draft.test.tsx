@@ -15,10 +15,10 @@ import {
   type getAgentArtifact,
   type stopAgentRun,
 } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import type { CanvasBatch } from '@/types/canvas'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 vi.mock('@/pages/agent/services/agent', () => ({
   getScriptModelCatalog: vi.fn<typeof getScriptModelCatalog>(),

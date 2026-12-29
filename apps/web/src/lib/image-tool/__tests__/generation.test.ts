@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
 import { imageToolIssue, imageToolReuseSettings } from '@/lib/image-tool/generation'
-import { billingLabel } from '@openmera/client/lib/credits/execution'
+import { billingLabel } from '@opengencanvas/client/lib/credits/execution'
 import { imageToolReuse } from '@tests/fixtures/image-tool'
 import { builtinModels } from '@tests/fixtures/models'
-import type { CreditReceipt } from '@openmera/client/types/credits'
+import type { CreditReceipt } from '@opengencanvas/client/types/credits'
 
 it('restores the immutable input without silently upgrading the model revision', () => {
   const restored = imageToolReuseSettings(imageToolReuse)

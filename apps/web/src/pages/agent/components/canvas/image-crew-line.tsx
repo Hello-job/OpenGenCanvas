@@ -5,7 +5,7 @@ import type {
   AgentCanvasOperation,
   AgentTodoList,
   AgentMediaRequest,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { imageCrewRoles } from '@/pages/agent/utils/image-crew'
 import { agentRunActive, agentStatus } from '@/pages/agent/utils/presentation'

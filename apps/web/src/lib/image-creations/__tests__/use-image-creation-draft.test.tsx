@@ -4,9 +4,9 @@ import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { useImageCreationDraft } from '@/lib/image-creations/hooks/use-image-creation-draft'
 import { getImageDraft, saveImageDraft } from '@/lib/image-creations/services/image-creations'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { ImageToolInput } from '@openmera/client/types/image-tool'
-import type { ImageCreationDraft } from '@openmera/client/types/image-creations'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { ImageToolInput } from '@opengencanvas/client/types/image-tool'
+import type { ImageCreationDraft } from '@opengencanvas/client/types/image-creations'
 
 vi.mock('@/lib/image-creations/services/image-creations', () => ({
   getImageDraft: vi.fn<typeof getImageDraft>(),

@@ -1,5 +1,5 @@
-import { loginHref, webLoginPath } from '@openmera/client/lib/auth/login-redirect'
-import { disableGoogleAutoSignIn } from '@openmera/client/lib/auth/google-identity'
+import { loginHref, webLoginPath } from '@opengencanvas/client/lib/auth/login-redirect'
+import { disableGoogleAutoSignIn } from '@opengencanvas/client/lib/auth/google-identity'
 
 let redirecting: Promise<void> | undefined
 

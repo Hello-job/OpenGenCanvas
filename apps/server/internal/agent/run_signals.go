@@ -6,10 +6,10 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/database"
 )
 
-const externalRunChannel = "openmera_external_run_events"
+const externalRunChannel = "opengencanvas_external_run_events"
 
 // RunSignals multiplexes external run wakeups over one PostgreSQL connection.
 // The event log is authoritative. A wakeup can cover any number of commits.

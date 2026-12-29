@@ -31,6 +31,31 @@ type DB struct {
 }
 
 func Open(ctx context.Context, databaseURL string) (*DB, error) {
+	return OpenWithPool(ctx, databaseURL, DefaultPool())
+}
+
+type PoolConfig struct {
+	MaxOpen, MaxIdle   int
+	IdleTime, Lifetime time.Duration
+}
+
+func DefaultPool() PoolConfig {
+	return PoolConfig{MaxOpen: 12, MaxIdle: 4, IdleTime: 5 * time.Minute}
+}
+
+func (pool PoolConfig) Validate() error {
+	// Migration holds an advisory lock on one connection while another performs DDL.
+	if pool.MaxOpen < 2 || pool.MaxIdle < 0 || pool.MaxIdle > pool.MaxOpen ||
+		pool.Lifetime < 0 || pool.IdleTime < 0 {
+		return fmt.Errorf("invalid DB pool limits: require 2 <= DB_MAX_OPEN and 0 <= DB_MAX_IDLE <= DB_MAX_OPEN")
+	}
+	return nil
+}
+
+func OpenWithPool(ctx context.Context, databaseURL string, pool PoolConfig) (*DB, error) {
+	if err := pool.Validate(); err != nil {
+		return nil, err
+	}
 	cfg, err := pgxpool.ParseConfig(databaseURL)
 	if err != nil {
 		return nil, fmt.Errorf("invalid database configuration")
@@ -39,9 +64,10 @@ func Open(ctx context.Context, databaseURL string) (*DB, error) {
 	cfg.MinConns = 0
 	cfg.MaxConns = 1 // Only used to acquire River's dedicated LISTEN connection.
 	sqlDB := stdlib.OpenDB(*cfg.ConnConfig)
-	sqlDB.SetMaxOpenConns(12)
-	sqlDB.SetMaxIdleConns(4)
-	sqlDB.SetConnMaxIdleTime(5 * time.Minute)
+	sqlDB.SetMaxOpenConns(pool.MaxOpen)
+	sqlDB.SetMaxIdleConns(pool.MaxIdle)
+	sqlDB.SetConnMaxIdleTime(pool.IdleTime)
+	sqlDB.SetConnMaxLifetime(pool.Lifetime)
 	if err := sqlDB.PingContext(ctx); err != nil {
 		_ = sqlDB.Close()
 		return nil, fmt.Errorf("database connection failed: check host, credentials and TLS configuration")

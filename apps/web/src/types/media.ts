@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 export type MediaUploadInput = components['schemas']['MediaUploadInput']
 export type MediaAsset =
   | components['schemas']['ImageAsset']

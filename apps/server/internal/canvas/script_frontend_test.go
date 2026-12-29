@@ -14,9 +14,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/scope"
 )
 
 func TestScriptFrontendStateIntegration(t *testing.T) {
@@ -25,7 +25,7 @@ func TestScriptFrontendStateIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()
@@ -219,7 +219,7 @@ func TestScriptPromptBatchApplyIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()

@@ -57,8 +57,8 @@ if args.core:
 if not env.get('DATABASE_URL'):
     sys.exit('DATABASE_URL is required to create an isolated Harness database')
 url = urlsplit(env['DATABASE_URL'])
-name = 'openmera_auth_test_harness_' + uuid.uuid4().hex[:8]
-admin = {**env, 'PGHOST': url.hostname or '127.0.0.1', 'PGPORT': str(url.port or 5432),
+name = 'opengencanvas_auth_test_harness_' + uuid.uuid4().hex[:8]
+admin = {**env, 'PGHOST': parse_qs(url.query).get('host', [url.hostname or '127.0.0.1'])[0], 'PGPORT': str(url.port or 5432),
          'PGUSER': unquote(url.username or ''), 'PGPASSWORD': unquote(url.password or ''),
          'PGDATABASE': unquote(url.path.lstrip('/')), 'PGCONNECT_TIMEOUT': '5',
          'PGSSLMODE': parse_qs(url.query).get('sslmode', ['prefer'])[0]}
@@ -138,11 +138,12 @@ if args.browser:
     done.unlink(missing_ok=True)
     env['AGENT_UI_FIXTURE'] = str(done)
 # Build the runtime once; never run against stale generated JavaScript.
-subprocess.run(['pnpm', '--filter', '@openmera/agent-runtime', 'build'], cwd=root, check=True)
+subprocess.run(['pnpm', '--filter', '@opengencanvas/agent-runtime', 'build'], cwd=root, check=True)
 def start_mixed_web():
     address = 'http://127.0.0.1:3038'
     api = 'http://127.0.0.1:18191'
     with socket.socket() as probe:
+        probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         probe.bind(('127.0.0.1', 3038))
     vite = subprocess.Popen(['pnpm', 'exec', 'vite', '--host', '127.0.0.1', '--port', '3038', '--strictPort'],
                             cwd=root / 'apps/web', env={**env, 'PUBLIC_URL': address, 'API_INTERNAL_URL': api,

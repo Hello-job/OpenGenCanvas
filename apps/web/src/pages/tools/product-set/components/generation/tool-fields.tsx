@@ -1,10 +1,10 @@
 import { useId } from 'react'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { ColorWheel } from '@/components/ui/color-wheel'
-import { ProductOption } from '@openmera/ui/components/product-set/option'
-import { detailModules, retouchOptions } from '@openmera/client/lib/product-set/tools'
-import type { ProductSetSelection } from '@openmera/client/types/image-tool'
+import { ProductOption } from '@opengencanvas/ui/components/product-set/option'
+import { detailModules, retouchOptions } from '@opengencanvas/client/lib/product-set/tools'
+import type { ProductSetSelection } from '@opengencanvas/client/types/image-tool'
 
 export function ProductToolFields({
   selection: c,

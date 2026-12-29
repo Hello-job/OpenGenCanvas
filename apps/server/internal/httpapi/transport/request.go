@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
+	"opengencanvas.local/server/internal/auth"
 )
 
 func Bind(c *gin.Context, v any) bool {

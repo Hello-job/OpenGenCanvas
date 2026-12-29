@@ -10,7 +10,7 @@ import {
   Type,
   Undo2,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { TooltipLabel } from '@/pages/canvas/components/nodes/image/studio/ui'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import type { EditorSession } from '../use-editor-session'

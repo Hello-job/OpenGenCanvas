@@ -8,7 +8,7 @@ import { emptyStudioDocument, studioEntity } from '@/pages/studio/scene/document
 import { respondStudioScene } from '@/pages/studio/services/studios'
 import type { StudioPersistence } from '@/pages/studio/services/persistence'
 import type { StudioRuntime } from '@/pages/studio/rendering/runtime'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 vi.mock('@/pages/studio/services/studios', () => ({
   respondStudioScene: vi.fn<typeof respondStudioScene>(),

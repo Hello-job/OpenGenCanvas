@@ -1,4 +1,4 @@
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { RotateCcw, X } from 'lucide-react'
 export function ImageUploadStatus({
   jobs,

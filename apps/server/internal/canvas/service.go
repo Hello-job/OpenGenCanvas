@@ -6,9 +6,9 @@ import (
 	"errors"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/studio"
 	"time"
 )
 

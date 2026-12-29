@@ -1,6 +1,6 @@
 import { callLogMessages as messages, callLogStatuses as statuses } from '@/i18n/messages/call-logs'
 import { useQuery } from '@tanstack/react-query'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Table, TableBody, TableCell, TableHead, TableHeader } from '@/components/ui/table'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { EditorBody, EditorDialog } from '@/pages/admin/components/editor-dialog'

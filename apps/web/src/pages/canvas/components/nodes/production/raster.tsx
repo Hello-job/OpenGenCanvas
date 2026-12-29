@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { readMediaAssetBytes } from '@/services/api/media-assets'
 import type { ToolWorkspaceProps } from '../../tools/workspace-context'
 import { ProductionDialog, useProductionTool, canvasBlob, downloadBlob } from './dialog'

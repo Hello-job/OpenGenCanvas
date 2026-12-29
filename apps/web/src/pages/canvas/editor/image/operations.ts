@@ -1,5 +1,5 @@
-import type { components } from '@openmera/contracts'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { components } from '@opengencanvas/contracts'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { isRecord } from '@/pages/canvas/editor/nodes/draft-data'
 
 export type ImageOperation = components['schemas']['CanvasImageOperation']

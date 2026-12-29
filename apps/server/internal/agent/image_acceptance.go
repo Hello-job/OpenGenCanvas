@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/generation"
 )
 
 const (

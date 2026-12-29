@@ -1,10 +1,11 @@
 import { rejectedRequest } from '@/pages/agent/utils/recovery'
 import { agentMessages } from '@/i18n/messages/agent'
+import { CreditShortfallCard } from '../conversation/credit-shortfall-card'
 import { RunIssueCard } from '../conversation/run-issue-card'
 import { AgentRunStatus } from '@/pages/agent/components/conversation/agent-run-status'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { agentErrorMessage } from '@/pages/agent/utils/presentation'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 export function RunExecution({
   detail,
@@ -60,6 +61,21 @@ export function RunExecution({
     )
   if (run.status === 'succeeded' && !run.errorCode && !checkResult && run.recoveryAction === 'none')
     return null
+  const actions = (run.recoveryAction !== 'none' || checkResult) && (
+    <>
+      <Button size="sm" variant="ghost" onClick={onReload}>
+        {messages.reload}
+      </Button>
+      {run.recoveryAction === 'new_run' && !checkResult && (
+        <Button size="sm" variant="primary" disabled={disabled} onClick={onContinue}>
+          {messages.continue}
+        </Button>
+      )}
+    </>
+  )
+  if (!checkResult && run.status === 'failed' && run.errorCode === 'credit_insufficient') {
+    return <CreditShortfallCard>{actions}</CreditShortfallCard>
+  }
   return (
     <AgentRunStatus
       run={run}
@@ -74,20 +90,7 @@ export function RunExecution({
             ? agentErrorMessage(run.errorCode)
             : undefined
       }
-      actions={
-        (run.recoveryAction !== 'none' || checkResult) && (
-          <>
-            <Button size="sm" variant="ghost" onClick={onReload}>
-              {messages.reload}
-            </Button>
-            {run.recoveryAction === 'new_run' && !checkResult && (
-              <Button size="sm" variant="primary" disabled={disabled} onClick={onContinue}>
-                {messages.continue}
-              </Button>
-            )}
-          </>
-        )
-      }
+      actions={actions}
     />
   )
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import type { ImageShortcut } from '@openmera/client/lib/tool-catalog'
-import { shortcutComparisons } from '@openmera/client/lib/tool-media'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import type { ImageShortcut } from '@opengencanvas/client/lib/tool-catalog'
+import { shortcutComparisons } from '@opengencanvas/client/lib/tool-media'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 export function ShortcutExample({

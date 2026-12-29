@@ -5,7 +5,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import type { DirectorDeskProject, DirectorSceneObject } from '@/types/director'
 import { DirectorCameraPreview } from '@/pages/canvas/director/components/camera/camera-preview'
 import { VectorInput } from '@/pages/canvas/director/components/vector-input'

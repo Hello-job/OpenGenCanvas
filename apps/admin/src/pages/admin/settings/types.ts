@@ -1,5 +1,5 @@
-import type { components } from '@openmera/contracts'
-import type { AnnouncementSetting } from '@openmera/client/types/announcement'
+import type { components } from '@opengencanvas/contracts'
+import type { AnnouncementSetting } from '@opengencanvas/client/types/announcement'
 
 export type RuntimePolicy = components['schemas']['RuntimePolicy']
 export type RuntimePolicySetting = components['schemas']['RuntimePolicySetting']

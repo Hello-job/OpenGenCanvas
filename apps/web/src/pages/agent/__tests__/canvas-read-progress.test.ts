@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { agentFeed } from '@/pages/agent/utils/feed'
 import { canvasReadSummary } from '@/pages/agent/utils/canvas-read-summary'
-import type { AgentRunDetail, AgentStep } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 function page(id: number, offset: number, count: number, total = 61, revision = 1): AgentStep {
   return {

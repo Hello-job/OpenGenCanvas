@@ -3,7 +3,7 @@ import {
   createImageExecutionStore,
   type ImageSubmission,
 } from '@/pages/canvas/store/canvas-image-execution-store'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import type { CanvasDocument, CanvasNode } from '../document'
 import type { SavedNode } from '@/types/canvas'
 import { mergeTasks, reconcileResults } from './task-cache'
@@ -68,6 +68,16 @@ export function createImageRuntime(host: ImageRuntimeHost) {
     setSubmission(id: string, submission: ImageSubmission) {
       if (!isMedia(id)) return
       state.setState((current) => ({ submissions: { ...current.submissions, [id]: submission } }))
+    },
+    dismissShortfall(id: string, requestId: string) {
+      const submission = state.getState().submissions[id]
+      if (
+        submission?.input.requestId !== requestId ||
+        submission.errorCode !== 'credit_insufficient' ||
+        submission.retryable
+      )
+        return
+      state.setState((current) => ({ submissions: { ...current.submissions, [id]: undefined } }))
     },
     acceptTask(id: string, task: ImageTask, submittedVersion?: number) {
       // Accepted work can outlive deletion or a lease loss; retain task history, never recreate nodes.

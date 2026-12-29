@@ -3,16 +3,16 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { CreditExecutions } from '@openmera/ui/components/credits/executions'
-import { APIError } from '@openmera/client/services/api/auth'
+import { CreditExecutions } from '@opengencanvas/ui/components/credits/executions'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import {
   listCreditExecutions,
   reconcileCreditExecution,
-} from '@openmera/client/services/api/credits'
-import type { CreditExecution } from '@openmera/client/types/credits'
-import { ConfirmationProvider } from '@openmera/ui/components/ui/confirmation-provider'
+} from '@opengencanvas/client/services/api/credits'
+import type { CreditExecution } from '@opengencanvas/client/types/credits'
+import { ConfirmationProvider } from '@opengencanvas/ui/components/ui/confirmation-provider'
 
-vi.mock('@openmera/client/services/api/credits', () => ({
+vi.mock('@opengencanvas/client/services/api/credits', () => ({
   listCreditExecutions: vi.fn<typeof listCreditExecutions>(),
   reconcileCreditExecution: vi.fn<typeof reconcileCreditExecution>(),
 }))
@@ -126,7 +126,7 @@ it('distinguishes trial credits from wallet debits without a billing mode column
 })
 
 it('keeps legacy reconciliation amounts out of the new request', async () => {
-  const key = 'openmera:credit-reconcile:admin:charge'
+  const key = 'opengencanvas:credit-reconcile:admin:charge'
   sessionStorage.setItem(key, JSON.stringify({ requestId: 'old-request', consumed: '1501' }))
   const view = await fixture(true)
   await view.render()

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 import { Input, Textarea } from '@/components/ui/beui/input'
 import { AdminField } from '@/pages/admin/components/form-fields'
 import {

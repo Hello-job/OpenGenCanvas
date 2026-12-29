@@ -15,20 +15,20 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/connectors"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	connectorsapi "openmera.local/server/internal/httpapi/connectors"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	connectorsapi "opengencanvas.local/server/internal/httpapi/connectors"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // Opt-in fixture for the real Start routes; never enabled in a deployed server.
@@ -38,7 +38,7 @@ func TestConnectorAccountBrowserFixture(t *testing.T) {
 		t.Skip("CONNECTOR_ACCOUNT_BROWSER_ADDR required")
 	}
 	u, e := url.Parse(os.Getenv("TEST_DATABASE_URL"))
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") || publicURL == "" {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") || publicURL == "" {
 		t.Fatal("isolated database and public URL required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)

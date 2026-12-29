@@ -1,6 +1,6 @@
 import type { Tier } from '../types'
 import { meterMessages } from '@/i18n/messages/metering'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { Input } from '@/components/ui/beui/input'
 import { FormSelect } from '@/components/ui/form-select'
 import { useId } from 'react'

@@ -1,4 +1,4 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 export async function composeImageWithTransparentMask(
   sourceImageUrl: string,
   maskCanvas: HTMLCanvasElement,

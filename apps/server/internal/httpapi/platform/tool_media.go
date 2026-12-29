@@ -9,11 +9,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/toolmedia"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/toolmedia"
 )
 
 func registerToolMedia(r *gin.Engine, accounts *auth.Service, service toolmedia.Service) {

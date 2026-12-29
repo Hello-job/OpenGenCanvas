@@ -1,12 +1,12 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 // Playback layout and hover behavior adapted from tamen-web video-player.tsx.
 import { useEffect, useRef, useState } from 'react'
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { formatVideoTime } from '@/lib/media/video/frame'
 import { probeVideoAudioAvailability } from '@/lib/media/video/audio-detection'
 import { VideoFrameTrigger } from './frame-trigger'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function VideoPlayer({
   src,

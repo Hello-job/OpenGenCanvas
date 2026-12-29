@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func testCrossOrderReports(t *testing.T,

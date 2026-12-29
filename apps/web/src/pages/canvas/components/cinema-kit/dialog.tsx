@@ -1,6 +1,6 @@
 import { useState, type ReactElement, type ReactNode } from 'react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { X } from 'lucide-react'
 import { videoCinemaMessages as messages } from '@/i18n/messages/video-cinema'
 import './cinema-kit.css'
@@ -69,6 +69,3 @@ export function CinemaDialog({
     </Dialog.Root>
   )
 }
-
-export const kitButtonClass =
-  'h-11 min-w-0 flex-1 justify-start gap-1 rounded-control bg-field px-1.5 font-normal text-soft hover:bg-surface-hover sm:gap-2 sm:px-3'

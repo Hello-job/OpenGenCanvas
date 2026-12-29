@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestMediaModelChoicesUseRequestedConditions(t *testing.T) {

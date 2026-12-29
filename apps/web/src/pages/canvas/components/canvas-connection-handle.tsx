@@ -4,9 +4,9 @@ import { Handle, Position } from '@xyflow/react'
 import { Plus } from 'lucide-react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useRef, type ComponentProps, type PointerEvent } from 'react'
-import { useHoverCapable } from '@openmera/ui/hooks/beui/use-hover-capable'
-import { SPRING_MOUSE } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { useHoverCapable } from '@opengencanvas/ui/hooks/beui/use-hover-capable'
+import { SPRING_MOUSE } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const spring = { ...SPRING_MOUSE, damping: 11 }
 

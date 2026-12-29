@@ -7,8 +7,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 var (

@@ -10,12 +10,12 @@ import {
   History,
   Play,
 } from 'lucide-react'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@openmera/ui/components/ui/beui/tabs'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@opengencanvas/ui/components/ui/beui/tabs'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { PreviewVideo, SectionHeading, type Film } from '@/pages/marketing/components/primitives'
 import { demo, displayClass, exampleMedia } from '@/pages/marketing/content'
 import { productTabs, marketingMessages as messages } from '@/i18n/messages/marketing'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const icons: Record<string, typeof Image> = {
   images: Image,

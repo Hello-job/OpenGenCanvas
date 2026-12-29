@@ -2,9 +2,9 @@ import {
   validValue,
   type GenerationSettings,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
-import type { EcommercePublicConfig } from '@openmera/client/types/ecommerce'
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
+} from '@opengencanvas/client/lib/models/parameters'
+import type { EcommercePublicConfig } from '@opengencanvas/client/types/ecommerce'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 
 export function ecommerceModelEligible(model: ModelTemplate, tool: ProductTool) {
   const references = tool === 'hot-seller-replicate' ? 2 : 1

@@ -3,7 +3,7 @@ import { useId, useState } from 'react'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { Camera, Palette, Clapperboard, Code2, Users } from 'lucide-react'
 import { AgentDisclosure, AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
-import { ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
+import { ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ToolChips } from '@/components/ui/beautiful-ui/tool-chips'
 import { QuestionCard } from '@/pages/agent/components/interaction/question-card'
 import {
@@ -13,7 +13,7 @@ import {
   stepTitle,
   todoStatus,
 } from '@/pages/agent/utils/presentation'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 type Delegation = NonNullable<AgentRunDetail['delegations']>[number]
 

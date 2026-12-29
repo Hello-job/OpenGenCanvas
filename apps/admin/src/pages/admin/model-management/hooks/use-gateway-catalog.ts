@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import type { GatewayItem } from '@/pages/admin/metering/types'
 
 export function useGatewayCatalog(userId: string) {

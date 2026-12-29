@@ -9,10 +9,10 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 const GatewaySettlement = metering.QuotaSource

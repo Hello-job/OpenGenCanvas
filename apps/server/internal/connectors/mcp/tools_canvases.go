@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"openmera.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/connectors"
 )
 
 func registerCanvasTools(s *mcp.Server, d *connectors.Delegator) {

@@ -1,13 +1,13 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
 import { useEffect, useRef, useState } from 'react'
 import { Download } from 'lucide-react'
-import { AudioIcon } from '@openmera/ui/components/icons/product-icons'
+import { AudioIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { NodeToolbar, Position } from '@xyflow/react'
 import { useStore } from 'zustand'
 import { ToolWorkspaceTrigger } from '@/pages/canvas/components/tools/workspace-trigger'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { audioPolicy } from '@/pages/canvas/editor/nodes/audio'
 import { isAudioAsset, type AudioAsset } from '@/pages/canvas/editor/audio/assets'
 import { useAudioWaveform } from '@/hooks/use-audio-waveform'
@@ -26,7 +26,7 @@ import {
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 
 function AudioNode(props: NodeViewProps) {
   const editor = useCanvasEditor()

@@ -1,6 +1,6 @@
 import { useEffect, useId } from 'react'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { useVideoEditor } from '../../hooks/use-video-editor'
 import { useI18n } from '../../video-editor-context'
 

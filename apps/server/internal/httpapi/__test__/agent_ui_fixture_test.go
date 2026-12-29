@@ -15,16 +15,16 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // Opt-in browser fixture. Only called after TestAgentTodosIntegration has verified

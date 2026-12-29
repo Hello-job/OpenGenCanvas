@@ -1,17 +1,17 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import type { DedicatedImageTool } from '@/lib/image-tool/dedicated-tools'
 import { useDeferredValue } from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Image } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { CreationLayout } from '@/components/platform/creation-toolbar'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { listImageCreations } from '@/lib/image-creations/services/image-creations'
 import { creationActive, creationResult, creationTime } from '@/lib/image-creations/results'
-import type { ImageCreation } from '@openmera/client/types/image-creations'
+import type { ImageCreation } from '@opengencanvas/client/types/image-creations'
 
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 
 export function CreationLibrary({
   userId,

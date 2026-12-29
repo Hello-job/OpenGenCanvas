@@ -13,8 +13,8 @@ import {
   type ToastInput,
   AnimatedToastStack,
   useAnimatedToastStack,
-} from '@openmera/ui/components/ui/beui/animated-toast-stack'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+} from '@opengencanvas/ui/components/ui/beui/animated-toast-stack'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ErrorDialog } from './error-dialog'
 
 type ToastActions = Pick<ReturnType<typeof useAnimatedToastStack>, 'showToast' | 'updateToast'> & {

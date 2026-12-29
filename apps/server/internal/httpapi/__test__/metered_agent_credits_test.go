@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
 )
 
 func testAgentMeteredCredits(t *testing.T, ctx context.Context, service *agent.Service,
@@ -42,12 +42,21 @@ func testAgentMeteredCredits(t *testing.T, ctx context.Context, service *agent.S
 	request("PUT", "/api/v1/admin/credits/prices/"+modelID, price, adminToken, true, 200)
 
 	var posts atomic.Int32
+	inFlight, proceed := make(chan struct{}), make(chan struct{})
 	service.Client = &http.Client{Transport: imageTransport(func(req *http.Request) (*http.Response, error) {
 		if req.Method != http.MethodPost || req.URL.Path != "/v1/chat/completions" {
 			t.Error("unexpected request for a generic provider")
 		}
-		if posts.Add(1) == 2 {
+		switch posts.Add(1) {
+		case 2:
 			return recoverySSE(map[string]any{"content": "No usage sent"}, "stop"), nil
+		case 4:
+			close(inFlight)
+			select {
+			case <-proceed:
+			case <-req.Context().Done():
+				return nil, req.Context().Err()
+			}
 		}
 		stream := "data: " + `{"choices":[{"index":0,"delta":{"content":"Metered response"},"finish_reason":"stop"}]}` +
 			"\n\ndata: " + `{"choices":[],"usage":{"prompt_tokens":120,"completion_tokens":40,` +
@@ -62,7 +71,7 @@ func testAgentMeteredCredits(t *testing.T, ctx context.Context, service *agent.S
 	}
 	defer service.Queue.StopAndCancel(context.Background())
 	var documentID string
-	run := func(id string) agent.Detail {
+	submit := func(id string) agent.Run {
 		t.Helper()
 		in := agent.Input{RequestID: id, ModelID: modelID, ModelRevision: modelRevision, Text: "Reply in one sentence"}
 		if documentID != "" {
@@ -71,6 +80,10 @@ func testAgentMeteredCredits(t *testing.T, ctx context.Context, service *agent.S
 		}
 		var accepted agent.Run
 		decodeBillingResponse(t, request("POST", runPath, in, token, true, 202), &accepted)
+		return accepted
+	}
+	wait := func(accepted agent.Run) agent.Detail {
+		t.Helper()
 		deadline := time.Now().Add(15 * time.Second)
 		for time.Now().Before(deadline) {
 			var detail agent.Detail
@@ -86,6 +99,7 @@ func testAgentMeteredCredits(t *testing.T, ctx context.Context, service *agent.S
 		t.Fatal("Agent metering did not finish")
 		return agent.Detail{}
 	}
+	run := func(id string) agent.Detail { return wait(submit(id)) }
 	first := run("1714b64a-944f-4c71-b722-7a1635f01150")
 	// The group overrides the base USD conversion. Round only after accumulating exact usage.
 	assertCreditReceipt(t, first.Run.Billing, "shadow", "settled", "370")
@@ -119,7 +133,7 @@ func testAgentMeteredCredits(t *testing.T, ctx context.Context, service *agent.S
 	request("PUT", policyPath, change, adminToken, true, 200)
 	request("POST", adminPath+"/adjustments", credits.Mutation{
 		RequestID: "1714b64a-944f-4c71-b722-7a1635f01155", Version: wallet.Version,
-		Amount: "1000000000", Reason: "Token integration",
+		Amount: "1000", Reason: "Token integration",
 	}, adminToken, true, 200)
 	zero := 0
 	const requestID = "1714b64a-944f-4c71-b722-7a1635f01156"
@@ -150,11 +164,58 @@ func testAgentMeteredCredits(t *testing.T, ctx context.Context, service *agent.S
 	decodeBillingResponse(t, request("POST", "/api/v1/credit-estimates", budgetInput, token, true, 200), &budget)
 	charged := run(requestID)
 	assertCreditReceipt(t, charged.Run.Billing, "enforced", "settled", "370")
-	if charged.Run.Billing.Amount == nil || budget.Amount != *charged.Run.Billing.Amount {
-		t.Fatalf("estimated budget %v differs from reservation %v", budget, charged.Run.Billing)
+	if budget.Amount != "0" || budget.MinimumBalance != "1" || !charged.Run.Billing.PayPerUse {
+		t.Fatalf("expected metered chat without prepayment: %+v %+v", budget, charged.Run.Billing)
 	}
 	decodeBillingResponse(t, request("GET", scopePath+"/credits", nil, token, false, 200), &wallet)
-	if wallet.Accounts[0].Available != 999999630 || wallet.Accounts[0].Reserved != 0 || posts.Load() != 3 {
+	if wallet.Accounts[0].Available != 630 || wallet.Accounts[0].Reserved != 0 || posts.Load() != 3 {
 		t.Fatal("incorrect Agent Token settlement", wallet)
 	}
+	var holds int64
+	if err := service.DB.ORM.Model(&credits.Reservation{}).Count(&holds).Error; err != nil || holds != 0 {
+		t.Fatalf("chat created %d holds: %v", holds, err)
+	}
+
+	blocked := func(id string, status int, code string) {
+		t.Helper()
+		in := agent.Input{RequestID: id, ModelID: modelID, ModelRevision: modelRevision, Text: "Another reply"}
+		assertBillingError(t, request("POST", runPath, in, token, true, status), code)
+	}
+	check := func(available int64, count int32) {
+		t.Helper()
+		decodeBillingResponse(t, request("GET", scopePath+"/credits", nil, token, false, 200), &wallet)
+		if wallet.Accounts[0].Available != available || wallet.Accounts[0].Reserved != 0 || posts.Load() != count {
+			t.Fatalf("unexpected wallet %+v after %d calls", wallet, posts.Load())
+		}
+	}
+	active := submit("1714b64a-944f-4c71-b722-7a1635f01158")
+	func() {
+		defer close(proceed)
+		select {
+		case <-inFlight:
+		case <-time.After(15 * time.Second):
+			t.Fatal("expected an in-flight call")
+		}
+		check(630, 4)
+		blocked("1714b64a-944f-4c71-b722-7a1635f01159", 409, "credit_conversation_busy")
+	}()
+	assertCreditReceipt(t, wait(active).Run.Billing, "enforced", "settled", "370")
+	check(260, 4)
+
+	// A known charge larger than the remaining balance must not overdraw,
+	// disappear or cause another provider dispatch when later collected.
+	over := run("1714b64a-944f-4c71-b722-7a1635f01160")
+	if over.Run.Billing == nil || over.Run.Billing.State != "uncertain" || over.Run.Billing.Consumed != nil {
+		t.Fatal("expected pending payment", over.Run.Billing)
+	}
+	blocked("1714b64a-944f-4c71-b722-7a1635f01161", 422, "credit_insufficient")
+	check(260, 5)
+	request("POST", adminPath+"/adjustments", credits.Mutation{
+		RequestID: "1714b64a-944f-4c71-b722-7a1635f01162", Version: wallet.Version,
+		Amount: "1000", Reason: "Cover pending usage",
+	}, adminToken, true, 200)
+	next := run("1714b64a-944f-4c71-b722-7a1635f01163")
+	assertCreditReceipt(t, next.Run.Billing, "enforced", "settled", "370")
+	assertCreditReceipt(t, wait(over.Run).Run.Billing, "enforced", "settled", "370")
+	check(520, 6)
 }

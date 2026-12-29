@@ -9,7 +9,7 @@ import { filterScriptShots, type ScriptTableView } from '@/pages/canvas/editor/s
 import { changeScript, scriptCSV } from '@/pages/canvas/editor/script/document'
 import { scriptOutputGraph, prepareScriptAssets } from '@/pages/canvas/editor/script/outputs'
 import { imageInput, isActiveTask } from '@/pages/canvas/editor/image/generation'
-import { selectModel, type GenerationSettings } from '@openmera/client/lib/models/parameters'
+import { selectModel, type GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import type { ScriptDocument } from '@/types/script'
 import { reconcileScriptMediaVersions } from '@/pages/canvas/editor/script/versions'
@@ -17,7 +17,7 @@ import {
   scriptOutputEligibility,
   compatibleScriptOutputModels,
 } from '@/pages/canvas/editor/script/output-options'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import {
   createScriptInputTemplate,
   scriptInputSubmission,

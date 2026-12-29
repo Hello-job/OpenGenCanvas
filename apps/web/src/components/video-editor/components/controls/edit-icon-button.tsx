@@ -1,8 +1,8 @@
 import type { ComponentType, SVGProps } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip as TooltipLabel } from '@openmera/ui/components/ui/beui/tooltip'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip as TooltipLabel } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { useI18n } from '../../video-editor-context'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function EditIconButton({
   label,

@@ -6,11 +6,11 @@ import (
 	"errors"
 	"net/http"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 func (s *Service) validateChatEndpoint(snap snapshot, endpoint string) error {

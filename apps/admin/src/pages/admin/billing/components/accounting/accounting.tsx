@@ -2,9 +2,9 @@ import { MediaTaskActions } from '../../../media-tasks/components/media-task-act
 import { PurchaseIssueList } from './purchase-issue-list'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { components } from '@openmera/contracts'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import type { components } from '@opengencanvas/contracts'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
 import { FormSelect } from '@/components/ui/form-select'
 import {

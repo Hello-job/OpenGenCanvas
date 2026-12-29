@@ -1,10 +1,10 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useEffect, useRef, type MutableRefObject } from 'react'
 import { useStore } from 'zustand'
 import { Box } from 'lucide-react'
 import type { StudioSession } from '@/pages/studio/store/studio-session'
 import type { StudioRuntime } from '@/pages/studio/rendering/runtime'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function StudioViewport({
   session,

@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/newapi"
 )
 
 func estimateTask(c *gin.Context, gateway *newapi.Client) {

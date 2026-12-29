@@ -20,25 +20,25 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	platformapi "openmera.local/server/internal/httpapi/platform"
-	toolsapi "openmera.local/server/internal/httpapi/tools"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	toolsapi "opengencanvas.local/server/internal/httpapi/tools"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 const avatarBase = "/api/v1/tools/digital-human"
@@ -96,7 +96,7 @@ func TestDigitalHumanIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated PostgreSQL required")
 	}
 	ctx := context.Background()
@@ -146,7 +146,7 @@ func TestDigitalHumanIntegration(t *testing.T) {
 	perform := func(req *http.Request, actor string, want int) []byte {
 		t.Helper()
 		req.Header.Set("Origin", avatarTestOrigin)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[actor]})
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)

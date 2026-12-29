@@ -13,12 +13,12 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
 )
 
 type Output struct {

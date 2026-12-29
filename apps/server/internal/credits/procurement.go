@@ -6,9 +6,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func purchaseItems(in []gateway.PurchaseItem) []ChargeItem {

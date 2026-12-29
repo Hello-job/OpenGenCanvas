@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SlidersVertical } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { TextPresets } from './text-presets'
 import { titlePresets, subtitlePresets } from '../../utils/text-preset-styles'
 import type { TitleStyle } from '../../utils/text-preset-styles'

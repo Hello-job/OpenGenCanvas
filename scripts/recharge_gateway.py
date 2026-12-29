@@ -9,8 +9,8 @@ import urllib.error
 import urllib.request
 
 ORIGIN = 'http://127.0.0.1:3048'
-CONTAINER = 'openmera-recharge-gateway'
-LABEL = 'dev.openmera.recharge-sandbox'
+CONTAINER = 'opengencanvas-recharge-gateway'
+LABEL = 'dev.opengencanvas.recharge-sandbox'
 MODEL = 'gpt-6-astra'
 IMAGE_MODEL = 'gemini-2.5-flash-image'
 SUPPLIER = 'http://127.0.0.1:18251'
@@ -57,7 +57,7 @@ def gateway_environment(root, runtime, image, secret_file):
     else:
         subprocess.run(['docker', 'run', '-d', '--name', CONTAINER, '--label', LABEL+'=1',
                         '--restart', 'unless-stopped', '-p', '127.0.0.1:3048:3000',
-                        '-v', 'openmera-recharge-gateway-data:/data',
+                        '-v', 'opengencanvas-recharge-gateway-data:/data',
                         '-v', f'{fixture}:/usr/local/bin/chat-supplier:ro', '--entrypoint', '/bin/sh',
                         image, '-c', '/usr/local/bin/chat-supplier & exec /new-api'], check=True)
     headers, request = session(ORIGIN)
@@ -100,7 +100,7 @@ def gateway_environment(root, runtime, image, secret_file):
 
 
 def configure_wallet(api_origin, web, password):
-    _, request = session(api_origin, {'Origin': web, 'X-OpenMera-Request': '1'})
+    _, request = session(api_origin, {'Origin': web, 'X-OpenGenCanvas-Request': '1'})
     wait_ready(request, '/healthz')
     request('/api/v1/auth/login', {'email': 'checkout@example.test', 'password': password})
     path = '/api/v1/admin/credits/pricing-policy'

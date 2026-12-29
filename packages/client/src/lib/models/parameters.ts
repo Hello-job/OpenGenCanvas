@@ -1,5 +1,5 @@
 import { formatCredits } from '../credits/amount'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 // Public capability templates only. Provider credentials and upstream IDs belong to Go.
 // Reviewed against APIMart docs on 2026-10-22; only supported published adapters can generate.
 export type ParameterValue = string | number | boolean
@@ -120,6 +120,8 @@ export type GenerationSettings = {
 export function getModel(id?: string, catalog: ModelTemplate[] = []) {
   return catalog.find((model) => model.id === id)
 }
+const pixelSizePattern = /^[1-9]\d{0,3}x[1-9]\d{0,3}$/
+
 export function validValue(field: ParameterField, value: ParameterValue | undefined): boolean {
   if (
     field.key === 'size' &&
@@ -127,7 +129,7 @@ export function validValue(field: ParameterField, value: ParameterValue | undefi
     field.options.length === 46 &&
     field.options[0]?.imageSize &&
     typeof value === 'string' &&
-    /^[1-9]\d{0,3}x[1-9]\d{0,3}$/.test(value)
+    pixelSizePattern.test(value)
   ) {
     const [w, h] = value.split('x').map(Number)
     return (
@@ -295,24 +297,37 @@ export function parameterSummary(model: ModelTemplate, settings: GenerationSetti
     })
     .join(' · ')
 }
+function previewDimensions(model?: ModelTemplate, parameters?: Parameters) {
+  const ratio = parameters?.ratio
+  const field = model?.fields.find((f) => f.key === 'ratio')
+  if (
+    field &&
+    typeof ratio === 'string' &&
+    /^\d+(?:\.\d+)?:\d+(?:\.\d+)?$/.test(ratio) &&
+    validValue(field, ratio)
+  )
+    return ratio.split(':').map(Number)
+
+  // Some image models encode both aspect ratio and resolution in a single pixel size.
+  const size = parameters?.size
+  if (model?.kind === 'image' && typeof size === 'string' && pixelSizePattern.test(size)) {
+    const sizeField = model.fields.find((f) => f.key === 'size')
+    if (sizeField && validValue(sizeField, size)) return size.split('x').map(Number)
+  }
+  return [16, 9]
+}
+
 export function previewSize(
   settings?: GenerationSettings,
   catalog: ModelTemplate[] = [],
   result?: { width: number; height: number },
   savedSize?: { width: number; height: number },
 ) {
-  const model = getModel(settings?.modelId, catalog),
-    field = model?.fields.find((f) => f.key === 'ratio')
+  const model = getModel(settings?.modelId, catalog)
   if (!model && !result && savedSize) return savedSize
-  const value = settings?.parameters.ratio
   const [w, h] = result
     ? [result.width, result.height]
-    : typeof value === 'string' &&
-        /^\d+(?:\.\d+)?:\d+(?:\.\d+)?$/.test(value) &&
-        field &&
-        validValue(field, value)
-      ? value.split(':').map(Number)
-      : [16, 9]
+    : previewDimensions(model, settings?.parameters)
   // Bound the longest side so portrait nodes don't push the editor off screen.
   return {
     width: Math.max(32, Math.round(480 * Math.min(1, w / h))),

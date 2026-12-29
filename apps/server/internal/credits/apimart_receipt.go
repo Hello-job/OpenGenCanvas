@@ -8,11 +8,13 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
 )
 
 const APIMartBilledUSD = "apimart_billed_usd"
+
+const gptReferenceTokens = 1536
 
 // Source: APIMart /api/pricing/model, size_quality_tokens for both GPT Image 2.6 models.
 // These counts estimate output before dispatch. The supplier receipt includes actual inputs and cache discounts.
@@ -28,13 +30,10 @@ var gptImageTokens = sync.OnceValue(func() map[string]map[string]int64 {
 	return table
 })
 
-func gptOutputTokens(model string, params map[string]any) (int64, error) {
-	if model != "gpt-image-2.6-flare" && model != "gpt-image-2.6-sunburst" {
+func gptOutputTokens(model, ratio, res, quality string) (int64, error) {
+	if !isGPTImage26(model) {
 		return 0, ErrMetered
 	}
-	ratio, _ := params["ratio"].(string)
-	res, _ := params["resolution"].(string)
-	quality, _ := params["quality"].(string)
 	if quality == "auto" {
 		quality = "max"
 	}
@@ -65,7 +64,10 @@ func gptOutputTokens(model string, params map[string]any) (int64, error) {
 func gptImageEstimate(
 	model string, r *Rule, p map[string]any, prompt string, refs int,
 ) (int64, *SupplierAmount, error) {
-	n, err := gptOutputTokens(model, p)
+	ratio, _ := p["ratio"].(string)
+	res, _ := p["resolution"].(string)
+	quality, _ := p["quality"].(string)
+	n, err := gptOutputTokens(model, ratio, res, quality)
 	if err != nil {
 		return 0, nil, err
 	}
@@ -76,7 +78,7 @@ func gptImageEstimate(
 	// One estimated text token per Unicode character. For reference images APIMart
 	// budgets 1536 input tokens, priced at 8/5 of the same model's uncached text rate.
 	input := big.NewRat(int64(utf8.RuneCountInString(prompt)), 1)
-	input.Add(input, big.NewRat(int64(refs)*1536*8, 5))
+	input.Add(input, big.NewRat(int64(refs)*gptReferenceTokens*8, 5))
 	input.Quo(input, big.NewRat(tokensPerRate, 1)).Mul(input, r.Cost.Amount(r.Cost.Input))
 	total := output.Add(output, input)
 	usd, err := roundedCurrency(total)

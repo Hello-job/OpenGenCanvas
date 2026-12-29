@@ -9,14 +9,14 @@ import {
   PictureInPicture2,
   Type,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { EditIconButton } from '../controls/edit-icon-button'
 import { linkedKinds } from '../../utils/linked-tracks'
 import { useI18n } from '../../video-editor-context'

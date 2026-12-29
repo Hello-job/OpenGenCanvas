@@ -3,8 +3,8 @@ package agent
 import (
 	"context"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
 )
 
 type ProviderLogReview struct {

@@ -14,7 +14,7 @@ import {
   readDirectorDocument,
   resolveDirectorPanoramaConnection,
 } from '@/pages/canvas/director/scene/document'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'

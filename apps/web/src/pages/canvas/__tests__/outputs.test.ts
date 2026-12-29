@@ -3,7 +3,7 @@ import { reconcileResults } from '@/pages/canvas/editor/image/task-cache'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { serializeCanvas, restoreCanvas } from '@/pages/canvas/editor/persistence'
 import { builtinModels } from '@tests/fixtures/models'
-import type { ImageTask, ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageTask, ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 describe('selected image output persistence', () => {
   const asset = (id: string): ImageAsset => ({

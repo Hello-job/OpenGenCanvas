@@ -30,7 +30,7 @@ checks = [
     ('./internal/database', '^TestTeamsMigrationBackfillsPersonalScopes$'),
 ]
 for package, pattern in checks:
-    name = 'openmera_auth_test_' + uuid.uuid4().hex[:12]
+    name = 'opengencanvas_auth_test_' + uuid.uuid4().hex[:12]
     sql('CREATE DATABASE "' + name + '"')
     try:
         env['TEST_DATABASE_URL'] = urlunsplit((url.scheme, url.netloc, '/' + name, url.query, url.fragment))

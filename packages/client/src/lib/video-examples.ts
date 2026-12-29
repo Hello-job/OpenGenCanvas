@@ -1,5 +1,5 @@
 export const videoExamples = [
-  { id: 'product', name: '商品推镜', cover: '/marketing/mera/product-v1.webp' },
+  { id: 'product', name: '商品推镜', cover: '/marketing/opengencanvas/product-v1.webp' },
   { id: 'fashion', name: '人物近景', cover: '/skill-covers/mm-fashion-scene-video-planner.webp' },
   { id: 'scene', name: '环境运镜', cover: '/skill-covers/mm-cinematic-environment-design.webp' },
   { id: 'collage', name: '复古拼贴', cover: '/skill-covers/mm-retro-collage-motion-film.webp' },

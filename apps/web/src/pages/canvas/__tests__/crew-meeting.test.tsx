@@ -1,16 +1,22 @@
 // @vitest-environment jsdom
-import { act, type ContextType } from 'react'
+import { act, createRef, type ContextType } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { AgentMediaRequest, AgentRun } from '@openmera/client/types/agent'
+import type { AgentMediaRequest, AgentRun } from '@opengencanvas/client/types/agent'
 import { CanvasAgentBridgeContext } from '@/pages/agent/components/canvas/canvas-agent-bridge-context'
+import { CanvasAgentLauncher } from '@/pages/agent/components/canvas/canvas-agent-launcher'
 import {
   CanvasMeetingContext,
   useCanvasMeeting,
 } from '@/pages/agent/components/canvas/canvas-meeting'
-import { PersistenceContext } from '../components/context'
+import { EditorContext, PersistenceContext } from '../components/context'
+import { createCanvasEditor } from '../editor/editor'
 import { useCanvasCrew } from '../components/crew/canvas-crew'
 import { AgentPaintProvider, PaintTarget, agentPaintJobs } from '../components/crew/targets'
+
+vi.mock('@/components/agent/floating-agent-panel', () => ({ FloatingAgentPanel: () => null }))
+
+const persistence = { controller: { canvasId: 'canvas' } } as ContextType<typeof PersistenceContext>
 
 const job = {
   id: 'approval',
@@ -41,9 +47,6 @@ function Fixture({
   task?: string
 }) {
   const crew = useCanvasCrew(true)
-  const persistence = { controller: { canvasId: 'canvas' } } as ContextType<
-    typeof PersistenceContext
-  >
   return (
     <PersistenceContext.Provider value={persistence}>
       <CanvasAgentBridgeContext.Provider
@@ -82,6 +85,31 @@ describe('Agent meeting on the canvas', () => {
     act(() => host.querySelector('button')!.click())
     act(() => host.querySelectorAll('button')[1].click())
   }
+  it('keeps the crew anchored to the Agent orb while the meeting entry is hidden', () => {
+    const editor = createCanvasEditor()
+    const entry = createRef<HTMLButtonElement>()
+    function Launcher({ meeting }: { meeting: boolean }) {
+      const crew = useCanvasCrew(true)
+      return (
+        <EditorContext.Provider value={editor}>
+          <PersistenceContext.Provider value={persistence}>
+            <CanvasMeetingContext.Provider value={{ ...crew, entry, meeting: meeting ? {} : null }}>
+              <CanvasAgentLauncher userId="user" greetingName="user" />
+            </CanvasMeetingContext.Provider>
+          </PersistenceContext.Provider>
+        </EditorContext.Provider>
+      )
+    }
+    act(() => root.render(<Launcher meeting={false} />))
+    const orb = host.querySelector('[aria-controls="canvas-agent-panel"]')
+    expect(orb).not.toBeNull()
+    expect(host.querySelectorAll('button')).toHaveLength(1)
+    expect(entry.current).toBe(orb)
+    act(() => root.render(<Launcher meeting />))
+    expect(entry.current?.textContent).toBe('散会')
+    act(() => root.render(<Launcher meeting={false} />))
+    expect(entry.current).toBe(orb)
+  })
   it('waits for the submitted run, approval and the bound node task, in either arrival order', () => {
     render([])
     shoot()

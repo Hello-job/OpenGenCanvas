@@ -5,7 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 	"strings"
 	"time"
 )

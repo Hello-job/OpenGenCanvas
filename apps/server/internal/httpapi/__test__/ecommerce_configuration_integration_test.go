@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func setupEcommerceConfiguration(t *testing.T, input generation.ImageToolInput,

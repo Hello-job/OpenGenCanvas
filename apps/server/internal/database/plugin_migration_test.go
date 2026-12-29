@@ -14,7 +14,7 @@ func TestAgentPluginMigration(t *testing.T) {
 		t.Skip("isolated PostgreSQL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()

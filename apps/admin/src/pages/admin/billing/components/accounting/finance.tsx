@@ -1,13 +1,13 @@
 import { billingMessages } from '@/i18n/messages/billing'
 import { Accounting } from './accounting'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
 import { directory } from '../../services/sales'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Wallet } from 'lucide-react'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import type { components } from '@openmera/contracts'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import type { components } from '@opengencanvas/contracts'
 import { FormSelect } from '@/components/ui/form-select'
 import {
   Table,

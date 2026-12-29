@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { defaultAvatarSrc } from '@openmera/client/lib/auth/avatar'
+import { defaultAvatarSrc } from '@opengencanvas/client/lib/auth/avatar'
 
 it('keeps the v1 assignments stable and ships every assigned image at thumbnail size', () => {
   const paths = new Set(Array.from({ length: 64 }, (_, i) => defaultAvatarSrc(`user-${i}`)))

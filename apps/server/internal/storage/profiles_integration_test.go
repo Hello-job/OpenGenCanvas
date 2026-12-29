@@ -16,11 +16,11 @@ import (
 	"sync"
 	"testing"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
 )
 
 func TestCloudProfilesIntegration(t *testing.T) {
@@ -29,7 +29,7 @@ func TestCloudProfilesIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated test DB required")
 	}
 	ctx := context.Background()

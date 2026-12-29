@@ -1,14 +1,17 @@
 // @vitest-environment jsdom
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { ReactFlow } from '@xyflow/react'
 import { useStore } from 'zustand'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { EditorContext } from '../components/context'
 import { MediaGenerateButton } from '../components/media-generate-button'
 import { ImageGenerationContext } from '../components/nodes/image/execution-context'
 import { PromptEditorFrame } from '../components/prompt-editor-frame'
-import { promptOffset } from '../components/media-prompt-toolbar'
+import { CanvasNodeView } from '../components/canvas-node'
+import type { FlowNode } from '../editor/flow-projection'
 import {
   VideoOptions,
   VideoCountControl,
@@ -108,6 +111,14 @@ it('names auto mode from the current input kinds without forcing an edit', () =>
 let root: Root, host: HTMLDivElement
 beforeEach(() => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  )
   vi.stubGlobal('matchMedia', () => ({
     matches: true,
     addListener() {},
@@ -123,15 +134,9 @@ afterEach(async () => {
   await act(async () => root.unmount())
   host.remove()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 async function mount(inputs: CanvasNode[] = [], models = [seed, standard]) {
-  vi.stubGlobal(
-    'ResizeObserver',
-    class {
-      observe() {}
-      disconnect() {}
-    },
-  )
   const editor = createCanvasEditor(models)
   const id = editor.commands.add('video', { x: 400, y: 0 })!
   editor.document.setState((state) => ({
@@ -349,8 +354,47 @@ it('lets the drag sensors finish pointer gestures inside the prompt', async () =
   }
 })
 
-it('positions the editor below, above or within the available viewport without moving the canvas', () => {
-  expect(promptOffset(1280, 720, 640, 170, 340, 246)).toBe('0px 0px')
-  expect(promptOffset(1280, 720, 1232, 461, 488, 246)).toBe('-294px -363px')
-  expect(promptOffset(1280, 720, 172, 200, 423, 300)).toBe('170px -103px')
-})
+it.each(['image', 'video'] as const)(
+  'keeps the %s prompt centered below its node at the canvas edges',
+  async (type) => {
+    // React Flow reads the viewport from the renderer's layout box, which jsdom leaves empty.
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(1280)
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(720)
+    const editor = createCanvasEditor()
+    const id = editor.commands.add(type, { x: 0, y: 0 })!
+    const nodeTypes = { [type]: CanvasNodeView }
+    const render = async (x: number, y: number, zoom: number) => {
+      const node: FlowNode = {
+        id,
+        type,
+        data: { nodeId: id },
+        selected: true,
+        position: { x, y },
+        measured: { width: 320, height: 180 },
+      }
+      await act(async () =>
+        root.render(
+          <EditorContext.Provider value={editor}>
+            <QueryClientProvider client={editor.queryClient}>
+              <ReactFlow<FlowNode>
+                width={1280}
+                height={720}
+                nodes={[node]}
+                nodeTypes={nodeTypes}
+                viewport={{ x: -80, y: 40, zoom }}
+              />
+            </QueryClientProvider>
+          </EditorContext.Provider>,
+        ),
+      )
+      const toolbar = host
+        .querySelector('[data-prompt-editor-surface]')!
+        .closest<HTMLElement>('.react-flow__node-toolbar')!
+      expect(toolbar.style.translate).toBe('')
+      expect(toolbar.className).not.toContain('transform-none')
+      return toolbar.style.transform
+    }
+    expect(await render(80, 20, 1)).toBe('translate(160px, 252px) translate(-50%, 0%)')
+    expect(await render(2400, 1160, 0.5)).toBe('translate(1200px, 722px) translate(-50%, 0%)')
+  },
+)

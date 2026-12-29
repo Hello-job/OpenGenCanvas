@@ -1,7 +1,7 @@
 package agent
 
 import (
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 	"testing"
 )
 

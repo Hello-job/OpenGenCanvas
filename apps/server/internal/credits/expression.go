@@ -7,9 +7,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
 )
 
 // Reject constant amounts the wallet can never authorize, independently of
@@ -160,20 +160,30 @@ func expressionReserve(r Rule, f *metering.Frozen) (int64, error) {
 	return n, nil
 }
 
-func expressionEstimate(r Rule, in QuoteInput, refs int, out *Estimate) error {
+func expressionEstimate(r Rule, in QuoteInput, refs int, project usageProjection, out *Estimate) error {
 	f := freezeProgram(r.Program, in, refs)
 	n, err := expressionReserve(r, f)
 	if err != nil {
 		return err
 	}
 	out.Reserve = strconv.FormatInt(n, 10)
-	if f.Program.Estimate == "" {
+	var estimate int64
+	switch {
+	case f.Program.Estimate != "":
+		estimate, err = expressionAmount(metering.Value(f.Program.Estimate, f.Request))
+		if err != nil || estimate > n {
+			return ErrPricing
+		}
+	case project != nil:
+		// Projected counters are never included in a frozen quote or settlement.
+		estimate, err = expressionAmount(f.Final(project(f.Request)))
+		if err != nil || estimate > n {
+			out.Amount, out.ReserveOnly = out.Reserve, true
+			return nil
+		}
+	default:
 		out.Amount, out.ReserveOnly = out.Reserve, true
 		return nil
-	}
-	estimate, err := expressionAmount(metering.Value(f.Program.Estimate, f.Request))
-	if err != nil || estimate > n {
-		return ErrPricing
 	}
 	out.Amount, out.Estimated = strconv.FormatInt(estimate, 10), true
 	return nil

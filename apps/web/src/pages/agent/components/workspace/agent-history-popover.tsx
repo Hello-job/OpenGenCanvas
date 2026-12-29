@@ -1,13 +1,13 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useCallback, useId, useRef, useState } from 'react'
 import { History, Search } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input } from '@openmera/ui/components/ui/input'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import type { useAgentWorkspace } from '@/pages/agent/hooks/use-agent-workspace'
-import { cn } from '@openmera/ui/lib/utils'
-import { useDismiss } from '@openmera/ui/hooks/beui/use-dismiss'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { useDismiss } from '@opengencanvas/ui/hooks/beui/use-dismiss'
 
 export function AgentHistoryPopover({
   history,

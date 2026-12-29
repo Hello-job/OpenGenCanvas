@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { X } from 'lucide-react'
-import { Switch } from '@openmera/ui/components/ui/beui/switch'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Switch } from '@opengencanvas/ui/components/ui/beui/switch'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 
 import { LIGHTING_TEMPERATURE_RANGE } from '@/pages/canvas/editor/image/lighting/default-values'
 import { LIGHT_POSITION_PRESETS } from '@/pages/canvas/editor/image/lighting/constants'

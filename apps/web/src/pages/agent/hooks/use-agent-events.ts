@@ -2,9 +2,9 @@ import { PersistenceContext } from '@/pages/canvas/components/context'
 import { useContext, useEffect } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { getAgentEvents } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { agentRunActive } from '@/pages/agent/utils/presentation'
-import type { AgentRun } from '@openmera/client/types/agent'
+import type { AgentRun } from '@opengencanvas/client/types/agent'
 
 // Events invalidate complete snapshots. Never apply a partial Todo batch or advance
 // to latestCursor. The next request starts after the newly committed snapshot cursor.

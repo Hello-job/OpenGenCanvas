@@ -38,9 +38,9 @@ it('keeps discovery read-only and sends explicit consent and revocation through 
   for (const [, options] of fetcher.mock.calls) expect(options?.cache).toBe('no-store')
   expect(fetcher.mock.calls[2][1]?.headers).toEqual({
     'Content-Type': 'application/json',
-    'X-OpenMera-Credit-Confirmation': 'request',
-    'X-OpenMera-Credit-Scale': '1000000',
-    'X-OpenMera-Request': '1',
+    'X-OpenGenCanvas-Credit-Confirmation': 'request',
+    'X-OpenGenCanvas-Credit-Scale': '1000000',
+    'X-OpenGenCanvas-Request': '1',
   })
 })
 

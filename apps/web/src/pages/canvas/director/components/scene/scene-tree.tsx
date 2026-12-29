@@ -1,8 +1,8 @@
 import { Box, Camera, ChevronDown, ChevronRight, Layers3, Search, UserRound } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { DirectorSceneTreeObjectRow } from '@/pages/canvas/director/components/scene/scene-tree-object-row'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 

@@ -1,7 +1,7 @@
 import { useRef, useState, type Ref } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 
 export function NodeTitle({
   value,

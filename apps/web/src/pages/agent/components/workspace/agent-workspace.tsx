@@ -1,4 +1,4 @@
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import { useAgentBudget } from '@/pages/agent/hooks/use-agent-budget'
 import { billing } from '@/i18n/messages/billing'
 import { MediaEstimate } from '../media/media-estimate'
@@ -6,7 +6,7 @@ import { agentMessages } from '@/i18n/messages/agent'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { ImageCrewLine } from '@/pages/agent/components/canvas/image-crew-line'
 import { useCanvasMeeting } from '@/pages/agent/components/canvas/canvas-meeting'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { MediaFollowupContext } from '@/pages/agent/components/media/media-followup-context'
 import {
   mediaFollowupLabels,
@@ -25,8 +25,8 @@ import { AgentEntranceGlow } from '@/pages/agent/components/workspace/agent-entr
 import { AgentOrb } from '@/pages/agent/components/workspace/agent-orb'
 import { CanvasAgentWelcome } from '@/pages/agent/components/canvas/canvas-agent-welcome'
 import { AgentHistoryPopover } from '@/pages/agent/components/workspace/agent-history-popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import {
   AgentPromptInput,
   type AgentPromptHandle,
@@ -60,10 +60,12 @@ import { agentRunActive, publicText } from '@/pages/agent/utils/presentation'
 import { agentProjectDraftKey, type AgentProjectDraft } from '@/pages/agent/session/project-draft'
 import { stopAgentRun, getAgentSessionCanvasOperations } from '@/pages/agent/services/agent'
 import { SessionTodos } from '@/pages/agent/components/run/session-todos'
+import { CreditShortfallCard } from '@/pages/agent/components/conversation/credit-shortfall-card'
 import { RunIssueCard } from '@/pages/agent/components/conversation/run-issue-card'
 import { AgentTurns } from '@/pages/agent/components/run/agent-turns'
+import { StudioEntry } from '@/pages/agent/components/studio/studio-entry'
 import { AgentQuestionPopover } from '@/pages/agent/components/interaction/agent-question-popover'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { MessageScroller } from '@/components/ui/beui/message-scroller'
 import { useAgentSessionStream } from '@/pages/agent/hooks/use-agent-session-stream'
 import type {
@@ -73,9 +75,13 @@ import type {
   AgentRunDetail,
   AgentMediaOptions,
   AgentMediaRequest,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 const emptySkills: CreativeSkill[] = []
+
+function revealShortfall(node: HTMLDivElement | null) {
+  node?.scrollIntoView?.({ block: 'nearest' })
+}
 
 export function AgentWorkspace({
   userId,
@@ -245,6 +251,8 @@ export function AgentWorkspace({
         : models[0]
   const active = data.session.data?.runs.find(agentRunActive)
   const activeDetail = data.details.find((detail) => detail.data?.run.id === active?.id)
+  const studioRun = active ?? data.runs.at(-1)
+  const studioDetail = active ? activeDetail : data.details.at(-1)
   const pendingQuestion = activeDetail?.data?.interactions?.find(
     (question) => question.status === 'pending',
   )
@@ -325,6 +333,13 @@ export function AgentWorkspace({
         ? agentMessages.workspace.imageLimitMissing
         : agentMessages.workspace.referenceModelRequired
   const notifications = useNotifications()
+  const [blockedRequest, setBlockedRequest] = useState<string>()
+  const [chatMenuOpen, setChatMenuOpen] = useState(false)
+  const balanceRejected = submission.errorCode === 'credit_insufficient'
+  function clearShortfall() {
+    setBlockedRequest(undefined)
+    if (balanceRejected) submission.setError('')
+  }
   const automatic = mediaOptions.permissionMode === 'automatic'
   const estimateBudget = !!(
     visible &&
@@ -344,6 +359,35 @@ export function AgentWorkspace({
     fileIds,
     mediaOptions.reasoningEffort,
     automatic,
+  )
+  const showShortfall =
+    !home &&
+    (balanceRejected ||
+      (blockedRequest === budget.requestId && !!(budget.shortfall || budget.error)))
+  const shortfallCard = showShortfall && (
+    <div
+      ref={revealShortfall}
+      className="my-3 scroll-mb-3"
+      data-slot="message"
+      data-from="assistant"
+    >
+      <CreditShortfallCard estimate={budget.shortfall}>
+        {!sessionId &&
+          models.length > 1 &&
+          budget.shortfall &&
+          BigInt(budget.shortfall.available) > 0n && (
+            <Button
+              size="sm"
+              variant="ghost"
+              className="px-2 text-soft @min-[390px]:px-3.5"
+              disabled={locked || !!active || !!readError}
+              onClick={() => setChatMenuOpen(true)}
+            >
+              {billing.changeModel}
+            </Button>
+          )}
+      </CreditShortfallCard>
+    </div>
   )
   const canSend =
     !styleError &&
@@ -377,6 +421,7 @@ export function AgentWorkspace({
         if (draft.imageOrder) submission.setImageOrder(draft.imageOrder)
       }
       submission.setError('')
+      setBlockedRequest(undefined)
       setFollowupDraft(null)
       setVisibleTurns(10)
       setMediaDraft(draft?.mediaOptions ? { options: draft.mediaOptions } : null)
@@ -387,16 +432,17 @@ export function AgentWorkspace({
       acceptingNavigation.current = false
     }
   }
-  const selectChatModel = (id: string) => {
+  const selectChatModel = (id: string, reasoningEffort: AgentMediaOptions['reasoningEffort']) => {
     if (sessionId || locked) return
     const model = models.find((candidate) => candidate.id === id)
     if (!model) return
+    clearShortfall()
     setDraftModelId(id)
-    const effort = mediaOptions.reasoningEffort
-    if (effort && effort !== 'provider-default' && !model.allowedReasoningEfforts?.includes(effort))
-      setMediaDraft({ sessionId, options: { ...savedMediaOptions, reasoningEffort: undefined } })
+    if (reasoningEffort !== savedMediaOptions.reasoningEffort)
+      setMediaDraft({ sessionId, options: { ...savedMediaOptions, reasoningEffort } })
   }
   const compose = async (text: string) => {
+    clearShortfall()
     setFollowupDraft(null)
     submission.setText(text)
     inputRef.current?.focus()
@@ -585,7 +631,14 @@ export function AgentWorkspace({
       submission.setError(agentMessages.workspace.inputTooLong)
       return
     }
+    if (!home && budget.shortfall) {
+      submission.setError('')
+      setBlockedRequest(budget.requestId)
+      void budget.refresh()
+      return
+    }
     if (budget.blocker) {
+      clearShortfall()
       const limit = budget.blocker === 'limit'
       notifications.info(limit ? billing.insufficientLimit : billing.insufficientBalance, {
         id: 'agent-budget',
@@ -598,6 +651,7 @@ export function AgentWorkspace({
       void budget.refresh()
       return
     }
+    setBlockedRequest(undefined)
     budget.next()
     meeting?.shoot(budget.requestId)
     await submitInput({
@@ -758,6 +812,15 @@ export function AgentWorkspace({
                 ? current?.title || agentMessages.workspace.conversation
                 : agentMessages.workspace.newConversation}
           </TitleTag>
+          {!home && visible && verifiedSessionId && studioRun?.sessionId === verifiedSessionId && (
+            <StudioEntry
+              key={JSON.stringify([userId, canvasId, verifiedSessionId])}
+              run={studioRun}
+              detail={studioDetail?.data}
+              media={mediaRequests.data?.requests ?? []}
+              stale={connection !== 'live' || !!studioDetail?.isError || mediaRequests.isError}
+            />
+          )}
           {importSource && (
             <Button
               variant="ghost"
@@ -919,6 +982,7 @@ export function AgentWorkspace({
                     onContinue={prepareContinuation}
                     onResend={resendOriginal}
                   />
+                  {(sessionId || floating) && shortfallCard}
                 </div>
               </div>
             </MessageScroller>
@@ -945,6 +1009,7 @@ export function AgentWorkspace({
                   </h2>
                 </div>
               )}
+              {!sessionId && !floating && shortfallCard}
               <div
                 data-slot="agent-interaction-dock"
                 className="mx-auto max-h-[50dvh] max-w-[860px] overflow-y-auto overscroll-contain"
@@ -1080,7 +1145,10 @@ export function AgentWorkspace({
                   text={submission.text}
                   parts={submission.parts}
                   skill={selectedSkill}
-                  onPartsChange={submission.setParts}
+                  onPartsChange={(parts) => {
+                    clearShortfall()
+                    submission.setParts(parts)
+                  }}
                   onSkillChange={setSkillId}
                   onBusyChange={setUploadingAttachments}
                   disabled={locked}
@@ -1099,6 +1167,8 @@ export function AgentWorkspace({
                   leadingAction={
                     <AgentComposerControls
                       chatModels={models}
+                      chatMenuOpen={chatMenuOpen}
+                      onChatMenuOpenChange={setChatMenuOpen}
                       onSelectChatModel={selectChatModel}
                       home={home}
                       chatModelLocked={!!sessionId || !!pendingInput}
@@ -1122,9 +1192,11 @@ export function AgentWorkspace({
                 />
               </AgentQuestionPopover>
               {!sessionId && !floating && !home && <div className="mt-6">{welcomeSkills}</div>}
-              {submission.error && submission.errorCode !== 'agent_tool_schema_invalid' && (
-                <FormError>{submission.error}</FormError>
-              )}
+              {submission.error &&
+                !(balanceRejected && !home) &&
+                submission.errorCode !== 'agent_tool_schema_invalid' && (
+                  <FormError>{submission.error}</FormError>
+                )}
               {styleError && <FormError>{styleError}</FormError>}
               {submission.pending && !submission.busy && submission.ready && (
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">

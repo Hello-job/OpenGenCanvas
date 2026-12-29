@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/credits"
 )
 
 type RunBudgetPreference struct {

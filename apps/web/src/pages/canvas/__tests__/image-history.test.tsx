@@ -2,14 +2,14 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { ReactFlowProvider } from '@xyflow/react'
 import { EditorContext, PersistenceContext } from '@/pages/canvas/components/context'
 import { ImageGenerationHistory } from '@/pages/canvas/components/nodes/image/history'
 import { ImageGenerationContext } from '@/pages/canvas/components/nodes/image/execution-context'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 
 let host: HTMLDivElement
 let root: Root

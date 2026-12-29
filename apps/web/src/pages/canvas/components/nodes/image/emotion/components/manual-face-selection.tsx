@@ -1,5 +1,5 @@
 import { ScanFace, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
 
 import { CropSelectionFrame } from '../../crop/selection-frame'

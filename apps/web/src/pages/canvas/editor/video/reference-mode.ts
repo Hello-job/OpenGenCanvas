@@ -1,4 +1,4 @@
-import type { ModelTemplate, ParameterField } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate, ParameterField } from '@opengencanvas/client/lib/models/parameters'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import type { CanvasDocument, CanvasNode } from '../document'
 

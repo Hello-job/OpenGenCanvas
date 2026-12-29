@@ -14,14 +14,14 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func testDirectorReferences(t *testing.T, ctx context.Context, db *database.DB, service *agent.Service,

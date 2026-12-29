@@ -12,8 +12,9 @@ import (
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/legacy"
+	"opengencanvas.local/server/internal/platform"
 )
 
 type Args struct {
@@ -22,7 +23,8 @@ type Args struct {
 	Poll       bool   `json:"poll,omitempty"`
 }
 
-func (Args) Kind() string { return "openmera.agent.v1" }
+func (Args) Kind() string            { return "opengencanvas.agent.v1" }
+func (a Args) KindAliases() []string { return legacy.JobKinds(a.Kind()) }
 
 type worker struct {
 	river.WorkerDefaults[Args]
@@ -288,13 +290,14 @@ func (s *Service) transcript(ctx context.Context, r Run) ([]json.RawMessage, err
 }
 
 type rpc struct {
-	ID        int             `json:"id"`
-	Type      string          `json:"type"`
-	Body      json.RawMessage `json:"body"`
-	CallID    string          `json:"callId"`
-	Name      string          `json:"name"`
-	Arguments json.RawMessage `json:"arguments"`
-	Issues    []toolIssueRef  `json:"issues"`
+	ID             int             `json:"id"`
+	Type           string          `json:"type"`
+	Body           json.RawMessage `json:"body"`
+	CallID         string          `json:"callId"`
+	ParallelCallID string          `json:"parallelCallId,omitempty"`
+	Name           string          `json:"name"`
+	Arguments      json.RawMessage `json:"arguments"`
+	Issues         []toolIssueRef  `json:"issues"`
 }
 
 func safeCode(err error) string {
@@ -311,6 +314,7 @@ func safeCode(err error) string {
 		"studio_revision_changed",
 		imageAcceptanceFailed,
 		"credit_run_limit",
+		"credit_conversation_busy",
 		"credit_insufficient",
 		"pricing_unavailable",
 		"credit_ledger_inconsistent",

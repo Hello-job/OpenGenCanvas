@@ -1,4 +1,6 @@
 export const walletCopy = {
+  payPerUse: '按实际用量结算',
+  inProgress: '进行中',
   none: '暂无生成账单。首次生成后可在这里查看预占和结算。',
   empty: '暂无资金变动。充值、赠送和生成结算后会在这里显示。',
   limited: '组倍率为基础倍率，实际价格还取决于模型与规格。',

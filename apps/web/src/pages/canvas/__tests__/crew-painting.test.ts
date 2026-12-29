@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { createMovement, station } from '../components/crew/motion'
 import { createAssignments, workPosition } from '../components/crew/painting'
 import { paintTaskKey } from '../components/crew/targets'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import { createCanvasEditor } from '../editor/editor'
 import { builtinModels } from '@tests/fixtures/models'
 

@@ -1,10 +1,10 @@
 import { Monitor, Moon, Palette, Sun } from 'lucide-react'
-import { Tabs, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { useTheme } from '@openmera/ui/hooks/use-theme'
-import { themePreference } from '@openmera/ui/lib/theme'
+import { Tabs, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { useTheme } from '@opengencanvas/ui/hooks/use-theme'
+import { themePreference } from '@opengencanvas/ui/lib/theme'
 
 const options = [
   { value: 'dark', label: '深色', icon: Moon },

@@ -16,13 +16,13 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/teams"
 )
 
 // Exercises the actual route, scope locks, River worker, sealed Gemini dispatch and result projection.

@@ -4,8 +4,8 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
-import type { TeamRole } from '@openmera/client/types/teams'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import type { TeamRole } from '@opengencanvas/client/types/teams'
 import { roleLabels } from '@/constants/team-roles'
 export function RoleSelect({
   value,

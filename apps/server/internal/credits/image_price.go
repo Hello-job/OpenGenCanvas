@@ -2,8 +2,8 @@ package credits
 
 import (
 	"gorm.io/gorm"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
 )
 
 func validReferenceImagePricing(model models.PublicModel, rule Rule) bool {

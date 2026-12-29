@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func TestStudioOutputBudgetHonorsScopeAndFrozenLimits(t *testing.T) {

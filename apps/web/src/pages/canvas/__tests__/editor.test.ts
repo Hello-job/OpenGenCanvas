@@ -3,7 +3,7 @@ import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { createNodeProjection, createEdgeProjection } from '@/pages/canvas/editor/flow-projection'
 import { findNode } from '@/pages/canvas/editor/selectors'
 import { builtinModels } from '@tests/fixtures/models'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 
 function fixture(count = 3) {

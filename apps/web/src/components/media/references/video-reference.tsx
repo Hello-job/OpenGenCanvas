@@ -1,10 +1,10 @@
 import { mediaReferenceMessages } from '@/i18n/messages/media-references'
 import { useState } from 'react'
 import { Film, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { VisualAssetLibraryDialog } from '@/components/platform/visual-asset-library-dialog'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 type VideoAsset = components['schemas']['VideoAsset']
 export function VideoReference({

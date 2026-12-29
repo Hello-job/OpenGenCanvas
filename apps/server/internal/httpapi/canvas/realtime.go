@@ -13,10 +13,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
 )
 
 type roomMeta struct {
@@ -28,7 +28,7 @@ type roomMeta struct {
 // RealtimeProxyKey derives an internal-only credential, separate from browser
 // sessions and provider authentication. It is never returned in public APIs.
 func RealtimeProxyKey(encryptionKey string) string {
-	sum := sha256.Sum256([]byte("openmera:realtime-proxy:v1:" + encryptionKey))
+	sum := sha256.Sum256([]byte("opengencanvas:realtime-proxy:v1:" + encryptionKey))
 	return hex.EncodeToString(sum[:])
 }
 
@@ -43,7 +43,7 @@ func RegisterRealtime(r *gin.Engine, accounts *auth.Service, s *canvas.Service, 
 		req.URL.RawQuery = ""
 		req.Host = target.Host
 		req.Header.Del("Authorization")
-		req.Header.Del("X-OpenMera-Realtime")
+		req.Header.Del("X-OpenGenCanvas-Realtime")
 	}
 	proxy.ErrorHandler = func(w http.ResponseWriter, _ *http.Request, _ error) { http.Error(w, "realtime_unavailable", 503) }
 	_, authenticated, _ := shared.AccountMiddleware(accounts)
@@ -55,7 +55,7 @@ func RegisterRealtime(r *gin.Engine, accounts *auth.Service, s *canvas.Service, 
 		proxy.ServeHTTP(c.Writer, c.Request)
 	})
 	private := r.Group("/internal/realtime", func(c *gin.Context) {
-		if subtle.ConstantTimeCompare([]byte(c.GetHeader("X-OpenMera-Realtime")), []byte(key)) != 1 {
+		if subtle.ConstantTimeCompare([]byte(c.GetHeader("X-OpenGenCanvas-Realtime")), []byte(key)) != 1 {
 			c.AbortWithStatus(403)
 			return
 		}

@@ -1,6 +1,6 @@
-import type { components } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { ProductSetPlan } from '@openmera/client/types/image-tool'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { ProductSetPlan } from '@opengencanvas/client/types/image-tool'
 
 export const planProductSet = (
   input: components['schemas']['ProductSetPlanInput'],

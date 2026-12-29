@@ -1,4 +1,4 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 import { inspectVideo } from '@/lib/media/video/metadata'
 import { withVideoEngine } from '@/lib/media/video/engine'
 import { trimVideo } from '@/lib/media/video/trim-export'

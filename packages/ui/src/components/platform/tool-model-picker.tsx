@@ -2,9 +2,9 @@ import {
   modelChoices,
   type ModelOption,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
-import { SelectItem } from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/client/lib/models/parameters'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
+import { SelectItem } from '@opengencanvas/ui/components/ui/beui/select'
 import {
   Combobox,
   ComboboxTrigger,
@@ -13,8 +13,8 @@ import {
   ComboboxList,
   ComboboxItem,
   ComboboxEmpty,
-} from '@openmera/ui/components/ui/beui/combobox'
-import { cn } from '@openmera/ui/lib/utils'
+} from '@opengencanvas/ui/components/ui/beui/combobox'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function ToolModelPicker({
   kind = 'image',

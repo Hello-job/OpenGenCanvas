@@ -20,16 +20,16 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestCreativeSkillsIntegration(t *testing.T) {
@@ -38,7 +38,7 @@ func TestCreativeSkillsIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated test database required")
 	}
 	ctx := context.Background()
@@ -227,7 +227,7 @@ func TestCreativeSkillsIntegration(t *testing.T) {
 		if method != "GET" {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
@@ -389,7 +389,7 @@ func TestCreativeSkillsIntegration(t *testing.T) {
 	}
 	// Queue failure rolls back skill/title/session and run atomically.
 	db.ORM.Exec("CREATE FUNCTION skill_reject_job() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN " +
-		"IF NEW.kind = 'openmera.agent.v1' THEN RAISE EXCEPTION 'fixture'; END IF; " +
+		"IF NEW.kind = 'opengencanvas.agent.v1' THEN RAISE EXCEPTION 'fixture'; END IF; " +
 		"RETURN NEW; END $$")
 	db.ORM.Exec("CREATE TRIGGER skill_reject BEFORE INSERT ON river_job FOR EACH ROW EXECUTE " +
 		"FUNCTION skill_reject_job()")

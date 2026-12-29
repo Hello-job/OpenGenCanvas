@@ -6,7 +6,7 @@ import {
   agentRunNeedsAttention,
   agentStatus,
 } from '@/pages/agent/utils/presentation'
-import type { AgentRun } from '@openmera/client/types/agent'
+import type { AgentRun } from '@opengencanvas/client/types/agent'
 
 export function AgentRunStatus({
   run,

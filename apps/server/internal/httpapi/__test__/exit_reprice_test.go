@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/teams"
 )
 
 type exitRetry struct{ started, resume chan struct{} }

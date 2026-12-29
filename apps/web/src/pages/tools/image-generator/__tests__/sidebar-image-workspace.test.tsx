@@ -10,9 +10,9 @@ import type {
   createImageToolTasks,
   uploadImageToolReference,
 } from '@/lib/image-tool/services/image-tool'
-import type { estimateCredits } from '@openmera/client/services/api/credits'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { toolMediaQueryKey, type ToolMediaCatalog } from '@openmera/client/lib/tool-media'
+import type { estimateCredits } from '@opengencanvas/client/services/api/credits'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { toolMediaQueryKey, type ToolMediaCatalog } from '@opengencanvas/client/lib/tool-media'
 
 const api = vi.hoisted(() => ({
   create: vi.fn<typeof createImageToolTasks>(),
@@ -24,7 +24,7 @@ vi.mock(import('@/lib/image-tool/services/image-tool'), async (original) => ({
   createImageToolTasks: api.create,
   uploadImageToolReference: api.upload,
 }))
-vi.mock(import('@openmera/client/services/api/credits'), async (original) => ({
+vi.mock(import('@opengencanvas/client/services/api/credits'), async (original) => ({
   ...(await original()),
   estimateCredits: api.estimate,
 }))

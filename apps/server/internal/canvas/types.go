@@ -3,9 +3,9 @@ package canvas
 import (
 	"errors"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/imagetools"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/studio"
 	"time"
 )
 

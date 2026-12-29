@@ -453,6 +453,6 @@ it('edits mixed titles together without copying content, timing or unrelated ani
   ])
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

@@ -5,9 +5,10 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
 )
 
 func isMediaGenerationTool(name string) bool {
@@ -44,16 +45,23 @@ func (s *Service) mediaBatchTool(tx *gorm.DB, r *Run, step *Step, args json.RawM
 	preparation := &mediaPreparation{crew: crew, targets: map[string]bool{}, itemCount: len(in.Items)}
 	requests := []MediaRequest{}
 	originalRun := *r
+	var failure any
 	code := ""
 	invalid := errors.New("invalid_batch_item")
 	err := tx.Transaction(func(tx *gorm.DB) error {
-		for _, item := range in.Items {
+		for i, item := range in.Items {
 			value, c, e := s.proposeMedia(tx, r, step, item, preparation)
 			if e != nil {
 				return e
 			}
 			if c != "" {
-				code = c
+				failure, code = value, c
+				if details, ok := value.(map[string]any); ok {
+					issues, _ := details["issues"].([]toolIssue)
+					for j := range issues {
+						issues[j].Path = fmt.Sprintf("/items/%d%s", i, issues[j].Path)
+					}
+				}
 				return invalid
 			}
 			requests = append(requests, value.(MediaRequest))
@@ -64,7 +72,7 @@ func (s *Service) mediaBatchTool(tx *gorm.DB, r *Run, step *Step, args json.RawM
 		*r = originalRun
 	}
 	if errors.Is(err, invalid) {
-		return nil, code, nil
+		return failure, code, nil
 	}
 	if err != nil {
 		return nil, "", err

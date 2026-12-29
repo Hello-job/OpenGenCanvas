@@ -1,12 +1,12 @@
 import { PersistenceContext } from '@/pages/canvas/components/context'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useQuery } from '@tanstack/react-query'
 import { useContext, useState } from 'react'
 import { ChevronRight, Copy, Download, FileText, Pencil, X } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { getAgentArtifact } from '@/pages/agent/services/agent'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 import { AgentMarkdown } from '@/pages/agent/components/conversation/agent-markdown'
 
 export function ArtifactCard({

@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
-import type { RemakePreset } from '@openmera/client/lib/image-presets'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { RemakePreset } from '@opengencanvas/client/lib/image-presets'
 
 export function PresetGallery({
   title,

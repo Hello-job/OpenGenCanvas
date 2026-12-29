@@ -17,13 +17,13 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	platformapi "openmera.local/server/internal/httpapi/platform"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/toolmedia"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/toolmedia"
 )
 
 func TestToolMediaPresentationIntegration(t *testing.T) {
@@ -115,7 +115,7 @@ func toolMediaFixture(t *testing.T) (*database.DB, string, string, string, http.
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()
@@ -182,7 +182,7 @@ func toolMediaRequest(t *testing.T, method, path, token string, version int, dat
 	if contentType != "" {
 		req.Header.Set("Content-Type", contentType)
 		req.Header.Set("Origin", "http://127.0.0.1:3030")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 	}
 	return req
 }

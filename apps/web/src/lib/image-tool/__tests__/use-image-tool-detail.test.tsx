@@ -11,7 +11,7 @@ import {
   reconcileImageToolTask,
 } from '@/lib/image-tool/services/image-tool'
 import { imageToolReuse } from '@tests/fixtures/image-tool'
-import type { ImageToolReuse, ImageToolTask } from '@openmera/client/types/image-tool'
+import type { ImageToolReuse, ImageToolTask } from '@opengencanvas/client/types/image-tool'
 
 vi.mock('@/lib/image-tool/services/image-tool', () => ({
   getImageToolTask: vi.fn<typeof getImageToolTask>(),

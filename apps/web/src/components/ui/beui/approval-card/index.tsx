@@ -14,12 +14,12 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AgentDisclosure } from '@/components/ui/beui/agent-disclosure'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/beui/radio'
-import { EASE_OUT, SPRING_SWAP } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_SWAP } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type {
   ApprovalCardAnswer,
   ApprovalCardAnswers,

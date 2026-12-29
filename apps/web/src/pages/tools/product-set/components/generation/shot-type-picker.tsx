@@ -1,9 +1,9 @@
 import { Check } from 'lucide-react'
-import { selectableShots } from '@openmera/client/lib/product-set/options'
-import type { ProductSetSelection } from '@openmera/client/types/image-tool'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
-import { shotExampleCovers } from '@openmera/client/lib/product-set/examples'
+import { selectableShots } from '@opengencanvas/client/lib/product-set/options'
+import type { ProductSetSelection } from '@opengencanvas/client/types/image-tool'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { shotExampleCovers } from '@opengencanvas/client/lib/product-set/examples'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 export function ShotTypePicker({

@@ -1,12 +1,16 @@
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { useState } from 'react'
 import { FormSelect } from '@/components/ui/form-select'
-import { APIError } from '@openmera/client/services/api/auth'
-import { commerce, type PaymentInput, type Settings } from '@openmera/client/services/api/commerce'
-import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import {
+  commerce,
+  type PaymentInput,
+  type Settings,
+} from '@opengencanvas/client/services/api/commerce'
+import { formatCredits, parseCredits } from '@opengencanvas/client/lib/credits/amount'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input, Textarea } from '@/components/ui/beui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   EditorDialog,
   EditorBody,

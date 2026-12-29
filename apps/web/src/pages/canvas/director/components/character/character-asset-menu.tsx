@@ -1,7 +1,7 @@
 import { UserRound, UserRoundPlus, UsersRound } from 'lucide-react'
 import { useState } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,11 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { DirectorCharacterCrowdMenuContent } from '@/pages/canvas/director/components/character/character-crowd-menu-content'
 import { BODY_TYPE_OPTIONS } from '@/pages/canvas/director/procedural-character/body-types'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'

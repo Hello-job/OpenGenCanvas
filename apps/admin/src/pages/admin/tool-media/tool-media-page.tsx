@@ -2,21 +2,21 @@ import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ImagePlay, Pencil, Upload } from 'lucide-react'
-import { webHref } from '@openmera/client/lib/auth/login-redirect'
+import { webHref } from '@opengencanvas/client/lib/auth/login-redirect'
 import {
   getToolMedia,
   toolMediaQueryKey,
   toolMediaSource,
   type ToolMediaCatalog,
-} from '@openmera/client/lib/tool-media'
+} from '@opengencanvas/client/lib/tool-media'
 import {
   coverSlots,
   exampleSlots,
   type ToolMediaSlot,
-} from '@openmera/client/lib/tool-media-catalog'
-import { APIError } from '@openmera/client/services/api/auth'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+} from '@opengencanvas/client/lib/tool-media-catalog'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import {
   Table,
   TableBody,

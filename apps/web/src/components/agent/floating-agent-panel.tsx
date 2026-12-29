@@ -11,14 +11,14 @@ import {
 import { createPortal } from 'react-dom'
 import { motion, useDragControls, useMotionValue } from 'motion/react'
 import { Minus } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import {
   clampPanelPosition,
   initialPanelPosition,
   panelWidthLimits,
   resizePanelFromLeft,
 } from './panel-position'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Shared canvas Agent window: preserve content while minimized, including drafts and streams.
 export function FloatingAgentPanel({

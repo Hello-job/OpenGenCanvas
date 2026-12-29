@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/plugins"
 )
 
 func testPluginManagement(t *testing.T, f *feishuFixture) {

@@ -8,10 +8,10 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/scope"
 )
 
 func registerMediaUpload(r *gin.Engine, accounts *auth.Service, s *assets.Service) {

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { accountRequest, apiErrorMessage } from '@openmera/client/services/api/auth'
+import { accountRequest, apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 import { saveCanvas } from '@/pages/canvas/services/canvases'
 import type { CanvasBatch } from '@/types/canvas'
 

@@ -5,7 +5,7 @@ import { expect, it, vi } from 'vitest'
 import { MediaFollowupActions } from '@/pages/agent/components/media/media-followup-actions'
 import { MediaFollowupContext } from '@/pages/agent/components/media/media-followup-context'
 import type { MediaFollowupMode } from '@/pages/agent/utils/media-followup'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 it('binds the selected output ID without submitting generation and keeps stale actions disabled', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })

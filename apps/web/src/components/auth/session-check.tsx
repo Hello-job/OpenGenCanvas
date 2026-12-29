@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 
 export function SessionCheck() {
   const protectedPage = useRouterState({

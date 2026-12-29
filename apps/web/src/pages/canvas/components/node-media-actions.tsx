@@ -1,8 +1,8 @@
 import { useToolWorkspace } from './tools/workspace-context'
 import { createContext, useContext, useState } from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useCanvasNodeWritable, useCanvasEditor, PersistenceContext } from './context'
 import { useImageNodeTask } from '../hooks/use-canvas-image-data'
 import { isActiveTask } from '../editor/image/generation'
@@ -24,7 +24,7 @@ export function NodeMediaActions({ node }: { node: CanvasNode }) {
   const [error, setError] = useState('')
   if (!writable || isActiveTask(task) || !upload) return null
   return (
-    <div className="nodrag nopan absolute bottom-2 left-2 z-10 flex items-center gap-1 rounded-control bg-panel px-1 text-sm shadow-panel">
+    <div className="nodrag nopan absolute bottom-2 left-2 z-10 flex items-center gap-1 rounded-control bg-panel px-1 text-sm shadow-panel group-has-[.node-credit-shortfall]/node:hidden">
       {node.type === 'video' && !node.data.result && (
         <Button
           variant="ghost"

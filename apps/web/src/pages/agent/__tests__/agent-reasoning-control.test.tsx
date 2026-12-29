@@ -3,7 +3,7 @@ import { act, useState } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AgentReasoningControl } from '@/pages/agent/components/composer/agent-reasoning-control'
-import type { AgentCatalog, AgentMediaOptions } from '@openmera/client/types/agent'
+import type { AgentCatalog, AgentMediaOptions } from '@opengencanvas/client/types/agent'
 
 const model: AgentCatalog['models'][number] = {
   id: 'fixture',

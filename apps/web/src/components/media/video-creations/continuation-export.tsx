@@ -1,8 +1,8 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { downloadBlob } from '@/lib/media/download'
 import { useEffect, useRef, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { getVideoToolInput, uploadVideoReference } from '@/lib/video-tool/services/video-tool'
 import type { VideoToolTask, VideoAsset } from '@/types/video-tool'
 export function ContinuationExport({

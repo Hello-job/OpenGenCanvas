@@ -1,6 +1,6 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
-import { modelChoices } from '@openmera/client/lib/models/parameters'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { modelChoices } from '@opengencanvas/client/lib/models/parameters'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import {
@@ -17,8 +17,8 @@ import { PersistenceContext, useCanvasEditor } from '@/pages/canvas/components/c
 import { MessageScroller } from '@/components/ui/beui/message-scroller'
 import { AgentUserMessage } from '@/pages/agent/components/conversation/agent-user-message'
 import { PromptInput } from '@/components/ui/beui/prompt-input'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -26,8 +26,8 @@ import {
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu'
 import { FloatingAgentPanel, FloatingAgentHeader } from '@/components/agent/floating-agent-panel'
-import { Select, SelectContent, SelectTrigger } from '@openmera/ui/components/ui/beui/select'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { Select, SelectContent, SelectTrigger } from '@opengencanvas/ui/components/ui/beui/select'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { DirectorChatTurn } from '@/pages/canvas/director/components/conversation/chat-turn'
 import { DirectorConversationHeader } from '@/pages/canvas/director/components/conversation/conversation-header'
 import { DirectorReferencePicker } from '@/pages/canvas/director/components/conversation/reference-picker'
@@ -35,7 +35,7 @@ import {
   DirectorSceneSkills,
   directorSkillPrefix,
 } from '@/pages/canvas/director/components/conversation/scene-skills'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import type { DirectorGenerationController } from '@/pages/canvas/director/hooks/use-director-generation'
 const ResultPreview = lazy(
   () => import('@/pages/canvas/director/components/conversation/result-preview'),
@@ -61,7 +61,7 @@ export function DirectorScenePrompt({
   const nodes = useStore(editor.document, (state) => state.nodes)
   const confirm = useAppConfirmation()
   const scopeId = useStore(editor.session, (state) => state.scopeId)
-  const preferenceKey = scopeId && `openmera:director:model-confirm:${scopeId}`
+  const preferenceKey = scopeId && `opengencanvas:director:model-confirm:${scopeId}`
   const [confirmModel, setConfirmModel] = useState(false)
   useEffect(() => {
     try {

@@ -1,5 +1,5 @@
 import type { CanvasDocument, CanvasNode } from '@/pages/canvas/editor/document'
-import type { GenerationSettings, ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { GenerationSettings, ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { scriptOutputGraph } from './outputs'
 import { scriptStructuredPrompt } from './output-prompt'
 import { scriptDialogueText } from './document'

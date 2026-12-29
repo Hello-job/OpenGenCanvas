@@ -1,6 +1,6 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
 import { useGoogleSignIn } from '@/pages/auth/hooks/use-google-sign-in'
 
 export function GoogleSignIn({

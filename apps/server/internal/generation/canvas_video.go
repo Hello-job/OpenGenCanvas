@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // A final render uses the original provider's opaque task identifier, not a video URL.

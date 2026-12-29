@@ -1,9 +1,9 @@
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { ChevronDown, ChevronRight, Grid2X2 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function GridMenu({
   label = '宫格',

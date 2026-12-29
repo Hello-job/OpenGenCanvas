@@ -2,8 +2,8 @@
 // beui.dev/components/motion/select
 
 import * as Popover from '@radix-ui/react-popover'
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
-import { useMenuSurface } from '@openmera/ui/hooks/beui/use-menu-surface'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
+import { useMenuSurface } from '@opengencanvas/ui/hooks/beui/use-menu-surface'
 import { Check, ChevronDown } from 'lucide-react'
 import {
   animate,
@@ -27,10 +27,10 @@ import {
   useRef,
   useState,
 } from 'react'
-import { EASE_OUT } from '@openmera/ui/lib/beui/ease'
-import { type ListboxRow, useListbox } from '@openmera/ui/hooks/beui/use-listbox'
-import { useDismiss } from '@openmera/ui/hooks/beui/use-dismiss'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT } from '@opengencanvas/ui/lib/beui/ease'
+import { type ListboxRow, useListbox } from '@opengencanvas/ui/hooks/beui/use-listbox'
+import { useDismiss } from '@opengencanvas/ui/hooks/beui/use-dismiss'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // One progress value drives the surface, gap, corners and chevron. This short
 // spring suits the full reveal distance; each reader clamps its small internal

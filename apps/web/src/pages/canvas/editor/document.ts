@@ -3,7 +3,7 @@ import { isContainer, memberIds } from './groups/membership'
 import type { SavedNode } from '@/types/canvas'
 import { nodePolicies } from './nodes/builtins'
 import type { MediaAsset } from '@/types/media'
-import type { GenerationSettings } from '@openmera/client/lib/models/parameters'
+import type { GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
 
 // Editor document is adapted to the row-based save contract; React Flow runtime fields stay separate.
 export type NodeKind = SavedNode['type']

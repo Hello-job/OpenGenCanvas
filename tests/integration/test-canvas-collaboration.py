@@ -27,14 +27,14 @@ def sql(command):
 checks = [('./internal/httpapi/__test__', '^TestCanvasCollaborationIntegration$')]
 
 for package, pattern in checks:
-    name = 'openmera_auth_test_' + uuid.uuid4().hex[:12]
+    name = 'opengencanvas_auth_test_' + uuid.uuid4().hex[:12]
     sql('CREATE DATABASE "' + name + '"')
     try:
         env['TEST_DATABASE_URL'] = urlunsplit((url.scheme, url.netloc, '/' + name, url.query, url.fragment))
         command=['go', 'test', '-race', package, '-run', pattern, '-timeout', '30m' if env.get('COLLAB_UI_DONE') else '10m', '-count=1', '-v']
         if env.get('COLLAB_UI_DONE'):
             process=subprocess.Popen(command,cwd=root/'apps/server',env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-            container='openmera-collab-fixture-'+uuid.uuid4().hex[:8]
+            container='opengencanvas-collab-fixture-'+uuid.uuid4().hex[:8]
             try:
                 for line in process.stdout:
                     print(line,end='',flush=True)
@@ -45,9 +45,9 @@ for package, pattern in checks:
                          'CENTRIFUGO_CLIENT_PROXY_CONNECT_ENDPOINT':'http://host.docker.internal:18246/internal/realtime/connect',
                          'CENTRIFUGO_CLIENT_PROXY_REFRESH_ENDPOINT':'http://host.docker.internal:18246/internal/realtime/refresh',
                          'CENTRIFUGO_CHANNEL_PROXY_PUBLISH_ENDPOINT':'http://host.docker.internal:18246/internal/realtime/publish',
-                         'CENTRIFUGO_CLIENT_PROXY_CONNECT_HTTP_STATIC_HEADERS':'{"X-OpenMera-Realtime":"fixture-realtime-proxy-key"}',
-                         'CENTRIFUGO_CLIENT_PROXY_REFRESH_HTTP_STATIC_HEADERS':'{"X-OpenMera-Realtime":"fixture-realtime-proxy-key"}',
-                         'CENTRIFUGO_CHANNEL_PROXY_PUBLISH_HTTP_STATIC_HEADERS':'{"X-OpenMera-Realtime":"fixture-realtime-proxy-key"}',
+                         'CENTRIFUGO_CLIENT_PROXY_CONNECT_HTTP_STATIC_HEADERS':'{"X-OpenGenCanvas-Realtime":"fixture-realtime-proxy-key"}',
+                         'CENTRIFUGO_CLIENT_PROXY_REFRESH_HTTP_STATIC_HEADERS':'{"X-OpenGenCanvas-Realtime":"fixture-realtime-proxy-key"}',
+                         'CENTRIFUGO_CHANNEL_PROXY_PUBLISH_HTTP_STATIC_HEADERS':'{"X-OpenGenCanvas-Realtime":"fixture-realtime-proxy-key"}',
                          'CENTRIFUGO_CONSUMERS_CANVAS_POSTGRESQL_DSN':docker_dsn}
                         options=[]
                         for key in cf:

@@ -2,7 +2,25 @@
 
 当前实现、验收范围和百万分之一积分升级步骤见[模型与经营核对](verification/model-commerce.md)。迁移 104 及更早的对照记录保留当时口径。
 
-管理端源码位于 `apps/admin`，用户端位于 `apps/web`；两者使用独立的 Start 路由树、依赖清单、构建产物和 Node 进程，共用同一个 Go 服务、PostgreSQL 与 API 契约。后台业务规则、密钥、权限、配置版本和保存事务仍由 Go 维护，没有新增数据库或迁移。
+管理端源码位于 `apps/admin`，用户端位于 `apps/web`。两者使用独立的 Start 路由树、依赖清单、构建产物和 Node 进程，共用同一个 Go 服务、PostgreSQL 与 API 契约。后台业务规则、密钥、权限、配置版本和保存事务仍由 Go 维护。
+
+## OpenGenCanvas 命名升级
+
+文档里的命令、路径和示例库名已统一为当前名称。早期验收记录沿用当时的测试结果，原始日志、备份、实际库名和本地二进制文件可能仍用旧名。
+
+已有部署先备份数据库、媒体卷、`.env` 和主密钥，等执行中的任务完成后再停旧服务。不要执行 `down -v`。
+
+1. Compose 新安装默认使用 `opengencanvas`。原地升级时，先用 `docker compose ls` 核对原项目名，在 `.env` 设置 `COMPOSE_PROJECT_NAME` 为该值，`POSTGRES_USER` 和 `POSTGRES_DB` 分别填原数据库角色和库名。保留原密码。用 `docker compose config --volumes` 和 `docker volume ls` 核对数据库、媒体和可选网关卷。自定义卷映射沿用原配置。本地开发保留原 `DATABASE_URL` 和 `.runtime/postgres`。
+2. 更新脚本与外部客户端使用的命令、环境变量和请求头。服务端为 `opengencanvas`，CLI 为 `opengencanvas-agent`。静态资源使用 `OPENGENCANVAS_STATIC_OSS_ORIGIN`、`OPENGENCANVAS_STATIC_OSS_PREFIX`，原有对象路径可以继续使用。CLI 使用 `OPENGENCANVAS_URL` 和 `OPENGENCANVAS_AGENT_CONFIG_DIR`，可指向原私有凭据目录。HTTP 客户端按 [OpenAPI](../packages/contracts/openapi.yaml) 更新 `X-OpenGenCanvas-*` 请求头。
+3. 统一更新前台、管理端、API、Worker、Agent runtime 和实时协作代理。Compose 执行 `docker compose up --build -d`，本地开发执行 `pnpm install --frozen-lockfile`、`make build`、`make migrate` 后重启服务。迁移 00167 原地重命名 Agent 记忆表及索引。新 Worker 可处理升级前排队的任务。使用本地沙箱时重新构建镜像，或通过已有的 `SKILL_SANDBOX_IMAGE` 和 `STUDIO_SANDBOX_IMAGE` 指定原标签。
+4. 浏览器刷新并重新登录，尽量保留原标签页以恢复会话草稿。同一来源的偏好和待确认请求会迁移，画布和工作室草稿在首次打开时复制。运行 `docker compose exec server opengencanvas smoke` 或 `make smoke` 核对队列，再核对原账户的画布及素材。
+
+### 2026-12-28 本地验收
+
+- 静态检查通过工作区类型检查、OpenAPI 契约检查、前端 lint 和 `go vet`。Go 可读性检查在改名前后均报 4 项，位于 `media.go` 和 `image_parameters_integration_test.go`。
+- 构建覆盖 Web、管理端、Agent 和场景运行时、Go 服务与 CLI。沙箱使用本机已有镜像的新标签。
+- 在隔离 PostgreSQL 上，`TestMemoryNamespaceUpgrade` 验证从 166 升级、回退、再次迁移并核对向量和索引。正式 `serve` 入口的 River Worker 完成升级前入队的诊断任务和新 `smoke` 任务。Agent 核心回归、`TestOpenGenCanvasSkillBrandHTTP`、`TestAgentIntegration`、`TestCanvasCollaborationIntegration` 和 CLI 连接器测试通过。生成使用模拟上游。
+- Chrome 通过本地登录页进入工作台和管理端，核对新请求头与会话 Cookie。预置旧偏好、画布草稿、工作室草稿及待处理请求后刷新，确认能读取，删除后再次刷新未恢复已删记录。未调用付费供应商，未切换现有部署。
 
 ## 入口和资源归属
 
@@ -13,7 +31,7 @@
 | 后台 `ADMIN_PUBLIC_URL`（本地 3031） | `/api/*` | Go |
 | 后台 `ADMIN_PUBLIC_URL` | `/admin/*` | admin 页面、资源与服务端函数 |
 
-后台内部使用 pathless `_admin` 父路由与 `/admin/` base，所有业务页面继续受父路由管理员检查保护。Start 请求中间件保留 HTTP 403、账户服务失败 503 和 `private, no-store`；Go 管理 API 继续独立验证会话、角色、Origin 与 `X-OpenMera-Request`。未登录访问后台转到 web 登录，登录后返回原后台路径。后台返回工作台/账户和用户菜单进入后台采用文档跳转，避免使用另一应用的客户端路由。
+后台内部使用 pathless `_admin` 父路由与 `/admin/` base，所有业务页面继续受父路由管理员检查保护。Start 请求中间件保留 HTTP 403、账户服务失败 503 和 `private, no-store`；Go 管理 API 继续独立验证会话、角色、Origin 与 `X-OpenGenCanvas-Request`。未登录访问后台转到 web 登录，登录后返回原后台路径。后台返回工作台/账户和用户菜单进入后台采用文档跳转，避免使用另一应用的客户端路由。
 
 共享登录使用原有 host-only、HttpOnly、SameSite=Lax、Path=/ Cookie，Cookie 不按端口隔离；没有增加宽泛 Domain 或浏览器令牌缓存。两个入口必须使用相同协议与主机（不要混用 localhost 和 127.0.0.1）。Go 只额外信任明确配置的后台来源，不接受其他端口、通配来源或缺失来源；没有开放 CORS。跨域名部署不在本合同内，配置会拒绝不同主机或协议。
 
@@ -93,7 +111,7 @@ Go 服务需要 PostgreSQL 和稳定的 `MODEL_ENCRYPTION_KEY`。不使用 New A
 
 本机可用 `make new-api-up` 启动可选 Compose 服务，单独使用卷 `new-api-data`。先生成并保留随机 `NEW_API_SESSION_SECRET`，在 `http://127.0.0.1:3033` 初始化控制台并创建普通渠道令牌。仅需一个内网目标时，主机 Go 可设置 `NEW_API_BASE_URL=http://127.0.0.1:3033`，Compose Go 可设置 `NEW_API_COMPOSE_BASE_URL=http://new-api:3000`。重启后在后台填写精确对应的 `/v1` 地址与渠道令牌。这个部署例外只允许回环地址或内置服务名，其他实例使用公网 HTTPS。历史任务仍依赖此目标时需保持可达。
 
-默认镜像锁定到上游 v1.0.0-rc.52 的发布摘要。可选任务估价需运行 `deploy/new-api/build.sh`，设置 `NEW_API_IMAGE=openmera-new-api:v1.0.0-rc.52-1` 后重启。构建脚本校验源码摘要、应用补丁并保留许可证及 NOTICE。见[上游版本与源码](https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.52)和[本地变更](../deploy/new-api/task-quote.patch)。管理员在 `POST /api/v1/admin/connections/{id}/tasks/{plugin}/estimate` 提交插件参数，读取该渠道预计额度和单位，仅供参考。上游未安装报价接口时返回错误。
+默认镜像锁定到上游 v1.0.0-rc.52 的发布摘要。可选任务估价需运行 `deploy/new-api/build.sh`，设置 `NEW_API_IMAGE=opengencanvas-new-api:v1.0.0-rc.52-1` 后重启。构建脚本校验源码摘要、应用补丁并保留许可证及 NOTICE。见[上游版本与源码](https://github.com/QuantumNous/new-api/releases/tag/v1.0.0-rc.52)和[本地变更](../deploy/new-api/task-quote.patch)。管理员在 `POST /api/v1/admin/connections/{id}/tasks/{plugin}/estimate` 提交插件参数，读取该渠道预计额度和单位，仅供参考。上游未安装报价接口时返回错误。
 
 ### 升级与售价
 
@@ -103,19 +121,19 @@ Go 服务需要 PostgreSQL 和稳定的 `MODEL_ENCRYPTION_KEY`。不使用 New A
 
 回退前停止写入。若新版未产生业务数据，可恢复已验证的一致备份和旧程序。出现新订单、余额变动或交付后，应先对账、保全新增数据，优先向前修复。
 
-隔离 PostgreSQL 验收可在 `apps/server` 运行 `go test ./internal/database -run '^TestChannelUpgradeFrom94$' -count=1`。单独设置 `CHANNEL_UPGRADE_TEST_DATABASE_URL` 指向名称以 `openmera_auth_test_` 开头的空测试库。已验证带样本数据的 94 → 104 → 94 → 104、只读报告、旧回执归属和加密任务快照保留，未在生产库执行。
+隔离 PostgreSQL 验收可在 `apps/server` 运行 `go test ./internal/database -run '^TestChannelUpgradeFrom94$' -count=1`。单独设置 `CHANNEL_UPGRADE_TEST_DATABASE_URL` 指向名称以 `opengencanvas_auth_test_` 开头的空测试库。已验证带样本数据的 94 → 104 → 94 → 104、只读报告、旧回执归属和加密任务快照保留，未在生产库执行。
 
-新部署直接用后台。仅在重建旧测试夹具时显式执行 `openmera import-legacy-gateway`。它读取旧的地址和令牌，配置预占金额时还可能导入旧目录及售价。正常服务发现与估价均按已保存的渠道 ID 执行。
+新部署直接用后台。仅在重建旧测试夹具时显式执行 `opengencanvas import-legacy-gateway`。它读取旧的地址和令牌，配置预占金额时还可能导入旧目录及售价。正常服务发现与估价均按已保存的渠道 ID 执行。
 
 在「模型上架与定价」配置用户价格。前台模型可统一定价或沿用所选渠道价。旧账单价目仍可选择固定积分、免费、按账单换算或改用平台价格档位。固定价按次或每张图片计价，新单精确到百万分之一积分。按旧网关费用换算须保留回执读取和有效的全局汇率、积分兑换价、加价比例。关闭读取前应先改用独立售价。已接受订单遵循原价格快照。供应商网关额度和平台实扣分别核对。
 
 ### 本机测试充值
 
-先启动本机 PostgreSQL，再运行 `make recharge-sandbox`。脚本创建或复用独立数据库 `openmera_recharge_test` 并应用 Goose 迁移。测试前台位于 `http://localhost:3049/credits`，测试后端监听 `127.0.0.1:8099`。新库测试账号为 `checkout@example.test`，密码保存在权限为 0600 的 `.runtime/recharge-sandbox/password`。关闭前台进程时脚本同时关闭测试 API。
+先启动本机 PostgreSQL，再运行 `make recharge-sandbox`。脚本创建或复用独立数据库 `opengencanvas_recharge_test` 并应用 Goose 迁移。测试前台位于 `http://localhost:3049/credits`，测试后端监听 `127.0.0.1:8099`。新库测试账号为 `checkout@example.test`，密码保存在权限为 0600 的 `.runtime/recharge-sandbox/password`。关闭前台进程时脚本同时关闭测试 API。
 
-选择个人或团队空间，点击“测试充值”，确认后查看积分余额与流水。模拟商品为 1 元对应 100 积分，仅在测试环境生效。下单时服务器固定金额与积分数，订单保持待支付，确认后在同一事务入账。对同一用户重放下单请求得到原订单，重复确认返回原流水。测试支付接口只在显式启用 `OPENMERA_TEST_RECHARGE=true` 且实际数据库名称为专用测试库或自动化隔离库时注册。正式渠道尚未选择。
+选择个人或团队空间，点击“测试充值”，确认后查看积分余额与流水。模拟商品为 1 元对应 100 积分，仅在测试环境生效。下单时服务器固定金额与积分数，订单保持待支付，确认后在同一事务入账。对同一用户重放下单请求得到原订单，重复确认返回原流水。测试支付接口只在显式启用 `OPENGENCANVAS_TEST_RECHARGE=true` 且实际数据库名称为专用测试库或自动化隔离库时注册。正式渠道尚未选择。
 
-运行 `make gateway-sandbox` 可同时启动积分前台、测试管理后台（`http://localhost:3050/admin/providers`）和独立网关。测试后台的「渠道」列出测试网关 3048。此模式需要本机 Docker 及已经构建的 New API 镜像。它在 3048 上启动独立测试网关，供应商是容器内的提供固定文本和 128 × 128 PNG 色卡。默认按网关费用换算时，测试图片每张预授权 10 积分，网关价格为 0.005 测试美元，按测试换算规则得到 4.2 积分，按媒体整积分规则实扣 5 积分。测试平台的普通 Agent 使用该网关，测试充值和钱包仍在 3049。新测试库的单次预授权为 1.250 积分，网关每次计量 0.001 美元，按测试换算规则实扣 0.840 积分。网关数据保存在独立卷 `openmera-recharge-gateway-data`，可用 `docker stop openmera-recharge-gateway` 单独停止。
+运行 `make gateway-sandbox` 可同时启动积分前台、测试管理后台（`http://localhost:3050/admin/providers`）和独立网关。测试后台的「渠道」列出测试网关 3048。此模式需要本机 Docker 及已经构建的 New API 镜像。它在 3048 上启动独立测试网关，供应商是容器内的提供固定文本和 128 × 128 PNG 色卡。默认按网关费用换算时，测试图片每张预授权 10 积分，网关价格为 0.005 测试美元，按测试换算规则得到 4.2 积分，按媒体整积分规则实扣 5 积分。测试平台的普通 Agent 使用该网关，测试充值和钱包仍在 3049。新测试库的单次预授权为 1.250 积分，网关每次计量 0.001 美元，按测试换算规则实扣 0.840 积分。网关数据保存在独立卷 `opengencanvas-recharge-gateway-data`，可用 `docker stop opengencanvas-recharge-gateway` 单独停止。
 
 ### 已验证范围
 

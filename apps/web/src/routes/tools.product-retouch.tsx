@@ -1,4 +1,4 @@
-import { catalogSearch } from '@openmera/client/lib/tool-catalog'
+import { catalogSearch } from '@opengencanvas/client/lib/tool-catalog'
 import { createFileRoute } from '@tanstack/react-router'
 import { requireUser } from '@/lib/auth'
 import { ProductSetPage } from '@/pages/tools/product-set/product-set-page'

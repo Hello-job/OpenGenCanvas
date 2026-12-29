@@ -4,9 +4,9 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/httpapi/shared"
 )
 
 func registerUsage(group *gin.RouterGroup, s *agent.Service) {

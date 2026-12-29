@@ -11,12 +11,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func testChannelOperations(t *testing.T, db *gorm.DB, store *storage.Store, listModel func(string),

@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
 )
 
 func TestGoogleHTTPIntegration(t *testing.T) {
@@ -23,7 +23,7 @@ func TestGoogleHTTPIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL is required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	db, err := database.Open(t.Context(), dsn)
@@ -34,7 +34,7 @@ func TestGoogleHTTPIntegration(t *testing.T) {
 	if err := database.Migrate(t.Context(), db); err != nil {
 		t.Fatal(err)
 	}
-	s := auth.New(db.ORM, "https://openmera.example", nil)
+	s := auth.New(db.ORM, "https://opengencanvas.example", nil)
 	clientID := "123456789-http-test.apps.googleusercontent.com"
 	if err := s.ConfigureGoogle(clientID); err != nil {
 		t.Fatal(err)
@@ -61,12 +61,12 @@ func TestGoogleHTTPIntegration(t *testing.T) {
 			req.AddCookie(&http.Cookie{Name: sessionCookie, Value: session})
 		}
 		if challenge != "" {
-			req.AddCookie(&http.Cookie{Name: "openmera_google_challenge", Value: challenge})
+			req.AddCookie(&http.Cookie{Name: "opengencanvas_google_challenge", Value: challenge})
 		}
 		if csrf {
 			req.Header.Set("Origin", s.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)

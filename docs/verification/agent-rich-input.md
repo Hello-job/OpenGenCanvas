@@ -38,7 +38,7 @@
 
 ## 浏览器
 
-正式 Start 路由 `/agent` 与 `/canvas/5740c26a-7820-44c8-96e6-4cc16712948f`，前端 3134、Go fixture 18195，独立数据库 `openmera_auth_test_agent_composer_ui_20261027`。
+正式 Start 路由 `/agent` 与 `/canvas/5740c26a-7820-44c8-96e6-4cc16712948f`，前端 3134、Go fixture 18195，独立数据库 `opengencanvas_auth_test_agent_composer_ui_20261027`。
 
 1. 独立输入框上传图片、TXT、PDF 和 DOCX，均显示缩略图/文件标签。切换技能至海报设计后保留已有内容并更新技能块。
 2. 上传损坏 PDF 显示解析错误，发送禁用，提供显式重试和取消；取消后原三份文档和图片保留，坏文件未落库。
@@ -60,9 +60,9 @@
 
 - `pnpm contracts`、`pnpm format`、`pnpm check` 通过（192 项 Web、3 项 runtime 测试；生产构建）。`go test ./...`、`go vet ./...` 通过。日志：`.runtime/agent-order-check-final.log`、`.runtime/agent-order-go-test-final.log`、`.runtime/agent-order-go-vet-final.log`。
 - 新增前后端回归覆盖完整排列校验、重复引用编号、排序不移动句子内标签、新增/删除资源、旧消息兼容和原请求恢复。平台图片保护上限 32，模型的实际限制可更小。
-- 独立真实 PostgreSQL `openmera_auth_test_agent_order_final_20261027` 的 `TestAgentComposerIntegration` 通过（`.runtime/agent-order-db-final.log`）：真实 Goose 00023 将旧视觉配置迁移为 4、文本为 0 并更新版本；配置非法 0/33 拒绝；视觉模型从 2 改为 1 后新请求拒绝且不留运行，已接受双图任务仍按快照执行；文本模型未选生成模型时拒绝图片、选择 Seedream 后接受 4 张而拒绝 5 张；归属、队列原子性及请求重放继续通过。
+- 独立真实 PostgreSQL `opengencanvas_auth_test_agent_order_final_20261027` 的 `TestAgentComposerIntegration` 通过（`.runtime/agent-order-db-final.log`）：真实 Goose 00023 将旧视觉配置迁移为 4、文本为 0 并更新版本；配置非法 0/33 拒绝；视觉模型从 2 改为 1 后新请求拒绝且不留运行，已接受双图任务仍按快照执行；文本模型未选生成模型时拒绝图片、选择 Seedream 后接受 4 张而拒绝 5 张；归属、队列原子性及请求重放继续通过。
 - 模拟供应商解码实际 JPEG，识别蓝/橙两图：原始标签位置不变、`imageOrder` 反转后，模型看到蓝→橙，生成提案也保存蓝→橙；同 requestId 修改顺序返回 409，错误排列/文本返回 400。继续同一会话时，总图片预算保持 2，历史图片不会叠加为 4。公开历史存储顺序、不包含像素或凭据。
-- 浏览器正式 `/agent` 路由，前端 3134、Go fixture 18195、真实数据库 `openmera_auth_test_agent_order_ui2_20261027`：上传两张图片；鼠标拖动、空格/方向键排序、菜单“向后”都更新缩略图和行内编号；重复引用仍共用同一编号。切到单图模型保留全部草稿并禁用发送；切到文本模型未选生成模型时禁用发送，选 Seedream 后恢复。390×844 窄屏与 1280×900 桌面实测；未使用实体触屏。
+- 浏览器正式 `/agent` 路由，前端 3134、Go fixture 18195、真实数据库 `opengencanvas_auth_test_agent_order_ui2_20261027`：上传两张图片；鼠标拖动、空格/方向键排序、菜单“向后”都更新缩略图和行内编号；重复引用仍共用同一编号。切到单图模型保留全部草稿并禁用发送；切到文本模型未选生成模型时禁用发送，选 Seedream 后恢复。390×844 窄屏与 1280×900 桌面实测；未使用实体触屏。
 - 浏览器提交 `0ab640da-41c6-42a2-9a07-1be6b79d8ecc` 成功，真实数据库及历史显示 `[image 2][image 1] [image 2]`，资源顺序为 `c4b199e8-c5c6-4a39-9745-203626f99b08`、`9c623072-660f-4b11-a2de-d39e6784d942`，重复标签未增加资源数量。
 - 截图：排序、模型上限与窄屏。
 - 主开发环境已执行 `make migrate` 并重启 Go API/River；未登录模型接口返回 401。供应商仍为模拟验证，没有真实付费模型调用。

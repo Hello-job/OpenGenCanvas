@@ -1,11 +1,11 @@
 import { workbenchMediaMessages } from '@/i18n/messages/workbench-media'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, FolderOpen, Plus, Upload, Video } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { ImageLibraryDialog } from '@/components/platform/image-library-dialog'
 import {
   DropdownMenu,

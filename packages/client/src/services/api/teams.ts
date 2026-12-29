@@ -1,10 +1,10 @@
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import type {
   ResourceScope,
   TeamDetail,
   TeamInvitation,
   TeamRole,
-} from '@openmera/client/types/teams'
+} from '@opengencanvas/client/types/teams'
 export const listScopes = (signal?: AbortSignal) =>
   accountRequest<{ scopes: ResourceScope[] }>('scopes', undefined, 'GET', { signal })
 export const getTeam = (id: string, signal?: AbortSignal) =>

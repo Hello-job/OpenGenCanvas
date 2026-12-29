@@ -1,6 +1,6 @@
-import { expireSession } from '@openmera/client/services/api/session-fetch'
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { components, operations } from '@openmera/contracts'
+import { expireSession } from '@opengencanvas/client/services/api/session-fetch'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { components, operations } from '@opengencanvas/contracts'
 import type {
   AgentArtifact,
   AgentMediaRequest,
@@ -16,7 +16,7 @@ import type {
   AgentInteraction,
   AgentInteractionResponse,
   AgentEvent,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 const scopedPath = (path: string, canvasId?: string) =>
   canvasId

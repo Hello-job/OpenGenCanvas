@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 export function SelectionPreview({
   box,
   url,

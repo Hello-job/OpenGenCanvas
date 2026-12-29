@@ -1,21 +1,21 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useDeferredValue, useRef } from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Video } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { ImageGeneration } from '@/components/ui/beui/image-generation'
 import { listVideoToolTasks } from '@/lib/video-tool/services/video-tool'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 import {
   imageToolStatus as mediaTaskStatus,
   imageToolTaskActive,
 } from '@/lib/image-tool/generation'
 import { CreationDetail } from '@/components/media/video-creations/creation-detail'
 import type { CreationLayout } from '@/components/platform/creation-toolbar'
-import { cn } from '@openmera/ui/lib/utils'
-import type { components } from '@openmera/contracts'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { components } from '@opengencanvas/contracts'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import type { VideoToolReuse, VideoToolTask } from '@/types/video-tool'
 
 export function VideoToolCreations({

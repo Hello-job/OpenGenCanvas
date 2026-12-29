@@ -1,30 +1,39 @@
-import { VideoCinemaToolbar } from './video/toolbar'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { videoCinemaMessages } from '@/i18n/messages/video-cinema'
+import { videoGuidanceMessages as messages } from '@/i18n/messages/video-guidance'
 import { useCanvasEditor, useCanvasNodeWritable } from '@/pages/canvas/components/context'
 import { CameraControl } from '@/pages/canvas/components/nodes/image/recipes/camera-control'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { cinemaStyles } from '@/constants/cinema-kit'
 import type { CinemaLook } from '@/pages/canvas/editor/cinema-look'
-import { CinemaDialog, kitButtonClass } from './dialog'
+import { CinemaDialog } from './dialog'
+import { CinemaToolButton } from './toolbar-button'
+import { VideoCinemaToolbar } from './video/toolbar'
 import { StylePicker } from './style-picker'
 import { PalettePicker } from './palette-picker'
 
-const defaultPaletteSwatches = ['#68d6c3', '#769cff', '#b4a0f6', '#ffc19a']
-
 export function CinemaToolbar({ node }: { node: CanvasNode }) {
-  const editor = useCanvasEditor()
   const writable = useCanvasNodeWritable(node.id)
-  if (node.type === 'video') {
-    return (
-      <VideoCinemaToolbar
-        key={writable ? 'editable' : 'readonly'}
-        node={node}
-        disabled={!writable}
-      />
-    )
-  }
+  const video = node.type === 'video'
+  const Tools = video ? VideoCinemaToolbar : ImageCinemaToolbar
+  return (
+    <div
+      key={writable ? 'editable' : 'readonly'}
+      role="group"
+      aria-label={videoCinemaMessages.toolbar}
+      className={cn(
+        'cinema-toolbar grid min-w-0 flex-1 gap-1.5 max-[614px]:gap-1',
+        video ? 'grid-cols-5' : 'grid-cols-3',
+      )}
+    >
+      <Tools node={node} disabled={!writable} />
+    </div>
+  )
+}
+
+function ImageCinemaToolbar({ node, disabled }: { node: CanvasNode; disabled: boolean }) {
+  const editor = useCanvasEditor()
   const look = node.data.cinemaLook
-  const swatches = look?.palette?.colors.slice(0, 4) ?? defaultPaletteSwatches
   const style = cinemaStyles.find(([name]) => name === look?.style)
   const recipe = node.data.imageRecipe
   function updateLook(change: Partial<CinemaLook>) {
@@ -33,15 +42,10 @@ export function CinemaToolbar({ node }: { node: CanvasNode }) {
   }
 
   return (
-    <div
-      key={writable ? 'editable' : 'readonly'}
-      role="group"
-      aria-label="导演工具箱"
-      className="flex min-w-0 flex-1 items-center gap-2"
-    >
+    <>
       {node.type === 'image' && (
         <CameraControl
-          disabled={!writable}
+          disabled={disabled}
           camera={recipe?.camera}
           change={(camera) => {
             const current = editor.read().nodes.find((n) => n.id === node.id)?.data.imageRecipe
@@ -54,23 +58,14 @@ export function CinemaToolbar({ node }: { node: CanvasNode }) {
         />
       )}
       <CinemaDialog
-        title="配色"
+        title={messages.titles.palette}
         trigger={
-          <Button
-            variant="ghost"
-            disabled={!writable}
-            className={kitButtonClass}
-            aria-label={look?.palette ? '配色：' + look.palette.name : '配色'}
-          >
-            <span className="canvas-cinema-icon" aria-hidden="true">
-              <span className="canvas-cinema-palette-icon">
-                {swatches.map((color, i) => (
-                  <span key={i} style={{ backgroundColor: color }} />
-                ))}
-              </span>
-            </span>
-            <span className="truncate">{look?.palette?.name ?? '配色'}</span>
-          </Button>
+          <CinemaToolButton
+            kind="palette"
+            disabled={disabled}
+            selection={look?.palette?.name}
+            palette={look?.palette}
+          />
         }
       >
         {(close) => (
@@ -84,27 +79,14 @@ export function CinemaToolbar({ node }: { node: CanvasNode }) {
         )}
       </CinemaDialog>
       <CinemaDialog
-        title="风格"
+        title={messages.titles.style}
         trigger={
-          <Button
-            variant="ghost"
-            disabled={!writable}
-            className={kitButtonClass}
-            aria-label={look?.style ? '风格：' + look.style : '风格'}
-          >
-            <span className="canvas-cinema-icon canvas-cinema-style-icon" aria-hidden="true">
-              <span className="canvas-cinema-style-icon-cover">
-                {style && (
-                  <img
-                    src={'/skill-covers/' + style[1] + '.webp'}
-                    alt=""
-                    className="block size-full object-cover"
-                  />
-                )}
-              </span>
-            </span>
-            <span className="truncate">{look?.style ?? '风格'}</span>
-          </Button>
+          <CinemaToolButton
+            kind="style"
+            disabled={disabled}
+            selection={look?.style}
+            cover={style && '/skill-covers/' + style[1] + '.webp'}
+          />
         }
       >
         {(close) => (
@@ -117,6 +99,6 @@ export function CinemaToolbar({ node }: { node: CanvasNode }) {
           />
         )}
       </CinemaDialog>
-    </div>
+    </>
   )
 }

@@ -7,7 +7,7 @@ import (
 	"image/png"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestImageResizeSizeModels(t *testing.T) {

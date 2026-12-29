@@ -2,10 +2,10 @@ import { AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
 import { useState } from 'react'
 import { ListChecks } from 'lucide-react'
 import { TaskRows } from '@/components/ui/beautiful-ui/task-rows'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ArtifactCard } from '@/pages/agent/components/conversation/artifact-card'
 import { taskContinuation, todoStatus } from '@/pages/agent/utils/presentation'
-import type { AgentTodoList } from '@openmera/client/types/agent'
+import type { AgentTodoList } from '@opengencanvas/client/types/agent'
 
 export function SessionTodos({
   list,

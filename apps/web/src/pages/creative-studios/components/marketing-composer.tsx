@@ -11,7 +11,7 @@ import {
   Settings2,
   WandSparkles,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DropdownMenu,
   DropdownMenuContent,

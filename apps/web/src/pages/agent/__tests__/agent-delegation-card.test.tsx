@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
 import { AgentDelegationCard } from '@/pages/agent/components/run/agent-delegation-card'
 import { agentFeed } from '@/pages/agent/utils/feed'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 const child = {
   id: 'delegation',

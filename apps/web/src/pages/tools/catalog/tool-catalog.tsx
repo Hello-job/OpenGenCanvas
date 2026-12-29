@@ -1,11 +1,11 @@
 import { useId } from 'react'
-import { catalogGroups, type CatalogGroup } from '@openmera/client/lib/tool-catalog'
+import { catalogGroups, type CatalogGroup } from '@opengencanvas/client/lib/tool-catalog'
 import { Link } from '@tanstack/react-router'
 import { catalogMessages as copy, catalogDescriptions } from '@/i18n/messages/tool-catalog'
 import { catalogEntries } from './catalog-entries'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
-import { coverSlot } from '@openmera/client/lib/tool-media'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { coverSlot } from '@opengencanvas/client/lib/tool-media'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 export function ToolCatalog({

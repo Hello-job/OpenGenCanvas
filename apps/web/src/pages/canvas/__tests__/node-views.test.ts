@@ -7,7 +7,7 @@ import { EditorContext } from '@/pages/canvas/components/context'
 import { nodeRegistry } from '@/pages/canvas/components/nodes/builtins'
 import type { NodeViewProps } from '@/pages/canvas/components/nodes/registry'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
-import type { ImageAsset, ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageAsset, ImageTask } from '@opengencanvas/client/types/image-generation'
 import { ImageGenerationContext } from '@/pages/canvas/components/nodes/image/execution-context'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 

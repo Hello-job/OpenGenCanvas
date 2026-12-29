@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useQuery } from '@tanstack/react-query'
 import {
   getScriptModelCatalog,
@@ -15,7 +15,7 @@ import {
 import { parseScriptOperation } from '@/pages/canvas/editor/script/ai'
 import { bindScriptMedia } from '@/pages/canvas/editor/script/document'
 import { scriptInputSubmission, scriptModelsForInput } from '@/pages/canvas/editor/script/inputs'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import type { ScriptDocument, ScriptDraftRequest, ScriptAIMode } from '@/types/script'

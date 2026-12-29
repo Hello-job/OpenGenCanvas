@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/database"
 )
 
 func TestAgentEventsMigrationUpgradeAndRollback(t *testing.T) {
@@ -15,7 +15,7 @@ func TestAgentEventsMigrationUpgradeAndRollback(t *testing.T) {
 	if dsn == "" {
 		t.Skip("TEST_DATABASE_URL required")
 	}
-	if !strings.Contains(dsn, "/openmera_auth_test_") {
+	if !strings.Contains(dsn, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated test database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)

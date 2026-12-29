@@ -1,10 +1,10 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { ArrowRight, Play, X } from 'lucide-react'
-import { Button, ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button, ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { containerClass, headingClass } from '@/pages/marketing/content'
 
 export function Cta({
@@ -154,7 +154,7 @@ export function FilmDialog({ film, onClose }: { film: Film | null; onClose: () =
             >
               <track
                 kind="captions"
-                src="/marketing/mera/captions.vtt"
+                src="/marketing/opengencanvas/captions.vtt"
                 srcLang="en"
                 label="No spoken dialogue"
               />

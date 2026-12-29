@@ -4,9 +4,9 @@ import {
   type AgentToolResult,
   type StreamFn,
 } from '@earendil-works/pi-agent-core'
-import { validateToolArguments, type Model } from '@earendil-works/pi-ai'
+import { validateToolArguments, type Model, type AssistantMessage } from '@earendil-works/pi-ai'
 import { stream, type OpenAICompletionsOptions } from '@earendil-works/pi-ai/api/openai-completions'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import type { TSchema } from 'typebox'
 import { managedContext } from './compaction.ts'
 import { toolDiagnostics } from './tool-diagnostics.ts'
@@ -32,7 +32,7 @@ export function buildModel(start: Start): Model<'openai-completions'> {
     id: start.modelId,
     name: start.modelId,
     api: 'openai-completions',
-    provider: 'openmera',
+    provider: 'opengencanvas',
     // Only the injected RPC fetch can dispatch. Credentials and actual URL stay in Go.
     baseUrl: 'https://runtime.invalid/v1',
     input: config.supportsImages ? ['text', 'image'] : ['text'],
@@ -57,6 +57,26 @@ export function buildModel(start: Start): Model<'openai-completions'> {
 
 export async function execute(start: Start, rpc: RPC): Promise<void> {
   const messages = [...start.messages]
+  // Keep Pi's transcript sequential. Only offer an adjacent proposal that also
+  // passed Pi's validator. Go authorizes both against the committed checkpoint.
+  const peers = new Map<string, string>()
+  function pairProposals(message: AssistantMessage) {
+    peers.clear()
+    const calls = message.content.filter((part) => part.type === 'toolCall')
+    for (const [i, call] of calls.entries()) {
+      if (call.name !== 'delegate_short_drama' && call.name !== 'delegate_image_direction') continue
+      const next = calls[i + 1]
+      if (next?.name !== call.name) continue
+      const definition = start.tools.find((tool) => tool.name === call.name)
+      if (!definition) continue
+      try {
+        validateToolArguments(definition, next)
+        peers.set(call.id, next.id)
+      } catch {
+        // Its own execution will record the normal tool_rejected receipt.
+      }
+    }
+  }
   // A suspended process never invents a new user turn or repeats a model POST.
   // Complete only missing calls from the already committed assistant checkpoint.
   const lastAssistant = messages.findLastIndex((message) => message.role === 'assistant')
@@ -74,6 +94,7 @@ export async function execute(start: Start, rpc: RPC): Promise<void> {
         .map((message) => message.toolCallId),
     )
     if (assistant.role === 'assistant') {
+      pairProposals(assistant)
       for (const call of assistant.content) {
         if (call.type !== 'toolCall' || completed.has(call.id)) continue
         const definition = start.tools.find((tool) => tool.name === call.name)
@@ -88,6 +109,7 @@ export async function execute(start: Start, rpc: RPC): Promise<void> {
           type: rejected ? 'tool_rejected' : 'tool',
           ...(rejected ? { issues: toolDiagnostics(definition.parameters, call.arguments) } : {}),
           callId: call.id,
+          ...(!rejected && peers.has(call.id) ? { parallelCallId: peers.get(call.id) } : {}),
           name: call.name,
           arguments: call.arguments,
         })) as AgentToolResult & { isError?: boolean }
@@ -146,6 +168,7 @@ export async function execute(start: Start, rpc: RPC): Promise<void> {
           return (await rpc({
             type: 'tool',
             callId,
+            ...(peers.has(callId) ? { parallelCallId: peers.get(callId) } : {}),
             name: tool.name,
             arguments: args,
           })) as AgentToolResult
@@ -180,6 +203,7 @@ export async function execute(start: Start, rpc: RPC): Promise<void> {
         outputLimited = true
         throw new Error('agent_output_limit')
       }
+      pairProposals(event.message)
       for (const block of event.message.content) {
         if (block.type === 'toolCall') proposed.set(block.id, block)
       }

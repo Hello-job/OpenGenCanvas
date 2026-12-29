@@ -9,8 +9,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func testDeleteChannel(t *testing.T, db *gorm.DB,

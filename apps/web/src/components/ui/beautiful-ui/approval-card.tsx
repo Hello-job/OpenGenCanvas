@@ -1,10 +1,10 @@
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 // Adapted from Beautiful UI approval-card.tsx (MIT, Shane Levine, 2026).
 // Source registry and controlled-state adaptations: docs/beautifului-agent-port.md.
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { ChevronUp, ChevronDown } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import GlideMenu from '@/components/ui/beautiful-ui/glide-menu'
 import './motion.css'
 export type ApprovalQuestion = {

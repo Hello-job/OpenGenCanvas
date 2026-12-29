@@ -1,5 +1,5 @@
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { ImageTask, ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 
 export const createImageTask = (input: ImageTaskInput) =>
   accountRequest<ImageTask>('image-tasks', input, 'POST', { submitCreation: true })

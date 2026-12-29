@@ -1,1 +1,1 @@
-export const ANNOUNCEMENT_DISMISS_COOKIE = 'openmera_announcement_dismissed'
+export const ANNOUNCEMENT_DISMISS_COOKIE = 'opengencanvas_announcement_dismissed'

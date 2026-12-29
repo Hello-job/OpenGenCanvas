@@ -1,13 +1,13 @@
 import { integrationsMessages } from '@/i18n/messages/integrations'
 import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import {
   beginFeishuSetup,
   cancelFeishuSetup,
   pollFeishuSetup,
 } from '@/pages/integrations/services/integrations'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 
 type Setup = components['schemas']['FeishuSetup']
 type Step = Setup['step']

@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestApplyImageParameters(t *testing.T) {

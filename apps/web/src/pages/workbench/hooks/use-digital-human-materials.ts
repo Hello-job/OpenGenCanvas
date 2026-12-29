@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { uploadDigitalHumanAudio } from '@/services/api/digital-human'
 import { uploadImageToolReference } from '@/lib/image-tool/services/image-tool'
-import { avatarImage } from '@openmera/client/lib/tool-media'
+import { avatarImage } from '@opengencanvas/client/lib/tool-media'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 type AudioAsset = components['schemas']['AudioAsset']

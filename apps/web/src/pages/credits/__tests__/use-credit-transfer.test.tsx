@@ -2,10 +2,10 @@
 import { act, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { APIError } from '@openmera/client/services/api/auth'
-import { mutateCredits } from '@openmera/client/services/api/credits'
-import { useCreditTransfer } from '@openmera/client/hooks/use-credit-transfer'
-vi.mock('@openmera/client/services/api/credits', () => ({
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { mutateCredits } from '@opengencanvas/client/services/api/credits'
+import { useCreditTransfer } from '@opengencanvas/client/hooks/use-credit-transfer'
+vi.mock('@opengencanvas/client/services/api/credits', () => ({
   mutateCredits: vi.fn<typeof mutateCredits>(),
 }))
 const input = {
@@ -47,7 +47,7 @@ describe('credit operation recovery', () => {
     for (const close of cleanups.splice(0)) await close()
   })
   it('isolates milli-credit journals until ledger verification', async () => {
-    const key = 'openmera:credit-operation:user:team:one:false'
+    const key = 'opengencanvas:credit-operation:user:team:one:false'
     sessionStorage.setItem(key, JSON.stringify(input))
     const hook = await fixture()
     expect(hook.get().journal.legacyId).toBe(input.requestId)

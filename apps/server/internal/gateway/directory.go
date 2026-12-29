@@ -7,9 +7,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/access"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/access"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
 )
 
 type SupplierDraftSource struct {

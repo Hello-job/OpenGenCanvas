@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { AnnouncementFeed } from '@openmera/client/types/announcement'
+import type { AnnouncementFeed } from '@opengencanvas/client/types/announcement'
 import { HomeAnnouncement } from '@/pages/marketing/components/home-announcement'
 import { MarketingHeader } from '@/pages/marketing/components/header'
 import { Hero } from '@/pages/marketing/components/hero'

@@ -1,8 +1,8 @@
 import { useId, useRef, type ReactNode } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { cn } from '@openmera/ui/lib/utils'
-import type { useConfirmation } from '@openmera/ui/hooks/use-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { useConfirmation } from '@opengencanvas/ui/hooks/use-confirmation'
 
 export function ConfirmationDialog({
   open,

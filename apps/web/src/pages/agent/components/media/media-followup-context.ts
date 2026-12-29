@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 import type { MediaFollowupMode } from '@/pages/agent/utils/media-followup'
 
 export const MediaFollowupContext = createContext<{

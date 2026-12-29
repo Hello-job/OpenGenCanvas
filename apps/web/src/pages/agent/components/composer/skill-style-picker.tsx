@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Check, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { cn } from '@openmera/ui/lib/utils'
-import type { CreativeSkill } from '@openmera/client/types/agent'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { CreativeSkill } from '@opengencanvas/client/types/agent'
 
 export function SkillStylePicker({
   skill,

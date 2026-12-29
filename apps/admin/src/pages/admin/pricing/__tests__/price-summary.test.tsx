@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import type { CreditPriceModel, CreditPriceRule } from '@openmera/client/types/credits'
+import type { CreditPriceModel, CreditPriceRule } from '@opengencanvas/client/types/credits'
 import { meterMessages } from '@/i18n/messages/metering'
 import { PurchaseSummary } from '../components/listings/listing-editor'
 import { PriceRateSummary } from '../components/supplier-pricing/supplier-rate-fields'

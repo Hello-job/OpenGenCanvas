@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"testing"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/generation"
 )
 
 func testImageReferencePricing(

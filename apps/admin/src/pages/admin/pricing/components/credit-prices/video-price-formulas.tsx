@@ -1,5 +1,5 @@
 import { FormSelect } from '@/components/ui/form-select'
-import type { CreditPriceRule } from '@openmera/client/types/credits'
+import type { CreditPriceRule } from '@opengencanvas/client/types/credits'
 
 type Estimate = NonNullable<CreditPriceRule['estimate']>
 

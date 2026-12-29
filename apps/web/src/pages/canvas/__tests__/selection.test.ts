@@ -97,7 +97,7 @@ describe('selection commands and graph clipboard', () => {
   it('sanitizes graph payloads, rejects duplicates and retains legacy clipboard support', () => {
     const { editor, a, b } = fixture()
     const graph = selectedGraph(editor.read(), [a.id, b.id])
-    const payload = { format: 'openmera-graph-v1', ...graph }
+    const payload = { format: 'opengencanvas-graph-v1', ...graph }
     expect(parseClipboardGraph(JSON.stringify(payload))?.nodes).toHaveLength(2)
     expect(parseClipboardGraph(JSON.stringify({ ...payload, nodes: [a, a] }))).toBeNull()
     expect(
@@ -106,7 +106,7 @@ describe('selection commands and graph clipboard', () => {
       ),
     ).toBeNull()
     expect(
-      parseClipboardGraph(JSON.stringify({ format: 'openmera-node-v1', node: a }))?.nodes,
+      parseClipboardGraph(JSON.stringify({ format: 'opengencanvas-node-v1', node: a }))?.nodes,
     ).toHaveLength(1)
     expect(parseClipboardGraph('{bad')).toBeNull()
   })

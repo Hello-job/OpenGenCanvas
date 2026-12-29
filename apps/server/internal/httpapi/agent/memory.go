@@ -3,9 +3,9 @@ package agentapi
 import (
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
 )
 
 func registerMemorySettings(group *gin.RouterGroup, s *agent.Service) {

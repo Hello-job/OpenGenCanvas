@@ -10,21 +10,21 @@ import { freshProgram, modelCapabilities } from '@/pages/admin/metering/utils/pr
 import { meterMessages as t } from '@/i18n/messages/metering'
 import { GatewayPriceEditor } from './gateway-price-editor'
 import { useId, useRef, useState, type FormEvent } from 'react'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { Plus, Trash2 } from 'lucide-react'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { FormSelect } from '@/components/ui/form-select'
 import { Input } from '@/components/ui/beui/input'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { AdminSection } from '@/pages/admin/components/form-fields'
 import {
   EditorBody,
@@ -32,16 +32,16 @@ import {
   EditorDialog,
   EditorFooter,
 } from '@/pages/admin/components/editor-dialog'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { APIError } from '@openmera/client/services/api/auth'
-import { publishCreditPrice } from '@openmera/client/services/api/credits'
-import { parseCredits, formatCredits } from '@openmera/client/lib/credits/amount'
-import { creditPriceUnits } from '@openmera/client/lib/credits/execution'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { publishCreditPrice } from '@opengencanvas/client/services/api/credits'
+import { parseCredits, formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { creditPriceUnits } from '@opengencanvas/client/lib/credits/execution'
 import type {
   CreditPriceModel,
   CreditPriceInput,
   CreditPriceRule,
-} from '@openmera/client/types/credits'
+} from '@opengencanvas/client/types/credits'
 import { CreditPricePreview } from './credit-price-preview'
 import { PriceChargeItems } from './price-charge-items'
 import { priceScopeName, PriceRuleScope } from '@/pages/admin/metering/components/price-rule-scope'

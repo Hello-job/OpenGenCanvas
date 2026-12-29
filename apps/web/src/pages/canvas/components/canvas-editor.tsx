@@ -45,7 +45,7 @@ import { useCanvasEditor, OutputContext, ReferenceFocusContext } from './context
 import { CanvasNodeView } from './canvas-node'
 import { type NavigationTool } from './navigation-tool'
 import { FlowEdge, FlowConnection, FlowingPath } from './flow-edge'
-import { useTheme } from '@openmera/ui/hooks/use-theme'
+import { useTheme } from '@opengencanvas/ui/hooks/use-theme'
 
 const nodeTypes = Object.fromEntries(
   canvasViewRegistry.list.map((node) => [node.type, CanvasNodeView]),
@@ -125,7 +125,7 @@ function CanvasSurface({
   const [navigationTool, setNavigationTool] = useState<NavigationTool>('move')
   useEffect(() => {
     try {
-      if (localStorage.getItem('openmera:canvas-navigation-tool') === 'hand')
+      if (localStorage.getItem('opengencanvas:canvas-navigation-tool') === 'hand')
         setNavigationTool('hand')
     } catch {
       // Browser preferences are optional when storage is unavailable.
@@ -138,7 +138,7 @@ function CanvasSurface({
       setSelectedEdges([])
     }
     try {
-      localStorage.setItem('openmera:canvas-navigation-tool', tool)
+      localStorage.setItem('opengencanvas:canvas-navigation-tool', tool)
     } catch {
       // Keep the selected tool for this page when storage is unavailable.
     }

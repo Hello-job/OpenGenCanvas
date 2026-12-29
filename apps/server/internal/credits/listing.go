@@ -8,7 +8,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // ListingChange contains references to reviewed gateway revisions, never a

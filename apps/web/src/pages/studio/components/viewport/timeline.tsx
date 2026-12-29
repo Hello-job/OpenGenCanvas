@@ -2,12 +2,12 @@ import { studioMessages } from '@/i18n/messages/studio'
 import { useStore } from 'zustand'
 import { useState } from 'react'
 import { Pause, Play, Plus, Scissors, SkipBack, Trash2 } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Select } from '@openmera/ui/components/ui/input'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Select } from '@opengencanvas/ui/components/ui/input'
 import type { StudioSession } from '@/pages/studio/store/studio-session'
 import { StudioNumber } from '@/pages/studio/components/fields'
 import { insertStudioShot, splitStudioShot, studioShotAt } from '@/pages/studio/scene/choreography'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function StudioTimeline({ session }: { session: StudioSession }) {
   const [zoom, setZoom] = useState(1)

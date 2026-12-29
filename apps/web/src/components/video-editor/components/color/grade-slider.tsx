@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { BubbleSlider } from '@/components/video-editor/components/controls/range-slider-bubble'
 import { snapSliderValue } from '@/components/video-editor/hooks/use-slider'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function GradeSlider({
   label,

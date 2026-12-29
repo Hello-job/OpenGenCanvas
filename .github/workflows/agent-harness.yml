@@ -47,7 +47,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --global pnpm@10.28.2
-      - run: pnpm --filter @openmera/agent-runtime... install --frozen-lockfile
+      - run: pnpm --filter @opengencanvas/agent-runtime... install --frozen-lockfile
       - name: Reserve disk space for the sandbox image and Go test binary
         if: runner.environment == 'github-hosted'
         run: |

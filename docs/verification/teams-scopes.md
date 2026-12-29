@@ -11,7 +11,7 @@
 
 ## 真实 PostgreSQL
 
-`python3 tests/integration/test-teams.py` 为每个顶层 fixture 单独创建、最终删除 `openmera_auth_test_*` 数据库，并使用 `-race`。三组均通过：
+`python3 tests/integration/test-teams.py` 为每个顶层 fixture 单独创建、最终删除 `opengencanvas_auth_test_*` 数据库，并使用 `-race`。三组均通过：
 
 1. 原 `TestAccountsIntegration`：初始化、账户创建与密码设置、会话、CSRF、管理员边界、禁用／角色撤销、恢复与重置、改密／退出、共享限流。
 2. `TestTeamsIntegration`：重复迁移与创建恢复、未知字段及 CSRF 拦截、平台管理员不能读取其他团队、个人／团队 scope 隔离；目标绑定邀请、并发接受幂等、角色越权防护、CAS 及并发修改；审计失败导致邀请和版本整体回滚；移除失权、旧邀请不能重新加入、成员代次递增；读事务权限锁阻挡并发移除；个人画布隔离、显式团队资源门禁、空／重复 scope 拒绝；转交、撤销／过期／拒绝邀请、归档恢复和禁用账号。

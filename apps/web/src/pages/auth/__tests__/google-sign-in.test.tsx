@@ -2,7 +2,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { GoogleSignIn } from '@/pages/auth/components/google-sign-in'
 import {
   beginGoogle,
@@ -13,11 +13,11 @@ import {
 import {
   googleAutoSignInAllowed,
   loadGoogleIdentity,
-} from '@openmera/client/lib/auth/google-identity'
+} from '@opengencanvas/client/lib/auth/google-identity'
 import type {
   GoogleCredentialResponse,
   GoogleIdentity,
-} from '@openmera/client/types/google-identity'
+} from '@opengencanvas/client/types/google-identity'
 
 vi.mock('@/services/api/google-auth', () => ({
   getAuthOptions: vi.fn<typeof getAuthOptions>(),
@@ -25,7 +25,7 @@ vi.mock('@/services/api/google-auth', () => ({
   completeGoogle: vi.fn<typeof completeGoogle>(),
   hasCurrentSession: vi.fn<typeof hasCurrentSession>(),
 }))
-vi.mock('@openmera/client/lib/auth/google-identity', () => ({
+vi.mock('@opengencanvas/client/lib/auth/google-identity', () => ({
   loadGoogleIdentity: vi.fn<typeof loadGoogleIdentity>(),
   googleAutoSignInAllowed: vi.fn<typeof googleAutoSignInAllowed>(),
   allowGoogleAutoSignIn: vi.fn<() => void>(),

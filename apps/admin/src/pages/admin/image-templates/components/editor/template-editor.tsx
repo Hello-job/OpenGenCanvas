@@ -1,11 +1,11 @@
 import { imageTemplateMessages as messages } from '@/i18n/messages/image-templates'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useState } from 'react'
 import { RefreshCw, Upload, History } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input, Textarea } from '@/components/ui/beui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { ProductOption } from '@openmera/ui/components/product-set/option'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { ProductOption } from '@opengencanvas/ui/components/product-set/option'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { AdminField, AdminNumber, AdminDisclosure } from '@/pages/admin/components/form-fields'
 import {
@@ -22,16 +22,16 @@ import {
   templateCoverSrc,
   uploadTemplateCover,
 } from '../../services/image-template-admin'
-import { APIError } from '@openmera/client/services/api/auth'
-import { templateCategories } from '@openmera/client/lib/image-creations/templates'
-import { productTools } from '@openmera/client/lib/product-set/tools'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { templateCategories } from '@opengencanvas/client/lib/image-creations/templates'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
 import { TemplateVariablesEditor } from './template-variables-editor'
 import type {
   ImageTemplate,
   ImageTemplateConfig,
   ImageTemplateDraft,
   ImageTemplateDetail,
-} from '@openmera/client/types/image-creations'
+} from '@opengencanvas/client/types/image-creations'
 
 const normalize = (value?: ImageTemplate): ImageTemplateDraft => ({
   id: value?.id ?? '',

@@ -8,12 +8,12 @@ import {
   type ReactNode,
 } from 'react'
 import { Check, ChevronLeft, ChevronRight, ImageIcon, Search, Upload, Video } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Input } from '@openmera/ui/components/ui/input'
-import type { VirtualAnchor } from '@openmera/ui/components/ui/beui/popover-position'
-import { cn } from '@openmera/ui/lib/utils'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import type { VirtualAnchor } from '@opengencanvas/ui/components/ui/beui/popover-position'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export interface ReferenceChoice {
   id: string

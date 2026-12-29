@@ -1,11 +1,11 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useState, useRef } from 'react'
 import { Palette, Plus, X, ImagePlus } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { cinemaPalettes } from '@/constants/cinema-kit'
 import type { CinemaPalette } from '@/pages/canvas/editor/cinema-look'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 async function colorsFromFile(file: File) {
   const bitmap = await createImageBitmap(file)

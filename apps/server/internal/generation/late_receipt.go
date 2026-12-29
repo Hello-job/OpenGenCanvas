@@ -3,7 +3,7 @@ package generation
 import (
 	"context"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // ReceiptConnection only opens the frozen route of an archived result or a confirmed failure.

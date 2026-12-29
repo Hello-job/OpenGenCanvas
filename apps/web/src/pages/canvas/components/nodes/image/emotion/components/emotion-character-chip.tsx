@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { CanvasFaceBox } from '../types'
 
 export function EmotionCharacterChip({

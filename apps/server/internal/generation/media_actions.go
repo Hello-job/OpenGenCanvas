@@ -12,9 +12,9 @@ import (
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/outbound"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/scope"
 )
 
 const (

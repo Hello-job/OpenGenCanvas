@@ -5,8 +5,8 @@ import (
 	"context"
 	"strings"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 func ValidTaskID(id string) bool { return taskID.MatchString(id) }

@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"strings"
 
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/storage"
 )
 
-const scriptMediaMarker = "openmera-script-media:"
+const scriptMediaMarker = "opengencanvas-script-media:"
 
 func executionReferenceMedia(snap snapshot) []canvas.ScriptMediaReference {
 	if snap.VideoReverse != nil {

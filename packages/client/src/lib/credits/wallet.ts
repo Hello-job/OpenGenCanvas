@@ -1,11 +1,17 @@
-import type { CreditExecution, CreditStatement } from '@openmera/client/types/credits'
+import type { CreditExecution, CreditStatement } from '@opengencanvas/client/types/credits'
 import { creditKinds, formatCredits } from './amount'
 
 export function orderTotals(order: CreditExecution) {
-  // Model calls draw from their root reservation. Independent tasks have their own receipts.
+  // A finished root already includes model calls. During a pay-per-use turn
+  // individual settled calls have already debited the wallet.
   const items = [
     order,
-    ...(order.details ?? []).filter((c) => c.kind !== 'agent_model' && c.mode === order.mode),
+    ...(order.details ?? []).filter(
+      (c) =>
+        c.mode === order.mode &&
+        (c.kind !== 'agent_model' ||
+          (order.payPerUse && order.state !== 'settled' && c.state === 'settled')),
+    ),
   ]
   let held = 0n,
     spent = 0n
@@ -19,7 +25,7 @@ export function orderTotals(order: CreditExecution) {
       spent += BigInt(item.consumed)
       priced = true
     }
-    if (item.state === 'reserved' || item.state === 'uncertain')
+    if (!item.payPerUse && (item.state === 'reserved' || item.state === 'uncertain'))
       held += BigInt(item.heldAmount ?? item.amount ?? '0')
   }
   return { held: String(held), spent: String(spent), unknown, pending, priced }

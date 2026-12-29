@@ -1,9 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
-import type { components } from '@openmera/contracts'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { CreditPriceModel } from '@openmera/client/types/credits'
+import type { components } from '@opengencanvas/contracts'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
 import { Input } from '@/components/ui/beui/input'
 import {
   EditorBody,

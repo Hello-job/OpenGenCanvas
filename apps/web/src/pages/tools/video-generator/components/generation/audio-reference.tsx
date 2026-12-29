@@ -1,8 +1,8 @@
 import { useRef } from 'react'
 import { AudioLines, X } from 'lucide-react'
-import type { components } from '@openmera/contracts'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import type { components } from '@opengencanvas/contracts'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 
 export function AudioReference({
   asset,

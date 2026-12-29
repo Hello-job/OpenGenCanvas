@@ -1,12 +1,12 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useContext, useLayoutEffect, useState } from 'react'
 import { ScriptPromptDraftContext } from '@/pages/canvas/hooks/use-script-prompt-drafts'
 import { EditorContext } from '@/pages/canvas/components/context'
 import { Plus, Trash2, Check, X } from 'lucide-react'
-import { ConfirmationDialog } from '@openmera/ui/components/ui/confirmation-dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input, Select } from '@openmera/ui/components/ui/input'
+import { ConfirmationDialog } from '@opengencanvas/ui/components/ui/confirmation-dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input, Select } from '@opengencanvas/ui/components/ui/input'
 import { changeScript } from '@/pages/canvas/editor/script/document'
 import {
   deleteScriptAsset,

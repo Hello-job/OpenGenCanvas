@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 type CoveredAmounts struct {
@@ -212,7 +212,7 @@ func (f FinanceFilter) query(tx *gorm.DB) (*gorm.DB, error) {
 		(f.Basis != "" && f.Basis != "created" && f.Basis != "settled") {
 		return nil, ErrInvalid
 	}
-	// Terminal events are immutable. Budget children become recognized only when the parent settles.
+	// Prepaid children are recognized at root settlement. Direct debits use their own receipt.
 	terminal := "(SELECT min(e.created_at) FROM credit_execution_events e " +
 		"WHERE e.charge_id=c.id AND e.state IN ('settled','released'))"
 	parent := "(SELECT min(e.created_at) FROM credit_execution_events e WHERE e.charge_id=p.id AND e.state='settled')"
@@ -222,8 +222,10 @@ func (f FinanceFilter) query(tx *gorm.DB) (*gorm.DB, error) {
 		Where("NOT c.is_budget AND c.mode IN ?", []string{platform.CreditBillingEnforced, platform.CreditBillingShadow})
 	if f.Basis == "settled" {
 		q = q.Where("c.state IN ('settled','released') " +
-			"AND (c.kind<>'agent_model' OR c.state='released' OR p.state='settled')")
+			"AND (c.kind<>'agent_model' OR c.state='released' OR p.state='settled' " +
+			"OR c.price_snapshot->>'payPerUse'='true')")
 		stamp = "CASE WHEN c.kind='agent_model' AND c.state='settled' " +
+			"AND c.price_snapshot->>'payPerUse' IS DISTINCT FROM 'true' " +
 			"THEN greatest(coalesce(" + terminal + ",c.updated_at),coalesce(" +
 			parent + ",p.updated_at)) " +
 			"ELSE coalesce(" + terminal + ",c.updated_at) END"
@@ -340,7 +342,7 @@ func accumulate(row reportCharge, v ExecutionView, total *financeSum, groups map
 	days, users, failures map[string]*financeSum) error {
 	c := row.ExecutionCharge
 	c.UpdatedAt = row.TerminalTime
-	if c.Kind == "agent_model" && c.State == "settled" && row.BudgetState != "settled" {
+	if c.Kind == "agent_model" && c.State == "settled" && row.BudgetState != "settled" && !c.payPerUse() {
 		c.State = "uncertain"
 		// Only a change in recognition requires re-reading the frozen cost snapshot.
 		v = executionView(c, true)

@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"strings"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 func (c *Client) testNativeVideo(ctx context.Context, conn models.RuntimeConnection) error {

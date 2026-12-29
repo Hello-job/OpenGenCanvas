@@ -7,8 +7,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/httpapi/transport"
 )
 
 func commerceResult(c *gin.Context, out any, err error) {

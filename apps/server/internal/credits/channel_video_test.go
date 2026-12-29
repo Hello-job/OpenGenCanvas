@@ -3,7 +3,7 @@ package credits
 import (
 	"testing"
 
-	"openmera.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/gateway"
 )
 
 func TestChannelReferenceCostUsesFrozenDurationAndOwnAction(t *testing.T) {

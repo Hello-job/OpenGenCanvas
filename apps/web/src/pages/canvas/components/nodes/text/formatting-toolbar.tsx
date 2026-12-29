@@ -11,7 +11,7 @@ import {
   Minus,
   Pilcrow,
 } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 
 const headings = [Heading1, Heading2, Heading3]
 const levels = [1, 2, 3] as const

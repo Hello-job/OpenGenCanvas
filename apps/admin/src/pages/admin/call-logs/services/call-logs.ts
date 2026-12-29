@@ -1,7 +1,7 @@
 import { callLogMessages as messages } from '@/i18n/messages/call-logs'
-import type { components, operations } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import type { components, operations } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 
 export type CallLogFilter = NonNullable<operations['listAdminCallLogs']['parameters']['query']>
 export type CallLog = components['schemas']['AdminCallLog']

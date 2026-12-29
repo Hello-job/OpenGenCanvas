@@ -1,5 +1,5 @@
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { components } from '@openmera/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { components } from '@opengencanvas/contracts'
 
 export function requestMediaTaskAction(
   id: string,

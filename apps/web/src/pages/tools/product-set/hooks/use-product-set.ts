@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { getEcommerceConfiguration } from '@openmera/client/services/api/ecommerce'
+import { getEcommerceConfiguration } from '@opengencanvas/client/services/api/ecommerce'
 import {
   ecommerceSettings,
   ecommerceConfigurationIssue,
-} from '@openmera/client/lib/product-set/configuration'
+} from '@opengencanvas/client/lib/product-set/configuration'
 import { planProductSet } from '@/lib/product-set/services/product-set'
-import { estimateCredits } from '@openmera/client/services/api/credits'
+import { estimateCredits } from '@opengencanvas/client/services/api/credits'
 import { combineEstimates } from '@/services/api/media-estimates'
 import { marketingToolMessages as copy } from '@/i18n/messages/marketing-tools'
 import { billing } from '@/i18n/messages/billing'
@@ -17,7 +17,7 @@ import {
   readReplicaPrompt,
   type ReplicaPreset,
 } from '../utils/replica-presets'
-import { deferredQuoteLabel } from '@openmera/client/lib/credits/execution'
+import { deferredQuoteLabel } from '@opengencanvas/client/lib/credits/execution'
 import { useImageToolReferences } from '@/lib/media/hooks/use-image-tool-references'
 import { useImageToolSubmission } from '@/lib/image-tool'
 import {
@@ -25,11 +25,11 @@ import {
   closestProductRatio,
   productSelectionFromTask,
   type ProductTool,
-} from '@openmera/client/lib/product-set/tools'
+} from '@opengencanvas/client/lib/product-set/tools'
 import { imageToolIssue, imageToolReuseSettings } from '@/lib/image-tool/generation'
-import type { GenerationSettings } from '@openmera/client/lib/models/parameters'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import type { ImageToolReuse, ProductSetSelection } from '@openmera/client/types/image-tool'
+import type { GenerationSettings } from '@opengencanvas/client/lib/models/parameters'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import type { ImageToolReuse, ProductSetSelection } from '@opengencanvas/client/types/image-tool'
 
 export function useProductSet(
   userId: string,

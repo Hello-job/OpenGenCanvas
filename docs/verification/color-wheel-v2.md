@@ -11,7 +11,7 @@
 
 ## 静态与自动检查
 
-改动文件根 Oxfmt 与 Oxlint 通过。`pnpm --filter @openmera/web typecheck` 通过。
+改动文件根 Oxfmt 与 Oxlint 通过。`pnpm --filter @opengencanvas/web typecheck` 通过。
 
 Vitest：`src/components/ui/__tests__/color-wheel.test.tsx` 3 项通过，覆盖匹配按下/松开、拖动取消、受控回读、键盘导航与激活、禁用中断、实时减少动画。既有 `src/pages/canvas/__tests__/group-menu.test.ts` 3 项通过，包含所有既有颜色的历史和序列化恢复。修正 lint 后只重跑受影响组件 3 项，未重复全量回归。
 

@@ -204,6 +204,6 @@ it('disables input and pointer or keyboard changes', async () => {
   expect(changes).not.toHaveBeenCalled()
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

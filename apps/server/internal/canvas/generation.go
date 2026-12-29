@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/imagetools"
 )
 
 type ExecutionInput struct {

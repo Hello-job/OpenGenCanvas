@@ -6,7 +6,7 @@ import { useContext, useEffect, useState, useRef } from 'react'
 import { useStore } from 'zustand'
 import { ArrowUp, Zap } from 'lucide-react'
 import { ImageGenerationContext } from '@/pages/canvas/components/nodes/image/execution-context'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { useCanvasModels } from '@/pages/canvas/hooks/use-canvas-data'
 import {
   useImageNodeTask,
@@ -70,6 +70,7 @@ export function MediaGenerateButton({
         await submitAndWait(editor, nodeId, generation.submit, () => stop.current)
       }
     } catch (e) {
+      if (editor.images.read().submissions[nodeId]?.errorCode === 'credit_insufficient') return
       setError(e instanceof Error ? e.message : '候选生成失败')
     } finally {
       setIndex(0)

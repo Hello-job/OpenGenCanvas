@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { AgentMediaRequest, AgentCanvasOperation } from '@openmera/client/types/agent'
+import type { AgentMediaRequest, AgentCanvasOperation } from '@opengencanvas/client/types/agent'
 export const CanvasAgentBridgeContext = createContext<{
   mediaRequests?: readonly AgentMediaRequest[]
   approveBatch?: (requests: AgentMediaRequest[], explicit?: boolean) => Promise<void>

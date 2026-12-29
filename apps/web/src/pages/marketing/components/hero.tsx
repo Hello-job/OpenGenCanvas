@@ -1,6 +1,6 @@
-import { BrandLogo } from '@openmera/ui/components/brand-logo'
+import { BrandLogo } from '@opengencanvas/ui/components/brand-logo'
 import { ArrowRight, Play } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { marketingImage } from '@/lib/marketing/seo'
 import { demo } from '@/pages/marketing/content'
 import type { Film } from '@/pages/marketing/components/primitives'

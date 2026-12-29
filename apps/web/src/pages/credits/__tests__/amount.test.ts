@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
+import { formatCredits, parseCredits } from '@opengencanvas/client/lib/credits/amount'
 describe('credit minor units', () => {
   it.each([
     ['0', '0'],

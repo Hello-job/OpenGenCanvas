@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { useStore } from '@xyflow/react'
 import { ManualFaceSelection } from './manual-face-selection'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
 import type { CanvasFaceBox } from '../types'
 

@@ -1,6 +1,6 @@
 import { isMediaTaskActionActive } from '@/lib/media/task-actions'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
-import type { CreditEstimateInput } from '@openmera/client/types/credits'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
+import type { CreditEstimateInput } from '@opengencanvas/client/types/credits'
 import { cinemaDirections } from '@/pages/canvas/editor/cinema-look'
 import { markedImagePrompt, type ImageRecipe } from './recipes/catalog'
 import type { CanvasDocument } from '../document'
@@ -9,11 +9,12 @@ import {
   modelIssues,
   supportsVariant,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
-import type { ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
+} from '@opengencanvas/client/lib/models/parameters'
+import type { ImageTask, ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 
 export type CanvasMediaQuote = {
   id: string
+  amount?: string
   expiresAt?: string
   scopeId: string
   input: ReturnType<typeof imageInput>

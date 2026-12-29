@@ -7,7 +7,7 @@ import (
 	"math"
 	"strings"
 
-	"openmera.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/skillruntime"
 )
 
 //go:embed skill_scripts/*.py

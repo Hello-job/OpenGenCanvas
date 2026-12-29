@@ -2,7 +2,7 @@ import { Extension, getSchema } from '@tiptap/core'
 import { MarkdownManager } from '@tiptap/markdown'
 import { Node as ProseMirrorNode } from '@tiptap/pm/model'
 import StarterKit from '@tiptap/starter-kit'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import type { CanvasNode } from '../document'
 
 export type TextBlock = components['schemas']['CanvasTextBlock']

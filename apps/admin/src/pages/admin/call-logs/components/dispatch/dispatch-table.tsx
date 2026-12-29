@@ -1,5 +1,5 @@
 import { StatusBadge } from '@/pages/admin/components/status-badge'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { Table, TableBody, TableCell, TableHead, TableHeader } from '@/components/ui/table'
 import type { CallLog } from '../../services/call-logs'
 import {
@@ -7,7 +7,7 @@ import {
   callLogStatuses as statuses,
   callLogViews,
 } from '@/i18n/messages/call-logs'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { AdminTablePanel } from '@/pages/admin/components/list-layout'
 import { Pagination } from '@/pages/admin/components/pagination'
 import { date, duration } from '../../utils/format'

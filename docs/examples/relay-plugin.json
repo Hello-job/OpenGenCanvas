@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "example-relay",
+  "name": "示例中转站",
+  "baseUrl": "https://relay.example.com/v1",
+  "provider": "openai-compatible",
+  "models": [
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "示例对话",
+      "upstreamModel": "example-chat",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": false,
+        "allowScript": false,
+        "supportsImages": false,
+        "contextWindow": 64000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://relay.example.com/docs/chat",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "custom:image",
+      "name": "示例图片",
+      "customMedia": {
+        "protocol": "manifest",
+        "upstreamModel": "example-image",
+        "source": "https://relay.example.com/docs/image",
+        "promptLimit": 1000,
+        "parameters": [],
+        "manifest": {
+          "version": 1,
+          "submitPath": "/images/generations",
+          "modelField": "model",
+          "promptField": "prompt",
+          "resultPath": "data.0.url"
+        }
+      }
+    }
+  ]
+}

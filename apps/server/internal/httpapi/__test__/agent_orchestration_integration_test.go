@@ -18,17 +18,17 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/skillruntime"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 type orchestrationHTTP struct {
@@ -45,7 +45,7 @@ type orchestrationHTTP struct {
 
 func newOrchestrationHTTP(t *testing.T, user, cid string, provider func(*database.DB) *http.Client) orchestrationHTTP {
 	dsn := os.Getenv("TEST_DATABASE_URL")
-	if !strings.Contains(dsn, "/openmera_auth_test_") {
+	if !strings.Contains(dsn, "/opengencanvas_auth_test_") {
 		t.Skip("isolated PostgreSQL required")
 	}
 	ctx, cancel := context.WithCancel(context.Background())
@@ -90,7 +90,7 @@ func newOrchestrationHTTP(t *testing.T, user, cid string, provider func(*databas
 	runtime, _ := filepath.Abs("../../../../agent-runtime/dist/index.js")
 	service, err := agent.New(db, modelService, "node", runtime, "")
 	must(err)
-	service.SkillSandbox = skillruntime.Sandbox{Docker: "docker", Image: "openmera-skill-runtime:local"}
+	service.SkillSandbox = skillruntime.Sandbox{Docker: "docker", Image: "opengencanvas-skill-runtime:local"}
 	service.Client = provider(db)
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	service.Queue, err = jobs.NewWithQueues(db, logger, jobs.Registration{Queue: "agents", Register: service.Register})
@@ -108,7 +108,7 @@ func newOrchestrationHTTP(t *testing.T, user, cid string, provider func(*databas
 		req := httptest.NewRequest(method, path, strings.NewReader(mustJSON(body)))
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 		req.Header.Set("Origin", accounts.PublicURL)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.Header.Set("Content-Type", "application/json")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)

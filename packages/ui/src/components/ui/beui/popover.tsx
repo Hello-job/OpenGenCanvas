@@ -16,9 +16,9 @@ import {
   forwardRef,
   type ComponentProps,
 } from 'react'
-import { useMenuSurface } from '@openmera/ui/hooks/beui/use-menu-surface'
-import { EASE_OUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { useMenuSurface } from '@opengencanvas/ui/hooks/beui/use-menu-surface'
+import { EASE_OUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Same Beui Select reveal, with Radix preserving nested overlays, focus, dismissal and collisions.
 const OpenContext = createContext(false)

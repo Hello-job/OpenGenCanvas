@@ -1,4 +1,4 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { GatewayItem } from '@/pages/admin/metering/types'
 
 type ModelKind = GatewayItem['model']['kind']

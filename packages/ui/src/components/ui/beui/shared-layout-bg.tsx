@@ -23,8 +23,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import { SPRING_LAYOUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { SPRING_LAYOUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export interface SharedLayoutBgProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   children: ReactNode

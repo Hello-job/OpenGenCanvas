@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { estimateCredits } from '@openmera/client/services/api/credits'
+import { estimateCredits } from '@opengencanvas/client/services/api/credits'
 import { describeBudget } from '@/i18n/messages/billing'
 
 export function useAgentBudget(
@@ -71,5 +71,9 @@ export function useAgentBudget(
     error: query.isError ? query.error : undefined,
     preview: current?.budgetPreview,
     blocker: label?.blocker,
+    shortfall:
+      label?.blocker === 'balance' && current?.available !== undefined
+        ? { amount: current.minimumBalance ?? current.amount, available: current.available }
+        : undefined,
   }
 }

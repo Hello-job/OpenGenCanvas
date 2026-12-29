@@ -1,5 +1,5 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import { APIError, accountRequest } from '@openmera/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import { APIError, accountRequest } from '@opengencanvas/client/services/api/auth'
 import type { MediaLibraryPage, MediaKind, MediaAsset, MediaUploadInput } from '@/types/media'
 export async function getCanvasMediaUpload(
   canvasId: string,
@@ -70,7 +70,7 @@ export async function uploadCanvasMedia(
       method: 'POST',
       credentials: 'same-origin',
       cache: 'no-store',
-      headers: { 'X-OpenMera-Request': '1' },
+      headers: { 'X-OpenGenCanvas-Request': '1' },
       body: form,
       signal,
     })
@@ -137,7 +137,7 @@ export async function extractCanvasPDF(file: File, signal?: AbortSignal): Promis
     method: 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: form,
     signal,
   })

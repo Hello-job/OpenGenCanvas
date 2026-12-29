@@ -6,7 +6,7 @@ import {
   stepStatus,
   taskContinuation,
 } from '@/pages/agent/utils/presentation'
-import type { AgentRun, AgentTodo } from '@openmera/client/types/agent'
+import type { AgentRun, AgentTodo } from '@opengencanvas/client/types/agent'
 
 describe('execution presentation follows authoritative outcomes', () => {
   it('cleans attachment markers in titles without removing ordinary bracketed text', () => {

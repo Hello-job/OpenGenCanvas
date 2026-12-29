@@ -1,26 +1,26 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { Link } from '@tanstack/react-router'
 import { ContinuationExport } from './continuation-export'
 import { continuationInstruction } from '@/lib/video-tool/workflows'
 import { useState } from 'react'
 import { Download, Video, VideoIcon, X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { billingLabel } from '@openmera/client/lib/credits/execution'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { billingLabel } from '@opengencanvas/client/lib/credits/execution'
 import {
   imageToolStatus as mediaTaskStatus,
   imageToolTaskActive,
 } from '@/lib/image-tool/generation'
 import { mediaTaskActionLabel } from '@/lib/media/task-actions'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 import { readImageToolAsset as readVideoToolAsset } from '@/lib/image-tool/services/image-tool'
 import { useVideoToolDetail } from '@/lib/video-tool/hooks/use-video-tool-detail'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import type { VideoToolTask, VideoToolReuse } from '@/types/video-tool'
-import { parameterLabel, type ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { parameterLabel, type ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 export function CreationDetail({
   task: initialTask,

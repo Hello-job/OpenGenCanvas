@@ -4,15 +4,16 @@ import (
 	"encoding/json"
 	"time"
 
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // PriceSnapshot freezes an entire price revision at business acceptance. Child
 // model calls select their action from this revision, never the current book.
 type PriceSnapshot struct {
+	PayPerUse           bool                       `json:"payPerUse,omitempty"`
 	Expression          *metering.Frozen           `json:"expression,omitempty"`
 	RetailExtras        string                     `json:"retailExtras,omitempty"`
 	AutoExtras          bool                       `json:"autoExtras,omitempty"`
@@ -39,6 +40,7 @@ type PriceSnapshot struct {
 	WholeCredits        bool                       `json:"wholeCredits,omitempty"`
 }
 type ExecutionInput struct {
+	PayPerUse          bool
 	RunLimit           string
 	ConfirmedQuoteID   string
 	InputAssetIDs      []string
@@ -97,6 +99,7 @@ func (ExecutionCharge) TableName() string { return "credit_execution_charges" }
 // Receipt uses strings for every monetary integer, including shadow estimates.
 // Nil amounts mean unpriced, never free.
 type Receipt struct {
+	PayPerUse       bool    `json:"payPerUse,omitempty"`
 	RunLimit        string  `json:"runLimit,omitempty"`
 	ID              string  `json:"id"`
 	Mode            string  `json:"mode"`

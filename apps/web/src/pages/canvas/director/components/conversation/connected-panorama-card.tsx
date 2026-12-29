@@ -1,7 +1,11 @@
 import { Image, Trash2 } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 
 type DirectorConnectedPanoramaCardProps = {
   label: string

@@ -4,12 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 	"strings"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/studio"
 )
 
 type DirectorInput struct {

@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "id": "siliconflow",
+  "name": "硅基流动 SiliconFlow",
+  "baseUrl": "https://api.siliconflow.cn/v1",
+  "provider": "openai-compatible",
+  "models": [
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "Qwen3.8 27B",
+      "upstreamModel": "Qwen/Qwen3.8-27B",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://docs.siliconflow.cn/docs/api/chat-completions-post",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "Qwen3.6 35B A3B",
+      "upstreamModel": "Qwen/Qwen3.6-35B-A3B",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://docs.siliconflow.cn/docs/api/chat-completions-post",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "DeepSeek V4 Flash",
+      "upstreamModel": "deepseek-ai/DeepSeek-V4-Flash",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": false,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://docs.siliconflow.cn/docs/api/chat-completions-post",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "custom:image",
+      "name": "Qwen Image",
+      "customMedia": {
+        "protocol": "manifest",
+        "upstreamModel": "Qwen/Qwen-Image",
+        "source": "https://docs.siliconflow.cn/docs/api/images-generations-post",
+        "promptLimit": 1000,
+        "parameters": [
+          {
+            "key": "image_size",
+            "target": "image_size",
+            "label": "尺寸",
+            "values": [
+              "1328x1328",
+              "1664x928",
+              "928x1664"
+            ],
+            "default": "1328x1328"
+          }
+        ],
+        "manifest": {
+          "version": 1,
+          "submitPath": "/images/generations",
+          "modelField": "model",
+          "promptField": "prompt",
+          "resultPath": "images.0.url"
+        }
+      }
+    },
+    {
+      "templateId": "custom:image",
+      "name": "Kolors",
+      "customMedia": {
+        "protocol": "manifest",
+        "upstreamModel": "Kwai-Kolors/Kolors",
+        "source": "https://docs.siliconflow.cn/docs/api/images-generations-post",
+        "promptLimit": 1000,
+        "parameters": [
+          {
+            "key": "image_size",
+            "target": "image_size",
+            "label": "尺寸",
+            "values": [
+              "1024x1024",
+              "960x1280",
+              "720x1280"
+            ],
+            "default": "1024x1024"
+          }
+        ],
+        "manifest": {
+          "version": 1,
+          "submitPath": "/images/generations",
+          "modelField": "model",
+          "promptField": "prompt",
+          "resultPath": "images.0.url"
+        }
+      }
+    }
+  ]
+}

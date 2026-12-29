@@ -6,7 +6,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestUserReasoningEffort(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestMixedChatAdmission(t *testing.T) {
@@ -73,7 +73,7 @@ func TestMixedChatAdmission(t *testing.T) {
 
 func TestChannelAdmissionPostgres(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
-	if !strings.Contains(dsn, "/openmera_auth_test_") {
+	if !strings.Contains(dsn, "/opengencanvas_auth_test_") {
 		t.Skip("isolated TEST_DATABASE_URL required")
 	}
 	ctx := context.Background()

@@ -8,7 +8,7 @@ import {
 } from '@/pages/admin/components/list-layout'
 import { useDeferredValue, useState } from 'react'
 import { Plus, Pencil, Images } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { FormSelect as Select } from '@/components/ui/form-select'
 import { statusOptionIcon } from '@/pages/admin/components/option-icons'
 import {
@@ -24,10 +24,10 @@ import { AdminHeading } from '@/pages/admin/components/page-heading'
 import { Pagination } from '@/pages/admin/components/pagination'
 import { useImageTemplateAdmin } from './hooks/use-image-template-admin'
 import { templateCoverSrc } from './services/image-template-admin'
-import { templateCategories } from '@openmera/client/lib/image-creations/templates'
-import { productTools } from '@openmera/client/lib/product-set/tools'
+import { templateCategories } from '@opengencanvas/client/lib/image-creations/templates'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
 import { TemplateEditorDialog } from './components/editor/template-editor'
-import type { ImageTemplateConfig } from '@openmera/client/types/image-creations'
+import type { ImageTemplateConfig } from '@opengencanvas/client/types/image-creations'
 
 const statusLabel = (row: ImageTemplateConfig) =>
   !row.published ? messages.draft : row.enabled ? messages.published : messages.disabled

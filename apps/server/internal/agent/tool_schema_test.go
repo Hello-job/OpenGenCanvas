@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/plugins"
 )
 
 func TestExecutionToolSchemas(t *testing.T) {

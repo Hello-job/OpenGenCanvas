@@ -4,11 +4,11 @@ import { creditPriceStatus } from '@/pages/admin/pricing/utils/credit-price-stat
 import { useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Network, Pause, Pencil, Plus, Trash2, Waypoints } from 'lucide-react'
-import type { CreditPriceModel } from '@openmera/client/types/credits'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import {
   Table,
   TableBody,

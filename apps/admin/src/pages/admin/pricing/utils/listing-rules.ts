@@ -3,8 +3,8 @@ import { meterMessages as t } from '@/i18n/messages/metering'
 import { offerMessages as m } from '@/i18n/messages/channel-offers'
 import { modelCapabilities, freshProgram, type Program } from '@/pages/admin/metering/utils/program'
 import { priceUnits } from '@/pages/admin/metering/utils/price-units'
-import { parseCredits } from '@openmera/client/lib/credits/amount'
-import type { CreditPriceModel, CreditPriceRule as Rule } from '@openmera/client/types/credits'
+import { parseCredits } from '@opengencanvas/client/lib/credits/amount'
+import type { CreditPriceModel, CreditPriceRule as Rule } from '@opengencanvas/client/types/credits'
 type Unit = Rule['unit']
 type Mode = Unit | 'free'
 type Rates = { rate: string; input: string; output: string; cachedInput: string }

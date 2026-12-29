@@ -1,6 +1,6 @@
 import { useContext } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   ActiveToolWorkspaceContext,
   useToolWorkspace,

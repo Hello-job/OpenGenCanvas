@@ -1,19 +1,19 @@
 import { canvasMessages } from '@/i18n/messages/canvas'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { FieldError } from '@openmera/ui/components/ui/field-error'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { Clapperboard, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { directorAspectRatioOptions } from '@/pages/canvas/director/utils/aspect-ratio'
 import type { DirectorVideoOptions } from '@/pages/canvas/director/rendering/capture'
 import { getDirectorTimelineDuration } from '@/pages/canvas/director/utils/camera-motion-timeline'

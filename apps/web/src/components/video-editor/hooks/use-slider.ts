@@ -1,7 +1,7 @@
 'use client'
 
 import { type KeyboardEvent, type PointerEvent, useCallback, useRef, useState } from 'react'
-import { capturePointer, releasePointer } from '@openmera/ui/lib/beui/touch'
+import { capturePointer, releasePointer } from '@opengencanvas/ui/lib/beui/touch'
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 

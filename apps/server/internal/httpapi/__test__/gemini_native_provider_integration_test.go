@@ -21,19 +21,19 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // This opt-in test charges the configured supplier once. Normal test runs never
@@ -44,7 +44,7 @@ func TestGeminiNativeProviderIntegration(t *testing.T) {
 		t.Skip("explicit one-request paid-provider approval required")
 	}
 	u, err := url.Parse(os.Getenv("TEST_DATABASE_URL"))
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_native_provider_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_native_provider_") {
 		t.Fatal("isolated provider-test database required")
 	}
 	reportDir := os.Getenv("NATIVE_PROVIDER_REPORT_DIR")
@@ -242,7 +242,7 @@ func TestGeminiNativeProviderIntegration(t *testing.T) {
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 		req.Header.Set("Origin", accounts.PublicURL)
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
 		if out.Code != want {

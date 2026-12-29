@@ -13,7 +13,7 @@ import type {
   AgentCanvasOperation,
   AgentMediaRequest,
   AgentRunDetail,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 const request = {
   id: 'media',

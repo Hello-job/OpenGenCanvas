@@ -2,8 +2,8 @@
 
 import { motion, useReducedMotion } from 'motion/react'
 import type { ComponentProps, ReactNode, Ref } from 'react'
-import { EASE_OUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 /** Presentation only: the unanimated parent owns measurement and positioning. */
 export function TooltipSurface({

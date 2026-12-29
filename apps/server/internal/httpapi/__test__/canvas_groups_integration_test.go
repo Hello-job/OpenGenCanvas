@@ -10,8 +10,8 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
 )
 
 // Runs inside the real PostgreSQL generation fixture, sharing its authenticated users and asset.
@@ -24,7 +24,7 @@ func exerciseCanvasGroups(t *testing.T, ctx context.Context, db *database.DB, r 
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 		req.Header.Set("Origin", "http://127.0.0.1:3132")
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		response := httptest.NewRecorder()
 		r.ServeHTTP(response, req)
 		if response.Code != want {

@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 const TestRechargeMinor int64 = 100 * Scale
@@ -23,7 +23,7 @@ func NewTestCheckout(db *gorm.DB) (*TestCheckout, error) {
 	if err := db.Raw("SELECT current_database()").Scan(&name).Error; err != nil {
 		return nil, err
 	}
-	if name != "openmera_recharge_test" && !strings.HasPrefix(name, "openmera_auth_test_") {
+	if name != "opengencanvas_recharge_test" && !strings.HasPrefix(name, "opengencanvas_auth_test_") {
 		return nil, errors.New("test checkout requires an isolated recharge test database")
 	}
 	return &TestCheckout{db: db}, nil

@@ -29,7 +29,7 @@ import type {
   AgentRunDetail,
   AgentMediaRequest,
   AgentCanvasOperation,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 function runStatusWaitingOnMember(detail: AgentRunDetail) {
   return (

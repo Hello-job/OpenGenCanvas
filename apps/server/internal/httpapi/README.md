@@ -1,6 +1,6 @@
 # HTTP API 目录
 
-`router.go` 只创建 Gin 引擎、请求日志、错误恢复、健康检查，并安装账号/团队基础路由；`cmd/openmera/main.go` 组装各业务路由。HTTP 路径、会话、CSRF、权限和业务事务合同保持一致。
+`router.go` 只创建 Gin 引擎、请求日志、错误恢复、健康检查，并安装账号/团队基础路由；`cmd/opengencanvas/main.go` 组装各业务路由。HTTP 路径、会话、CSRF、权限和业务事务合同保持一致。
 
 `transport` 负责会话、来源校验、管理员权限、JSON 解析和基础错误处理。业务接口通过 `shared.AccountMiddleware` 绑定用户组和目录价格。网关直接使用 `transport.AccountMiddleware`，不读取积分或上架信息。
 

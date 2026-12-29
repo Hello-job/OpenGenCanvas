@@ -7,8 +7,8 @@ import (
 	"errors"
 	"gorm.io/gorm"
 	"math/big"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
 	"strings"
 	"time"
 )

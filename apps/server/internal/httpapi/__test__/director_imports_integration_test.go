@@ -9,7 +9,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/studio"
 )
 
 func triangleGLB() []byte {
@@ -46,7 +46,7 @@ func testDirectorImports(
 	request := func(req *http.Request, cookie string, want int) []byte {
 		t.Helper()
 		req.Header.Set("Origin", origin)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		if cookie != "" {
 			req.AddCookie(&http.Cookie{Name: sessionCookie, Value: cookie})
 		}

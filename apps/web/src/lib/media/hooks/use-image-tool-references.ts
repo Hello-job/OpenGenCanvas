@@ -1,7 +1,7 @@
 import { mediaReferenceMessages } from '@/i18n/messages/media-references'
 import { useRef, useState } from 'react'
 import { uploadImageToolReference } from '@/lib/image-tool/services/image-tool'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 type ReferenceUpload = { requestId: string; file: File; replace?: boolean }
 type FailedUpload = ReferenceUpload & { error: string }

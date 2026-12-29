@@ -6,10 +6,10 @@ import (
 	"reflect"
 	"slices"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
 )
 
 type routeTariff struct {

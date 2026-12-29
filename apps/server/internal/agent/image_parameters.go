@@ -1,6 +1,6 @@
 package agent
 
-import "openmera.local/server/internal/models"
+import "opengencanvas.local/server/internal/models"
 
 // ImageParameters are user choices, frozen with the accepted run. An absent
 // pointer on historical runs retains their original generation behavior.

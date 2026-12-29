@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { getEcommerceAdmin } from '@openmera/client/services/api/ecommerce'
+import { getEcommerceAdmin } from '@opengencanvas/client/services/api/ecommerce'
 
 export function useEcommerceAdmin() {
   const client = useQueryClient()

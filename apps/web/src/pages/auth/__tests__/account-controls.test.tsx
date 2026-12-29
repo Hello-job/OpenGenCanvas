@@ -5,18 +5,20 @@ import { renderToString } from 'react-dom/server'
 import type * as Router from '@tanstack/react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AccountControls } from '@/pages/auth/components/account-controls'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
-import { PanelNavigationGuardContext } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
+import { PanelNavigationGuardContext } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import type { User } from '@/lib/auth'
 
 const { confirm } = vi.hoisted(() => ({ confirm: vi.fn<(text: string) => Promise<boolean>>() }))
-vi.mock('@openmera/ui/hooks/use-app-confirmation', () => ({ useAppConfirmation: () => confirm }))
+vi.mock('@opengencanvas/ui/hooks/use-app-confirmation', () => ({
+  useAppConfirmation: () => confirm,
+}))
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof Router>()),
   useBlocker: vi.fn<() => void>(),
 }))
-vi.mock('@openmera/client/services/api/auth', () => ({
+vi.mock('@opengencanvas/client/services/api/auth', () => ({
   accountRequest: vi.fn<typeof accountRequest>(),
 }))
 const user = { id: 'me', email: 'me@example.invalid', role: 'user' } as User

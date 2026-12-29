@@ -17,8 +17,8 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 const mixedFirst = "mixed-shot-one"
@@ -103,21 +103,21 @@ func (f *imageAcceptanceHTTP) mixedReply(mode string, history []harnessChatMessa
 				}
 			}
 		}
-		want := mixedSecond
+		// The compact receipt omits prompts. Requests retain submission order.
+		want := 1
 		if ask {
 			if !answered {
 				return nil, "", errors.New("missing first-image answer in tool receipt")
 			}
-			want = mixedFirst
+			want = 0
 		}
 		if len(batch.Requests) != 2 {
 			return nil, "", errors.New("missing completed image batch in model context")
 		}
-		for _, row := range batch.Requests {
-			if strings.Contains(row.Prompt, want) && row.CanvasResultState == "saved" && row.CanvasNodeID != nil {
-				return tool("generate_media", map[string]any{"kind": "video", "modelId": f.video.ID, "prompt": mode,
-					"referenceNodeIds": []string{*row.CanvasNodeID}})
-			}
+		row := batch.Requests[want]
+		if row.Kind == "image" && row.CanvasResultState == "saved" && row.CanvasNodeID != nil {
+			return tool("generate_media", map[string]any{"kind": "video", "modelId": f.video.ID, "prompt": mode,
+				"referenceNodeIds": []string{*row.CanvasNodeID}})
 		}
 		return nil, "", errors.New("missing selected saved image in model context")
 	default:
@@ -131,7 +131,7 @@ func TestAgentMixedCanvasBrowser(t *testing.T) {
 	}
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_harness_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_harness_") {
 		t.Fatal("isolated database required")
 	}
 	f := setupImageAcceptanceHTTP(t, dsn, imageAcceptanceFixture{Requirement: agent.ImageRequirementInput{
@@ -183,6 +183,13 @@ func exerciseMixedCanvasBrowser(t *testing.T, f *imageAcceptanceHTTP, n int, mod
 	imageHarnessMust(t, err)
 	var result map[string]any
 	imageHarnessMust(t, json.Unmarshal(data, &result))
+	var parent string
+	imageHarnessMust(t, f.service.DB.ORM.Raw(`SELECT metadata->>'ogc_traceparent' FROM river_job
+		WHERE queue='agents' AND args->>'runId'=? ORDER BY id LIMIT 1`, result["runId"]).Scan(&parent).Error)
+	tid, _ := result["traceId"].(string)
+	if len(tid) != 32 || !strings.HasPrefix(parent, "00-"+tid+"-") {
+		t.Fatal("trace ID lost between browser request and first River job")
+	}
 	imagePosts, videoPosts := f.posts.Load()-images, f.videoPosts.Load()-videos
 	referencePosts := f.referencePosts.Load() - refs
 	if imagePosts != 2 || videoPosts != 1 || referencePosts != 2 {

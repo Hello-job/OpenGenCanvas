@@ -8,7 +8,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func (s *Service) BeginSetup(ctx context.Context, user, session, id, step string) (SetupView, error) {

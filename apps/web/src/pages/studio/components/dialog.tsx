@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { X } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function StudioDialog({
   title,

@@ -2,7 +2,7 @@ import { SubtitleSetup } from './subtitle-setup'
 import type { TitleStyle } from '../../utils/text-preset-styles'
 import { nextTextSlot, textInsertEnd } from '../../utils/text-tracks'
 import { useState } from 'react'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectContent,
@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from '@/components/video-editor/components/controls/select'
 import { Plus, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { SubtitleCueRow } from './subtitle-cue-row'
 import {
   Tabs,

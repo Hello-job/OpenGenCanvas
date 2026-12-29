@@ -4,18 +4,29 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func TestScriptVisionUsesFrozenMarkersAndCountsVideoFrames(t *testing.T) {
 	media := []canvas.ScriptMediaReference{{Kind: "image", AssetID: id()}, {Kind: "video", AssetID: id()}}
 	snap := snapshot{Script: &scriptSnapshot{Media: media}}
-	for _, marker := range []string{"openmera-script-media:0:0", "openmera-script-media:1:0", "openmera-script-media:1:7"} {
+	for _, marker := range []string{
+		"opengencanvas-script-media:0:0",
+		"opengencanvas-script-media:1:0",
+		"opengencanvas-script-media:1:7",
+	} {
 		if _, _, err := scriptMediaIndex(marker, snap); err != nil {
 			t.Fatal("valid marker rejected", marker)
 		}
 	}
-	for _, marker := range []string{"openmera-script-media:0:1", "openmera-script-media:1:8", "openmera-script-media:2:0", "openmera-script-media:-1:0", "openmera-script-media:01:0", "openmera-script-media:1:0:extra"} {
+	for _, marker := range []string{
+		"opengencanvas-script-media:0:1",
+		"opengencanvas-script-media:1:8",
+		"opengencanvas-script-media:2:0",
+		"opengencanvas-script-media:-1:0",
+		"opengencanvas-script-media:01:0",
+		"opengencanvas-script-media:1:0:extra",
+	} {
 		if _, _, err := scriptMediaIndex(marker, snap); err == nil {
 			t.Fatal("forged marker accepted", marker)
 		}

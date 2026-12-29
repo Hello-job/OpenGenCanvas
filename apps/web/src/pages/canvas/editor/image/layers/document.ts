@@ -1,5 +1,5 @@
-import type { components } from '@openmera/contracts'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { components } from '@opengencanvas/contracts'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import { isRecord } from '@/pages/canvas/editor/nodes/draft-data'
 
 export type LayerComposition = components['schemas']['CanvasLayerComposition']

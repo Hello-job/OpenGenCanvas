@@ -1,6 +1,6 @@
 import type { CanvasDocument, CanvasNode } from '@/pages/canvas/editor/document'
 import { imageResultPosition } from '../result-position'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 export function prepareBatch(
   document: CanvasDocument,
   root: CanvasNode,

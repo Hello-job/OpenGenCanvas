@@ -5,20 +5,33 @@ import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { flushSync } from 'react-dom'
 import { getRouteApi, Link } from '@tanstack/react-router'
-import { Copy, Download, Upload, ArrowDown, ArrowUp, Plus, Pencil, Trash2 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import {
+  Plug,
+  Copy,
+  Download,
+  Upload,
+  ArrowDown,
+  ArrowUp,
+  Plus,
+  Pencil,
+  Trash2,
+} from 'lucide-react'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { adminNavigationMessages as nav } from '@/i18n/messages/navigation'
 import { ChannelOverview } from './components/channels/channel-overview'
 import { ChannelDiscovery } from './components/channels/channel-discovery'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { ErrorToast, ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { ErrorToast, ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { useModelAdmin } from './hooks/use-model-admin'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 import { AdminRefresh } from '@/pages/admin/components/list-layout'
 import { ConnectionEditor } from './components/providers/connection-editor'
 import { ModelList } from './components/directory/model-list'
 import { ChannelArchive } from './components/channels/channel-archive'
+import { RelayPlugins } from './components/channels/relay-plugins'
+import { relayMessages } from '@/i18n/messages/relay-plugins'
+import { installRelay } from './services/relay-plugins'
 import { ChannelTransfer } from './components/channels/channel-transfer'
 import { AdminActions } from '@/pages/admin/components/actions-menu'
 import {
@@ -28,7 +41,7 @@ import {
   saveConnectionOrder,
   testConnection,
 } from './services/model-admin'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { Connection } from './types'
 import { connectionCheck } from './utils/workspace'
 import type { ModelWorkspaceSearch, UpdateModelWorkspace } from './utils/workspace'
@@ -50,6 +63,7 @@ export function ChannelsPage({
   const [deletionError, setDeletionError] = useState('')
   const [editing, setEditing] = useState<Connection | 'new' | null>(null)
   const [addTo, setAddTo] = useState<string>()
+  const [relay, setRelay] = useState(false)
   const [archive, setArchive] = useState(false)
   const [transfer, setTransfer] = useState<string | null>(null)
   const [picker, setPicker] = useState<'filter' | 'add' | null>(null)
@@ -165,18 +179,30 @@ export function ChannelsPage({
           <Plus className="size-3.5" aria-hidden />
           {flow.newChannel}
         </Button>
-        <PrimaryButton
-          className="max-sm:px-2.5"
-          type="button"
-          disabled={!writable || !connections.length}
-          onClick={() => {
-            if (selected || connections.length === 1) setAddTo((selected ?? connections[0]).id)
-            else setPicker('add')
-          }}
+        <Button
+          variant={connections.length ? 'outline' : 'primary'}
+          size="sm"
+          className="rounded-action max-sm:px-2"
+          disabled={!writable}
+          onClick={() => setRelay(true)}
         >
-          <Plus className="size-3.5" aria-hidden />
-          {flow.newModel}
-        </PrimaryButton>
+          <Plug className="size-3.5" aria-hidden />
+          {relayMessages.title}
+        </Button>
+        {!!connections.length && (
+          <PrimaryButton
+            className="max-sm:px-2.5"
+            type="button"
+            disabled={!writable || !connections.length}
+            onClick={() => {
+              if (selected || connections.length === 1) setAddTo((selected ?? connections[0]).id)
+              else setPicker('add')
+            }}
+          >
+            <Plus className="size-3.5" aria-hidden />
+            {flow.newModel}
+          </PrimaryButton>
+        )}
       </AdminHeading>
       <ErrorToast
         key={admin.query.errorUpdatedAt}
@@ -186,6 +212,21 @@ export function ChannelsPage({
         }
         action={failed ? { label: '重新加载', onClick: () => void refresh() } : undefined}
       />
+      {relay && (
+        <RelayPlugins
+          actor={user.id}
+          connections={connections}
+          close={() => setRelay(false)}
+          view={(id) => {
+            setRelay(false)
+            update({ connection: id, model: undefined })
+            void refresh()
+          }}
+          install={(plugin, key, publish) =>
+            admin.mutate(() => installRelay(plugin, key, publish), { editorHandlesError: true })
+          }
+        />
+      )}
       {archive && (
         <ChannelArchive
           actor={user.id}
@@ -213,10 +254,11 @@ export function ChannelsPage({
       <ErrorToast message={admin.error} />
       <ErrorToast message={deletionError} />
       {!connections.length && !loading && !failed && (
-        <p className="py-6 text-center text-muted-foreground">{flow.noChannels}</p>
+        <p className="py-6 text-center text-muted-foreground">{relayMessages.start}</p>
       )}
       {!!connections.length && (
         <ChannelOverview
+          actor={user.id}
           connections={connections}
           models={models}
           selected={selected}

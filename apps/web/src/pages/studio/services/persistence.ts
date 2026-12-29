@@ -1,5 +1,5 @@
 import { studioMessages } from '@/i18n/messages/studio'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { saveStudio, studioSaveReceipt } from '@/pages/studio/services/studios'
 import { writeStudioDraft, removeStudioDraft, type StudioDraft } from '@/services/studio-drafts'
 import type { StudioSession } from '@/pages/studio/store/studio-session'

@@ -23,9 +23,9 @@ import {
   useState,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { EASE_OUT, SPRING_LAYOUT, SPRING_PANEL } from '@openmera/ui/lib/beui/ease'
-import { holdSelection, TOUCH_GESTURE_CONTENT_CLASS } from '@openmera/ui/lib/beui/touch'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_LAYOUT, SPRING_PANEL } from '@opengencanvas/ui/lib/beui/ease'
+import { holdSelection, TOUCH_GESTURE_CONTENT_CLASS } from '@opengencanvas/ui/lib/beui/touch'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type OpenModality = 'pointer' | 'keyboard' | 'touch'
 type MenuPoint = { x: number; y: number }

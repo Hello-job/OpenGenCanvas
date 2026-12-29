@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func (s *Service) PollSetup(ctx context.Context, user, session, id string) (SetupView, error) {

@@ -14,7 +14,7 @@ import (
 	"regexp"
 	"strings"
 
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 type ImageResult struct {

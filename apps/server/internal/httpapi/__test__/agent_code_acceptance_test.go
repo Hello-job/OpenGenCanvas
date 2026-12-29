@@ -16,22 +16,22 @@ import (
 	"sync"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/skillruntime"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestAgentCodeAcceptanceHTTP(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
-	if !strings.Contains(dsn, "/openmera_auth_test_") {
+	if !strings.Contains(dsn, "/opengencanvas_auth_test_") {
 		t.Skip("isolated PostgreSQL required")
 	}
 	ctx, cancel := context.WithCancel(context.Background())
@@ -76,7 +76,7 @@ func TestAgentCodeAcceptanceHTTP(t *testing.T) {
 	runtime, _ := filepath.Abs("../../../../agent-runtime/dist/index.js")
 	service, err := agent.New(db, modelService, "node", runtime, "")
 	must(err)
-	service.SkillSandbox = skillruntime.Sandbox{Docker: "docker", Image: "openmera-skill-runtime:local"}
+	service.SkillSandbox = skillruntime.Sandbox{Docker: "docker", Image: "opengencanvas-skill-runtime:local"}
 	fixture := loadCodeAcceptanceCase(t)
 	service.Client = codeAcceptanceModelFixture(t, fixture)
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
@@ -96,7 +96,7 @@ func TestAgentCodeAcceptanceHTTP(t *testing.T) {
 		req := httptest.NewRequest(method, path, strings.NewReader(mustJSON(body)))
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 		req.Header.Set("Origin", accounts.PublicURL)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.Header.Set("Content-Type", "application/json")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
@@ -107,7 +107,7 @@ func TestAgentCodeAcceptanceHTTP(t *testing.T) {
 	}
 	n := fixture.ByteLength
 	input := agent.Input{RequestID: "a6e00000-0000-4000-8000-000000000068", ModelID: model.ID,
-		ModelRevision: "chat-v1:1", Text: "Create result.txt containing OpenMera orchestration OK, exactly 25 bytes.",
+		ModelRevision: "chat-v1:1", Text: "Create result.txt containing OpenGenCanvas workflow OK, exactly 25 bytes.",
 		CodeRequirement: &agent.CodeRequirementInput{Path: "result.txt", ByteLength: &n, NoTrailingNewline: true},
 		MediaOptions:    &agent.MediaOptions{PermissionMode: "manual", Context: &canvas.AgentContext{CanvasID: cid}}}
 	var run agent.Run
@@ -148,7 +148,7 @@ func TestAgentCodeAcceptanceHTTP(t *testing.T) {
 	input.CodeRequirement.ByteLength = &n
 	// Queue insertion failure rolls back the already saved requirement, run, message and budget.
 	must(db.ORM.Exec(`CREATE FUNCTION reject_harness_requirement() RETURNS trigger LANGUAGE plpgsql AS $$
- BEGIN IF NEW.kind = 'openmera.agent.v1' AND EXISTS(
+ BEGIN IF NEW.kind = 'opengencanvas.agent.v1' AND EXISTS(
  SELECT 1 FROM agent_code_requirements WHERE root_run_id=(NEW.args->>'runId')::uuid
  AND user_id='harness-http') THEN RAISE EXCEPTION 'fixture rollback'; END IF; RETURN NEW; END $$`).Error)
 	must(db.ORM.Exec(`CREATE TRIGGER harness_requirement_failure BEFORE INSERT ON river_job

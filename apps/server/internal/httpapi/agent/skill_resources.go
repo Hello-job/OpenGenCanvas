@@ -3,10 +3,10 @@ package agentapi
 import (
 	"github.com/gin-gonic/gin"
 	"mime"
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/httpapi/shared"
 	"path"
 )
 

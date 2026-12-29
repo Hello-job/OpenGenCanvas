@@ -7,13 +7,13 @@ import {
   paymentLabels,
   yuan,
   type PaymentOrder,
-} from '@openmera/client/services/api/commerce'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+} from '@opengencanvas/client/services/api/commerce'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 
 const tracking = (status: PaymentOrder['status']) =>
   ['pending', 'received', 'refunding'].includes(status)

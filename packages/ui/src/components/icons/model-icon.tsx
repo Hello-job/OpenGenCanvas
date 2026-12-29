@@ -3,9 +3,9 @@ import {
   VideoIcon,
   ModelIcon as GenericModelIcon,
   ImageIcon,
-} from '@openmera/ui/components/icons/product-icons'
-import { modelIconSource, type ModelIconIdentity } from '@openmera/client/lib/models/icons'
-import { cn } from '@openmera/ui/lib/utils'
+} from '@opengencanvas/ui/components/icons/product-icons'
+import { modelIconSource, type ModelIconIdentity } from '@opengencanvas/client/lib/models/icons'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function ModelIcon({ model, className }: { model?: ModelIconIdentity; className?: string }) {
   const source = model && modelIconSource(model)

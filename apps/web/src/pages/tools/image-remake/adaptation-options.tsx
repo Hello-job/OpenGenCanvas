@@ -1,14 +1,14 @@
-import { FieldError } from '@openmera/ui/components/ui/field-error'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
 import { useId, useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   imageSizes,
   translationLanguages,
   targetLabel,
   type AdaptationTarget,
 } from '@/lib/image-tool/dedicated-tools'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function AdaptationOptions({
   translation,

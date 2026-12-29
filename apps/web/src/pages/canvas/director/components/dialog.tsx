@@ -1,5 +1,5 @@
-import * as DialogPrimitive from '@openmera/ui/components/ui/dialog'
-import { cn } from '@openmera/ui/lib/utils'
+import * as DialogPrimitive from '@opengencanvas/ui/components/ui/dialog'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { ComponentProps } from 'react'
 export const Dialog = DialogPrimitive.Root
 export const DialogTitle = DialogPrimitive.Title

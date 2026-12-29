@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { TableScrollRegion } from '@openmera/ui/components/ui/table-scroll-region'
-import { cn } from '@openmera/ui/lib/utils'
+import { TableScrollRegion } from '@opengencanvas/ui/components/ui/table-scroll-region'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Only the standalone admin uses the dashboard surface; account panels retain their layout.
 export function CreditTableSurface({

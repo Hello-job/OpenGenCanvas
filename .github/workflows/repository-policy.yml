@@ -18,5 +18,5 @@ jobs:
       - run: node scripts/repository-policy.mjs
       - run: node --test tests/scripts/repository-policy.test.mjs
       - run: npm install --global pnpm@10.28.2
-      - run: pnpm --filter @openmera/contracts install --frozen-lockfile
-      - run: pnpm --filter @openmera/contracts generate --check
+      - run: pnpm --filter @opengencanvas/contracts install --frozen-lockfile
+      - run: pnpm --filter @opengencanvas/contracts generate --check

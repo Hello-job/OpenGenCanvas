@@ -1,4 +1,4 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { AdminField } from '@/pages/admin/components/form-fields'
 import { Input } from '@/components/ui/beui/input'
 import { meterMessages as t } from '@/i18n/messages/metering'

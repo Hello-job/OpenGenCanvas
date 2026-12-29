@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
-import type { AnnouncementFeed } from '@openmera/client/types/announcement'
-import { AnnouncementBar } from '@openmera/ui/components/platform/announcement-bar'
+import type { AnnouncementFeed } from '@opengencanvas/client/types/announcement'
+import { AnnouncementBar } from '@opengencanvas/ui/components/platform/announcement-bar'
 import { ANNOUNCEMENT_DISMISS_COOKIE } from '@/lib/marketing/announcement'
 import { getHomeAnnouncement } from '@/services/api/marketing'
 

@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/scope"
 )
 
 type EstimateInput struct {
@@ -35,21 +35,23 @@ type EstimateInput struct {
 }
 
 type Estimate struct {
-	BillingMode   string              `json:"billingMode,omitempty"`
-	BudgetPreview string              `json:"budgetPreview,omitempty"`
-	BudgetCeiling string              `json:"budgetCeiling,omitempty"`
-	FirstCall     string              `json:"firstCall,omitempty"`
-	Available     string              `json:"available,omitempty"`
-	RunLimit      string              `json:"runLimit,omitempty"`
-	Calls         int                 `json:"calls,omitempty"`
-	QuoteID       string              `json:"quoteId,omitempty"`
-	ExpiresAt     *time.Time          `json:"expiresAt,omitempty"`
-	Reserve       string              `json:"reserve,omitempty"`
-	ReserveOnly   bool                `json:"reserveOnly,omitempty"`
-	Amount        string              `json:"amount"`
-	ImageOutput   *ImageOutput        `json:"imageOutput,omitempty"`
-	VideoTokens   *VideoTokenEstimate `json:"videoTokens,omitempty"`
-	Estimated     bool                `json:"estimated,omitempty"`
+	MinimumBalance    string              `json:"minimumBalance,omitempty"`
+	BillingMode       string              `json:"billingMode,omitempty"`
+	BudgetPreview     string              `json:"budgetPreview,omitempty"`
+	BudgetCeiling     string              `json:"budgetCeiling,omitempty"`
+	FirstCall         string              `json:"firstCall,omitempty"`
+	Available         string              `json:"available,omitempty"`
+	RunLimit          string              `json:"runLimit,omitempty"`
+	Calls             int                 `json:"calls,omitempty"`
+	QuoteID           string              `json:"quoteId,omitempty"`
+	ExpiresAt         *time.Time          `json:"expiresAt,omitempty"`
+	Reserve           string              `json:"reserve,omitempty"`
+	ReserveOnly       bool                `json:"reserveOnly,omitempty"`
+	Amount            string              `json:"amount"`
+	ImageTierEstimate string              `json:"imageTierEstimate,omitempty"`
+	ImageOutput       *ImageOutput        `json:"imageOutput,omitempty"`
+	VideoTokens       *VideoTokenEstimate `json:"videoTokens,omitempty"`
+	Estimated         bool                `json:"estimated,omitempty"`
 }
 
 type ImageOutput struct {
@@ -107,6 +109,11 @@ func (s *Service) estimateMedia(ctx context.Context, tx *gorm.DB, actor string, 
 	in.Input.referenceMS = referenceMS
 	if err := priceEstimate(q, in, referenceMS, referenceImages, out); err != nil {
 		return err
+	}
+	if out.Estimated && q.media != nil {
+		if err := applyEstimatePlugin(tx, q, in, referenceImages, out); err != nil {
+			return err
+		}
 	}
 	return bindEstimate(tx, actor, in, q, referenceImages, out)
 }
@@ -285,6 +292,11 @@ func (s *Service) estimateAgentTx(
 	out.FirstCall = minorText(&first)
 	out.Available = minorText(&balance)
 	out.Amount = minorText(&held)
+	if !in.CanvasText && enforced(out.BillingMode) {
+		minimum := callMinimum(first, rule)
+		out.MinimumBalance = minorText(&minimum)
+		out.Amount = "0"
+	}
 	return nil
 }
 
@@ -317,11 +329,20 @@ func priceEstimate(q quotePrice, in EstimateInput, referenceMS int64, referenceI
 	}
 	return err
 }
+func (q quotePrice) projectedUsage(params map[string]any, refs int) usageProjection {
+	m := q.media
+	if m == nil || m.Protocol == nil || !m.Protocol.OpenAIImage {
+		return nil
+	}
+	return projectUsage(m.UpstreamModel, m.Model, q.rule, params, refs)
+}
+
 func baseEstimate(q quotePrice, in EstimateInput, referenceMS int64, referenceImages int, out *Estimate) error {
 	var amount int64
 	var err error
 	if q.rule.Program != nil && q.rule.Program.Metered() {
-		return expressionEstimate(*q.rule, in.Input, referenceImages, out)
+		project := q.projectedUsage(in.Input.Parameters, referenceImages)
+		return expressionEstimate(*q.rule, in.Input, referenceImages, project, out)
 	}
 	if q.rule.Unit == "token" && q.media != nil && enforced(q.mode) {
 		if q.rule.Reserve == "" {

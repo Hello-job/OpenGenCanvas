@@ -7,7 +7,7 @@ import (
 	"unicode/utf8"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
 func codeReadOutputDefinition() toolDefinition {

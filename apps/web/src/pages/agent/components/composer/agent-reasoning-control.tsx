@@ -1,5 +1,7 @@
+import { agentMessages } from '@/i18n/messages/agent'
+import { reasoningSettings } from '@/pages/agent/utils/reasoning'
 import { RotateCcw, Zap } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import {
   MorphPopover,
   MorphPopoverTrigger,
@@ -7,27 +9,10 @@ import {
 } from '@/components/ui/beui/popover-morph'
 import { RangeSlider } from '@/components/ui/beui/range-slider'
 import { AgentReasoningWave } from '@/pages/agent/components/conversation/agent-reasoning-wave'
-import { cn } from '@openmera/ui/lib/utils'
-import type { AgentCatalog, AgentMediaOptions } from '@openmera/client/types/agent'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { AgentCatalog, AgentMediaOptions } from '@opengencanvas/client/types/agent'
 
 type Effort = NonNullable<AgentMediaOptions['reasoningEffort']>
-const efforts: Exclude<Effort, 'provider-default'>[] = [
-  'minimal',
-  'low',
-  'medium',
-  'high',
-  'xhigh',
-  'max',
-]
-const labels: Record<Effort, string> = {
-  'provider-default': '默认',
-  minimal: '极低',
-  low: '低',
-  medium: '中',
-  high: '高',
-  xhigh: '极高',
-  max: '最高',
-}
 const fillColors: Record<Effort, string> = {
   'provider-default': 'bg-muted-foreground',
   minimal: 'bg-primary/30',
@@ -54,20 +39,14 @@ export function AgentReasoningControl({
   onOpenChange: (open: boolean) => void
 }) {
   if (!model) return null
-  const levels: Effort[] = [
-    'provider-default',
-    ...efforts.filter((effort) => model.allowedReasoningEfforts?.includes(effort)),
-  ]
-  const current = value ?? model.reasoningEffort ?? 'provider-default'
-  const index = levels.indexOf(current)
-  if (levels.length === 1 && index >= 0) return null
-  const label = index >= 0 ? labels[current] : '已失效'
-  const maximum = index > 0 && index === levels.length - 1
+  const settings = reasoningSettings(model, value)
+  if (!settings) return null
+  const { current, defaultEffort, label, maximum, slider, levels } = settings
   return (
     <MorphPopover open={open} onOpenChange={onOpenChange}>
       <MorphPopoverTrigger>
         <IconButton
-          aria-label={`思考强度：${label}`}
+          aria-label={agentMessages.chatModel.currentReasoning(label)}
           disabled={disabled}
           className={cn(
             'size-8 rounded-lg text-soft transition-colors hover:bg-contrast/5 motion-reduce:transition-none',
@@ -100,10 +79,10 @@ export function AgentReasoningControl({
             <span className="block truncate text-soft">{model.name}</span>
           </div>
           <IconButton
-            aria-label="重置思考强度"
+            aria-label={agentMessages.chatModel.reset}
             className="size-8 rounded-lg text-soft"
             disabled={disabled}
-            onClick={() => onChange(model.reasoningEffort ?? 'provider-default')}
+            onClick={() => onChange(defaultEffort)}
           >
             <RotateCcw className="size-3.5" />
           </IconButton>
@@ -111,12 +90,7 @@ export function AgentReasoningControl({
         <div className="relative mt-2.5" data-reasoning-level={current}>
           <RangeSlider
             variant="adaptive"
-            aria-label="思考强度"
-            min={0}
-            max={levels.length - 1}
-            step={1}
-            value={Math.max(0, index)}
-            formatValueText={(position) => labels[levels[position]]}
+            {...slider}
             onValueChange={(position) => onChange(levels[position])}
             disabled={disabled}
             className={cn(
@@ -125,7 +99,7 @@ export function AgentReasoningControl({
             )}
             fillClassName={cn(
               'overflow-hidden transition-colors duration-300 motion-reduce:transition-none',
-              index >= 0 ? fillColors[current] : 'bg-foreground/25',
+              levels.includes(current) ? fillColors[current] : 'bg-foreground/25',
             )}
             fillContent={maximum ? <AgentReasoningWave active={open && !disabled} /> : null}
             thumbClassName="bg-foreground"

@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent"
 )
 
 func exerciseAgentSessionTitle(t *testing.T, ctx context.Context, service *agent.Service,

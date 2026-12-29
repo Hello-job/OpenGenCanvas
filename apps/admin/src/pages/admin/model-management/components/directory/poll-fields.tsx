@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
 import { AdminField } from '@/pages/admin/components/form-fields'
 import { FormSelect } from '@/components/ui/form-select'

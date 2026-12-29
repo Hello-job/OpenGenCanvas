@@ -3,10 +3,10 @@ package httpapitest
 import (
 	"testing"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
 )
 
 func testGlobalPricing(t *testing.T, db *database.DB, request directoryRequest) {

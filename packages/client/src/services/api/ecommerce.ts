@@ -1,11 +1,11 @@
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import type {
   EcommerceAdminPage,
   EcommerceConfig,
   EcommerceConfigInput,
   EcommercePublicPage,
-} from '@openmera/client/types/ecommerce'
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
+} from '@opengencanvas/client/types/ecommerce'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 
 export const getEcommerceConfiguration = (signal?: AbortSignal) =>
   accountRequest<EcommercePublicPage>('tools/ecommerce/configuration', undefined, 'GET', { signal })

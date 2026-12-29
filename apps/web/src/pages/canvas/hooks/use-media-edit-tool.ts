@@ -1,4 +1,4 @@
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { isAudioAsset } from '@/pages/canvas/editor/audio/assets'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'

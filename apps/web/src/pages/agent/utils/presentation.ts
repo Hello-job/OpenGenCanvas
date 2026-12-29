@@ -1,4 +1,4 @@
-import type { AgentRun, AgentRunDetail, AgentTodo } from '@openmera/client/types/agent'
+import type { AgentRun, AgentRunDetail, AgentTodo } from '@opengencanvas/client/types/agent'
 import { agentMessages } from '@/i18n/messages/agent'
 
 export function agentSessionTitle(title: string) {

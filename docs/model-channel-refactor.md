@@ -60,7 +60,7 @@ OpenGenCanvas 独立运营创作、用户、团队和积分。New API 可以单�
 
 | 已核对的位置 | 当前效果 | 目标 |
 | --- | --- | --- |
-| [启动与同步](../apps/server/cmd/openmera/gateway.go)、[部署](../compose.yaml) | 进程级客户端、固定连接、环境预占额度、分钟级同步及补回执共用启动条件。测试充值也在同一注册函数里 | New API 独立可选部署。按渠道配置发现、估价和账单读取。回执恢复由待核对订单驱动，测试充值独立注册 |
+| [启动与同步](../apps/server/cmd/opengencanvas/gateway.go)、[部署](../compose.yaml) | 进程级客户端、固定连接、环境预占额度、分钟级同步及补回执共用启动条件。测试充值也在同一注册函数里 | New API 独立可选部署。按渠道配置发现、估价和账单读取。回执恢复由待核对订单驱动，测试充值独立注册 |
 | [连接](../apps/server/internal/models/connection_settings.go)、[归档](../apps/server/internal/models/curation.go)、[型号发现](../apps/server/internal/httpapi/gateway/channel_directory.go) | 按固定 ID 或部署地址区别处理编辑、归档、连接测试和目录读取 | 所有渠道遵守同一权限、测试、停用、版本冲突和引用检查。地址只决定网络目标 |
 | [图片目录](../apps/server/internal/models/gateway_image.go)、[Worker](../apps/server/internal/generation/worker.go)、[图片调用](../apps/server/internal/generation/gateway_image.go) | 网关图片专用链路限定一个 Gemini 型号，Worker 用连接 ID 派发 | 将聊天返回图片的格式作为一种协议，按冻结协议派发。支持哪些型号由能力和实测决定 |
 | [Agent 派发与回执](../apps/server/internal/agent/gateway.go)、[记忆配置](../apps/server/internal/agent/memory_settings.go) | 固定 ID 和地址参与传输、记录回执、入口限制 | 按协议能力、用途和回执方式判断，保留记忆、视频、工具调用等实际限制 |

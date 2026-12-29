@@ -4,10 +4,10 @@ import (
 	"context"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
 )
 
 type ProviderAttemptRef struct {

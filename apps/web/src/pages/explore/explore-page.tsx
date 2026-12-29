@@ -1,16 +1,16 @@
-import { skillSeries } from '@openmera/client/i18n/messages/creative-skills'
+import { skillSeries } from '@opengencanvas/client/i18n/messages/creative-skills'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { Search } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import { SkillCover } from '@openmera/ui/components/skills/skill-cover'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { SkillCover } from '@opengencanvas/ui/components/skills/skill-cover'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { PlatformLayout } from '@/layouts/platform-layout'
 import { getCreativeSkills } from '@/pages/agent'
 import type { User } from '@/lib/auth'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const categories = [
   ['all', '全部'],

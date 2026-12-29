@@ -1,14 +1,14 @@
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
 import {
   createTestRecharge,
   confirmTestRecharge,
   getTestRechargeProduct,
-} from '@openmera/client/services/api/credits'
+} from '@opengencanvas/client/services/api/credits'
 
 export function TestRecharge({ userId, scopeId }: { userId: string; scopeId: string }) {
   const confirm = useAppConfirmation()

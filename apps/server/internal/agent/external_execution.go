@@ -7,11 +7,11 @@ import (
 	"slices"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 const externalExecutionPrompt = `This run was explicitly requested through an authorized external client. Execute the requested canvas edits and user-selected media generation within the frozen run budget without browser confirmation or another approval question. The server saves proposals and archived results; no open page is required. Ask request_user_input only for genuinely missing creative inputs, never to reapprove the requested work. Report canvas conflicts and uncertain paid requests; never overwrite concurrent edits or resubmit an uncertain generation. A canvas link is for optional viewing, not an approval step.`
@@ -83,7 +83,7 @@ func (s *Service) applyExternalActions(tx *gorm.DB, r Run) error {
 		if s.Media == nil {
 			return ErrUnavailable
 		}
-		task, e := s.Media.Get(tx.Statement.Context, r.UserID, *req.GenerationTaskID)
+		task, e := s.Media.GetTx(tx, r.UserID, *req.GenerationTaskID)
 		if e != nil {
 			return e
 		}

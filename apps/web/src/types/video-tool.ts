@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export type VideoToolInput = components['schemas']['VideoToolInput']
 export type VideoToolTask = components['schemas']['VideoToolTask']

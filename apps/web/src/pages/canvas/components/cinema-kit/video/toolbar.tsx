@@ -1,4 +1,4 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { videoCinemaMessages as m } from '@/i18n/messages/video-cinema'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
@@ -12,9 +12,10 @@ import { Viewfinder } from './viewfinder/viewfinder'
 import type { Page } from './viewfinder/looks'
 import { videoGuidanceMessages as g } from '@/i18n/messages/video-guidance'
 import { videoPalettes } from './previews'
-import { GuidancePicker } from './guidance-picker'
-import { VideoToolbarDial } from './toolbar-art'
-import { catalog, compositionFor, setComposition, type Category } from './guidance'
+import { GuidancePicker, GuideIcon } from './guidance-picker'
+import { CinemaToolButton } from '../toolbar-button'
+import { irisAngles, PaceMeter } from './toolbar-art'
+import { catalog, compositionFor, setComposition, type Category, type Choice } from './guidance'
 
 type Slot = keyof typeof g.titles
 
@@ -93,8 +94,8 @@ export function VideoCinemaToolbar({ node, disabled }: { node: CanvasNode; disab
     }
   }
   function trigger(kind: Slot) {
-    const title = g.titles[kind]
-    const option = kind === 'camera' ? undefined : catalog[kind].find((c) => c.id === active[kind])
+    const option: Choice | undefined =
+      kind === 'camera' ? undefined : catalog[kind].find((c) => c.id === active[kind])
     const value =
       kind === 'camera'
         ? camera.join(', ')
@@ -108,41 +109,25 @@ export function VideoCinemaToolbar({ node, disabled }: { node: CanvasNode; disab
             .join(', ')
     const displayValue = kind === 'camera' && video.camera ? g.cameraBodies[video.camera] : value
     return (
-      <Button
-        variant="ghost"
+      <CinemaToolButton
+        kind={kind}
         disabled={disabled}
-        className="reel-trigger h-12 min-w-0 justify-start gap-[5px] rounded-[var(--radius-content)] pr-[5px] pl-[7px] text-left text-xs font-medium text-muted-foreground @max-[633px]:gap-1 @max-[633px]:pr-[3px] @max-[633px]:pl-[5px] @max-[574px]:flex-col @max-[574px]:justify-center @max-[574px]:gap-0.5 @max-[574px]:px-0 @max-[574px]:text-[11px]"
-        aria-label={value ? title + '：' + value : title}
-        title={value || title}
+        selection={value}
+        displayValue={displayValue}
+        cover={option?.cover}
+        palette={palette}
+        irisAngle={video.camera && irisAngles[video.camera]}
       >
-        <VideoToolbarDial
-          kind={kind}
-          selected={!!value}
-          option={option}
-          video={video}
-          palette={palette}
-        />
-        {value ? (
-          <span className="flex max-w-full min-w-0 flex-col gap-px">
-            <span className="text-[11px]/[14px] font-normal text-soft @max-[574px]:hidden">
-              {title}
-            </span>
-            <span className="truncate text-xs/[17px] text-foreground @max-[633px]:text-[11px] @max-[574px]:leading-[14px] @max-[301px]:tracking-[-0.05em]">
-              {displayValue}
-            </span>
-          </span>
-        ) : (
-          <span>{title}</span>
-        )}
-      </Button>
+        {kind === 'composition' && option ? (
+          <GuideIcon id={option.id} dial />
+        ) : kind === 'pace' && video.pace ? (
+          <PaceMeter pace={video.pace} />
+        ) : null}
+      </CinemaToolButton>
     )
   }
   return (
-    <div
-      role="group"
-      aria-label={m.toolbar}
-      className="video-toolbar @container grid min-w-0 flex-1 grid-cols-5 gap-1.5 max-[614px]:gap-1"
-    >
+    <>
       {(Object.keys(catalog) as Category[]).map((kind) => (
         <CinemaDialog key={kind} title={g.titles[kind]} trigger={trigger(kind)}>
           {(close) => (
@@ -198,6 +183,6 @@ export function VideoCinemaToolbar({ node, disabled }: { node: CanvasNode; disab
       <CinemaDialog studio viewfinder title={m.camera} trigger={trigger('camera')}>
         {() => viewer('camera')}
       </CinemaDialog>
-    </div>
+    </>
   )
 }

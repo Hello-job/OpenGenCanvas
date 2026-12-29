@@ -5,7 +5,7 @@ export function AgentEntranceGlow({ userId }: { userId: string }) {
   const [play, setPlay] = useState(false)
 
   useEffect(() => {
-    const key = `openmera:agent-entrance-seen:${userId}`
+    const key = `opengencanvas:agent-entrance-seen:${userId}`
     try {
       if (localStorage.getItem(key) !== null) return
       localStorage.setItem(key, 'true')

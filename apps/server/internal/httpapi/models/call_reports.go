@@ -9,8 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func registerCallReports(group *gin.RouterGroup, s *storefront.Service) {

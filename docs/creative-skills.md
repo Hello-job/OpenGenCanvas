@@ -6,7 +6,7 @@
 
 ## OpenGenCanvas Agent 展示与来源（2026-12-21）
 
-[网页适配](../apps/server/internal/agent/skills/web_brand.go)只处理指定技能入口、执行指南、动效示例和默认落版。原始导入包的来源清单和作者信息保留。运行前先生成适配后的入口和归档，再计算任务使用的技能修订。品牌识别技能保留原始参考，同时在归档内提供 `references/mera/` 下的执行版指南和评估表。
+[网页适配](../apps/server/internal/agent/skills/web_brand.go)只处理指定技能入口、执行指南、动效示例和默认落版。原始导入包的来源清单和作者信息保留。运行前先生成适配后的入口和归档，再计算任务使用的技能修订。品牌识别技能保留原始参考，同时在归档内提供 `references/opengencanvas/` 下的执行版指南和评估表。
 
 平台名称使用 OpenGenCanvas，助手名称使用 OpenGenCanvas Agent。真实型号保留在模型目录、用户选择与生成记录中。技能 ID、已保存的运行快照、用户输入和模型配置不变。旧客户端专用技能继续停用。验证范围及既有失败见品牌验收。
 
@@ -115,12 +115,12 @@ IP 系列来自 12 月 2 日整理的品牌 IP 技能包，专项改编自 [bran
 
 ## 配置与部署
 
-`SKILL_SANDBOX_IMAGE`（服务器环境变量）默认 `openmera-skill-runtime:local`；禁止以 `-` 开头或包含空白。
+`SKILL_SANDBOX_IMAGE`（服务器环境变量）默认 `opengencanvas-skill-runtime:local`；禁止以 `-` 开头或包含空白。
 Docker 路径复用 `STUDIO_DOCKER_BIN`，默认 docker。镜像不存在时工具明确返回 skill_runtime_unavailable，不能回退到宿主机 Shell。
 配置在服务启动时读取，改变需重启。镜像 tag 在每次作业开始解析为固定 digest；不在执行时拉取镜像。
 
 ```sh
-docker build -t openmera-skill-runtime:local apps/skill-runtime
+docker build -t opengencanvas-skill-runtime:local apps/skill-runtime
 make migrate
 make api
 ```

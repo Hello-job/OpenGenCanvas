@@ -1,13 +1,13 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { APIError } from '@openmera/client/services/api/auth'
-import { reviewCreditExecution } from '@openmera/client/services/api/credits'
-import type { CreditExecution, CreditReviewInput } from '@openmera/client/types/credits'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { cn } from '@openmera/ui/lib/utils'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { reviewCreditExecution } from '@opengencanvas/client/services/api/credits'
+import type { CreditExecution, CreditReviewInput } from '@opengencanvas/client/types/credits'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function ReviewDialog({
   charge,

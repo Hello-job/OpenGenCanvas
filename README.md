@@ -42,7 +42,7 @@
 
 OpenGenCanvas 自带官网、创作工作台和独立管理后台（`/admin`）。以前面的水壶广告图为例，你可以把常用场景做成模板，为「商品套图」选好模型和默认分辨率，再试算生成一张图要收多少积分。
 
-| [官网与作品展示](docs/openmera-website.md) | [积分与充值](docs/verification/payments.md) |
+| [官网与作品展示](docs/opengencanvas-website.md) | [积分与充值](docs/verification/payments.md) |
 | --- | --- |
 | ![OpenGenCanvas 官网首页，提供演示视频、AI 工具和工作台入口](docs/readme/website.jpg) | ![积分运营后台的短剧体验包、注册赠送和签到奖励设置](docs/readme/credits.jpg) |
 | 访客可以先看作品案例和演示视频，再从首页进入图片、视频工具或画布。 | 设置新用户注册奖励和每日签到积分。上架体验包、配置并启用支付渠道后，即可开放充值。 |
@@ -76,13 +76,15 @@ git clone https://github.com/Hello-job/OpenGenCanvas.git
 cd OpenGenCanvas
 make env
 docker compose up --build -d
-docker compose exec server openmera admin init --email you@example.com
-docker compose exec server openmera smoke
+docker compose exec server opengencanvas admin init --email you@example.com
+docker compose exec server opengencanvas smoke
 ```
 
-为兼容已有部署，服务端命令仍为 `openmera`，Agent 命令仍为 `openmera-agent`。已有配置中的 `OPENMERA_*` 环境变量继续生效。
+**已有部署请先看[升级说明](docs/admin-deployment.md#opengencanvas-命名升级)。** 升级时保留原 Compose 项目名、数据库名和用户名，避免挂载空卷。服务端命令为 `opengencanvas`，Agent 命令为 `opengencanvas-agent`。
 
 打开 [官网](http://127.0.0.1:3030) 了解产品，或登录 [创作工作台](http://127.0.0.1:3030/workbench) 新建画布。管理员从 [管理后台](http://127.0.0.1:3031/admin/) 配置用户和模型。
+
+默认用 `serve` 同时运行 API 与后台任务。需要分别扩容时可用 `make compose-split`，连同 Grafana 和告警一起启动可用 `make compose-observed`。切换前请看[进程角色、数据库预算与监控验收](docs/verification/infrastructure-p0.md)。
 
 **第一次体验可以先不接模型。** 拖入几张参考图，添加文本备注，试试分组和连线。`smoke` 只检查服务、数据库和任务队列，不调用外部模型。
 
@@ -108,21 +110,29 @@ docker compose down       # 停止容器，保留数据卷
 <details>
 <summary>可选的 OSS 静态资源</summary>
 
-Compose 网关可从 OSS 读取工具封面、示例和图片模板。用本机配置的 `ossutil` 上传对应目录，保留相对路径。官网素材位于 `apps/web/public/marketing/mera/`，当前由 Web 服务提供。
+Compose 网关可从 OSS 读取工具封面、示例和图片模板。用本机配置的 `ossutil` 上传对应目录，保留相对路径。官网素材位于 `apps/web/public/marketing/opengencanvas/`，当前由 Web 服务提供。
 
 ```sh
 oss_bucket=your-bucket
 oss_profile=your-profile
-ossutil cp -r --profile "$oss_profile" apps/web/public/tool-covers/ "oss://$oss_bucket/openmera-static/tool-covers/"
-ossutil cp -r --profile "$oss_profile" apps/web/public/tool-examples/ "oss://$oss_bucket/openmera-static/tool-examples/"
-ossutil cp -r --profile "$oss_profile" packages/ui/public/image-templates/ "oss://$oss_bucket/openmera-static/image-templates/"
+ossutil cp -r --profile "$oss_profile" apps/web/public/tool-covers/ "oss://$oss_bucket/opengencanvas-static/tool-covers/"
+ossutil cp -r --profile "$oss_profile" apps/web/public/tool-examples/ "oss://$oss_bucket/opengencanvas-static/tool-examples/"
+ossutil cp -r --profile "$oss_profile" packages/ui/public/image-templates/ "oss://$oss_bucket/opengencanvas-static/image-templates/"
 ```
 
-确认 OSS 或 CDN 的 HTTPS 域名能读取该前缀后，在 `.env` 设置 `OPENMERA_STATIC_OSS_ORIGIN=https://assets.example.com` 和 `OPENMERA_STATIC_OSS_PREFIX=/openmera-static`，再用 `docker compose up -d --no-deps gateway` 更新网关。网关保留浏览器访问路径，OSS 读取失败时使用本地资源。清空域名可恢复本地读取。用户上传和生成文件仍由后台的存储设置管理。
+确认 OSS 或 CDN 的 HTTPS 域名能读取该前缀后，在 `.env` 设置 `OPENGENCANVAS_STATIC_OSS_ORIGIN=https://assets.example.com` 和 `OPENGENCANVAS_STATIC_OSS_PREFIX=/opengencanvas-static`，再用 `docker compose up -d --no-deps gateway` 更新网关。网关保留浏览器访问路径，OSS 读取失败时使用本地资源。清空域名可恢复本地读取。用户上传和生成文件仍由后台的存储设置管理。
 
 </details>
 
 ## 供应商与模型
+
+**首次使用**，打开[供应商与模型](http://127.0.0.1:3031/admin/providers)，点「中转站插件」。默认选中推荐的 APIMart，核对地址后填入 API Key，点击「验证并上架」。系统会自动检查账户，按密钥可见的模型目录配置图片、视频、音频和对话。检测不发起生成。也可切换到 OpenRouter、硅基流动、DMXAPI 或本地插件。
+
+模拟计费下，快速上架保存每次操作 1 积分的试算售价。站内用户的调用会消耗你的中转站额度。正式计费前请调整售价。已开启正式计费的站点接入后需自行定价上架。
+
+[各站支持范围与社区插件开发](relay-plugins/README.md) · [复制 JSON 模板](docs/examples/relay-plugin.json)
+
+### 手动接入
 
 1. 在「模型网关 → 供应商与模型」添加渠道，填写连接信息，选择或添加需要的模型，核对它支持的参考素材和生成规格。
 2. 在「商业运营 → 模型上架与定价」选择渠道和模型，设置积分售价并上架。完整步骤见[渠道接入与定价](docs/channel-offers.md)。
@@ -135,7 +145,7 @@ ossutil cp -r --profile "$oss_profile" packages/ui/public/image-templates/ "oss:
 
 ### APIMart 图片生成
 
-以 APIMart 为例，连接地址为 `https://api.apimart.ai/v1`。在后台填写密钥，测试连接，按账号权限选择 Seedream 4.5 或 Nano Banana Pro 等模型并上架。连接测试与真实出图区分验证，生成结果可从节点下载，也可以从生成记录放回画布。提交结果未知时，先核对上游任务，避免重复付费。
+APIMart 插件已填写连接地址 `https://api.apimart.ai/v1`。在安装结果里展开「图片」查看已接入的模型。上架后可在画布选择有权限的 Seedream 或 Nano Banana 等模型。生成结果可从节点下载，也可以从生成记录放回画布。提交结果未知时，先核对上游任务，避免重复付费。
 
 如果本机 TUN 代理把域名解析成 `198.18.x.x` 等 Fake-IP，连接会被阻止。可在 `.env` 设置 `OUTBOUND_DNS_URL=https://1.1.1.1/dns-query` 后重启 Go，独立解析真实公网 IP。默认留空使用系统 DNS。此选项不修改系统代理，也不放开私网、证书或重定向检查。解析器需支持 JSON DNS-over-HTTPS，地址必须是带有效证书的公网 IP 字面地址，不能填需要 DNS 解析的域名。
 
@@ -254,8 +264,8 @@ pnpm desktop:pack http://127.0.0.1:4040/workbench  # 改用自己的前台地址
 
 ```sh
 make install-agent-cli
-openmera-agent login
-openmera-agent
+opengencanvas-agent login
+opengencanvas-agent
 ```
 
 飞书支持“创建应用 → 用户授权”两步引导、Docx/Wiki 读取、文档搜索和云盘目录浏览。普通流程直接进入飞书官方创建与授权页面。完整权限目录与用户/应用身份选择收进按需打开的高级设置，应用权限可复制到飞书后台批量导入。旧连接可补充授权，无需重新创建应用或手动填写 App ID/Secret。新增权限对应的业务工具需另行接入。权限添加位置与使用说明见[飞书连接](docs/feishu-integration.md)。

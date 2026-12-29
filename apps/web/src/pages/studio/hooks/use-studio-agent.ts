@@ -2,7 +2,7 @@ import { studioMessages } from '@/i18n/messages/studio'
 import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react'
 import { useStore } from 'zustand'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import {
   getAgentRequest,
   getStudioModelCatalog,
@@ -17,7 +17,7 @@ import {
   writeStudioRequest,
   type StudioRequestDraft,
 } from '@/services/studio-requests'
-import type { AgentInput, AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentInput, AgentRunDetail } from '@opengencanvas/client/types/agent'
 import type { StudioSession } from '@/pages/studio/store/studio-session'
 import type { StudioPersistence } from '@/pages/studio/services/persistence'
 import { applyStudioResult, sameStudioBase } from '@/pages/studio/scene/merge'

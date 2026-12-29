@@ -4,8 +4,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/gateway"
 )
 
 func checkProcurement(t *testing.T, request func(string, string, string, any, int) *httptest.ResponseRecorder,

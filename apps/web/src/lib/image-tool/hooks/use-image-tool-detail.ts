@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { getImageToolInput, getImageToolTask, reconcileImageToolTask } from '../services/image-tool'
 import { imageToolTaskActive } from '@/lib/image-tool/generation'
-import type { ImageToolReuse, ImageToolTask } from '@openmera/client/types/image-tool'
+import type { ImageToolReuse, ImageToolTask } from '@opengencanvas/client/types/image-tool'
 
 export function useImageToolDetail(
   userId: string,

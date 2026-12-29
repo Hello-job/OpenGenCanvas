@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { catalogSearch } from '@openmera/client/lib/tool-catalog'
+import { catalogSearch } from '@opengencanvas/client/lib/tool-catalog'
 import { VideoEditingWorkspace } from '@/pages/tools/video-editor/workspace'
 
 export const Route = createFileRoute('/tools/video-editor')({

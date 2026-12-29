@@ -1,7 +1,7 @@
 package credits
 
 import (
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 	"slices"
 	"strings"
 )

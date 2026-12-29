@@ -15,8 +15,8 @@ func TestTeamsMigrationBackfillsPersonalScopes(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL is required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
-		t.Fatal("isolated openmera_auth_test_* database required")
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
+		t.Fatal("isolated opengencanvas_auth_test_* database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()

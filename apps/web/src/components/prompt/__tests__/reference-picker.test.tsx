@@ -6,7 +6,7 @@ import { ReferencePicker, type ReferenceChoice } from '@/components/prompt/refer
 
 // Positioning and dismissal are exercised on the real route in the browser;
 // these tests exercise the resource-selection keyboard contract without layout.
-vi.mock('@openmera/ui/components/ui/beui/popover', async () => {
+vi.mock('@opengencanvas/ui/components/ui/beui/popover', async () => {
   const { forwardRef } = await import('react')
   const Children = ({ children }: { children: React.ReactNode }) => <>{children}</>
   return {

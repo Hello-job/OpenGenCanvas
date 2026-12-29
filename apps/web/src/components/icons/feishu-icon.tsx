@@ -1,4 +1,4 @@
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function FeishuIcon({ className }: { className?: string }) {
   return (

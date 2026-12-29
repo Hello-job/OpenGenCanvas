@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { getAgentReviewSubject } from '@/pages/agent/services/agent'
-import type { components } from '@openmera/contracts'
-import type { AgentInteraction } from '@openmera/client/types/agent'
+import type { components } from '@opengencanvas/contracts'
+import type { AgentInteraction } from '@opengencanvas/client/types/agent'
 
 export type ReviewPreview = components['schemas']['AgentReviewPreview']
 

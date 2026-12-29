@@ -9,7 +9,7 @@
 
 ## 真实 PostgreSQL 与正式 HTTP
 
-在随机命名的独立 `openmera_auth_test_*` PostgreSQL 数据库中执行 `TestScriptNodesIntegration -race`；结束删除数据库。通过：
+在随机命名的独立 `opengencanvas_auth_test_*` PostgreSQL 数据库中执行 `TestScriptNodesIntegration -race`；结束删除数据库。通过：
 
 - Goose 00034 与重复迁移、正式登录/路由保存和读取；完整脚本字段往返。
 - 本账户图片归属、授权 `scriptAssets` 与引用索引替换；拒绝外账户素材和客户端只读投影。

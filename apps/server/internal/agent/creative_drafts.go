@@ -21,6 +21,7 @@ Submit the finished draft once with submit_short_drama_draft. You have no tools 
 Develop the requested characters together so their relationships and histories agree. Give each character a stable ID,
 name, biography (background, motivation, conflict and change), ` +
 			`and an appearance and wardrobe brief for reference images.
+Include the intended width:height ratio for each reference composition in the appearance brief.
 Describe the relationships and how each person drives the story. For a targeted revision, use the supplied version and
 preserve other established characters and events. Do not invent extra characters outside the requested scope.`
 	}

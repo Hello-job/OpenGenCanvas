@@ -1,17 +1,17 @@
 import { GenerationCredits } from '@/components/credits/generation-credits'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowUp, AudioLines, FolderOpen, Plus, Upload, Speech } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
 import {
   modelIssues,
   selectModel,
   type GenerationSettings,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import { ImageLibraryDialog } from '@/components/platform/image-library-dialog'
 import {
   DropdownMenu,

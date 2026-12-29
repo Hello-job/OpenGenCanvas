@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Search, Menu, X, Image, Video, Box, Workflow } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { BrandLogo } from '@openmera/ui/components/brand-logo'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { BrandLogo } from '@opengencanvas/ui/components/brand-logo'
 import { footerGroups, publicNavigation, quickActions, tools } from '@/i18n/messages/marketing'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const actionIcons = { Image, Video, Box, Workflow }
 export function MarketingHeader({ signedIn }: { signedIn: boolean }) {

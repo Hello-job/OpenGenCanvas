@@ -1,5 +1,5 @@
 {
-  "name": "@openmera/admin",
+  "name": "@opengencanvas/admin",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,9 +10,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@openmera/client": "workspace:*",
-    "@openmera/contracts": "workspace:*",
-    "@openmera/ui": "workspace:*",
+    "@opengencanvas/client": "workspace:*",
+    "@opengencanvas/contracts": "workspace:*",
+    "@opengencanvas/ui": "workspace:*",
     "@tanstack/react-query": "5.104.5",
     "@tanstack/react-router": "1.170.45",
     "@tanstack/react-start": "1.169.3",

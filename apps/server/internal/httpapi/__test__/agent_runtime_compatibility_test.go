@@ -3,7 +3,7 @@ package httpapitest
 import (
 	"testing"
 
-	"openmera.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent"
 )
 
 // These fixtures exercise already-accepted v8 requests and their frozen async

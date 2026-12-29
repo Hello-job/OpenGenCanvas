@@ -13,8 +13,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/platform"
 )
 
 var (

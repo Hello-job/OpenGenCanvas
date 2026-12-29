@@ -36,5 +36,11 @@ func (s *Service) freezeRunTools(tx *gorm.DB, user string, session *Session, in 
 	}
 	var err error
 	snap.MediaModels, err = s.selectedMediaModels(tx, options)
+	for _, model := range snap.MediaModels {
+		if len(imageSizingFor(model).options) > 0 && snap.MediaFollowup == nil {
+			snap.RequireImageSize = true
+			break
+		}
+	}
 	return err
 }

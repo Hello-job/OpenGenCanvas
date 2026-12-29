@@ -19,7 +19,7 @@
 - skill-creator 的 quick_validate.py 通过；中文入口的相对资源链接及来源清单核对通过。
 - 三份上游文件与既有固定修订清单的 SHA-256 一致，随冻结包读取后再次核对一致。
 - 定向 Go 测试通过：新技能可选及分类、完整冻结来源、167 项注册解析与旧 revision 拒绝、原国内资源完整性、退役/停用入口、冻结文件读取、路径拒绝及 Unicode 分页。
-- `go build -o /tmp/openmera-brand-system-builder ./cmd/openmera` 通过。
+- `go build -o /tmp/opengencanvas-brand-system-builder ./cmd/opengencanvas` 通过。
 - 修改文件的 Oxfmt / gofmt 及差异空白检查通过；未格式化上游原文。
 
 本次只增加技能内容与目录项，未更改持久化或权限实现，因此未重复数据库集成验收。
@@ -28,7 +28,7 @@ Go 注册表为嵌入式资源，源码更新需重新构建和重启服务后�
 
 ## 本地服务与网页验收（2026-11-13）
 
-- 重新构建 `.runtime/openmera-brand-system-builder`，确认没有 queued/running Agent 任务及 running River 作业后，优雅停止旧服务，沿用原进程配置启动新服务。
+- 重新构建 `.runtime/opengencanvas-brand-system-builder`，确认没有 queued/running Agent 任务及 running River 作业后，优雅停止旧服务，沿用原进程配置启动新服务。
 - 服务继续监听 `127.0.0.1:8088`，`/api/v1/system/status` 返回 200、`ready`；网页 `127.0.0.1:3030` 的代理健康接口同样正常。
 - 通过正式登录页进入工作台，在技能选择器中搜索“完整品牌识别系统构建器”，并选择“电商”分类；结果显示 `/brand-system-builder`。
 - 点击该条目后弹层关闭，输入框出现技能标签，选择按钮的可访问名称更新为“选择技能，当前为完整品牌识别系统构建器”。

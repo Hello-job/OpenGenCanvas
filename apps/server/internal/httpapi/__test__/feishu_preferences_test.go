@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/integrations/feishu"
 )
 
 func testFeishuSelections(t *testing.T, f *feishuFixture) {

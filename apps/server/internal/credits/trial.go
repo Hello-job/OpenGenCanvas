@@ -3,8 +3,8 @@ package credits
 import (
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
 )
 
 func PublishDraftTrialPriceTx(tx *gorm.DB, actor string, d models.PricingDefinition, rate string) error {

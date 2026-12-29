@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { MapPin } from 'lucide-react'
 import { useStore } from 'zustand'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
@@ -7,7 +7,7 @@ import { referenceIssue } from '@/pages/canvas/editor/prompt'
 import { videoInputs } from '@/pages/canvas/editor/video/reference-mode'
 import { videoReferences as t } from '@/i18n/messages/video-references'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 export type InsertMark = (sourceId: string, value: string) => void
 export function ReferenceMark({

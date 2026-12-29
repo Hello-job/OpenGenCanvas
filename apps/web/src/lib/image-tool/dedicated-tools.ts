@@ -1,8 +1,11 @@
-import type { components } from '@openmera/contracts'
-import { validValue, type ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { closestProductRatio } from '@openmera/client/lib/product-set/tools'
+import type { components } from '@opengencanvas/contracts'
+import { validValue, type ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { closestProductRatio } from '@opengencanvas/client/lib/product-set/tools'
 
-export { dedicatedImageTools, type DedicatedImageTool } from '@openmera/client/lib/tool-catalog'
+export {
+  dedicatedImageTools,
+  type DedicatedImageTool,
+} from '@opengencanvas/client/lib/tool-catalog'
 export type AdaptationTarget = components['schemas']['ImageAdaptationTarget']
 export const translationLanguages = [
   '中文',

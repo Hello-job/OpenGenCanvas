@@ -1,6 +1,6 @@
 import { NodeViewWrapper, type NodeViewProps } from '@tiptap/react'
 import { X } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { removeAgentReference } from '@/pages/agent/components/composer/reference-transactions'
 
 export function AgentSkillToken({ node, editor }: NodeViewProps) {

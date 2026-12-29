@@ -1,8 +1,8 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useState } from 'react'
 import { Input } from '@/components/ui/beui/input'
 import { FormSelect as Select } from '@/components/ui/form-select'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { roleOptionIcon } from '@/pages/admin/components/option-icons'
 import { AdminField } from '@/pages/admin/components/form-fields'
 import {

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/database"
 )
 
 const ReadScope = "agent:read"

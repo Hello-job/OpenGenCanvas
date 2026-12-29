@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 type MediaTaskAction = components['schemas']['MediaTaskAction']
 

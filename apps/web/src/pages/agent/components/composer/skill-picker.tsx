@@ -1,23 +1,23 @@
-import { skillSeries } from '@openmera/client/i18n/messages/creative-skills'
+import { skillSeries } from '@opengencanvas/client/i18n/messages/creative-skills'
 import { useRef, useState, type RefObject } from 'react'
 import { Info, Plus, Search } from 'lucide-react'
 import { AgentIcon } from '@/components/icons/agent-icon'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@openmera/ui/components/ui/beui/tabs'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@opengencanvas/ui/components/ui/beui/tabs'
 import {
   Combobox,
   ComboboxInput,
   ComboboxList,
   ComboboxItem,
   ComboboxEmpty,
-} from '@openmera/ui/components/ui/beui/combobox'
+} from '@opengencanvas/ui/components/ui/beui/combobox'
 import { SkillStylePicker } from './skill-style-picker'
-import { useComboboxContext } from '@openmera/ui/components/ui/beui/combobox/context'
-import type { CreativeSkill } from '@openmera/client/types/agent'
-import { SkillCover } from '@openmera/ui/components/skills/skill-cover'
+import { useComboboxContext } from '@opengencanvas/ui/components/ui/beui/combobox/context'
+import type { CreativeSkill } from '@opengencanvas/client/types/agent'
+import { SkillCover } from '@opengencanvas/ui/components/skills/skill-cover'
 
 const filters = [
   ['all', '全部'],

@@ -7,7 +7,7 @@ import {
   ContextMenuContent,
   ContextMenuItem,
 } from '@/components/video-editor/components/controls/context-menu'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { clipHidden, maxTransitionDuration, MIN_CLIP_DURATION, trackId } from '../../utils/timeline'
 import type { TransitionSeam } from '../../utils/transition-seams'
 import { moveTransitionDragType, type TransitionEditing } from '../../hooks/use-transition-editing'

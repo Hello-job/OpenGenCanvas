@@ -1,5 +1,5 @@
 import { useStore } from 'zustand'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { ContextMenuItem } from '@/components/ui/beui/context-menu'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { canAddConnected, type NodeKind } from '../editor/document'

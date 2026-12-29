@@ -1,5 +1,5 @@
 import { Blocks, Clapperboard, PersonStanding, ScanFace, WandSparkles } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,

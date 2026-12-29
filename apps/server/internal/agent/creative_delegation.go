@@ -26,6 +26,9 @@ Reuse finished work that satisfies the user's scope. Write or obtain the script 
 For storyboard, first save the actual target script in this session with save_creative_draft if it does not already have
 an artifact ID. Pass that scriptArtifactId and any relevant saved character or reference briefs. ` +
 	`Work by episode or scene.
+When both jobs are requested and can use existing inputs independently, issue both delegate_short_drama
+calls together in ONE assistant message, adjacent, to run in parallel. If the storyboard depends on the
+new cast, first review and adopt that cast, then pass its artifact ID to the storyboard.
 Review the returned draft against the user request and use adopt_short_drama_draft to save an approved result.
 Use its returned artifact ID for the next stage. A child cannot save to your session or alter a previous version.
 Only delegate steps needed for this turn. A request for a single character or storyboard edit does not authorize
@@ -98,19 +101,28 @@ func (in creativeDelegationInput) valid() bool {
 			(in.Role == characterAgent && in.ScriptArtifactID == ""))
 }
 
-func (s *Service) creativeDelegationTool(tx *gorm.DB, r *Run, step *Step, args json.RawMessage) (any, string, error) {
+func (s *Service) creativeAssignment(parent Run, step Step, args json.RawMessage) assignment {
 	var in creativeDelegationInput
 	if decodeArgs(args, &in) != nil || !in.valid() {
-		return nil, "invalid_tool_arguments", nil
+		return assignment{}
 	}
 	in.Title, in.Brief = strings.TrimSpace(in.Title), strings.TrimSpace(in.Brief)
 	if len(in.SourceArtifactIDs) == 0 {
 		in.SourceArtifactIDs = nil
 	}
 	inputHash := hash([]any{"delegate_short_drama", in})
-	d, child, err := s.delegatedChild(tx, r, step, inputHash, func(nested *gorm.DB) (Delegation, error) {
-		return s.createCreativeDelegation(nested, *r, *step, in, inputHash)
-	})
+	return assignment{in.Role, inputHash, in.Brief, func(nested *gorm.DB) (Delegation, error) {
+		return s.createCreativeDelegation(nested, parent, step, in, inputHash)
+	}}
+
+}
+
+func (s *Service) creativeDelegationTool(tx *gorm.DB, r *Run, step *Step, args json.RawMessage) (any, string, error) {
+	plan := s.creativeAssignment(*r, *step, args)
+	if plan.create == nil {
+		return nil, "invalid_tool_arguments", nil
+	}
+	d, child, err := s.delegatedChild(tx, r, step, plan.key, plan.create)
 	if err != nil {
 		return delegationToolError(err)
 	}

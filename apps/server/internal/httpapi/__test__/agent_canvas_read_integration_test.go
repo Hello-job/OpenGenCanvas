@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func exerciseCanvasReadPages(t *testing.T, ctx context.Context, service *agent.Service, canvases *canvas.Service, modelID string) {

@@ -1,6 +1,9 @@
-import type { components } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { AnnouncementInput, AnnouncementSetting } from '@openmera/client/types/announcement'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type {
+  AnnouncementInput,
+  AnnouncementSetting,
+} from '@opengencanvas/client/types/announcement'
 import type {
   PlatformSettingMap,
   RuntimePolicySetting,

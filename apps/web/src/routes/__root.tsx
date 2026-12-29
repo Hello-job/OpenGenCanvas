@@ -1,10 +1,10 @@
 import { SessionCheck } from '@/components/auth/session-check'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { createRootRoute, HeadContent, Link, Outlet, Scripts } from '@tanstack/react-router'
 import styles from '@/styles/globals.css?url'
-import { ThemeSync } from '@openmera/ui/components/theme-sync'
-import { createThemeInitScript } from '@openmera/ui/lib/theme'
+import { ThemeSync } from '@opengencanvas/ui/components/theme-sync'
+import { createThemeInitScript } from '@opengencanvas/ui/lib/theme'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -19,11 +19,15 @@ export const Route = createRootRoute({
       {
         rel: 'icon',
         type: 'image/x-icon',
-        href: '/favicon.ico?v=mera-1',
+        href: '/favicon.ico?v=opengencanvas-1',
         sizes: '16x16 32x32 48x48',
       },
-      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=mera-1', sizes: 'any' },
-      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=mera-1', sizes: '180x180' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=opengencanvas-1', sizes: 'any' },
+      {
+        rel: 'apple-touch-icon',
+        href: '/apple-touch-icon.png?v=opengencanvas-1',
+        sizes: '180x180',
+      },
     ],
   }),
   component: () => (

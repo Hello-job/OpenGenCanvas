@@ -12,11 +12,11 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func testGatewayCredits(t *testing.T, ctx context.Context, s *agent.Service,
@@ -191,8 +191,9 @@ func testGatewayCredits(t *testing.T, ctx context.Context, s *agent.Service,
 		t.Fatal("missing gateway audit receipt")
 	}
 	_, pending := run("1714b64a-944f-4c71-b722-7a1635f09142")
-	if pending.Run.Billing.State != "uncertain" || overview().Reserved == 0 || posts.Load() != 2 {
-		t.Fatal("missing receipt released budget")
+	if pending.Run.Billing.State != "uncertain" || overview().Reserved != 0 ||
+		overview().Available != 49160 || posts.Load() != 2 {
+		t.Fatal("missing receipt changed wallet")
 	}
 	priceURL := "/api/v1/admin/credits/prices/" + model.ID + "/gateway"
 	tariff := credits.GatewayPriceInput{Version: 1, TemplateRevision: model.Revision, Mode: "fixed", FixedMinor: "2000"}

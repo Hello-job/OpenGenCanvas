@@ -3,8 +3,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Connections } from './connections'
 import { ArrowUpRight, Download } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { MediaToolDialog } from '@/components/platform/media-tool-dialog'
 import { catalogMessages as copy, utilityNames } from '@/i18n/messages/tool-catalog'
 import { prepareToolCanvas } from '@/services/api/tool-canvas'
@@ -131,7 +131,7 @@ function Render({ scopeId, category }: UtilityProps) {
               {app === 'blender' ? copy.blenderHelp : copy.mayaHelp}
             </p>
             <a
-              href={`/render-plugins/openmera_${app}.py`}
+              href={`/render-plugins/opengencanvas_${app}.py`}
               download
               className={secondary}
               aria-label={copy[app] + copy.download}
@@ -145,7 +145,7 @@ function Render({ scopeId, category }: UtilityProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a
           href="/render-plugins/README.md"
-          download="OpenMera-3D.md"
+          download="OpenGenCanvas-3D.md"
           className="underline underline-offset-4"
         >
           {copy.guide}

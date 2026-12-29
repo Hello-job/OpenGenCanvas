@@ -161,7 +161,7 @@ func authorizeGoogleBinding(tx *gorm.DB, userID, session string) error {
 // Deriving the public nonce lets tabs reuse a pending browser challenge without
 // storing either the browser cookie or the nonce in plaintext.
 func googleNonce(raw string) string {
-	hash := sha256.Sum256([]byte("openmera.google.nonce:" + raw))
+	hash := sha256.Sum256([]byte("opengencanvas.google.nonce:" + raw))
 	return base64.RawURLEncoding.EncodeToString(hash[:])
 }
 

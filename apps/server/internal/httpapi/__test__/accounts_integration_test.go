@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
 )
 
 type captureMail struct{ to, url string }
@@ -34,8 +34,8 @@ func TestAccountsIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL is required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
-		t.Fatal("account tests require an isolated openmera_auth_test_* database")
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
+		t.Fatal("account tests require an isolated opengencanvas_auth_test_* database")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
@@ -65,7 +65,7 @@ func TestAccountsIntegration(t *testing.T) {
 		}
 		if csrf {
 			req.Header.Set("Origin", s.PublicURL)
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 			req.Header.Set("Content-Type", "application/json")
 		}
 		w := httptest.NewRecorder()

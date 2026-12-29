@@ -1,7 +1,7 @@
 import { agentMessages } from '@/i18n/messages/agent'
 import { useEffect, useRef, useState } from 'react'
 import { uploadAgentImage } from '@/services/api/image-assets'
-import type { AgentPromptPart } from '@openmera/client/types/agent'
+import type { AgentPromptPart } from '@opengencanvas/client/types/agent'
 import { useQueryClient } from '@tanstack/react-query'
 import { uploadAgentFile } from '@/pages/agent/services/agent-files'
 

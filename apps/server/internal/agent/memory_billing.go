@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/scope"
 	"strconv"
 	"time"
 )

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as api from '@/pages/canvas/services/canvases'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import * as drafts from '@/services/canvas-drafts'
 import type { CanvasBatch, CanvasBatchResult, SavedCanvas, SavedNode } from '@/types/canvas'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
@@ -337,7 +337,7 @@ describe('serialized canvas saving', () => {
       local,
       pending: { batch, snapshot },
     })
-    sessionStorage.setItem(`openmera:canvas:user:${canvasId}`, 'prior')
+    sessionStorage.setItem(`opengencanvas:canvas:user:${canvasId}`, 'prior')
     vi.mocked(api.savedBatch).mockResolvedValue(response)
     vi.mocked(api.loadCanvas).mockResolvedValue({
       ...original,

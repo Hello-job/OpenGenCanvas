@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   drawnRegion,
   type Point,

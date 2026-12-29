@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { accountRequest, registerCreditConfirmation } from '@openmera/client/services/api/auth'
+import { accountRequest, registerCreditConfirmation } from '@opengencanvas/client/services/api/auth'
 import { createImageToolTasks } from '@/lib/image-tool/services/image-tool'
 import { createVideoToolTask } from '@/lib/video-tool/services/video-tool'
 import { submitAgentRun } from '@/pages/agent/services/agent'
@@ -55,7 +55,9 @@ describe('前台创作', () => {
     await createCanvasImageBatch(input.requestId, [])
     expect(fetcher).toHaveBeenCalledTimes(submitters.length + 1)
     for (const [, options] of fetcher.mock.calls) {
-      expect(new Headers(options?.headers).get('X-OpenMera-Credit-Confirmation')).toBe('submit')
+      expect(new Headers(options?.headers).get('X-OpenGenCanvas-Credit-Confirmation')).toBe(
+        'submit',
+      )
       expect(JSON.parse(String(options?.body)).requestId).toBe(input.requestId)
     }
     expect(fetcher.mock.calls[1][1]?.body).toBe(JSON.stringify(input))
@@ -90,7 +92,7 @@ describe('兼容旧的两步积分确认', () => {
     expect(await accountRequest('image-tasks', input)).toEqual({ ok: true })
     expect(fetcher.mock.calls[1][1]?.body).toBe(JSON.stringify({ requestId: 'original' }))
     expect(
-      new Headers(fetcher.mock.calls[1][1]?.headers).get('X-OpenMera-Credit-Confirmation'),
+      new Headers(fetcher.mock.calls[1][1]?.headers).get('X-OpenGenCanvas-Credit-Confirmation'),
     ).toBe(quote.id)
   })
   it('取消或中止时不提交', async () => {

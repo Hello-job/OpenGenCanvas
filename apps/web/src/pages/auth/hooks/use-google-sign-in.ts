@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { loginDestination } from '@openmera/client/lib/auth/login-redirect'
+import { loginDestination } from '@opengencanvas/client/lib/auth/login-redirect'
 import {
   beginGoogle,
   completeGoogle,
@@ -10,8 +10,8 @@ import {
   allowGoogleAutoSignIn,
   googleAutoSignInAllowed,
   loadGoogleIdentity,
-} from '@openmera/client/lib/auth/google-identity'
-import type { GoogleIdentity } from '@openmera/client/types/google-identity'
+} from '@opengencanvas/client/lib/auth/google-identity'
+import type { GoogleIdentity } from '@opengencanvas/client/types/google-identity'
 
 import { signInError } from '@/lib/auth/sign-in-error'
 

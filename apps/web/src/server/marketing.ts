@@ -1,4 +1,4 @@
-import type { AnnouncementFeed } from '@openmera/client/types/announcement'
+import type { AnnouncementFeed } from '@opengencanvas/client/types/announcement'
 import { publicSiteFromUrl } from '@/lib/marketing/seo'
 
 export function readPublicSite() {

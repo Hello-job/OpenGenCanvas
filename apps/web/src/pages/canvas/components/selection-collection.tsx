@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import { useCanvasEditor } from './context'
 import { expandSelection } from '../editor/groups/membership'
 

@@ -6,7 +6,7 @@ const toast = vi.hoisted(() => ({
   error: vi.fn<(message: string, options?: { id?: string }) => void>(),
   dismiss: vi.fn<(id: string) => void>(),
 }))
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({ useNotifications: () => toast }))
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({ useNotifications: () => toast }))
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { VideoEditorPanel } from '../components/workspace/video-editor-panel'
 import type { PreviewStage } from '../components/preview/preview-stage'

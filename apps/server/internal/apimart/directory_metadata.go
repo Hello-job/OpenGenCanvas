@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 type DirectoryModel struct {

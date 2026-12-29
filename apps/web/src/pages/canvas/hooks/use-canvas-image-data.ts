@@ -4,14 +4,21 @@ import { useShallow } from 'zustand/react/shallow'
 import { useEffect, useMemo, useState } from 'react'
 import { billing } from '@/i18n/messages/billing'
 import { estimateOutputs } from '@/services/api/media-estimates'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { deferredQuoteLabel } from '@openmera/client/lib/credits/execution'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { deferredQuoteLabel } from '@opengencanvas/client/lib/credits/execution'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import { canvasEstimateRequest, imageInput } from '@/pages/canvas/editor/image/generation'
 
 const emptyTasks: Record<string, ImageTask> = {}
+
+function roundedImageCredits(value: string) {
+  const minor = BigInt(value)
+  if (minor > 0n && minor < 1_000_000n) return billing.belowOneCredit
+  return String((minor + 500_000n) / 1_000_000n)
+}
+
 export function useImageTasks(editor: CanvasEditor) {
   return (
     useQuery<Record<string, ImageTask>>(
@@ -57,16 +64,21 @@ export function useCanvasGenerationPrice(
   )
   const draft = useMemo(() => {
     try {
+      const nodes = inputs.filter((item) => 'data' in item)
       const input = imageInput(
         {
-          nodes: inputs.filter((item) => 'data' in item),
+          nodes,
           edges: inputs.filter((item) => 'source' in item),
         },
         catalog,
         id,
         'estimate',
       )
-      return { input, blocked: input.prompt ? '' : '请输入提示词' }
+      return {
+        input,
+        image: nodes.find((node) => node.id === id)?.type === 'image',
+        blocked: input.prompt ? '' : '请输入提示词',
+      }
     } catch (error) {
       return { blocked: error instanceof Error ? error.message : '请检查生成参数' }
     }
@@ -99,7 +111,9 @@ export function useCanvasGenerationPrice(
       queryKey: ['canvas-generation-estimate', id, request, count],
       queryFn: request ? ({ signal }) => estimateOutputs(request, count, signal) : skipToken,
       retry: false,
-      staleTime: 30000,
+      // A saved image tier can change without changing the model revision.
+      // Re-selecting a preset must get a fresh display price and binding.
+      ...(draft.image ? { staleTime: 0, gcTime: 0 } : { staleTime: 30000 }),
     },
     editor.queryClient,
   )
@@ -113,6 +127,7 @@ export function useCanvasGenerationPrice(
     return () => clearTimeout(timer)
   }, [expiresAt, bindQuote])
   const total = formatCredits
+  const tier = draft.image && !estimate?.reserveOnly ? estimate?.imageTierEstimate : undefined
   const deferred = request && quote.isError ? deferredQuoteLabel(quote.error) : ''
   let cost =
     request && quote.isError
@@ -122,15 +137,31 @@ export function useCanvasGenerationPrice(
         : ''
   if (estimate) {
     const prefix = estimate.reserveOnly ? '最多预留' : estimate.imageOutput ? '图片输出约' : '预估'
-    cost = `${prefix} ${total(estimate.amount)} 积分`
+    cost = tier
+      ? billing.imageTierCost(total(tier), roundedImageCredits(estimate.amount))
+      : `${prefix} ${total(estimate.amount)} 积分`
     if (estimate.reserve && !estimate.reserveOnly)
       cost += ` · 最多预留 ${total(estimate.reserve)} 积分`
   }
   if (estimate && count > 1) cost = count + ' 项合计 ' + cost
-  const estimatedCredits = estimate ? total(estimate.reserve ?? estimate.amount) : ''
+  let estimatedCredits = estimate ? total(estimate.reserve ?? estimate.amount) : ''
+  if (draft.image && estimate) {
+    if (estimate.reserveOnly) estimatedCredits = billing.reservedCredits(estimatedCredits)
+    else if (estimate.estimated || estimate.imageOutput) {
+      const value = tier ? total(tier) : roundedImageCredits(estimate.amount)
+      estimatedCredits =
+        value === billing.belowOneCredit ? value : billing.approximateCredits(value)
+    }
+  }
   const binding =
     bindQuote && draft.input && scopeId && estimate?.quoteId
-      ? { id: estimate.quoteId, expiresAt: estimate.expiresAt, scopeId, input: draft.input }
+      ? {
+          id: estimate.quoteId,
+          amount: estimate.reserve ?? estimate.amount,
+          expiresAt: estimate.expiresAt,
+          scopeId,
+          input: draft.input,
+        }
       : undefined
   // Deferred metering is supported by the service. A transport failure cannot
   // silently turn the same draft into a submission without a visible quote.

@@ -3,7 +3,7 @@ package storefront
 import (
 	"context"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // AgentMediaCatalog exposes the same reviewed models; input-dependent models remain selectable

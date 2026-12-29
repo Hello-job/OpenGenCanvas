@@ -1,5 +1,5 @@
-import { estimateCredits } from '@openmera/client/services/api/credits'
-import type { CreditEstimate, CreditEstimateInput } from '@openmera/client/types/credits'
+import { estimateCredits } from '@opengencanvas/client/services/api/credits'
+import type { CreditEstimate, CreditEstimateInput } from '@opengencanvas/client/types/credits'
 
 // Each slot can land on a different channel, including a mix of fixed and metered tariffs.
 export function combineEstimates(items: CreditEstimate[]): CreditEstimate {
@@ -12,6 +12,10 @@ export function combineEstimates(items: CreditEstimate[]): CreditEstimate {
       .toString()
   return {
     amount: sum(reserveOnly),
+    imageTierEstimate:
+      !reserveOnly && items.every((v) => v.imageTierEstimate !== undefined)
+        ? items.reduce((total, v) => total + BigInt(v.imageTierEstimate!), 0n).toString()
+        : undefined,
     reserve: reserveOnly || items.some((v) => v.reserve !== undefined) ? sum(true) : undefined,
     reserveOnly,
     estimated: items.some((v) => v.estimated || v.imageOutput !== undefined),

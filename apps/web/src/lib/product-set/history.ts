@@ -1,7 +1,7 @@
-import { productTools } from '@openmera/client/lib/product-set/tools'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
 import { imageToolTaskActive } from '@/lib/image-tool/generation'
 import { imageToolUserPrompt } from '@/lib/image-tool/styles'
-import type { ProductHistoryBatch } from '@openmera/client/types/image-tool'
+import type { ProductHistoryBatch } from '@opengencanvas/client/types/image-tool'
 
 export const productHistoryTime = new Intl.DateTimeFormat('zh-CN', {
   month: '2-digit',

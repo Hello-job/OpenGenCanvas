@@ -1,6 +1,6 @@
 import { mediaReferenceMessages } from '@/i18n/messages/media-references'
 import { useRef, useState } from 'react'
-import { videoExampleFile, type VideoExample } from '@openmera/client/lib/video-examples'
+import { videoExampleFile, type VideoExample } from '@opengencanvas/client/lib/video-examples'
 import { uploadVideoReference } from '@/lib/video-tool/services/video-tool'
 import type { VideoAsset } from '@/types/video-tool'
 import { useToolMedia } from './use-tool-media'

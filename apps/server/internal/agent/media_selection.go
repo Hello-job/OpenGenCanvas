@@ -2,7 +2,7 @@ package agent
 
 import (
 	"gorm.io/gorm"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // Missing image/video preferences allow skill runs to use the published catalog.

@@ -8,7 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/credits"
 )
 
 type VoicePreviewInput struct {

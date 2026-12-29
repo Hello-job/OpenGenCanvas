@@ -1,7 +1,7 @@
-import * as DialogPrimitive from '@openmera/ui/components/ui/dialog'
+import * as DialogPrimitive from '@opengencanvas/ui/components/ui/dialog'
 import { X } from 'lucide-react'
 import type { ComponentProps } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export const Dialog = DialogPrimitive.Root
 const DialogPortal = DialogPrimitive.Portal

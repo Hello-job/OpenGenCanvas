@@ -6,7 +6,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"openmera.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/imagetools"
 	"os"
 	"strconv"
 	"strings"

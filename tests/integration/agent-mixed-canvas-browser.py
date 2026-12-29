@@ -45,6 +45,11 @@ def drive(page, cfg):
     page.get_by_role('list', name='历史对话').get_by_title('harness-missing').click()
     page.locator('.react-flow__node').first.wait_for(timeout=45000)
     source = page.locator(f'.react-flow__node[data-id="{cfg["node"]}"]')
+    with page.expect_response(lambda r: r.url.endswith('/api/v1/system/browser-errors'), timeout=8000) as report:
+        page.evaluate("window.dispatchEvent(new ErrorEvent('error', {message:'private-test-value'}))")
+    assert report.value.status == 204, report.value.status
+    assert report.value.request.post_data_json == {'app': 'web', 'kind': 'error'}
+    assert not report.value.request.header_value('referer'), 'telemetry must omit the page URL'
     source.click(timeout=8000)
     editor = page.locator('#canvas-agent-panel [contenteditable=true]').last
     editor.fill(cfg['instruction'])
@@ -99,9 +104,10 @@ def drive(page, cfg):
     assert all(nodes[m['canvasNodeId']] == m['outputAssetIds'][0] for m in media)
     assert page.locator('.react-flow__node').count() == 4
     replay = page.request.post(base + '/api/v1/agent/runs', data=submission,
-                               headers={'Origin': base, 'X-OpenMera-Request': '1'})
+                               headers={'Origin': base, 'X-OpenGenCanvas-Request': '1'})
     assert replay.status == 202 and replay.json()['id'] == run and replay.json()['status'] == 'succeeded'
     return dict(canvasId=canvas, sessionId=cfg['session'], runId=run, status=finished['status'],
+                traceId=accepted.value.headers['x-trace-id'], browserReport=report.value.status,
                 reload=refresh, canvasNodeCount=len(nodes), replayedRunId=replay.json()['id'], sourceAsset=cfg['reference'], selectedImage=selected+1, media=media)
 
 

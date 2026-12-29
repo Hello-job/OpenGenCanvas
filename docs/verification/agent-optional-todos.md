@@ -20,7 +20,7 @@
 
 ## 本地后端重启
 
-2026-11-12 23:06（Asia/Shanghai），按用户明确要求完成。重启前及停止前再次检查：活跃 Agent 运行、排队/提交/处理/保存中的媒体任务、River running/available/retryable/scheduled 作业均为 0。使用当前源码构建 `.runtime/openmera-optional-todos`，核对新 Todo 提示词存在，并确认原配置的 Node 运行时能够初始化。
+2026-11-12 23:06（Asia/Shanghai），按用户明确要求完成。重启前及停止前再次检查：活跃 Agent 运行、排队/提交/处理/保存中的媒体任务、River running/available/retryable/scheduled 作业均为 0。使用当前源码构建 `.runtime/opengencanvas-optional-todos`，核对新 Todo 提示词存在，并确认原配置的 Node 运行时能够初始化。
 
 保留旧进程的完整环境与工作目录，SIGTERM 优雅停止 PID 77400，启动新版 PID 87662，监听仍为 127.0.0.1:8088。未修改配置、密钥、迁移或业务数据。后端健康与数据库就绪检查 200，前端同域代理就绪检查 200；未登录 Agent 模型/会话接口返回预期 401。正式 `smoke` 成功完成一项数据库/River 诊断作业，重启后活跃工作仍为 0。启动后日志未发现 ERROR 或 HTTP 5xx；已有画布读取与租约请求恢复成功。
 

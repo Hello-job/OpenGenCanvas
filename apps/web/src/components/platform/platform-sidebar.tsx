@@ -13,10 +13,10 @@ import {
   SkillIcon,
   ToolsIcon,
   StageIcon,
-} from '@openmera/ui/components/icons/product-icons'
-import { BrandLogo } from '@openmera/ui/components/brand-logo'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { cn } from '@openmera/ui/lib/utils'
+} from '@opengencanvas/ui/components/icons/product-icons'
+import { BrandLogo } from '@opengencanvas/ui/components/brand-logo'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { UserMenu } from '@/components/auth/user-menu'
 import { PlatformScopePicker } from '@/components/platform/platform-scope-picker'
 import { SidebarRecent } from '@/components/platform/sidebar-recent'

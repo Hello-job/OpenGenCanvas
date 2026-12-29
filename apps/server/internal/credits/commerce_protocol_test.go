@@ -25,10 +25,10 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 type paymentTransport func(*http.Request) (*http.Response, error)
@@ -74,7 +74,7 @@ func TestCommerceProtocol(t *testing.T) {
 	if dsn == "" {
 		t.Skip("TEST_DATABASE_URL required")
 	}
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	must := func(err error) {

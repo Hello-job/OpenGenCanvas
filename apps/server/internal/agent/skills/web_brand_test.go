@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestMeraSkillIdentity(t *testing.T) {
+func TestOpenGenCanvasSkillIdentity(t *testing.T) {
 	foreignHost := regexp.MustCompile("(?i)mini?max|lovart|freepik|magnific\\b|libtv|dreamina|即梦")
 	for _, skill := range Catalog() {
 		d, err := Resolve(skill.ID, skill.Revision)
@@ -32,7 +32,9 @@ func TestMeraSkillIdentity(t *testing.T) {
 			t.Errorf("%s frozen entry contains host %q or is unreadable: %v", skill.ID, foreignHost.Find(entry), err)
 		}
 		if skill.ID == "brand-system-builder" {
-			for _, name := range []string{"references/mera/SKILL.md", "references/mera/BENCHMARK.md"} {
+			for _, name := range []string{
+				"references/opengencanvas/SKILL.md", "references/opengencanvas/BENCHMARK.md",
+			} {
 				guide, err := pkg.Read(name)
 				if err != nil ||
 					!bytes.Contains(entry, []byte(name)) ||
@@ -51,7 +53,7 @@ func TestMeraSkillIdentity(t *testing.T) {
 	}
 }
 
-func TestMeraMotionDefaults(t *testing.T) {
+func TestOpenGenCanvasMotionDefaults(t *testing.T) {
 	const id = "mm-brand-kinetic-typography-promo"
 	for _, skill := range Catalog() {
 		if skill.ID != id {

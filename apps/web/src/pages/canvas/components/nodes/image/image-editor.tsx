@@ -5,7 +5,7 @@ import { useImageNodeTask } from '@/pages/canvas/hooks/use-canvas-image-data'
 import { ImageOutputControl, BatchGenerateButton } from './recipes/output-control'
 import { ImageStyleControl } from './recipes/style-control'
 import { ImageRecipeControls, ImageRecipeChip } from './recipes/controls'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useToolWorkspace } from '@/pages/canvas/components/tools/workspace-context'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
 import { PromptEditorFrame } from '@/pages/canvas/components/prompt-editor-frame'
@@ -67,7 +67,6 @@ export function ImageEditor({ node }: { node: CanvasNode }) {
                 </>
               )
             }
-            toolsOpen={hasCinemaToolbar && !cinemaAction}
             prefix={
               node.data.imageRecipe && node.data.imageRecipe.id !== 'custom' ? (
                 <ImageRecipeChip node={node} />

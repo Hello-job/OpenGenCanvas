@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode, type RefObject } from 'react'
 import { Minimize, Pause, Play } from 'lucide-react'
 import { snapSliderValue, useSlider } from '@/components/video-editor/hooks/use-slider'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { VideoEditDocument } from '../../types'
 import {
   adjacentEditFrame,

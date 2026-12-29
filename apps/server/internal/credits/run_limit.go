@@ -5,7 +5,7 @@ import (
 	"strconv"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 var ErrRunLimit = errors.New("credit_run_limit")
@@ -95,8 +95,10 @@ func applyRunLimit(tx *gorm.DB, parent, c ExecutionCharge) error {
 	if inference > limit-media {
 		return ErrRunLimit
 	}
-	if err := balanceRunHold(tx, parent, c, inference, limit-media); err != nil {
-		return err
+	if !parent.payPerUse() {
+		if err := balanceRunHold(tx, parent, c, inference, limit-media); err != nil {
+			return err
+		}
 	}
 	if b, _ := tx.Statement.Context.Value(batchKey{}).(*approvalBatch); b != nil {
 		b.runLimit = parent.RunLimit

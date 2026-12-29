@@ -1,9 +1,9 @@
 import { Check, ChevronDown, PanelRightClose, Settings2, SquarePen } from 'lucide-react'
 import { useState } from 'react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import type { DirectorGenerationController } from '@/pages/canvas/director/hooks/use-director-generation'
 
 export const directorMenuClass =

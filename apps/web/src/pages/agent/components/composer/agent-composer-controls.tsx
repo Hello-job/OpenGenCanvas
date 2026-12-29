@@ -1,34 +1,33 @@
 import { billing } from '@/i18n/messages/billing'
-import { modelChoices } from '@openmera/client/lib/models/parameters'
-import { ModelOptionContent } from '@openmera/ui/components/platform/tool-model-picker'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { modelChoices } from '@opengencanvas/client/lib/models/parameters'
+import { ModelOptionContent } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { PersistenceContext } from '@/pages/canvas/components/context'
 import { useRef, useState, useContext } from 'react'
 import { Check, ChevronDown, Circle, Image, Clapperboard, AudioLines, X } from 'lucide-react'
 import { AgentIcon } from '@/components/icons/agent-icon'
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   MorphPopover,
   MorphPopoverTrigger,
   MorphPopoverContent,
 } from '@/components/ui/beui/popover-morph'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/beui/radio'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@openmera/ui/components/ui/beui/tabs'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@opengencanvas/ui/components/ui/beui/tabs'
 import { useAgentMediaModels } from '@/pages/agent/hooks/use-agent-media'
-import type { CreativeSkill, AgentMediaOptions, AgentCatalog } from '@openmera/client/types/agent'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import type {
+  CreativeSkill,
+  AgentMediaOptions,
+  AgentCatalog,
+} from '@opengencanvas/client/types/agent'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { SkillPicker } from './skill-picker'
 import { AgentReasoningControl } from '@/pages/agent/components/composer/agent-reasoning-control'
 import { AgentImageParameters } from '@/pages/agent/components/composer/agent-image-parameters'
 import { HomeGenerationPreference } from './home-generation-preference'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { AgentChatModelPicker } from './agent-chat-model-picker'
+import { agentMessages } from '@/i18n/messages/agent'
 import { agentImageSelection } from '@/pages/agent/utils/media-selection'
 
 export function AgentComposerControls({
@@ -43,6 +42,8 @@ export function AgentComposerControls({
   onSelectChatModel,
   home = false,
   chatModelLocked,
+  chatMenuOpen,
+  onChatMenuOpenChange,
   disabled,
 }: {
   userId: string
@@ -54,9 +55,11 @@ export function AgentComposerControls({
   model?: AgentCatalog['models'][number]
   disabled: boolean
   chatModels: AgentCatalog['models']
-  onSelectChatModel: (id: string) => void
+  onSelectChatModel: (id: string, effort: AgentMediaOptions['reasoningEffort']) => void
   home?: boolean
   chatModelLocked: boolean
+  chatMenuOpen: boolean
+  onChatMenuOpenChange: (open: boolean) => void
 }) {
   const [open, setOpen] = useState<string | null>(null)
   const permissionTrigger = useRef<HTMLButtonElement>(null)
@@ -78,53 +81,35 @@ export function AgentComposerControls({
       onOpenChange={(value) => setOpen(value ? 'skill' : null)}
     />
   )
-  const { options: chatOptions, selectedLabel: chatModelLabel } = modelChoices(chatModels, model)
+  const { options, selectedLabel } = modelChoices(chatModels, model)
   const chatModelControl = chatModelLocked ? (
     <span
       className="flex min-h-8 max-w-28 min-w-0 items-center gap-1 truncate px-1 text-sm text-soft sm:max-w-48"
-      aria-label={`本会话对话模型：${chatModelLabel || '暂不可用'}`}
-      title={chatModelLabel || '本会话对话模型暂不可用'}
+      aria-label={agentMessages.chatModel.bound(selectedLabel)}
+      title={selectedLabel || agentMessages.chatModel.unavailable}
     >
       <ModelIcon model={model} />
-      <span className="truncate">{chatModelLabel || '对话模型'}</span>
+      <span className="truncate">{selectedLabel || agentMessages.chatModel.title}</span>
     </span>
   ) : (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={disabled || !chatModels.length}
-          aria-label={chatModelLabel ? `对话模型：${chatModelLabel}` : '对话模型'}
-          className={
-            home
-              ? 'ml-auto max-w-48 min-w-0 gap-1 px-1 sm:px-2'
-              : 'max-w-28 min-w-0 gap-1 px-1 sm:max-w-48'
-          }
-        >
-          <ModelIcon model={model} />
-          <span className="truncate" title={chatModelLabel}>
-            {chatModelLabel || '对话模型'}
-          </span>
-          <ChevronDown className="size-3.5 shrink-0" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent className="max-h-72 max-w-[min(360px,calc(100vw-24px))] overflow-y-auto">
-        <DropdownMenuRadioGroup value={model?.id} onValueChange={onSelectChatModel}>
-          {chatOptions.map((option) => (
-            <DropdownMenuRadioItem key={option.item.id} value={option.item.id}>
-              <ModelOptionContent option={option} />
-              {option.item.id === model?.id && (
-                <Check aria-hidden="true" className="ml-auto size-3.5" />
-              )}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <AgentChatModelPicker
+      options={options}
+      selectedLabel={selectedLabel}
+      model={model}
+      effort={media.reasoningEffort}
+      onSelect={onSelectChatModel}
+      home={home}
+      disabled={disabled}
+      open={chatMenuOpen}
+      onOpenChange={onChatMenuOpenChange}
+    />
   )
   const advancedControls = (
-    <div role="group" aria-label="执行选项" className="flex min-w-0 flex-1 items-center gap-0.5">
+    <div
+      role="group"
+      aria-label="执行选项"
+      className="@container/controls flex min-w-0 flex-1 items-center gap-0.5"
+    >
       {!home && chatModelControl}
       <MorphPopover
         open={open === 'media'}
@@ -341,14 +326,16 @@ export function AgentComposerControls({
         </MorphPopoverContent>
       </MorphPopover>
       {!home && skillControl}
-      <AgentReasoningControl
-        model={model}
-        value={media.reasoningEffort}
-        onChange={(reasoningEffort) => onMediaChange({ ...media, reasoningEffort })}
-        disabled={disabled}
-        open={open === 'reasoning'}
-        onOpenChange={(value) => setOpen(value ? 'reasoning' : null)}
-      />
+      {chatModelLocked && (
+        <AgentReasoningControl
+          model={model}
+          value={media.reasoningEffort}
+          onChange={(reasoningEffort) => onMediaChange({ ...media, reasoningEffort })}
+          disabled={disabled}
+          open={open === 'reasoning'}
+          onOpenChange={(value) => setOpen(value ? 'reasoning' : null)}
+        />
+      )}
       <MorphPopover
         open={open === 'permission'}
         className="ml-auto"

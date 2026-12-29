@@ -6,10 +6,10 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 type BillingImpact struct {

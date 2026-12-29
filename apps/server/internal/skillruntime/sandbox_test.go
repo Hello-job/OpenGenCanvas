@@ -2,7 +2,7 @@ package skillruntime
 
 import (
 	"context"
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent/skills"
 	"os"
 	"strings"
 	"testing"
@@ -27,7 +27,7 @@ func TestIsolatedRuntime(t *testing.T) {
 	if os.Getenv("TEST_SKILL_RUNTIME") != "1" {
 		t.Skip("TEST_SKILL_RUNTIME required")
 	}
-	sandbox := Sandbox{Docker: "docker", Image: "openmera-skill-runtime:local"}
+	sandbox := Sandbox{Docker: "docker", Image: "opengencanvas-skill-runtime:local"}
 	result, err := sandbox.Run(context.Background(), Input{Language: "python", Source: `
 import os, socket, subprocess
 from pathlib import Path
@@ -69,7 +69,7 @@ func TestImportedTemplateAndVideoRuntime(t *testing.T) {
 			archive = definition.Archive
 		}
 	}
-	sandbox := Sandbox{Docker: "docker", Image: "openmera-skill-runtime:local"}
+	sandbox := Sandbox{Docker: "docker", Image: "opengencanvas-skill-runtime:local"}
 	result, err := sandbox.Run(context.Background(), Input{Archive: archive, Language: "python",
 		Files: map[string]string{"title.html": "<html><meta charset='utf-8'><body><h1>中文模板</h1></body></html>"},
 		Source: `

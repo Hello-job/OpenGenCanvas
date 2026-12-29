@@ -10,10 +10,10 @@ import (
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // The first queued run has no upstream history. Move only its root budget.

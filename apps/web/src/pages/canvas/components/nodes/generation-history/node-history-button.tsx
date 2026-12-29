@@ -2,8 +2,8 @@ import { lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { ChevronDown, Loader2, RotateCcw } from 'lucide-react'
 import { useStore } from 'zustand'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import {
   PersistenceContext,

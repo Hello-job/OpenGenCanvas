@@ -1,7 +1,7 @@
 import { CircleCheck, CircleMinus } from 'lucide-react'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { agentMessages } from '@/i18n/messages/agent'
-import type { AgentStep } from '@openmera/client/types/agent'
+import type { AgentStep } from '@opengencanvas/client/types/agent'
 
 export function ContextCompactionStatus({
   step,

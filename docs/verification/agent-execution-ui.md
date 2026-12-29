@@ -32,7 +32,7 @@
 AGENT_UI_FIXTURE="$PWD/.runtime/agent-ui-stop" GIN_MODE=release python3 tests/integration/test-auth.py
 ```
 
-另开终端以 `API_INTERNAL_URL=http://127.0.0.1:18191 API_PROXY_TARGET=http://127.0.0.1:18191 pnpm --filter @openmera/web exec vite --host 127.0.0.1 --port 3031` 启动 Web。用户 `todo-user@example.test`，测试专用密码见 `agent_todos_integration_test.go`。结束时创建停止标记，fixture 退出并清理数据库，最长等待 25 分钟。标记已存在时测试直接退出，不会保持浏览器服务。不要把测试用户或模拟配置写入正式数据库。
+另开终端以 `API_INTERNAL_URL=http://127.0.0.1:18191 API_PROXY_TARGET=http://127.0.0.1:18191 pnpm --filter @opengencanvas/web exec vite --host 127.0.0.1 --port 3031` 启动 Web。用户 `todo-user@example.test`，测试专用密码见 `agent_todos_integration_test.go`。结束时创建停止标记，fixture 退出并清理数据库，最长等待 25 分钟。标记已存在时测试直接退出，不会保持浏览器服务。不要把测试用户或模拟配置写入正式数据库。
 
 边界：这是模拟上游 + 真实 PostgreSQL/Pi/浏览器验证；没有 DeepSeek 实际会话、实际计费或图片/视频生成验证。
 

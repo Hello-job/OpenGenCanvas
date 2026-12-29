@@ -1,9 +1,9 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check, Circle, Pencil, Square, Type, Undo2 } from 'lucide-react'
 import { StudioDialog } from '@/pages/studio/components/dialog'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input } from '@openmera/ui/components/ui/input'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { uploadStudioAsset } from '@/pages/studio/services/studios'
 import type { StudioAsset } from '@/types/studio'
 

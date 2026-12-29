@@ -2,8 +2,8 @@ package agent
 
 import (
 	"context"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/scope"
 )
 
 func (s *Service) personalImage(ctx context.Context, user, id string) (generation.Asset, error) {

@@ -1,4 +1,4 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 
 export function DirectorCameraPathDrawOverlay() {

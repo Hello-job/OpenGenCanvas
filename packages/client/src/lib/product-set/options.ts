@@ -1,4 +1,4 @@
-import type { ProductSetSelection } from '@openmera/client/types/image-tool'
+import type { ProductSetSelection } from '@opengencanvas/client/types/image-tool'
 
 export const productPlatforms: [ProductSetSelection['platform'], string][] = [
   ['amazon', '亚马逊'],

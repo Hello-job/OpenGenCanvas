@@ -1,0 +1,48 @@
+rule_files: [alerts.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'up{service="server"}'
+        values: '1x7'
+      - series: 'up{service="worker-agent"}'
+        values: '1x7'
+      - series: 'up{service="worker-system"}'
+        values: '1x7'
+      - series: 'ogc_backlog_oldest_seconds{queue="images"}'
+        values: '0 300 301 361 421 0 0 0'
+      - series: 'ogc_backlog_items{queue="uncertain"}'
+        values: '1x7'
+      - series: 'go_sql_in_use_connections{service="server"}'
+        values: '11x7'
+      - series: 'go_sql_max_open_connections{service="server"}'
+        values: '12x7'
+      - series: 'go_sql_wait_duration_seconds_total{service="server"}'
+        values: '0+30x7'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RoleUnavailable
+        exp_alerts:
+          - exp_labels: { service: worker-media, severity: critical }
+            exp_annotations: { summary: 'No reachable worker-media replica' }
+      - eval_time: 3m
+        alertname: QueueDelayed
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: QueueDelayed
+        exp_alerts:
+          - exp_labels: { queue: images, severity: warning }
+            exp_annotations: { summary: 'Runnable work in images is over five minutes old' }
+      - eval_time: 5m
+        alertname: QueueDelayed
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: UncertainCharges
+        exp_alerts:
+          - exp_labels: { severity: critical }
+            exp_annotations: { summary: 'Review uncertain charges before replaying work' }
+      - eval_time: 6m
+        alertname: DatabasePoolPressure
+        exp_alerts:
+          - exp_labels: { service: server, severity: warning }
+            exp_annotations: { summary: 'Check server connection budget and slow transactions' }

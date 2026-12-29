@@ -438,7 +438,7 @@ paths:
       - in: path
         name: scopeId
         required: true
-        schema: &openmera_1
+        schema: &opengencanvas_1
           type: string
   /api/v1/scopes/{scopeId}/credit-statements:
     get:
@@ -470,7 +470,7 @@ paths:
       - in: path
         name: scopeId
         required: true
-        schema: *openmera_1
+        schema: *opengencanvas_1
       - in: query
         name: offset
         schema:
@@ -588,7 +588,7 @@ paths:
       - in: path
         name: scopeId
         required: true
-        schema: *openmera_1
+        schema: *opengencanvas_1
       - $ref: '#/components/parameters/MutationHeader'
       requestBody:
         required: true
@@ -733,7 +733,7 @@ paths:
       - in: path
         name: scopeId
         required: true
-        schema: *openmera_1
+        schema: *opengencanvas_1
   /api/v1/admin/credits/scopes/{scopeId}/statements:
     get:
       operationId: listAdminCreditStatements
@@ -764,7 +764,7 @@ paths:
       - in: path
         name: scopeId
         required: true
-        schema: *openmera_1
+        schema: *opengencanvas_1
       - in: query
         name: offset
         schema:
@@ -802,7 +802,7 @@ paths:
       - in: path
         name: scopeId
         required: true
-        schema: *openmera_1
+        schema: *opengencanvas_1
       - $ref: '#/components/parameters/MutationHeader'
       requestBody:
         required: true
@@ -1145,6 +1145,46 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CreditPriceInput'
+  /api/v1/admin/credits/prices/{modelId}/estimate-plugin:
+    put:
+      operationId: updateModelEstimatePlugin
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Updated the selected channel model estimate plugin only.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreditEstimatePlugin'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '422':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+      parameters:
+      - in: path
+        name: modelId
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/MutationHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditEstimatePluginUpdate'
   /api/v1/admin/credits/prices/{modelId}/gateway:
     put:
       operationId: publishGatewayCreditPrice
@@ -1235,6 +1275,46 @@ paths:
         '409': {$ref: '#/components/responses/Error'}
         '422': {$ref: '#/components/responses/Error'}
         '502': {$ref: '#/components/responses/Error'}
+  /api/v1/admin/relay-plugins:
+    get:
+      operationId: listRelayPlugins
+      security:
+      - session: []
+      responses:
+        '200':
+          description: Server-installed relay plugins and current publication policy.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RelayCatalog'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /api/v1/admin/relay-plugins/{id}/install:
+    post:
+      operationId: installRelayPlugin
+      security:
+      - session: []
+      parameters:
+      - {in: path, name: id, required: true, schema: {type: string}}
+      - $ref: '#/components/parameters/MutationHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RelayInstallInput'}
+      responses:
+        '200':
+          description: Verified channel and matched upstream model identifiers.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RelayInstallResult'}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+        '502': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
   /api/v1/admin/gateway/catalog:
     get:
       operationId: listGatewayCatalog
@@ -2513,6 +2593,33 @@ paths:
           description: Revocation processed
         '400':
           $ref: '#/components/responses/Error'
+  /api/v1/system/browser-errors:
+    post:
+      operationId: recordBrowserError
+      security:
+      - session: []
+      parameters:
+      - $ref: '#/components/parameters/MutationHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [app, kind]
+              additionalProperties: false
+              properties:
+                app: {type: string, enum: [web, admin]}
+                kind: {type: string, enum: [error, unhandledrejection]}
+      responses:
+        '204':
+          description: Browser error counted
+        '400':
+          description: Invalid error category
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
   /api/v1/system/status:
     get:
       operationId: systemStatus
@@ -2566,7 +2673,7 @@ paths:
   /api/v1/auth/google/challenge:
     post:
       operationId: googleChallenge
-      description: 'Requires exact PUBLIC_URL Origin, JSON and X-OpenMera-Request: 1. Bind intent requires a current account session. Issues a five-minute HttpOnly challenge cookie and nonce.'
+      description: 'Requires exact PUBLIC_URL Origin, JSON and X-OpenGenCanvas-Request: 1. Bind intent requires a current account session. Issues a five-minute HttpOnly challenge cookie and nonce.'
       requestBody:
         required: true
         content:
@@ -2652,7 +2759,7 @@ paths:
           $ref: '#/components/responses/Error'
     post:
       operationId: linkGoogle
-      description: 'Current account only. Requires exact Origin, JSON, X-OpenMera-Request: 1 and a bind challenge belonging to the same active session. Identity and nonce consumption commit atomically.'
+      description: 'Current account only. Requires exact Origin, JSON, X-OpenGenCanvas-Request: 1 and a bind challenge belonging to the same active session. Identity and nonce consumption commit atomically.'
       requestBody:
         required: true
         content:
@@ -2682,7 +2789,7 @@ paths:
           $ref: '#/components/responses/Error'
     delete:
       operationId: unlinkGoogle
-      description: 'Current account only. Requires exact Origin, JSON and X-OpenMera-Request: 1. Unlinks identity and revokes all local sessions atomically, then expires the session cookie.'
+      description: 'Current account only. Requires exact Origin, JSON and X-OpenGenCanvas-Request: 1. Unlinks identity and revokes all local sessions atomically, then expires the session cookie.'
       responses:
         '204':
           description: Unlinked and signed out
@@ -2722,7 +2829,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/Credentials'
-      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request:
+      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request:
         1. No cross-origin access.'
       parameters:
       - $ref: '#/components/parameters/MutationHeader'
@@ -2744,7 +2851,7 @@ paths:
           $ref: '#/components/responses/Error'
         '500':
           $ref: '#/components/responses/Error'
-      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request:
+      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request:
         1. No cross-origin access.'
       parameters:
       - $ref: '#/components/parameters/MutationHeader'
@@ -2798,7 +2905,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PasswordInput'
-      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request:
+      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request:
         1. No cross-origin access.'
       parameters:
       - $ref: '#/components/parameters/MutationHeader'
@@ -2826,7 +2933,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/EmailInput'
-      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request:
+      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request:
         1. No cross-origin access.'
       parameters:
       - $ref: '#/components/parameters/MutationHeader'
@@ -2854,7 +2961,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ResetPasswordInput'
-      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request:
+      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request:
         1. No cross-origin access.'
       parameters:
       - $ref: '#/components/parameters/MutationHeader'
@@ -2919,14 +3026,14 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/EmailInput'
-      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request:
+      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request:
         1. No cross-origin access.'
       parameters:
       - $ref: '#/components/parameters/MutationHeader'
   /api/v1/admin/users/{id}:
     patch:
       operationId: updateUser
-      description: Updates role or disabled status using the version from the user list. Omitted fields are preserved. Requires a configured Origin, JSON, and X-OpenMera-Request.
+      description: Updates role or disabled status using the version from the user list. Omitted fields are preserved. Requires a configured Origin, JSON, and X-OpenGenCanvas-Request.
       responses:
         '204':
           description: Success
@@ -2981,7 +3088,7 @@ paths:
           $ref: '#/components/responses/Error'
       security:
       - session: []
-      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenMera-Request:
+      description: 'Requires exact PUBLIC_URL Origin, JSON Content-Type, and X-OpenGenCanvas-Request:
         1. No cross-origin access.'
       parameters:
       - $ref: '#/components/parameters/MutationHeader'
@@ -3192,7 +3299,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ConnectionInput'
-      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request:
+      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request:
         1 required. Version conflicts return 409. No upstream generation request is
         sent.'
       parameters:
@@ -3230,7 +3337,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ConnectionInput'
-      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request:
+      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request:
         1 required. Version conflicts return 409. No upstream generation request is
         sent.'
       parameters:
@@ -3826,7 +3933,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PublishedModelInput'
-      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request:
+      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request:
         1 required. Version conflicts return 409. No upstream generation request is
         sent.'
       parameters:
@@ -3893,7 +4000,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PublishedModelInput'
-      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request:
+      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request:
         1 required. Version conflicts return 409. No upstream generation request is
         sent.'
       parameters:
@@ -3928,7 +4035,7 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/ModelOrder'
-      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenMera-Request:
+      description: 'Administrator only. Exact PUBLIC_URL Origin and X-OpenGenCanvas-Request:
         1 required. Version conflicts return 409. No upstream generation request is
         sent.'
       parameters:
@@ -7714,7 +7821,7 @@ components:
     session:
       type: apiKey
       in: cookie
-      name: openmera_session
+      name: opengencanvas_session
     agentBearer:
       type: http
       scheme: bearer
@@ -8139,6 +8246,7 @@ components:
       - upstreamState
       - reason
       properties:
+        payPerUse: {type: boolean, description: Inference settled directly per call. The price ceiling is not a wallet hold.}
         runLimit: {type: string, pattern: '^[1-9][0-9]{0,15}$', description: Optional total Agent turn ceiling in millionths of a credit across inference and media.}
         id:
           type: string
@@ -8221,6 +8329,7 @@ components:
       - version
       - createdAt
       properties:
+        payPerUse: {type: boolean, description: Inference settled directly per call. The price ceiling is not a wallet hold.}
         details: {type: array, items: {$ref: '#/components/schemas/CreditExecution'}}
         pricingUnit: {type: string, description: Unit from the frozen user quote.}
         agentSessionId: {type: string, format: uuid, description: Own standard personal Agent session only.}
@@ -8526,16 +8635,16 @@ components:
       - available
       - reserved
       properties:
-        id: &openmera_2
+        id: &opengencanvas_2
           type: string
-        scopeId: *openmera_2
-        memberId: *openmera_2
-        email: *openmera_2
-        available: &openmera_3
+        scopeId: *opengencanvas_2
+        memberId: *opengencanvas_2
+        email: *opengencanvas_2
+        available: &opengencanvas_3
           type: string
           pattern: ^-?(0|[1-9][0-9]*)$
           description: Integer minor units. 1000000 minor units = 1 credit; never use floating point arithmetic.
-        reserved: *openmera_3
+        reserved: *opengencanvas_3
     TestRechargeCatalog:
       type: object
       required: [product]
@@ -8570,8 +8679,8 @@ components:
       properties:
         salesName: {type: string}
         salesMultiplier: {type: integer}
-        scopeId: *openmera_2
-        version: &openmera_4
+        scopeId: *opengencanvas_2
+        version: &opengencanvas_4
           type: integer
           format: int64
         billingMode:
@@ -8592,15 +8701,15 @@ components:
       - available
       - reserved
       properties:
-        scopeId: *openmera_2
-        name: *openmera_2
+        scopeId: *opengencanvas_2
+        name: *opengencanvas_2
         kind:
           type: string
           enum:
           - personal
           - team
-        available: *openmera_3
-        reserved: *openmera_3
+        available: *opengencanvas_3
+        reserved: *opengencanvas_3
     CreditScopePage:
       type: object
       additionalProperties: false
@@ -8612,7 +8721,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/CreditScopeBalance'
-        total: *openmera_4
+        total: *opengencanvas_4
     CreditOperation:
       type: object
       additionalProperties: false
@@ -8626,12 +8735,12 @@ components:
       - version
       - createdAt
       properties:
-        id: &openmera_5
+        id: &opengencanvas_5
           type: string
           format: uuid
-        scopeId: *openmera_2
-        actorId: *openmera_2
-        requestId: *openmera_2
+        scopeId: *opengencanvas_2
+        actorId: *opengencanvas_2
+        requestId: *opengencanvas_2
         kind:
           type: string
           enum:
@@ -8652,9 +8761,9 @@ components:
           - signup
           - checkin
           - member_removed
-        reason: *openmera_2
-        version: *openmera_4
-        createdAt: &openmera_6
+        reason: *opengencanvas_2
+        version: *opengencanvas_4
+        createdAt: &opengencanvas_6
           type: string
           format: date-time
     CreditEntry:
@@ -8667,11 +8776,11 @@ components:
       - availableDelta
       - reservedDelta
       properties:
-        id: *openmera_2
-        operationId: *openmera_5
-        accountId: *openmera_2
-        availableDelta: *openmera_3
-        reservedDelta: *openmera_3
+        id: *opengencanvas_2
+        operationId: *opengencanvas_5
+        accountId: *opengencanvas_2
+        availableDelta: *opengencanvas_3
+        reservedDelta: *opengencanvas_3
     CreditStatement:
       type: object
       additionalProperties: false
@@ -8746,16 +8855,16 @@ components:
       - amount
       - reason
       properties:
-        requestId: *openmera_5
+        requestId: *opengencanvas_5
         version:
           type: integer
           minimum: 1
-        amount: *openmera_3
+        amount: *opengencanvas_3
         reason:
           type: string
           minLength: 1
           maxLength: 200
-        memberId: *openmera_2
+        memberId: *opengencanvas_2
     CreditIndependentPrice:
       type: object
       additionalProperties: false
@@ -8886,7 +8995,7 @@ components:
       required: [formula, rate]
       properties:
         formula: {type: string, enum: [output_seconds, output_and_reference_seconds, seedance_pixel_frames]}
-        rate: *openmera_3
+        rate: *opengencanvas_3
         cost: {$ref: '#/components/schemas/CreditSupplierRates'}
     CreditSupplierRates:
       type: object
@@ -9001,6 +9110,50 @@ components:
       required: [providers]
       properties:
         providers: {type: array, items: {$ref: '#/components/schemas/GatewayCatalogProvider'}}
+    RelayCatalog:
+      type: object
+      required: [canPublish, plugins]
+      properties:
+        canPublish: {type: boolean, description: Only true in shadow billing mode.}
+        plugins: {type: array, items: {$ref: '#/components/schemas/RelayPlugin'}}
+    RelayPlugin:
+      type: object
+      required: [id, name, baseUrl, builtin, revision, models]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        baseUrl: {type: string, format: uri}
+        builtin: {type: boolean}
+        recommended: {type: boolean, description: Default selection for new connections.}
+        logoPng: {type: string, format: byte, description: Base64 PNG for local plugins, maxLength: 87384}
+        revision: {type: string}
+        models:
+          type: array
+          items:
+            type: object
+            required: [id, name, kind]
+            properties:
+              id: {type: string, description: Unique binding key used by the installation result.}
+              directoryIds: {type: array, items: {type: string}, description: Accepted upstream IDs when different from the binding key.}
+              name: {type: string}
+              kind: {type: string, enum: [chat, image, video, audio]}
+    RelayInstallInput:
+      type: object
+      additionalProperties: false
+      required: [revision, apiKey, publish]
+      properties:
+        revision: {type: string, description: Matches the reviewed server-side plugin snapshot.}
+        apiKey: {type: string, writeOnly: true, minLength: 1, maxLength: 4096}
+        publish: {type: boolean, description: Explicitly list each action at one credit per request in shadow mode.}
+    RelayInstallResult:
+      type: object
+      required: [connectionId, installed, skipped, published]
+      properties:
+        connectionId: {type: string, format: uuid}
+        installed: {type: array, items: {type: string}}
+        skipped: {type: array, items: {type: string}}
+        unsupported: {type: integer, minimum: 0, description: Directory entries with no reviewed preset.}
+        published: {type: boolean}
     GatewayCatalogKeyInput:
       type: object
       additionalProperties: false
@@ -9037,7 +9190,7 @@ components:
       additionalProperties: false
       required: [modelId, version, templateRevision]
       properties:
-        modelId: *openmera_5
+        modelId: *opengencanvas_5
         version: {type: integer, minimum: 0}
         templateRevision: {type: string}
         markupPercent: {type: string}
@@ -9063,9 +9216,9 @@ components:
       required: [input, output]
       description: Minor units per million tokens. Omitted cachedInput uses the input rate.
       properties:
-        input: *openmera_3
-        output: *openmera_3
-        cachedInput: *openmera_3
+        input: *opengencanvas_3
+        output: *opengencanvas_3
+        cachedInput: *opengencanvas_3
     CreditTokenUsage:
       type: object
       additionalProperties: false
@@ -9106,7 +9259,7 @@ components:
       additionalProperties: false
       required: [templateRevision, parameters]
       properties:
-        templateRevision: *openmera_2
+        templateRevision: *opengencanvas_2
         parameters: &credit_price_parameters
           type: object
           additionalProperties: {type: [string, number, boolean]}
@@ -9116,7 +9269,7 @@ components:
       additionalProperties: false
       required: [templateRevision, parameters, rules, action, prompt]
       properties:
-        templateRevision: *openmera_2
+        templateRevision: *opengencanvas_2
         parameters: *credit_price_parameters
         rules:
           type: array
@@ -9167,16 +9320,16 @@ components:
       - createdBy
       - createdAt
       properties:
-        id: *openmera_5
-        modelId: *openmera_5
-        version: *openmera_4
-        templateRevision: *openmera_2
+        id: *opengencanvas_5
+        modelId: *opengencanvas_5
+        version: *opengencanvas_4
+        templateRevision: *opengencanvas_2
         rules:
           type: array
           items:
             $ref: '#/components/schemas/CreditPriceRule'
-        createdBy: *openmera_2
-        createdAt: *openmera_6
+        createdBy: *opengencanvas_2
+        createdAt: *opengencanvas_6
     GatewayPriceInput:
       type: object
       additionalProperties: false
@@ -9213,7 +9366,7 @@ components:
         version:
           type: integer
           minimum: 0
-        templateRevision: *openmera_2
+        templateRevision: *opengencanvas_2
         rules:
           type: array
           minItems: 1
@@ -9631,18 +9784,59 @@ components:
           type: array
           items:
             type: string
-        connectionId: *openmera_5
+        connectionId: *opengencanvas_5
         connectionName: {type: string}
         provider: {type: string}
         upstreamModel: {type: string}
         accountPricing: {type: boolean}
         tokenMetering: {type: boolean}
+    GPTImageTierConfig:
+      type: object
+      additionalProperties: false
+      description: Canvas-only GPT Image 2.6 preview in whole credits. Each step adds to the preceding tier.
+      required: [base, mediumStep, highStep, xhighStep, maxStep, resolutionStep]
+      properties:
+        base: {type: integer, minimum: 0, maximum: 1000000, description: Low quality 1K. Zero selects the dynamic channel estimate.}
+        mediumStep: {type: integer, minimum: 1, maximum: 1000000}
+        highStep: {type: integer, minimum: 1, maximum: 1000000}
+        xhighStep: {type: integer, minimum: 1, maximum: 1000000}
+        maxStep: {type: integer, minimum: 1, maximum: 1000000}
+        resolutionStep: {type: integer, minimum: 1, maximum: 1000000}
+    GPTImageTierPlugin:
+      type: object
+      required: [id, config]
+      properties:
+        id: {type: string, enum: [gpt-image-2.6-tiers]}
+        config: {$ref: '#/components/schemas/GPTImageTierConfig'}
+    CreditEstimatePluginSettings:
+      type: object
+      description: Per-channel model display settings. The server selects a registered plugin from the model and published price.
+      required: [version, enabled]
+      properties:
+        version: {type: integer, format: int64, minimum: 0}
+        enabled: {type: boolean}
+      oneOf:
+      - $ref: '#/components/schemas/GPTImageTierPlugin'
+    CreditEstimatePlugin:
+      unevaluatedProperties: false
+      allOf:
+      - $ref: '#/components/schemas/CreditEstimatePluginSettings'
+    CreditEstimatePluginUpdate:
+      unevaluatedProperties: false
+      allOf:
+      - $ref: '#/components/schemas/CreditEstimatePluginSettings'
+      - type: object
+        required: [templateRevision, priceVersion]
+        properties:
+          templateRevision: {type: string}
+          priceVersion: {type: integer, format: int64, minimum: 1}
     CreditPriceModel:
       allOf:
       - $ref: '#/components/schemas/GatewayItem'
       - type: object
         required: [version, price]
         properties:
+          estimatePlugin: {$ref: '#/components/schemas/CreditEstimatePlugin'}
           listed: {type: boolean}
           listingVersion: {type: integer}
           version: {type: integer, format: int64}
@@ -9733,13 +9927,15 @@ components:
         billingMode: {type: string, enum: [shadow, enforced]}
         budgetPreview: {type: string}
         budgetCeiling: {type: string}
+        minimumBalance: {type: string, description: Minimum available balance for pay-per-use Agent admission in minor units. No funds are reserved for this estimate.}
         firstCall: {type: string}
         available: {type: string}
         runLimit: {type: string}
         calls: {type: integer}
         reserve: {type: string, description: Wallet hold in minor units for an enforced media Token tariff.}
         reserveOnly: {type: boolean, description: Amount represents the hold because usage cannot be estimated.}
-        amount: *openmera_3
+        amount: *opengencanvas_3
+        imageTierEstimate: {type: string, description: Display-only image resolution tier estimate in minor units. Never used for holds or settlement.}
         imageOutput: {$ref: '#/components/schemas/CreditImageOutput'}
         videoTokens: {$ref: '#/components/schemas/CreditVideoTokenEstimate'}
         estimated: {type: boolean}
@@ -9782,14 +9978,14 @@ components:
       - createdAt
       - billingMode
       properties:
-        id: *openmera_5
-        scopeId: *openmera_2
-        actorId: *openmera_2
-        modelId: *openmera_5
-        templateRevision: *openmera_2
-        priceRevisionId: *openmera_5
-        inputHash: *openmera_2
-        amount: *openmera_3
+        id: *opengencanvas_5
+        scopeId: *opengencanvas_2
+        actorId: *opengencanvas_2
+        modelId: *opengencanvas_5
+        templateRevision: *opengencanvas_2
+        priceRevisionId: *opengencanvas_5
+        inputHash: *opengencanvas_2
+        amount: *opengencanvas_3
         unit:
           type: string
           enum:
@@ -9798,9 +9994,9 @@ components:
           - kilochars
           - expression
           - token
-        quantity: *openmera_2
-        expiresAt: *openmera_6
-        createdAt: *openmera_6
+        quantity: *opengencanvas_2
+        expiresAt: *opengencanvas_6
+        createdAt: *opengencanvas_6
         billingMode:
           $ref: '#/components/schemas/CreditBillingMode'
     MediaLibraryItem:
@@ -12534,12 +12730,12 @@ components:
       type: object
       additionalProperties: false
       properties:
-        value: &openmera_7
+        value: &opengencanvas_7
           type:
           - string
           - number
           - boolean
-        label: &openmera_8
+        label: &opengencanvas_8
           type: string
         imageSize:
           type: object
@@ -12557,9 +12753,9 @@ components:
       - type: object
         additionalProperties: false
         properties:
-          key: *openmera_8
-          label: *openmera_8
-          default: *openmera_7
+          key: *opengencanvas_8
+          label: *opengencanvas_8
+          default: *opengencanvas_7
           kind:
             type: string
             const: choices
@@ -12580,9 +12776,9 @@ components:
       - type: object
         additionalProperties: false
         properties:
-          key: *openmera_8
-          label: *openmera_8
-          default: *openmera_7
+          key: *opengencanvas_8
+          label: *opengencanvas_8
+          default: *opengencanvas_7
           kind:
             type: string
             const: range
@@ -12592,7 +12788,7 @@ components:
             type: number
           step:
             type: number
-          unit: *openmera_8
+          unit: *opengencanvas_8
         required:
         - key
         - label
@@ -12670,12 +12866,12 @@ components:
           type: array
           uniqueItems: true
           items: {type: string, enum: [expand, cutout, layers, layer-redraw]}
-        id: *openmera_8
-        revision: *openmera_8
-        name: *openmera_8
+        id: *opengencanvas_8
+        revision: *opengencanvas_8
+        name: *opengencanvas_8
         description: {type: string, description: Capability summary derived from the reviewed template and effective configuration.}
         icon: {type: string, description: Model family icon key; contains no external URL.}
-        kind: &openmera_9
+        kind: &opengencanvas_9
           type: string
           enum:
           - image
@@ -12690,7 +12886,7 @@ components:
         minVideos: {type: integer, minimum: 0, maximum: 1}
         maxVideos: {type: integer, minimum: 0, maximum: 1}
         unavailableReason: {type: string}
-        fields: &openmera_10
+        fields: &opengencanvas_10
           type: array
           items:
             $ref: '#/components/schemas/ModelParameterField'
@@ -12722,9 +12918,9 @@ components:
           type: array
           uniqueItems: true
           items: {type: string, enum: [expand, cutout, layers, layer-redraw]}
-        id: *openmera_8
-        revision: *openmera_8
-        name: *openmera_8
+        id: *opengencanvas_8
+        revision: *opengencanvas_8
+        name: *opengencanvas_8
         description: {type: string, description: Capability summary derived from the reviewed template and effective configuration.}
         icon: {type: string, description: Model family icon key; contains no external URL.}
         kind:
@@ -12742,7 +12938,7 @@ components:
         supportsAudioReference: {type: boolean}
         maxVideos: {type: integer, minimum: 0, maximum: 1}
         unavailableReason: {type: string}
-        fields: *openmera_10
+        fields: *opengencanvas_10
         provider:
           type: string
           enum:
@@ -12754,11 +12950,11 @@ components:
           - vidu
           - openai-compatible
           - manifest
-        upstreamModel: *openmera_8
+        upstreamModel: *opengencanvas_8
         tokenMetering: {type: boolean}
         audioMode: {type: string, enum: [tts, music, soundEffect]}
-        adapter: *openmera_8
-        source: *openmera_8
+        adapter: *opengencanvas_8
+        source: *opengencanvas_8
         chatPresets:
           type: array
           items:
@@ -12806,7 +13002,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ModelConnectionPreset'
-        configured: &openmera_11
+        configured: &opengencanvas_11
           type: boolean
       required:
       - templates
@@ -12829,8 +13025,8 @@ components:
         sortOrder: {type: integer}
         affectedModels: {type: array, items: {type: string}, readOnly: true}
         newApiReceipts: {type: boolean}
-        id: *openmera_8
-        name: *openmera_8
+        id: *opengencanvas_8
+        name: *opengencanvas_8
         provider:
           type: string
           enum:
@@ -12841,17 +13037,17 @@ components:
           - metaso
           - vidu
           - openai-compatible
-        baseUrl: *openmera_8
+        baseUrl: *opengencanvas_8
         lastTestedAt: {type: string, format: date-time}
         lastTestVersion: {type: integer}
         lastTestOk: {type: boolean}
         lastTestError: {type: string}
-        hasKey: *openmera_11
-        enabled: *openmera_11
-        version: &openmera_12
+        hasKey: *opengencanvas_11
+        enabled: *opengencanvas_11
+        version: &opengencanvas_12
           type: integer
-        createdAt: *openmera_8
-        updatedAt: *openmera_8
+        createdAt: *opengencanvas_8
+        updatedAt: *opengencanvas_8
         headers:
           type: array
           maxItems: 16
@@ -12910,13 +13106,13 @@ components:
           - metaso
           - vidu
           - openai-compatible
-        baseUrl: *openmera_8
+        baseUrl: *opengencanvas_8
         apiKey:
           type: string
           writeOnly: true
           maxLength: 4096
-        enabled: *openmera_11
-        version: *openmera_12
+        enabled: *opengencanvas_11
+        version: *opengencanvas_12
         headers:
           type: array
           maxItems: 16
@@ -13573,15 +13769,15 @@ components:
         customMedia:
           $ref: '#/components/schemas/CustomMediaConfiguration'
           description: Custom image or video protocol binding. Create with templateId custom:image or custom:video. Updates use the returned templateId and version. Omission preserves the saved configuration.
-        id: *openmera_8
-        connectionId: *openmera_8
-        templateId: *openmera_8
-        name: *openmera_8
-        enabled: *openmera_11
-        sortOrder: *openmera_12
-        version: *openmera_12
-        createdAt: *openmera_8
-        updatedAt: *openmera_8
+        id: *opengencanvas_8
+        connectionId: *opengencanvas_8
+        templateId: *opengencanvas_8
+        name: *opengencanvas_8
+        enabled: *opengencanvas_11
+        sortOrder: *opengencanvas_12
+        version: *opengencanvas_12
+        createdAt: *opengencanvas_8
+        updatedAt: *opengencanvas_8
         upstreamModel:
           type: string
           minLength: 1
@@ -13626,13 +13822,13 @@ components:
         customMedia:
           $ref: '#/components/schemas/CustomMediaConfiguration'
           description: Custom image or video protocol binding. Create with templateId custom:image or custom:video. Updates use the returned templateId and version. Omission preserves the saved configuration.
-        connectionId: *openmera_8
-        templateId: *openmera_8
+        connectionId: *opengencanvas_8
+        templateId: *opengencanvas_8
         name:
           type: string
           maxLength: 100
-        enabled: *openmera_11
-        version: *openmera_12
+        enabled: *opengencanvas_11
+        version: *opengencanvas_12
         upstreamModel:
           type: string
           minLength: 1
@@ -13712,8 +13908,8 @@ components:
             type: object
             additionalProperties: false
             properties:
-              id: *openmera_8
-              version: *openmera_12
+              id: *opengencanvas_8
+              version: *opengencanvas_12
             required:
             - id
             - version
@@ -16740,12 +16936,12 @@ components:
   parameters:
     CreditConfirmationHeader:
       in: header
-      name: X-OpenMera-Credit-Confirmation
+      name: X-OpenGenCanvas-Credit-Confirmation
       description: Use "submit" for a user-initiated Web creation (Agent, media, voices or tools) at the server-calculated price or reservation, subject to wallet and budget limits. Stale bound quotes or budget previews fail without resubmission. Admin operations do not accept this mode. For two-step approval use "request", then repeat the identical submission with the returned ID only after explicit approval. An accepted request ID recovers the original result.
       schema: {type: string}
     MutationHeader:
       in: header
-      name: X-OpenMera-Request
+      name: X-OpenGenCanvas-Request
       required: true
       schema:
         type: string

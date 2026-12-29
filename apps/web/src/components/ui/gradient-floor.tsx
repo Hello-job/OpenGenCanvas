@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type Ref } from 'react'
 import { gradientFloorPalettes, type GradientFloorPalette } from '@/constants/gradient-floor'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Independent SVG reconstruction; no AffectUI Pro source or geometry is included.
 function wave(phase: number, light: boolean) {

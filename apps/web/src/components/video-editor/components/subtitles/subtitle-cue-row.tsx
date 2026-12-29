@@ -1,5 +1,5 @@
 import { Eye, EyeOff, ListPlus, Trash2 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Textarea } from '@/components/video-editor/components/controls/textarea'
 import { EditNumberField } from '../controls/edit-number-field'
 import { EditIconButton } from '../controls/edit-icon-button'

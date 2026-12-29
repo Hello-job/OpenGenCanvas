@@ -1,17 +1,17 @@
 import { GenerationCredits } from '@/components/credits/generation-credits'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useEffect, useRef, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { Download } from 'lucide-react'
-import { Button, ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button, ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { MediaToolDialog } from '@/components/platform/media-tool-dialog'
 import { uploadVideoReference } from '@/lib/video-tool/services/video-tool'
 import type { VideoAsset } from '@/types/video-tool'

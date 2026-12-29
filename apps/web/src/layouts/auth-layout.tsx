@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { BrandLogo } from '@openmera/ui/components/brand-logo'
-import { ThemeSwitcher } from '@openmera/ui/components/theme-switcher'
+import { BrandLogo } from '@opengencanvas/ui/components/brand-logo'
+import { ThemeSwitcher } from '@opengencanvas/ui/components/theme-switcher'
 
 export function AuthLayout({ title, children }: { title: string; children: ReactNode }) {
   return (

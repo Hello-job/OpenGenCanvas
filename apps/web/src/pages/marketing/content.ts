@@ -1,7 +1,7 @@
-import { videoExamples, videoExampleFile } from '@openmera/client/lib/video-examples'
+import { videoExamples, videoExampleFile } from '@opengencanvas/client/lib/video-examples'
 import { marketingImage } from '@/lib/marketing/seo'
 
-export const media = (path: string) => `/marketing/mera/${path}`
+export const media = (path: string) => `/marketing/opengencanvas/${path}`
 export const demo = { src: media('showreel.mp4'), poster: marketingImage, title: 'OpenGenCanvas' }
 export function exampleMedia(id: string) {
   const clip = videoExamples.find((example) => example.id === id)

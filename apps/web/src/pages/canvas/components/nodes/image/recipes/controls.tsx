@@ -1,9 +1,9 @@
 import { ImagePresetIcon } from '../tool-icons'
 import { X, Check } from 'lucide-react'
 import { useState, type ReactElement } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Tabs, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Tabs, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 import {
   DropdownMenu,
   DropdownMenuTrigger,

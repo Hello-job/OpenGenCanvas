@@ -7,9 +7,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/access"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/access"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/models"
 )
 
 type Service struct {
@@ -70,10 +70,26 @@ func (s *Service) installCatalogTx(
 	name string, checkedAt *time.Time, plans []CatalogModel,
 ) (models.Connection, error) {
 	scoped := s.Models.WithDB(tx)
-	enabled := checkedAt != nil
 	if strings.TrimSpace(name) == "" {
 		name = preset.Name
 	}
+	conn, err := CreateCatalogConnection(scoped, name, runtime, checkedAt)
+	if err != nil {
+		return conn, err
+	}
+	for _, plan := range plans {
+		if err := installCatalogModel(tx, scoped, conn, plan); err != nil {
+			return conn, err
+		}
+	}
+	return conn, nil
+}
+
+// CreateCatalogConnection records a directory check within the caller's install transaction.
+func CreateCatalogConnection(scoped *models.Directory, name string, runtime models.RuntimeConnection,
+	checkedAt *time.Time) (models.Connection, error) {
+	tx := scoped.DB
+	enabled := checkedAt != nil
 	ctx := tx.Statement.Context
 	conn, err := scoped.SaveConnection(ctx, "", models.ConnectionInput{
 		Name: name, Provider: runtime.Provider, BaseURL: runtime.BaseURL, APIKey: runtime.APIKey, Enabled: &enabled,
@@ -83,11 +99,6 @@ func (s *Service) installCatalogTx(
 	}
 	if enabled {
 		if err := recordCatalogCheck(tx, &conn, checkedAt); err != nil {
-			return conn, err
-		}
-	}
-	for _, plan := range plans {
-		if err := installCatalogModel(tx, scoped, conn, plan); err != nil {
 			return conn, err
 		}
 	}

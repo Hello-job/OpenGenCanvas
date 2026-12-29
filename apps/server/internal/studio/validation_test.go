@@ -59,7 +59,7 @@ func TestSandboxIsolation(t *testing.T) {
 	if os.Getenv("STUDIO_SANDBOX_TEST") == "" {
 		t.Skip("STUDIO_SANDBOX_TEST required")
 	}
-	s := Sandbox{Docker: "docker", Image: "openmera-scene-runtime:local"}
+	s := Sandbox{Docker: "docker", Image: "opengencanvas-scene-runtime:local"}
 	image, e := s.ResolveImage(context.Background())
 	if e != nil {
 		t.Fatal(e)

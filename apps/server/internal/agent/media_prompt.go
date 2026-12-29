@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 var mediaReferenceMarker = regexp.MustCompile(
@@ -64,7 +64,7 @@ func boundMediaPrompt(prompt string, references []canvas.Node) (string, []canvas
 		prefix = append(prefix, canvas.PromptPart{Type: "reference", NodeID: nodeID})
 	}
 	if len(prefix) > 0 && len(parts) > 0 {
-		prefix = append(prefix, canvas.PromptPart{Type: "text", Text: "\n"})
+		prefix = append(prefix, canvas.PromptPart{Type: "text", Text: " "})
 	}
 	parts = append(prefix, parts...)
 	var rendered strings.Builder

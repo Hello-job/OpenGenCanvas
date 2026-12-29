@@ -22,7 +22,7 @@ for line in local.read_text().splitlines() if local.exists() else []:
         env.setdefault(key, value)
 env.setdefault('GIN_MODE', 'release')
 url = urlsplit(env['DATABASE_URL'])
-name = 'openmera_auth_test_feishu_' + uuid.uuid4().hex[:8]
+name = 'opengencanvas_auth_test_feishu_' + uuid.uuid4().hex[:8]
 admin = {**env, 'PGHOST': url.hostname or '127.0.0.1', 'PGPORT': str(url.port or 5432),
          'PGUSER': unquote(url.username or ''), 'PGPASSWORD': unquote(url.password or ''),
          'PGDATABASE': unquote(url.path.lstrip('/')), 'PGCONNECT_TIMEOUT': '5',

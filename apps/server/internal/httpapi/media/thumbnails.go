@@ -7,11 +7,11 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/imagetools"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/storage"
 )
 
 // Serializing local encodes bounds peak decoding memory. Cache only encoded bytes.

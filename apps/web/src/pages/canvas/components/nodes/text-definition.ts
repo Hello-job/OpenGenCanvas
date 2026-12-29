@@ -1,4 +1,4 @@
-import { TextIcon } from '@openmera/ui/components/icons/product-icons'
+import { TextIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { textPolicy } from '@/pages/canvas/editor/nodes/text'
 import { defineNodeView } from './registry'
 import { TextAssistant } from '../text-assistant'

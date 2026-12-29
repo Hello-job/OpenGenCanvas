@@ -18,12 +18,12 @@ source = env.get('DATABASE_URL')
 if not source:
     raise SystemExit('DATABASE_URL is required (must allow creating temporary databases).')
 url = urlsplit(source)
-name = 'openmera_auth_test_' + uuid.uuid4().hex[:12]
+name = 'opengencanvas_auth_test_' + uuid.uuid4().hex[:12]
 admin_env = {**env, 'PGHOST': url.hostname or '127.0.0.1', 'PGPORT': str(url.port or 5432), 'PGUSER': unquote(url.username or ''), 'PGPASSWORD': unquote(url.password or ''), 'PGDATABASE': unquote(url.path.lstrip('/')), 'PGSSLMODE': parse_qs(url.query).get('sslmode', ['prefer'])[0], 'PGCONNECT_TIMEOUT': '5'}
 def sql(command):
     # No DSN or credentials in the process arguments or output.
     subprocess.run(['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-q', '-c', command], env=admin_env, check=True)
-subprocess.run(['pnpm', '--filter', '@openmera/agent-runtime', 'build'], cwd=root, check=True)
+subprocess.run(['pnpm', '--filter', '@opengencanvas/agent-runtime', 'build'], cwd=root, check=True)
 sql('CREATE DATABASE "' + name + '"')
 try:
     env['TEST_DATABASE_URL'] = urlunsplit((url.scheme, url.netloc, '/' + name, url.query, url.fragment))

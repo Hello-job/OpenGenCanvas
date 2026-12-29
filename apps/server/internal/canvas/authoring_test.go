@@ -3,8 +3,8 @@ package canvas
 import (
 	"context"
 	"net/url"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
 	"os"
 	"strings"
 	"testing"
@@ -16,7 +16,7 @@ func TestCanvasAuthoringIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_canvas_authoring_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_canvas_authoring_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()

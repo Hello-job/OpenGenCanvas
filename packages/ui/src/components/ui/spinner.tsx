@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { Loader2Icon } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Adapted from shadcn/ui Spinner (MIT).
 export function Spinner({ className, ...props }: ComponentProps<'svg'>) {

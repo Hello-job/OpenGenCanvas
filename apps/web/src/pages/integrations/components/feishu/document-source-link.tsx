@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import type { AgentFile } from '@openmera/client/types/agent'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import type { AgentFile } from '@opengencanvas/client/types/agent'
 
 export function DocumentSourceLink({ source }: { source?: AgentFile['source'] }) {
   if (!source) return null

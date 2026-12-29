@@ -22,7 +22,7 @@ Goose 00041 新增 `agent_oauth_grants.account_access`（默认 false）及其�
 
 ## 正式路由浏览器
 
-新增仅在 Go 测试中启用的 `TestConnectorAccountBrowserFixture`，要求独立 `openmera_auth_test_*` 数据库和显式环境变量。使用正式 Start 页面 3037、测试 API 8097，以及真实密码登录、OAuth PKCE、一次性授权码交换。没有生产鉴权绕过。
+新增仅在 Go 测试中启用的 `TestConnectorAccountBrowserFixture`，要求独立 `opengencanvas_auth_test_*` 数据库和显式环境变量。使用正式 Start 页面 3037、测试 API 8097，以及真实密码登录、OAuth PKCE、一次性授权码交换。没有生产鉴权绕过。
 
 已完成：
 

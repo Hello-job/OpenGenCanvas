@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
 import { RunExecution } from '@/pages/agent/components/run/run-execution'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 it.each([false, true])('distinguishes an unknown model reply from unknown media (%s)', (media) => {
   const detail = {

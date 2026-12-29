@@ -1,15 +1,15 @@
 import { useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Expand, Info, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 import {
   productExamples,
   type ProductExampleImage,
-} from '@openmera/client/lib/product-set/examples'
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
-import { cn } from '@openmera/ui/lib/utils'
+} from '@opengencanvas/client/lib/product-set/examples'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { imageGeneratorMessages } from '@/i18n/messages/image-generator'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 

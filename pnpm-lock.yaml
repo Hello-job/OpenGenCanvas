@@ -20,13 +20,13 @@ importers:
 
   apps/admin:
     dependencies:
-      '@openmera/client':
+      '@opengencanvas/client':
         specifier: workspace:*
         version: link:../../packages/client
-      '@openmera/contracts':
+      '@opengencanvas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@openmera/ui':
+      '@opengencanvas/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@tanstack/react-query':
@@ -96,7 +96,7 @@ importers:
       '@langchain/core':
         specifier: 1.1.47
         version: 1.1.47(openai@7.19.0(@aws-sdk/credential-provider-node@3.972.88)(@smithy/signature-v4@5.7.4)(undici@8.10.2)(ws@8.22.0)(zod@3.25.76))(ws@8.22.0)
-      '@openmera/contracts':
+      '@opengencanvas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
       mem0ai:
@@ -145,13 +145,13 @@ importers:
       '@mediapipe/tasks-vision':
         specifier: 1.0.1
         version: 1.0.1
-      '@openmera/client':
+      '@opengencanvas/client':
         specifier: workspace:*
         version: link:../../packages/client
-      '@openmera/contracts':
+      '@opengencanvas/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@openmera/ui':
+      '@opengencanvas/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@radix-ui/react-context-menu':
@@ -302,7 +302,7 @@ importers:
 
   packages/client:
     dependencies:
-      '@openmera/contracts':
+      '@opengencanvas/contracts':
         specifier: workspace:*
         version: link:../contracts
       react:
@@ -327,7 +327,7 @@ importers:
       '@floating-ui/dom':
         specifier: 1.8.0
         version: 1.8.0
-      '@openmera/client':
+      '@opengencanvas/client':
         specifier: workspace:*
         version: link:../client
       '@radix-ui/react-dialog':

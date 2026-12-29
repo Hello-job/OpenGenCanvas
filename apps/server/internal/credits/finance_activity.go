@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"gorm.io/gorm"
 	"math/big"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 	"sort"
 	"time"
 )

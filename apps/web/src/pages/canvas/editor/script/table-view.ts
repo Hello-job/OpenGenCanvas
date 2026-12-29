@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { scriptDialogueText } from './document'
 import type { ScriptAsset, ScriptDocument, ScriptShot } from '@/types/script'
 export type ScriptTableView = Pick<

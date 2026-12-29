@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 
 import type { DirectorSceneObject } from '@/types/director'
 import { DirectorCharacterActionTab } from '@/pages/canvas/director/components/character/character-action-tab'

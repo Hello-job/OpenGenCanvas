@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/models"
 )
 
 type PromptPart struct {
@@ -213,7 +213,7 @@ func (s *Service) resolvePrompt(tx *gorm.DB, user string, in Input, options Medi
 	return result, nil
 }
 
-const imageMarker = "openmera-image:"
+const imageMarker = "opengencanvas-image:"
 
 func (p resolvedPrompt) privateContent(vision bool) any {
 	if !vision || p.imageCount() == 0 {

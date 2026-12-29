@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { builtinModels } from '@tests/fixtures/models'
-import { selectModel } from '@openmera/client/lib/models/parameters'
+import { selectModel } from '@opengencanvas/client/lib/models/parameters'
 import { validateCanvasReplay } from '@/pages/agent/components/canvas/canvas-submit'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 function fixture() {
   const model = { ...builtinModels[0], id: crypto.randomUUID(), maxImages: 4, minImages: 0 }

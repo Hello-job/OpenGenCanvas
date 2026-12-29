@@ -1,10 +1,9 @@
 package agent
 
 import (
-	"strings"
 	"testing"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func TestMediaPromptBindsActualReferencesForImageAndVideo(t *testing.T) {
@@ -37,8 +36,8 @@ func TestMediaPromptBindsActualReferencesForImageAndVideo(t *testing.T) {
 			}
 		}
 	}
-	prompt, parts = boundMediaPrompt("生成场景", refs)
-	if !strings.HasPrefix(prompt, "[image 1] [image 2]\n") || len(parts) != 5 {
+	prompt, parts = boundMediaPrompt("生成场景\n保留下一行", refs)
+	if prompt != "[image 1] [image 2] 生成场景\n保留下一行" || len(parts) != 5 || parts[3].Text != " " {
 		t.Fatal(prompt, parts)
 	}
 	prompt, parts = boundMediaPrompt("Image 1 是未绑定的示例编号", nil)

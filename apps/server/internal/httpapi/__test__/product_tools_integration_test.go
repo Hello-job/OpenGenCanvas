@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
 )
 
 func testProductToolsIntegration(t *testing.T, db *database.DB, input generation.ImageToolInput, styleID string,

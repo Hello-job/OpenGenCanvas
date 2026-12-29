@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/credits"
 )
 
 type RunDiagnostics struct {

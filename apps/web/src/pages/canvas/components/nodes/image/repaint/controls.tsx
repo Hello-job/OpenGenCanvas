@@ -1,19 +1,19 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
 import {
   modelChoices,
   modelIssues,
   parameterSummary,
   type GenerationSettings,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { Select, SelectTrigger, SelectContent } from '@openmera/ui/components/ui/beui/select'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+} from '@opengencanvas/client/lib/models/parameters'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { Select, SelectTrigger, SelectContent } from '@opengencanvas/ui/components/ui/beui/select'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { repaintSettings } from '@/pages/canvas/editor/image/repaint/settings'
 
 // Draft controls intentionally have no editor/store dependency: changing a tool model is local.

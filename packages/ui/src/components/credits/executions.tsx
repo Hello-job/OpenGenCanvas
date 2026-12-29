@@ -1,38 +1,38 @@
 import { UserOrders } from './user-orders'
 import { walletCopy } from '../../i18n/messages/billing'
-import { useCreditJournal } from '@openmera/client/hooks/use-credit-transfer'
+import { useCreditJournal } from '@opengencanvas/client/hooks/use-credit-transfer'
 import { ReviewDialog } from './review-dialog'
 import { ReconcileBatchDialog } from './reconcile-batch-dialog'
 import { CreditTableSurface } from './table-surface'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { IconButton } from '@openmera/ui/components/ui/button'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { X } from 'lucide-react'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import {
   listCreditExecutions,
   reconcileCreditExecution,
-} from '@openmera/client/services/api/credits'
+} from '@opengencanvas/client/services/api/credits'
 import {
   billingModeLabels,
   executionStates,
   executionActions,
-} from '@openmera/client/lib/credits/execution'
-import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
-import type { CreditExecution, CreditReconcileInput } from '@openmera/client/types/credits'
+} from '@opengencanvas/client/lib/credits/execution'
+import { formatCredits, parseCredits } from '@opengencanvas/client/lib/credits/amount'
+import type { CreditExecution, CreditReconcileInput } from '@opengencanvas/client/types/credits'
 
 const attemptStates: Record<string, string> = {
   submitting: '派发中',
@@ -52,7 +52,7 @@ const adminExecutionStates: typeof executionStates = {
   released: '未扣积分',
   legacy_exempt: '历史记录',
 }
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 function ReconcileDialog({
   charge,
@@ -67,7 +67,7 @@ function ReconcileDialog({
 }) {
   const confirmAction = useAppConfirmation()
 
-  const journal = useCreditJournal(`openmera:credit-reconcile:${actor}:${charge.id}`)
+  const journal = useCreditJournal(`opengencanvas:credit-reconcile:${actor}:${charge.id}`)
   const key = journal.key
   const metered = charge.pricingStatus === 'metered'
   const debitsBalance = charge.mode === 'enforced'
@@ -564,11 +564,13 @@ export function CreditExecutions({
                     </td>
                     {!admin && <td className="px-4 py-3">{billingModeLabels[charge.mode]}</td>}
                     <td className="px-4 py-3 tabular-nums">
-                      {charge.amount === null
-                        ? charge.mode === 'legacy_exempt' || charge.pricingStatus === 'metered'
-                          ? '—'
-                          : '待定价'
-                        : formatCredits(charge.heldAmount ?? charge.amount)}
+                      {charge.payPerUse
+                        ? '—'
+                        : charge.amount === null
+                          ? charge.mode === 'legacy_exempt' || charge.pricingStatus === 'metered'
+                            ? '—'
+                            : '待定价'
+                          : formatCredits(charge.heldAmount ?? charge.amount)}
                     </td>
                     <td className="px-4 py-3 tabular-nums">
                       {charge.consumed === null ? (
@@ -633,7 +635,11 @@ export function CreditExecutions({
                         </td>
                       </>
                     )}
-                    <td className="px-4 py-3">{statusLabels[charge.state]}</td>
+                    <td className="px-4 py-3">
+                      {charge.payPerUse && charge.state === 'reserved'
+                        ? walletCopy.inProgress
+                        : statusLabels[charge.state]}
+                    </td>
                     <td className="px-4 py-3 text-muted-foreground">
                       {new Date(charge.createdAt).toLocaleString()}
                     </td>

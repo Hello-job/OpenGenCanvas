@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/skillruntime"
 )
 
 type codeRunInput struct {

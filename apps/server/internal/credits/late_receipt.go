@@ -5,8 +5,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
 )
 
 // Cost imports cannot call this path. Only the provider log reader can supply

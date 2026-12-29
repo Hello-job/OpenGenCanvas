@@ -4,7 +4,7 @@ import {
 } from '@/i18n/messages/call-logs'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { FormSelect } from '@/components/ui/form-select'
 import {
   Table,

@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@openmera/ui/components/ui/beui/tabs'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@opengencanvas/ui/components/ui/beui/tabs'
 import {
   Select,
   SelectTrigger,
   SelectValue,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Input } from '@openmera/ui/components/ui/input'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import type {
   PermissionChoice,
   PermissionIdentity,

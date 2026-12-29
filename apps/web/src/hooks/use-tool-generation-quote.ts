@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { estimateOutputs } from '@/services/api/media-estimates'
-import type { estimateCredits } from '@openmera/client/services/api/credits'
-import { deferredQuoteLabel } from '@openmera/client/lib/credits/execution'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
+import type { estimateCredits } from '@opengencanvas/client/services/api/credits'
+import { deferredQuoteLabel } from '@opengencanvas/client/lib/credits/execution'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
 export function useToolGenerationQuote(
   userId: string,
   quoteInput: Parameters<typeof estimateCredits>[0] | undefined,

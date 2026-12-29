@@ -1,9 +1,13 @@
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { describe, expect, it, vi } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { builtinModels } from '@tests/fixtures/models'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { ImageAsset, ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type {
+  ImageAsset,
+  ImageTask,
+  ImageTaskInput,
+} from '@opengencanvas/client/types/image-generation'
 import type { RepaintUploadInput } from '@/types/image-assets'
 import { createImageToolOperation } from '@/pages/canvas/editor/image/tool-generation'
 import { operationModels } from '@/pages/canvas/editor/image/operations'

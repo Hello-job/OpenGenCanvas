@@ -1,4 +1,4 @@
-import type { ImageAsset, ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageAsset, ImageTask } from '@opengencanvas/client/types/image-generation'
 export const asset = (index: number): ImageAsset => ({
   id: `b8300000-0000-4000-8000-${String(index).padStart(12, '0')}`,
   url: `/api/v1/image-assets/b8300000-0000-4000-8000-${String(index).padStart(12, '0')}`,

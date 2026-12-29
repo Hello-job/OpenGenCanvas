@@ -5,9 +5,9 @@ import (
 	"errors"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/skillruntime"
 	"strings"
 	"time"
 )

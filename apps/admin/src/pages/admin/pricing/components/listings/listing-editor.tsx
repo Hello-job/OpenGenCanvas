@@ -1,11 +1,11 @@
 import { MoneyRateSummary } from '@/pages/admin/metering/components/money-rate-fields'
 import { useState, useRef } from 'react'
-import type { components } from '@openmera/contracts'
-import type { CreditPriceModel } from '@openmera/client/types/credits'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import type { components } from '@opengencanvas/contracts'
+import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   EditorDialog,
   EditorBody,

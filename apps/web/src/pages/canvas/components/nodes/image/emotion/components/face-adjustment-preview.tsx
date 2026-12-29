@@ -1,6 +1,6 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useRef } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
 import type { CanvasFaceAdjustments, EmotionPadPosition, FaceAdjustmentTab } from '../types'
 import { usePortraitSpritePreview } from '../hooks/use-portrait-sprite-preview'

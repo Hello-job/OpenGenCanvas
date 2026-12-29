@@ -1,7 +1,7 @@
 import { useAgentReview } from '@/pages/agent/hooks/use-agent-review'
 import { AgentReviewPreview } from '@/pages/agent/components/interaction/agent-review-preview'
 import { PersistenceContext } from '@/pages/canvas/components/context'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useContext, useMemo, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import {
@@ -9,10 +9,10 @@ import {
   type ApprovalAnswers,
   type ApprovalQuestion,
 } from '@/components/ui/beautiful-ui/approval-card'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { answerAgentInteraction, getAgentRun } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { AgentInteraction, AgentInteractionResponse } from '@openmera/client/types/agent'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { AgentInteraction, AgentInteractionResponse } from '@opengencanvas/client/types/agent'
 
 export function QuestionCard({
   interaction,

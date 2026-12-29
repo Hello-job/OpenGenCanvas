@@ -2,11 +2,11 @@
 import { act, createElement, useLayoutEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { getAgentRequest, submitAgentRun } from '@/pages/agent/services/agent'
 import { pendingAgentKey } from '@/pages/agent/session/submission'
 import { useAgentSubmission } from '@/pages/agent/hooks/use-agent-submission'
-import type { AgentInput, AgentRun } from '@openmera/client/types/agent'
+import type { AgentInput, AgentRun } from '@opengencanvas/client/types/agent'
 
 vi.mock('@/pages/agent/services/agent', () => ({
   getAgentRequest: vi.fn<typeof getAgentRequest>(),

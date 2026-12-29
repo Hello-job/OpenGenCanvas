@@ -6,7 +6,7 @@ import {
   validValue,
   type GenerationSettings,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import {
   changeScript,
   scriptAssetMedia,

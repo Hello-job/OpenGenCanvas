@@ -24,21 +24,21 @@ import (
 
 	"github.com/riverqueue/river"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // Real PostgreSQL, Pi process, authenticated HTTP, River insertion and local files.
@@ -49,7 +49,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	timeout := 5 * time.Minute
@@ -73,37 +73,8 @@ func TestAgentMediaIntegration(t *testing.T) {
 		}
 	}
 	budgetBrowser := os.Getenv("AGENT_UI_FIXTURE") != "" && os.Getenv("AGENT_BUDGET_BROWSER") == "1"
-	defer func() {
-		if budgetBrowser {
-			return
-		} // Immutable ledger entries require dropping this disposable database.
-		// Task outputs reference assets; remove this fixture's metadata before deleting its files.
-		if err := db.ORM.Exec("DELETE FROM image_task_outputs WHERE task_id IN (SELECT id FROM image_tasks WHERE user_id LIKE 'media-test-%')").Error; err != nil {
-			t.Error(err)
-		}
-		db.ORM.Exec("DELETE FROM agent_image_upload_requests WHERE user_id LIKE 'media-test-%'")
-		db.ORM.Exec("DELETE FROM agent_media_requests WHERE user_id LIKE 'media-test-%'")
-		db.ORM.Exec("DELETE FROM agent_canvas_operations WHERE user_id LIKE 'media-test-%'")
-		db.ORM.Exec("DELETE FROM canvas_nodes WHERE canvas_id IN (SELECT id FROM canvases WHERE owner_id LIKE 'media-test-%')")
-		db.ORM.Exec("DELETE FROM river_job WHERE args->>'taskId' IN (SELECT id::text FROM image_tasks WHERE user_id LIKE 'media-test-%')")
-		for _, table := range []string{"agent_media_requests", "video_assets", "image_assets", "image_tasks", "agent_events", "agent_artifacts", "agent_steps", "agent_messages", "agent_runs", "agent_sessions"} {
-			filter := "user_id LIKE 'media-test-%'"
-			if table == "agent_artifacts" || table == "agent_events" || table == "agent_steps" || table == "agent_messages" {
-				filter = "run_id IN (SELECT id FROM agent_runs WHERE user_id LIKE 'media-test-%')"
-			}
-			if err := db.ORM.Exec("DELETE FROM " + table + " WHERE " + filter).Error; err != nil {
-				t.Error(err)
-			}
-		}
-		db.ORM.Exec("DELETE FROM canvases WHERE owner_id LIKE 'media-test-%'")
-		db.ORM.Exec("DELETE FROM users WHERE id LIKE 'media-test-%'")
-		if e := db.ORM.Exec("DELETE FROM published_models WHERE connection_id IN (SELECT id FROM provider_connections WHERE name LIKE 'Media fixture%')").Error; e != nil {
-			t.Error(e)
-		}
-		if e := db.ORM.Exec("DELETE FROM provider_connections WHERE name LIKE 'Media fixture%'").Error; e != nil {
-			t.Error(e)
-		}
-	}()
+	// Listings and their immutable price history share this suite's disposable
+	// database. Its runner drops the database after the worker has stopped.
 	origin := "http://127.0.0.1:3031"
 	if budgetBrowser {
 		origin = "http://127.0.0.1:3091"
@@ -129,6 +100,9 @@ func TestAgentMediaIntegration(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
+	if !budgetBrowser {
+		publishScenarioModel(t, ms, chat.ID)
+	}
 	batchConcurrency := 4
 	mediaConn, e := ms.SaveConnection(ctx, "", models.ConnectionInput{Name: "Media fixture provider", ConcurrencyLimit: &batchConcurrency, Provider: "apimart", BaseURL: "https://api.apimart.ai/v1", APIKey: "mock-media-secret", Enabled: &yes})
 	if e != nil {
@@ -144,9 +118,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if budgetBrowser {
-			publishScenarioModel(t, ms, m.ID)
-		}
+		publishScenarioModel(t, ms, m.ID)
 		catalog, err := ms.AgentMediaCatalog(ctx)
 		if err != nil {
 			t.Fatal(err)
@@ -170,7 +142,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 		}
 	}
 	local, _ := storage.NewLocal(t.TempDir())
-	video, e := os.ReadFile("../../storage/testdata/sample.mp4")
+	video, e := os.ReadFile("../../storage/testdata/reference-five-seconds.mp4")
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -280,7 +252,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
@@ -368,7 +340,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 	call("POST", decisionPath, decision, token, false, 403)
 	call("POST", decisionPath, agent.MediaDecision{Revision: 9, Approve: true}, token, true, 409)
 	var queueBefore int64
-	db.ORM.Table("river_job").Where("kind = ?", "openmera.image.v1").Count(&queueBefore)
+	db.ORM.Table("river_job").Where("kind = ?", "opengencanvas.image.v1").Count(&queueBefore)
 	// A failed event insert rolls back approval, business task and River insertion.
 	if e = db.ORM.Exec(`CREATE FUNCTION media_reject_event() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.type = 'media_approved' THEN RAISE EXCEPTION 'fixture rollback'; END IF; RETURN NEW; END $$`).Error; e != nil {
 		t.Fatal(e)
@@ -383,7 +355,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 		t.Fatal("failed approval left a task")
 	}
 	var receipts int64
-	db.ORM.Table("river_job").Where("kind = ?", "openmera.image.v1").Count(&receipts)
+	db.ORM.Table("river_job").Where("kind = ?", "opengencanvas.image.v1").Count(&receipts)
 	if receipts != queueBefore {
 		t.Fatal("failed approval left queue receipt")
 	}
@@ -657,6 +629,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	publishScenarioModel(t, ms, secondModel.ID)
 	candidateCatalog, err := ms.Public(ctx)
 	if err != nil {
 		t.Fatal(err)
@@ -730,14 +703,13 @@ func TestAgentMediaIntegration(t *testing.T) {
 			name, args = "list_available_models", map[string]any{}
 		case 1:
 			args["modelId"] = selections["video"].ID // outside the image selection
-		case 2: // multiple candidates require an explicit choice
-		case 3:
+		case 2: // A skill can auto-match, so select the second candidate explicitly here.
 			args["modelId"] = secondSelection.ID
 		}
 		stage++
 		delta := map[string]any{"content": "已记录生成提案"}
 		finish := "stop"
-		if stage <= 4 {
+		if stage <= 3 {
 			delta = map[string]any{"tool_calls": []any{map[string]any{"index": 0, "id": fmt.Sprintf("candidate_%d", stage), "type": "function", "function": map[string]any{"name": name, "arguments": mustJSON(args)}}}}
 			finish = "tool_calls"
 		}
@@ -755,7 +727,7 @@ func TestAgentMediaIntegration(t *testing.T) {
 	for _, step := range candidateDetail.Steps {
 		codes[step.ErrorCode] = true
 	}
-	if !codes["media_model_not_selected"] || !codes["media_model_choice_required"] {
+	if !codes["media_model_not_selected"] || codes["media_model_choice_required"] {
 		t.Fatal("selection limits not enforced", codes)
 	}
 	candidateRequests, err := service.MediaRequests(ctx, "media-test-user", candidateRun.SessionID)
@@ -808,9 +780,12 @@ func TestAgentMediaIntegration(t *testing.T) {
 	// The Agent catalog admits enabled Chat Completions channels, excluding native adapters and hidden models.
 	otherConfig := models.ChatConfig{CompatibilityProfile: "openai-chat-v1", MaxTokensField: "max_tokens", ContextWindow: &window, MaxOutputTokens: &maxTokens, CapabilitySource: "fixture", AllowedReasoningEfforts: []string{}, ReasoningEffort: "provider-default"}
 	otherUpstream := "other-fixture"
-	if _, err := ms.SaveModel(ctx, "", models.ModelInput{ConnectionID: conn.ID, TemplateID: models.ChatTemplateID, Name: "其他推理模型", Enabled: &yes, UpstreamModel: &otherUpstream, ChatConfig: &otherConfig}); err != nil {
+	otherModel, err := ms.SaveModel(ctx, "", models.ModelInput{ConnectionID: conn.ID, TemplateID: models.ChatTemplateID,
+		Name: "其他推理模型", Enabled: &yes, UpstreamModel: &otherUpstream, ChatConfig: &otherConfig})
+	if err != nil {
 		t.Fatal(err)
 	}
+	publishScenarioModel(t, ms, otherModel.ID)
 	chatCatalog := call("GET", "/api/v1/agent/models", nil, token, true, 200).Body.String()
 	if !strings.Contains(chatCatalog, chat.ID) || !strings.Contains(chatCatalog, "其他推理模型") ||
 		strings.Contains(chatCatalog, otherUpstream) {

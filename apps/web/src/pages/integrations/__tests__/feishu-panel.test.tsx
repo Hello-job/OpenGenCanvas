@@ -15,16 +15,16 @@ import {
   pollFeishuSetup,
   type cancelFeishuSetup,
 } from '@/pages/integrations/services/integrations'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import {
   FEISHU_CAPABILITIES,
   DOCUMENT_SCOPES,
   capabilityScopes,
   permissionCatalog,
 } from '@tests/fixtures/feishu-permissions'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { AgentFile } from '@openmera/client/types/agent'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { AgentFile } from '@opengencanvas/client/types/agent'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 
 vi.mock('@/pages/integrations/services/integrations', () => ({
   getFeishuConnection: vi.fn<typeof getFeishuConnection>(),

@@ -3,8 +3,8 @@ package httpapitest
 import (
 	"net/http/httptest"
 	"net/url"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
 	"strings"
 	"testing"
 	"time"

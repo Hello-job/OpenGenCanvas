@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // ValidateEcommerceSelection runs inside the quote/acceptance transaction. Lock order

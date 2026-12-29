@@ -10,7 +10,7 @@ Studio 回归覆盖：在途编辑串行提交、未知响应复用原 requestId
 
 ## 真实 PostgreSQL、队列与隔离构建
 
-使用 `openmera_auth_test_studio_*` 独立数据库跑正式迁移和真实账户登录，未使用生产鉴权绕过。
+使用 `opengencanvas_auth_test_studio_*` 独立数据库跑正式迁移和真实账户登录，未使用生产鉴权绕过。
 
 - 未登录401；其他用户的项目、GLB 和会话404；其他项目的资产引用被拒绝。
 - 回执插入失败时名称、文档和 revision 整体回滚；同请求恢复原回执，修改请求体或旧版本返回409。
@@ -161,6 +161,6 @@ axe WCAG2A/AA 扫描桌面属性/正式场景0违规；窄屏最初的工具状�
 
 - 用户明确授权执行关联的团队资源迁移并启用新版。切换前确认 agent 无 queued/running、River 无 running，复用旧 API 完整运行环境和工作目录，优雅停止旧进程。
 - 在迁移前创建权限 0600 的私有 PostgreSQL 备份（忽略产物，不在日志输出连接凭据）；正式 Goose 从 42 升至 43。迁移前后画布 ID/owner、canvas_nodes 内容及 Studio 项目 revision/document 摘要一致。
-- 启用此前已通过编译与定向验证的 `.runtime/openmera-subject-policy`；启动记录在 `.runtime/studio-implementation/subject-policy-activation.json`，迁移/服务日志分别为 `subject-policy-live-migrate.log` / `subject-policy-live-api.log`。运行二进制包含 subject-framing-v1 和 ValidateCameraSubjects。
+- 启用此前已通过编译与定向验证的 `.runtime/opengencanvas-subject-policy`；启动记录在 `.runtime/studio-implementation/subject-policy-activation.json`，迁移/服务日志分别为 `subject-policy-live-migrate.log` / `subject-policy-live-api.log`。运行二进制包含 subject-framing-v1 和 ValidateCameraSubjects。
 - `/healthz` 与 `/api/v1/system/status` 返回 200，状态 ready。正式浏览器重新登录，auth/me、scopes、canvases 及已有赛车场景读取均为 200；项目保持 revision 2，四条路径仍绑定 base/hero-car。没有创建新的 Agent 运行或供应商计费请求。
 - 自动跟拍条件现在对新发起的 Agent 任务生效；已有任务继续使用接受时冻结的快照。迁移使旧画布租约失效，正在打开的画布需刷新重新取得编辑权。先前文档中的“主服务尚未启用”记录已被本条启用结果取代。

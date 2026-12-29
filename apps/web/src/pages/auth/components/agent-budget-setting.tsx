@@ -1,13 +1,13 @@
 import { billing } from '@/i18n/messages/billing'
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
+import { formatCredits, parseCredits } from '@opengencanvas/client/lib/credits/amount'
 import { getAgentRunBudgetPreference, saveAgentRunBudgetPreference } from '@/pages/agent'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FieldError } from '@openmera/ui/components/ui/field-error'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { Input } from '@openmera/ui/components/ui/input'
-import { usePanelNavigationGuard } from '@openmera/ui/hooks/use-panel-navigation-guard'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { usePanelNavigationGuard } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
 
 export function AgentBudgetSetting({ userId }: { userId: string }) {
   const id = useId()

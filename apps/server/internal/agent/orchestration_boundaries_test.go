@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 	"testing"
 	"time"
 )

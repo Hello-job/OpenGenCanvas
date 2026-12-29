@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { TemplateGallery } from '@/pages/tools/image-generator/components/templates/template-gallery'
-import type { ImageTemplate } from '@openmera/client/types/image-creations'
+import type { ImageTemplate } from '@opengencanvas/client/types/image-creations'
 
 const templates: ImageTemplate[] = [
   {

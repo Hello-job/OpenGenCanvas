@@ -41,7 +41,7 @@ if sys.argv[1:] == ['--auth-only']:
 elif sys.argv[1:]:
     raise SystemExit('usage: test-google-auth.py [--auth-only]')
 for package, pattern in groups:
-    name = 'openmera_auth_test_' + uuid.uuid4().hex[:12]
+    name = 'opengencanvas_auth_test_' + uuid.uuid4().hex[:12]
     sql('CREATE DATABASE "' + name + '"')
     try:
         child = {**env, 'TEST_DATABASE_URL': urlunsplit((url.scheme, url.netloc, '/' + name, url.query, url.fragment))}

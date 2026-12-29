@@ -1,13 +1,13 @@
 import { teamsMessages } from '@/i18n/messages/teams'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Inbox, Plus, Search } from 'lucide-react'
-import { usePanelNavigationGuard } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { usePanelNavigationGuard } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { TeamDialog } from '@/pages/teams/components/overview/team-dialog'
 import { RoleSelect } from '@/pages/teams/components/members/role-select'
 import { roleLabels } from '@/constants/team-roles'
@@ -19,10 +19,10 @@ import {
   revokeInvitation,
   transferTeam,
   updateTeam,
-} from '@openmera/client/services/api/teams'
-import type { TeamRole } from '@openmera/client/types/teams'
+} from '@opengencanvas/client/services/api/teams'
+import type { TeamRole } from '@opengencanvas/client/types/teams'
 import type { User } from '@/lib/auth'
-import { UserAvatar } from '@openmera/ui/components/auth/user-avatar'
+import { UserAvatar } from '@opengencanvas/ui/components/auth/user-avatar'
 import { TeamActionsMenu } from '@/pages/teams/components/overview/team-actions-menu'
 
 export function TeamDetailView({

@@ -2,7 +2,7 @@
 import { act, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
-import { TooltipProvider } from '@openmera/ui/components/ui/beui/tooltip'
+import { TooltipProvider } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { ProjectSettings } from '../components/workspace/project-settings'
 import { adjacentEditFrame, formatEditTimecode, projectSize } from '../utils/timeline'
 import { textOverlayFrames } from '../utils/text-overlay-frames'

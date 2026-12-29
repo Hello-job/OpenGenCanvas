@@ -4,8 +4,12 @@ import { createNodeProjection } from '@/pages/canvas/editor/flow-projection'
 import { builtinModels } from '@tests/fixtures/models'
 import { imagePolicy } from '@/pages/canvas/editor/nodes/image'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { ImageAsset, ImageTask, ImageTaskInput } from '@openmera/client/types/image-generation'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type {
+  ImageAsset,
+  ImageTask,
+  ImageTaskInput,
+} from '@opengencanvas/client/types/image-generation'
 import type { RepaintUploadInput } from '@/types/image-assets'
 import { createRepaintOperation } from '@/pages/canvas/editor/image/repaint/operation'
 import { repaintSettings, repaintModels } from '@/pages/canvas/editor/image/repaint/settings'

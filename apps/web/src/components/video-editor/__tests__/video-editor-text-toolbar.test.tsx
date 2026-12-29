@@ -244,7 +244,7 @@ it('dismisses a color menu on the first outside press after editing inside it', 
   }
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))
 

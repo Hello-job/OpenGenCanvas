@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { applyAgentDelta, agentSnapshotIsOlder } from '@/pages/agent/utils/events'
 import { responseForStep } from '@/pages/agent/utils/timeline'
-import type { AgentEvent, AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentEvent, AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 const base = {
   run: { id: 'run', eventCursor: 10 },

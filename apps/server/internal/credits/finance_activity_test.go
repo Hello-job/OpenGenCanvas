@@ -3,7 +3,7 @@ package credits
 import (
 	"testing"
 
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/metering"
 )
 
 func TestFinanceUsesEachAttemptOnce(t *testing.T) {

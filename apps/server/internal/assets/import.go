@@ -4,7 +4,7 @@ import (
 	"context"
 	"gorm.io/gorm"
 	"image"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storage"
 )
 
 func (s *Service) UploadImage(ctx context.Context, user string, in UploadInput, data []byte) (Asset, error) {

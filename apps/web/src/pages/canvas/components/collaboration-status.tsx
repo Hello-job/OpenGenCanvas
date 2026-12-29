@@ -1,11 +1,11 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { LockKeyhole } from 'lucide-react'
 import { useStore } from 'zustand'
 import { useCanvasEditor, useCanvasNodeLock } from '@/pages/canvas/components/context'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
 import { collaboratorColor } from '@/pages/canvas/editor/collaboration-colors'
-import { UserAvatar } from '@openmera/ui/components/auth/user-avatar'
+import { UserAvatar } from '@opengencanvas/ui/components/auth/user-avatar'
 
 function useLockColor(userId?: string) {
   const editor = useCanvasEditor()

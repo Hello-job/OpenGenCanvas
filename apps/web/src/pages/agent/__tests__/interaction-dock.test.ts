@@ -5,7 +5,7 @@ import type {
   AgentMediaRequest,
   AgentRun,
   AgentTodoList,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 const run = { id: 'current', status: 'waiting_approval' } as AgentRun
 const requests = Array.from({ length: 4 }, (_, i) => ({
   id: `r-${i}`,

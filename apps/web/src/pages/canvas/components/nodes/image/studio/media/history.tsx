@@ -1,4 +1,4 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useQuery } from '@tanstack/react-query'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
 import { listImageTasks } from '@/services/api/image-generation'

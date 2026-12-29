@@ -1,5 +1,5 @@
 import { Check, ChevronUp, Circle, Minus, Shapes, Square, Star, Triangle } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import { TooltipLabel } from '@/pages/canvas/components/nodes/image/studio/ui'
 const MEDIA_TOOLBAR_MENU_ITEM_CLASS_NAME =
   'flex min-h-8 items-center gap-2 rounded-control px-2 text-sm focus:bg-muted'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { DrawingOptions } from './use-drawing-options'
 
 const shapes = [

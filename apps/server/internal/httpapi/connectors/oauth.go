@@ -8,9 +8,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/connectors"
-	"openmera.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/httpapi/transport"
 )
 
 func registerConnectorOAuth(r *gin.Engine, accounts *auth.Service, s *connectors.Service) {

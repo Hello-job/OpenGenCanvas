@@ -8,12 +8,12 @@ import (
 	"image/draw"
 	"image/png"
 	"math"
-	"openmera.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/imagetools"
 
 	xdraw "golang.org/x/image/draw"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/storage"
 )
 
 // Frozen in the encrypted task snapshot, never read from the live node by the worker.

@@ -10,7 +10,7 @@ import (
 	"os"
 	"testing"
 
-	"openmera.local/server/internal/assets"
+	"opengencanvas.local/server/internal/assets"
 )
 
 func checkVideoToolUpload(t *testing.T, router http.Handler, origin string, tokens map[string]string) {
@@ -34,7 +34,7 @@ func checkVideoToolUpload(t *testing.T, router http.Handler, origin string, toke
 		req := httptest.NewRequest("POST", "/api/v1/tools/video-generator/references", &buf)
 		req.Header.Set("Origin", origin)
 		req.Header.Set("Content-Type", form.FormDataContentType())
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[actor]})
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)

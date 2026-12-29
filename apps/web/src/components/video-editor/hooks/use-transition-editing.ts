@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { clipHidden } from '../utils/timeline'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import {
   changeTransitions,
   resolveTransitions,

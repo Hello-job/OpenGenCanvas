@@ -1,8 +1,8 @@
-import { FieldError } from '@openmera/ui/components/ui/field-error'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { FieldError } from '@opengencanvas/ui/components/ui/field-error'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 // Adapted from EasyUI's Sign Up (MIT) for the existing password setup link.
 import { useId, useState, type FormEvent } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { Input, SubmitButton } from '@/pages/auth/components/easyui/form'
 
 const strengthBars = ['bg-destructive', 'bg-warning', 'bg-soft', 'bg-foreground']

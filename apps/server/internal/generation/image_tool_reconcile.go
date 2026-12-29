@@ -9,12 +9,13 @@ import (
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/legacy"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
 )
 
 var ErrToolLookup = errors.New("image_task_lookup_unavailable")
@@ -23,7 +24,8 @@ type imageReconcileArgs struct {
 	TaskID string `json:"taskId"`
 }
 
-func (imageReconcileArgs) Kind() string { return "openmera.image.reconcile.v1" }
+func (imageReconcileArgs) Kind() string            { return "opengencanvas.image.reconcile.v1" }
+func (a imageReconcileArgs) KindAliases() []string { return legacy.JobKinds(a.Kind()) }
 
 type imageReconcileWorker struct {
 	river.WorkerDefaults[imageReconcileArgs]

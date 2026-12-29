@@ -1,6 +1,6 @@
 import type { Ref } from 'react'
 import { EDIT_FRAME_RATE, formatClock } from '../../utils/timeline'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function TimelineRuler({
   zoom,

@@ -1,7 +1,7 @@
 // Adapted from https://beui.dev/r/tilt-card.json (MIT; docs/licenses/beui-MIT.txt).
 // Connection feedback uses a stable outline so targets remain aligned with canvas handles.
 import type { ReactNode } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function TiltCard({
   children,

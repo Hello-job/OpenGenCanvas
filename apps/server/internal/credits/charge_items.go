@@ -8,9 +8,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
 )
 
 // Charge items supplement the base tariff. Sale is in ledger minor units;

@@ -28,10 +28,10 @@ import {
   useState,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { usePopoverPortalPosition } from '@openmera/ui/components/ui/beui/popover-position'
-import { EASE_OUT } from '@openmera/ui/lib/beui/ease'
+import { usePopoverPortalPosition } from '@opengencanvas/ui/components/ui/beui/popover-position'
+import { EASE_OUT } from '@opengencanvas/ui/lib/beui/ease'
 import { FOCUSABLE_SELECTOR } from '@/lib/beui/focusable'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type Side = 'top' | 'bottom'
 type Align = 'start' | 'end'

@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/generation"
 )
 
 func testStudioProject(

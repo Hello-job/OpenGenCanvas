@@ -8,8 +8,8 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/studio"
 )
 
 type StudioInput struct {

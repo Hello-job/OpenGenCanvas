@@ -3,7 +3,7 @@ package agent
 import (
 	"encoding/json"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // The run keeps the full receipt for recovery and the UI. Pi only needs the

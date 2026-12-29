@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
 func importedSkillSnapshot(t *testing.T) snapshot {

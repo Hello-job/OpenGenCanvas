@@ -5,8 +5,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
 )
 
 // ApplyGatewayMediaReceiptTx is called only after matching the exact request,

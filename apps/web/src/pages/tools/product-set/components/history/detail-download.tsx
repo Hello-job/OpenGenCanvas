@@ -1,10 +1,10 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useState } from 'react'
 import { Download } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { detailPageLayout, downloadDetailPage } from '@/lib/product-set/detail-export'
-import type { ImageToolTask } from '@openmera/client/types/image-tool'
+import type { ImageToolTask } from '@opengencanvas/client/types/image-tool'
 
 export function DetailDownload({ task, tasks }: { task: ImageToolTask; tasks: ImageToolTask[] }) {
   const [busy, setBusy] = useState(false)

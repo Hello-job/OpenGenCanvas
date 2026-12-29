@@ -1,5 +1,5 @@
 import { callLogMessages as messages, upstreamRequestLabels } from '@/i18n/messages/call-logs'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Table,
   TableBody,

@@ -1,8 +1,8 @@
 export type ThemePreference = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
 
-export const themeStorageKey = 'openmera:theme'
-export const themeChangeEvent = 'openmera:theme-change'
+export const themeStorageKey = 'opengencanvas:theme'
+export const themeChangeEvent = 'opengencanvas:theme-change'
 export const systemThemeQuery = '(prefers-color-scheme: dark)'
 
 export function themePreference(

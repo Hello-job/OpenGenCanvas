@@ -3,8 +3,8 @@ package storefront
 import (
 	"context"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/sales"
 )
 
 // The gateway prepares one wire target. Only the storefront can attach

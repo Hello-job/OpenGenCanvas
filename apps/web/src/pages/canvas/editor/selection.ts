@@ -1,7 +1,7 @@
 import { expandSelection, remapMembers } from './groups/membership'
 import { canConnect, type CanvasDocument, type CanvasNode } from './document'
 import { nodePolicies } from './nodes/builtins'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { reconcilePrompts, remapPromptParts } from './prompt'
 import { remapScript } from './script/document'
 

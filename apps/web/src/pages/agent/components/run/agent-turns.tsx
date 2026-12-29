@@ -1,5 +1,5 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { agentMessages } from '@/i18n/messages/agent'
 import type { useAgentWorkspace } from '@/pages/agent/hooks/use-agent-workspace'
 import type {
@@ -7,7 +7,7 @@ import type {
   AgentMediaRequest,
   AgentRunDetail,
   AgentTodoList,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 import { RunContent } from './run-content'
 import { SessionTodos } from './session-todos'
 

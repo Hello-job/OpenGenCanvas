@@ -13,7 +13,7 @@ import {
   quickActions,
   tools,
 } from '@/i18n/messages/marketing'
-import { findImageShortcut, findVideoWorkflow } from '@openmera/client/lib/tool-catalog'
+import { findImageShortcut, findVideoWorkflow } from '@opengencanvas/client/lib/tool-catalog'
 
 vi.mock('@/services/api/marketing', () => ({ getHomeAnnouncement: async () => null }))
 vi.mock('@/pages/auth/components/google-sign-in', () => ({ GoogleSignIn: () => null }))
@@ -45,8 +45,8 @@ it.each([true, false])(
       ].map((item) => item.href),
     ]
     const invalidLinks = [...new Set(hrefs)].filter((href) => {
-      const url = new URL(href, 'https://mera.test/')
-      if (!href || url.origin !== 'https://mera.test') return true
+      const url = new URL(href, 'https://opengencanvas.test/')
+      if (!href || url.origin !== 'https://opengencanvas.test') return true
       if (url.hash && !page.getElementById(url.hash.slice(1))) return true
       if (url.searchParams.has('tool') && !findImageShortcut(url.searchParams.get('tool')))
         return true

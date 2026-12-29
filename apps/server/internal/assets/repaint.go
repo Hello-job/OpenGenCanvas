@@ -4,7 +4,7 @@ import (
 	"context"
 	"gorm.io/gorm"
 	"image"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storage"
 )
 
 // Repaint uses a full-sized reference PNG with transparent pixels marking the edit area.

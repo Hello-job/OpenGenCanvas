@@ -6,7 +6,7 @@ import {
   ReferenceFocusContext,
 } from '@/pages/canvas/components/context'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 const focusedResults = new WeakMap<CanvasEditor, Set<string>>()
 const noopSubscribe = () => () => {}

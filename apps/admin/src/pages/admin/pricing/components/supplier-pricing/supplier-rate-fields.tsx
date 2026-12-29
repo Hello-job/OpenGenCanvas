@@ -6,12 +6,12 @@ import {
 } from '@/pages/admin/metering/components/money-rate-fields'
 import { meterMessages } from '@/i18n/messages/metering'
 import { chargeMeterLabels } from '@/pages/admin/metering/utils/price-units'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 import { FormSelect } from '@/components/ui/form-select'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
 
-import type { CreditPriceRule } from '@openmera/client/types/credits'
+import type { CreditPriceRule } from '@opengencanvas/client/types/credits'
 
 export type PriceCurrency = NonNullable<components['schemas']['CreditCostPolicy']['priceCurrency']>
 export const priceCurrencyLabels: Record<PriceCurrency, string> = {

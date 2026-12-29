@@ -85,7 +85,9 @@ describe('group and storyboard document boundaries', () => {
     expect(diff.nodes.create[0].type).toBe('storyboard')
     const graph = selectedGraph(editor.read(), [board.id])
     expect(graph.nodes).toHaveLength(3)
-    const parsed = parseClipboardGraph(JSON.stringify({ format: 'openmera-graph-v1', ...graph }))!
+    const parsed = parseClipboardGraph(
+      JSON.stringify({ format: 'opengencanvas-graph-v1', ...graph }),
+    )!
     editor.commands.pasteGraph(parsed, { x: 2000, y: 0 })
     const copy = editor.read().nodes.at(-1)!
     expect(copy.type).toBe('storyboard')

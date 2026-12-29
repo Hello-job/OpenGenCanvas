@@ -6,9 +6,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // ChannelSnapshot freezes the selected procurement terms for this attempt.
@@ -207,7 +207,8 @@ func SwitchChannelTx(tx *gorm.DB, business string, route storefront.RouteSelecti
 	c.RouteAttempt++
 	c.UpstreamState = "not_sent"
 	key := "route:" + strconv.Itoa(c.RouteAttempt)
-	if enforced(c.Mode) && c.Kind != "agent_model" && c.Amount != nil && price != nil && *price < *c.Amount {
+	if enforced(c.Mode) && !frozen.PayPerUse && c.Kind != "agent_model" &&
+		c.Amount != nil && price != nil && *price < *c.Amount {
 		if *price == 0 {
 			_, err = ResolveTx(tx, business, 0)
 		} else {

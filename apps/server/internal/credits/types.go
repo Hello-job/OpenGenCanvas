@@ -12,11 +12,11 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 const MaxAmount int64 = 9000000000000000
@@ -27,6 +27,7 @@ var (
 	ErrForbidden           = errors.New("credit_forbidden")
 	ErrConflict            = errors.New("credit_version_changed")
 	ErrFunds               = errors.New("credit_insufficient")
+	ErrConversationBusy    = errors.New("credit_conversation_busy")
 	ErrLedger              = errors.New("credit_ledger_inconsistent")
 	ErrPricing             = errors.New("pricing_unavailable")
 	ErrMetered             = errors.New("pricing_metered")
@@ -175,10 +176,11 @@ type PriceInput struct {
 // SupplierDraftTier contains supplier prices only. It is never consumed by execution.
 type PriceModel struct {
 	gateway.GatewayItem
-	Listed         bool   `json:"listed"`
-	ListingVersion int64  `json:"listingVersion"`
-	Version        int64  `json:"version"`
-	Price          *Price `json:"price"`
+	EstimatePlugin *EstimatePluginSetting `json:"estimatePlugin,omitempty"`
+	Listed         bool                   `json:"listed"`
+	ListingVersion int64                  `json:"listingVersion"`
+	Version        int64                  `json:"version"`
+	Price          *Price                 `json:"price"`
 }
 type QuoteInput struct {
 	referenceMS        int64

@@ -18,6 +18,8 @@ import (
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
+
+	"opengencanvas.local/server/internal/legacy"
 )
 
 const SessionTitleQueue = "agent-titles"
@@ -44,7 +46,8 @@ type sessionTitleArgs struct {
 	RunID string `json:"runId"`
 }
 
-func (sessionTitleArgs) Kind() string { return "openmera.agent-title.v1" }
+func (sessionTitleArgs) Kind() string            { return "opengencanvas.agent-title.v1" }
+func (a sessionTitleArgs) KindAliases() []string { return legacy.JobKinds(a.Kind()) }
 
 type sessionTitleWorker struct {
 	river.WorkerDefaults[sessionTitleArgs]

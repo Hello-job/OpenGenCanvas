@@ -2,8 +2,8 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ConfirmationProvider } from '@openmera/ui/components/ui/confirmation-provider'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { ConfirmationProvider } from '@opengencanvas/ui/components/ui/confirmation-provider'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { expect, it, vi } from 'vitest'
 import { CanvasAgentBridgeContext } from '@/pages/agent/components/canvas/canvas-agent-bridge-context'
 import { MediaBatchCard } from '@/pages/agent/components/media/media-batch-card'
@@ -12,7 +12,7 @@ import type {
   AgentMediaRequest,
   AgentCanvasOperation,
   AgentRunDetail,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 const requests = Array.from({ length: 4 }, (_, index) => ({
   id: `request-${index}`,

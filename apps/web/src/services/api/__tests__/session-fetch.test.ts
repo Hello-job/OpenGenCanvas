@@ -24,7 +24,7 @@ const failure = (status: number, error: string) =>
   new Response(JSON.stringify({ error }), { status })
 
 it('redirects expired concurrent API requests once and preserves the error response', async () => {
-  const { sessionFetch } = await import('@openmera/client/services/api/session-fetch')
+  const { sessionFetch } = await import('@opengencanvas/client/services/api/session-fetch')
   fetchMock.mockImplementation(async () => failure(401, 'unauthorized'))
   replace.mockImplementation(() => {})
   const settled = vi.fn<() => void>()
@@ -42,7 +42,7 @@ it('redirects expired concurrent API requests once and preserves the error respo
 })
 
 it('keeps wrong passwords, Google credentials, real permission failures and upstream 401 in place', async () => {
-  const { sessionFetch } = await import('@openmera/client/services/api/session-fetch')
+  const { sessionFetch } = await import('@opengencanvas/client/services/api/session-fetch')
   for (const [path, status, error] of [
     ['/api/v1/auth/login', 401, 'invalid_credentials'],
     ['/api/v1/auth/password', 401, 'invalid_credentials'],
@@ -57,14 +57,14 @@ it('keeps wrong passwords, Google credentials, real permission failures and upst
 })
 
 it('exits an expired password or Google binding session instead of exempting the entire endpoint', async () => {
-  const { sessionFetch } = await import('@openmera/client/services/api/session-fetch')
+  const { sessionFetch } = await import('@opengencanvas/client/services/api/session-fetch')
   fetchMock.mockResolvedValueOnce(failure(401, 'unauthorized'))
   await sessionFetch('/api/v1/auth/password')
   expect(replace).toHaveBeenCalledExactlyOnceWith('/login?returnTo=%2Fagent')
 })
 
 it('does not replay failed writes and preserves cancellation', async () => {
-  const { sessionFetch } = await import('@openmera/client/services/api/session-fetch')
+  const { sessionFetch } = await import('@opengencanvas/client/services/api/session-fetch')
   fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'))
   await expect(sessionFetch('/api/v1/agent/runs', { method: 'POST' })).rejects.toThrow(
     '网络连接失败',
@@ -87,7 +87,7 @@ it('applies session expiry to the real multipart upload entry point', async () =
 it('returns an expired admin session to the same admin page after login', async () => {
   window.location.pathname = '/admin/models'
   window.location.search = '?connection=fixture'
-  const { sessionFetch } = await import('@openmera/client/services/api/session-fetch')
+  const { sessionFetch } = await import('@opengencanvas/client/services/api/session-fetch')
   fetchMock.mockResolvedValueOnce(failure(401, 'unauthorized'))
   await sessionFetch('/api/v1/admin/models')
   expect(replace).toHaveBeenCalledExactlyOnceWith(
@@ -110,7 +110,7 @@ it('sends an expired independent admin session to web login without losing its d
   )
   window.location.pathname = '/admin/models'
   window.location.search = '?connection=fixture'
-  const { sessionFetch } = await import('@openmera/client/services/api/session-fetch')
+  const { sessionFetch } = await import('@opengencanvas/client/services/api/session-fetch')
   fetchMock.mockResolvedValueOnce(failure(401, 'unauthorized'))
   await sessionFetch('/api/v1/admin/models')
   expect(replace).toHaveBeenCalledExactlyOnceWith(
@@ -119,7 +119,7 @@ it('sends an expired independent admin session to web login without losing its d
 })
 
 it('allows a new redirect after a cancelled navigation', async () => {
-  const { expireSession } = await import('@openmera/client/services/api/session-fetch')
+  const { expireSession } = await import('@opengencanvas/client/services/api/session-fetch')
   const navigation = new EventTarget()
   Object.assign(window, { navigation })
   replace.mockImplementationOnce(() => navigation.dispatchEvent(new Event('navigateerror')))
@@ -130,7 +130,7 @@ it('allows a new redirect after a cancelled navigation', async () => {
 
 it('does not redirect the login form back to itself', async () => {
   window.location.pathname = '/login'
-  const { sessionFetch } = await import('@openmera/client/services/api/session-fetch')
+  const { sessionFetch } = await import('@opengencanvas/client/services/api/session-fetch')
   fetchMock.mockResolvedValueOnce(failure(401, 'unauthorized'))
   expect((await sessionFetch('/api/v1/auth/me')).status).toBe(401)
   expect(replace).not.toHaveBeenCalled()

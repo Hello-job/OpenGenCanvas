@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // ModelIDs reads the authenticated OpenAI-compatible model directory.
@@ -44,6 +44,10 @@ func (c *Client) ModelDirectory(
 		return c.geminiDirectory(ctx, conn)
 	}
 	path := "/models"
+	// OpenRouter's public /models is anonymous and ignores account guardrails.
+	if conn.BaseURL == "https://openrouter.ai/api/v1" {
+		path = "/models/user"
+	}
 	if expanded && models.UsesAPIMartBilling(conn.Provider, conn.BaseURL) {
 		path += "?expand=parameters"
 	}

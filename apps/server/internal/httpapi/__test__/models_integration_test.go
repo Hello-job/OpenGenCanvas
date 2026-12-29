@@ -18,18 +18,18 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	gatewayapi "openmera.local/server/internal/httpapi/gateway"
-	modelsapi "openmera.local/server/internal/httpapi/models"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	gatewayapi "opengencanvas.local/server/internal/httpapi/gateway"
+	modelsapi "opengencanvas.local/server/internal/httpapi/models"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func registerModelRoutes(r *gin.Engine, accounts *auth.Service, s *storefront.Service, stores ...*storage.Store) {
@@ -43,7 +43,7 @@ func TestModelsIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL is required")
 	}
 	parsed, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated test database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -88,7 +88,7 @@ func TestModelsIntegration(t *testing.T) {
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, req)

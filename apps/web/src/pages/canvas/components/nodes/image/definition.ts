@@ -1,4 +1,4 @@
-import { ImageIcon } from '@openmera/ui/components/icons/product-icons'
+import { ImageIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { imagePolicy } from '@/pages/canvas/editor/nodes/image'
 import { defineNodeView } from '../registry'
 import { ImageNode } from './image-node'

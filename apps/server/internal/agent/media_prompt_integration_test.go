@@ -4,23 +4,31 @@ import (
 	"testing"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/models"
 )
 
 func testCanvasPromptReferencePersistence(t *testing.T, f *orchestrationFixture,
 	connection, assetID string, imageSelection MediaSelection) {
 	t.Helper()
 	s, ctx := f.s, f.ctx
-	for _, pair := range [][2]string{{"image", "apimart:seedream-4.5"}, {"video", "apimart:seedance-2.5"}} {
-		t.Run("structured_"+pair[0], func(t *testing.T) {
+	for _, tc := range []struct {
+		name, kind, prompt, want string
+		mentions                 int
+	}{
+		{"structured_image", "image", "Image 1 主体，参考图1 的颜色", "[image 1] 主体，[image 1] 的颜色", 2},
+		{"structured_video", "video", "Image 1 主体，参考图1 的颜色", "[image 1] 主体，[image 1] 的颜色", 2},
+		{"automatic_prefix", "image", "以参考图为起点\n保留构图", "[image 1] 以参考图为起点\n保留构图", 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
 			selection := imageSelection
-			if pair[0] == "video" {
+			if tc.kind == "video" {
 				yes := true
 				model, err := s.Models.SaveModel(ctx, "", models.ModelInput{
-					ConnectionID: connection, TemplateID: pair[1], Enabled: &yes,
+					ConnectionID: connection, TemplateID: "apimart:seedance-2.5", Enabled: &yes,
 				})
 				requireOrchestration(t, err)
+				listFixtureModel(t, f, model.ID)
 				catalog, err := s.Models.Public(ctx)
 				requireOrchestration(t, err)
 				for _, item := range catalog {
@@ -44,7 +52,7 @@ func testCanvasPromptReferencePersistence(t *testing.T, f *orchestrationFixture,
 			options := MediaOptions{PermissionMode: "manual", Context: &canvas.AgentContext{
 				CanvasID: canvasID, SelectedNodeIDs: []string{sourceID},
 			}}
-			if pair[0] == "image" {
+			if tc.kind == "image" {
 				options.Image = &selection
 			} else {
 				options.Video = &selection
@@ -58,7 +66,7 @@ func testCanvasPromptReferencePersistence(t *testing.T, f *orchestrationFixture,
 			var request MediaRequest
 			requireOrchestration(t, s.DB.ORM.Transaction(func(tx *gorm.DB) error {
 				value, code, e := s.proposeMedia(tx, &run, &step, raw(map[string]any{
-					"kind": pair[0], "prompt": "Image 1 主体，参考图1 的颜色", "referenceNodeIds": []string{sourceID},
+					"kind": tc.kind, "prompt": tc.prompt, "referenceNodeIds": []string{sourceID},
 				}), nil)
 				if code != "" {
 					t.Fatal(code)
@@ -91,7 +99,7 @@ func testCanvasPromptReferencePersistence(t *testing.T, f *orchestrationFixture,
 					mentions++
 				}
 			}
-			if mentions != 2 || target.Data.Prompt != "[image 1] 主体，[image 1] 的颜色" {
+			if mentions != tc.mentions || target.Data.Prompt != tc.want {
 				t.Fatal("saved prompt lost reference metadata", target.Data)
 			}
 			requireOrchestration(t, s.DB.ORM.Transaction(func(tx *gorm.DB) error {

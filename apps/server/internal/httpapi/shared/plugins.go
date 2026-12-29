@@ -5,9 +5,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/integrations/feishu"
-	"openmera.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/plugins"
 )
 
 func PluginError(c *gin.Context, err error) {

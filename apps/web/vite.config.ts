@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Connect } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
@@ -52,6 +52,35 @@ export default defineConfig(({ command, mode }) => {
               }
             : {},
       }),
+      {
+        name: 'opengencanvas:cancelled-api-request',
+        apply: 'serve',
+        enforce: 'post',
+        configureServer(server) {
+          return () => {
+            // Nitro forwards an interrupted request body to Connect. A client
+            // cancellation must not send a dev error overlay to every open tab.
+            const handleAbort: Connect.ErrorHandleFunction = (
+              error: NodeJS.ErrnoException,
+              req,
+              res,
+              next,
+            ) => {
+              if (
+                req.url?.startsWith('/api/') &&
+                req.aborted &&
+                error.code === 'ECONNRESET' &&
+                error.message === 'aborted'
+              ) {
+                res.destroy()
+                return
+              }
+              next(error)
+            }
+            server.middlewares.use(handleAbort)
+          }
+        },
+      },
       react(),
     ],
   }

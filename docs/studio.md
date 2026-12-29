@@ -39,7 +39,7 @@ make api
 | 配置 | 默认值 | 来源、校验与消费 |
 | --- | --- | --- |
 | `STUDIO_DOCKER_BIN` | `docker` | 部署环境；Go 只通过该命令启动固定隔离参数，不接受客户端覆盖。 |
-| `STUDIO_SANDBOX_IMAGE` | `openmera-scene-runtime:local` | 部署环境；禁止空白和以 `-` 开头。接受 Agent 时解析为 sha256 image ID，已接受任务沿用原镜像。 |
+| `STUDIO_SANDBOX_IMAGE` | `opengencanvas-scene-runtime:local` | 部署环境；禁止空白和以 `-` 开头。接受 Agent 时解析为 sha256 image ID，已接受任务沿用原镜像。 |
 
 配置仅存部署环境，重启生效。`GET /api/v1/studios/capabilities` 读取构建器和 Agent 实际可用状态；镜像不可用时，在接受新 AI 任务前返回503，不先调用模型。构建器是 `apps/scene-runtime`，镜像内固定 Three 0.184.0；`vm` 超时仅是便利检查，安全边界是实际 Docker 容器。
 
@@ -51,7 +51,7 @@ API 容器包含 docker-cli，但生产部署仍需配置可访问且已构建�
 
 `pnpm check` 覆盖格式、lint、类型、前端/两个 Node runtime 测试及生产构建。Go 执行 `go test ./...` 与 `go vet ./...`。`STUDIO_SANDBOX_TEST=1 go test ./internal/studio -run TestSandboxIsolation` 使用真实 Docker，测试生成、死循环及只读文件系统拒绝。
 
-`TEST_DATABASE_URL` 必须指向 `openmera_auth_test_*` 独立 PostgreSQL；`go test ./internal/httpapi/__test__ -run TestStudioIntegration -v` 验证真实迁移、账户登录、越权、保存原子回滚、幂等/篡改/冲突、私有 GLB、Agent 队列事务、真实 Node 执行器和真实容器。只有聊天供应商通过测试 Transport 模拟，不声称真实供应商付费验证通过。浏览器验证记录见 [3D-BOX 验收](verification/studio.md)。
+`TEST_DATABASE_URL` 必须指向 `opengencanvas_auth_test_*` 独立 PostgreSQL；`go test ./internal/httpapi/__test__ -run TestStudioIntegration -v` 验证真实迁移、账户登录、越权、保存原子回滚、幂等/篡改/冲突、私有 GLB、Agent 队列事务、真实 Node 执行器和真实容器。只有聊天供应商通过测试 Transport 模拟，不声称真实供应商付费验证通过。浏览器验证记录见 [3D-BOX 验收](verification/studio.md)。
 
 Mediabunny 1.63.0 为 MPL-2.0，未修改其源码，许可保留在 `docs/licenses/mediabunny-MPL-2.0.txt`；对应源码见其 [v1.63.0](https://github.com/Vanilagy/mediabunny/tree/v1.63.0)。Three 为 MIT。Draco 解码器从固定 Three 依赖原样发布，按 Apache-2.0 保留许可和上游说明；不格式化或修改生成的解码器。
 

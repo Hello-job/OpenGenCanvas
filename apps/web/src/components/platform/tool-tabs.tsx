@@ -1,9 +1,9 @@
 import { Link, useSearch } from '@tanstack/react-router'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { ChevronRight, LayoutGrid } from 'lucide-react'
-import { StageIcon } from '@openmera/ui/components/icons/product-icons'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { StageIcon } from '@opengencanvas/ui/components/icons/product-icons'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 
 export function ToolTabs({ active }: { active: 'image' | 'video' }) {
   const search = useSearch({ strict: false })

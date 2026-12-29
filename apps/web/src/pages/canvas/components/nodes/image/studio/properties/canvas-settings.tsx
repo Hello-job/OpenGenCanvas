@@ -1,6 +1,6 @@
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import { ChevronDown } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { EXPORT_RESOLUTIONS } from '../document/canvas-presets'
 import type { EditorSession } from '../use-editor-session'
 import { usePropertyMenu } from './use-property-menu'

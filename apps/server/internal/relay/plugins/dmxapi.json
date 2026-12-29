@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "id": "dmxapi",
+  "name": "DMXAPI",
+  "baseUrl": "https://www.dmxapi.cn/v1",
+  "provider": "openai-compatible",
+  "models": [
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "GPT-4.1 mini",
+      "upstreamModel": "gpt-4.1-mini",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://models.dmxapi.cn/openai/gpt-4.1-mini/",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "GPT-4.1",
+      "upstreamModel": "gpt-4.1",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://models.dmxapi.cn/openai/gpt-4.1/",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    },
+    {
+      "templateId": "openai-compatible:chat",
+      "name": "Claude Sonnet 4.6",
+      "upstreamModel": "claude-sonnet-4-6",
+      "chatConfig": {
+        "compatibilityProfile": "generic-chat-v1",
+        "maxTokensField": "max_tokens",
+        "includeUsage": true,
+        "allowScript": true,
+        "supportsImages": true,
+        "contextWindow": 128000,
+        "maxOutputTokens": 8192,
+        "capabilitySource": "https://models.dmxapi.cn/anthropic/claude-sonnet-4-6/",
+        "allowedReasoningEfforts": [],
+        "reasoningEffort": "provider-default"
+      }
+    }
+  ]
+}

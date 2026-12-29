@@ -12,10 +12,10 @@ import {
 } from 'motion/react'
 import { useEffect, useImperativeHandle, type Ref } from 'react'
 
-import { SPRING_GLIDE, SPRING_PANEL, SPRING_PRESS } from '@openmera/ui/lib/beui/ease'
+import { SPRING_GLIDE, SPRING_PANEL, SPRING_PRESS } from '@opengencanvas/ui/lib/beui/ease'
 import { type SliderOptions, useSlider } from '@/components/video-editor/hooks/use-slider'
-import { TOUCH_GESTURE_CLASS } from '@openmera/ui/lib/beui/touch'
-import { cn } from '@openmera/ui/lib/utils'
+import { TOUCH_GESTURE_CLASS } from '@opengencanvas/ui/lib/beui/touch'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Loose enough that the bubble keeps leaning a beat after the pointer stops.
 const SPRING_TILT = { stiffness: 260, damping: 22, mass: 0.4 } as const

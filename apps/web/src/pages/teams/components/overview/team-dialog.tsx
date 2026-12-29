@@ -1,10 +1,10 @@
 import { teamsMessages } from '@/i18n/messages/teams'
 import type { ReactNode } from 'react'
-import { usePanelNavigationGuard } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { usePanelNavigationGuard } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { X } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 export function TeamDialog({
   title,
   open,

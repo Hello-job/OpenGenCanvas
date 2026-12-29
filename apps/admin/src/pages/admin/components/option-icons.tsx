@@ -12,7 +12,7 @@ import {
   UserRound,
   Film,
 } from 'lucide-react'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { ProviderIcon } from '@/components/icons/provider-icon'
 
 export function providerOptionIcon(value: string) {

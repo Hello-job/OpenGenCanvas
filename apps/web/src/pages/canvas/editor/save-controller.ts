@@ -1,4 +1,4 @@
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import * as api from '@/pages/canvas/services/canvases'
 import {
   readCanvasDraft,
@@ -12,7 +12,7 @@ import type {
   CanvasBatch,
   CanvasCollaborationSync,
 } from '@/types/canvas'
-import type { ImageTaskInput } from '@openmera/client/types/image-generation'
+import type { ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 import type { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import {
   acknowledgeCanvas,
@@ -132,7 +132,7 @@ export class CanvasSaveController {
     readonly canvasId: string,
     private update: (status: SaveStatus) => void,
   ) {
-    this.pointer = `openmera:canvas:${userId}:${canvasId}`
+    this.pointer = `opengencanvas:canvas:${userId}:${canvasId}`
   }
   private emit(value: Partial<SaveStatus>) {
     this.status = { ...this.status, ...value }
@@ -862,7 +862,7 @@ export class CanvasSaveController {
           local: snapshot,
           pending: { batch, snapshot },
         })
-        sessionStorage.setItem(`openmera:canvas:${this.userId}:${created.id}`, key)
+        sessionStorage.setItem(`opengencanvas:canvas:${this.userId}:${created.id}`, key)
         await api.saveCanvas(created.id, batch)
         await removeCanvasDraft(key).catch(() => {})
       }

@@ -1,5 +1,5 @@
 import { canvasMessages } from '@/i18n/messages/canvas'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { MediaFollowupActions } from '@/pages/agent/components/media/media-followup-actions'
 import { useId, useState } from 'react'
 import { ImageIcon, CircleAlert, Ban } from 'lucide-react'
@@ -8,7 +8,7 @@ import { ImageGeneration } from '@/components/ui/beui/image-generation'
 import { AgentImageResult } from '@/pages/agent/components/media/agent-image-result'
 import { MediaTaskProblem } from '@/pages/agent/components/media/media-task-problem'
 import { mediaSummary } from '@/pages/agent/utils/operation-presentation'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 
 export function MediaGenerationPreview({
   requests,

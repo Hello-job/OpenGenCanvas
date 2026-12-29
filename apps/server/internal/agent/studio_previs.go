@@ -3,7 +3,7 @@ package agent
 import (
 	_ "embed"
 	"fmt"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/studio"
 )
 
 // Reviewed product instructions, frozen into each new run; never a filesystem

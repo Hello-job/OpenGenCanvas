@@ -1,12 +1,12 @@
 import { Input } from '@/components/ui/beui/input'
 import { useEffect, useState, type ReactNode, type ComponentProps } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleIndicator,
   CollapsibleTrigger,
-} from '@openmera/ui/components/ui/beui/collapsible'
+} from '@opengencanvas/ui/components/ui/beui/collapsible'
 
 export function AdminField({ className, htmlFor, children, ...props }: ComponentProps<'label'>) {
   return (

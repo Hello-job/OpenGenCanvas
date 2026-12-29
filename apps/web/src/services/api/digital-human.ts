@@ -1,6 +1,6 @@
-import type { components } from '@openmera/contracts'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 
 export type DigitalHumanInput = components['schemas']['DigitalHumanInput']
 export type DigitalHumanTask = components['schemas']['DigitalHumanTask']
@@ -54,7 +54,7 @@ export async function uploadDigitalHumanAudio(scopeId: string, requestId: string
     method: 'POST',
     body: form,
     credentials: 'same-origin',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
   })
   if (!res.ok) {
     const body = await res.json().catch(() => ({ error: 'invalid_media_asset' }))

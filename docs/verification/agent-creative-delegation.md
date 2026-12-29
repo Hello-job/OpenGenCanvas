@@ -2,6 +2,8 @@
 
 日期：2026-11-20。合同见 [Agent 创作编排](../agent-orchestration.md#角色与工具)。
 
+2026-12-29 更新。角色设计和分镜可在输入齐全时并行执行。已通过隔离 PostgreSQL、River 与本机正式入口验收，见[并行协作与交接](agent-studio-live.md#并行协作与交接)。以下为 11 月的历史记录。
+
 ## 实装范围
 
 - 主 Agent 可委派 `character_design`，生成一组人物小传、关系及外貌服装设定。
@@ -21,6 +23,6 @@ code 子 Agent 沿用独立代码工程及 expectedRevision 检查。针对同�
 
 工作区已有正式 HTTP/Agent/Pi/River/PostgreSQL 集成测试源码 `apps/server/internal/httpapi/__test__/agent_creative_delegation_integration_test.go`，覆盖两类角色、来源会话隔离、同名草稿隔离及重复提交拒绝。本轮未执行测试或浏览器验收，不能据测试源码宣称运行链路通过。
 
-本机只读核对显示 Goose 最新已应用迁移为 `00073`，`00074_agent_creative_delegations.sql` 仍待应用。当前 Go API/Worker 运行 `.runtime/reference-image-pricing/openmera` 旧构建。目标环境 API、Worker、Pi runtime 与正式页面尚未针对人物设定和分镜委派启用验收。
+本机只读核对显示 Goose 最新已应用迁移为 `00073`，`00074_agent_creative_delegations.sql` 仍待应用。当前 Go API/Worker 运行 `.runtime/reference-image-pricing/opengencanvas` 旧构建。目标环境 API、Worker、Pi runtime 与正式页面尚未针对人物设定和分镜委派启用验收。
 
 尚未开放多个子 Agent 并行运行。未来若引入并行写入，需在服务端加入持久资源声明和版本冲突处理，再验收同资源竞争、部分失败、合并与取消传播。

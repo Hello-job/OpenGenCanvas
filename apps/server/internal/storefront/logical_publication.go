@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 var errExcessCoverage = errors.New("规格组合过多，请缩小前台模型范围")

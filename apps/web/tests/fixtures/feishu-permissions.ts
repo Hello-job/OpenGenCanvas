@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export const FEISHU_CAPABILITIES: components['schemas']['FeishuCapability'][] = [
   'read_docx_link',

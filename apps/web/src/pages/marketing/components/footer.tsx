@@ -4,12 +4,12 @@ import {
   CollapsibleTrigger,
   CollapsibleContent,
   useCollapsible,
-} from '@openmera/ui/components/ui/beui/collapsible'
-import { BrandLogo } from '@openmera/ui/components/brand-logo'
+} from '@opengencanvas/ui/components/ui/beui/collapsible'
+import { BrandLogo } from '@opengencanvas/ui/components/brand-logo'
 import { Cta } from '@/pages/marketing/components/primitives'
 import { containerClass, displayClass, headingClass, media } from '@/pages/marketing/content'
 import { faqs, footerGroups, marketingMessages as messages } from '@/i18n/messages/marketing'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 function DisclosureMark() {
   const { open } = useCollapsible()

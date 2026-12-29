@@ -5,10 +5,10 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func TestProcurementValidationAndPreview(t *testing.T) {

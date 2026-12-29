@@ -1,10 +1,10 @@
 import { Play } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { DirectorSceneObject } from '@/types/director'
 import { directorCharacterActions } from '@/pages/canvas/director/model-library/character-actions'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function DirectorCharacterActionTab({ character }: { character: DirectorSceneObject }) {
   const updateObject = useDirectorDeskSessionStore((state) => state.updateObject)

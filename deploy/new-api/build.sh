@@ -9,5 +9,5 @@ curl --fail --silent --show-error --location "https://codeload.github.com/Quantu
 tar -xzf "$build_dir/source.tar.gz" -C "$build_dir"
 cd "$build_dir/new-api-${version#v}"
 git apply "$root/task-quote.patch"
-echo "$version-openmera.1" > VERSION
-docker build -t "openmera-new-api:$version-1" .
+echo "$version-opengencanvas.1" > VERSION
+docker build -t "opengencanvas-new-api:$version-1" .

@@ -1,8 +1,8 @@
 import { useCallback, useRef, type FC, type PointerEvent } from 'react'
-import { Switch } from '@openmera/ui/components/ui/beui/switch'
+import { Switch } from '@opengencanvas/ui/components/ui/beui/switch'
 import { RotateCcw, X } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   mapImageAngleDragToValues,
   mapImageAngleValuesToPreview,

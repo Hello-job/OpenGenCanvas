@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import type { GatewayItem } from '@/pages/admin/metering/types'
 import { meterMessages as t } from '@/i18n/messages/metering'
 

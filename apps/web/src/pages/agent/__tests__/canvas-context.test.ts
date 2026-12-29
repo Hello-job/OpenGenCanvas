@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { builtinModels } from '@tests/fixtures/models'
 import { createCanvasContextOperation } from '@/pages/agent/components/canvas/canvas-context'
-import type { AgentMediaOptions } from '@openmera/client/types/agent'
+import type { AgentMediaOptions } from '@opengencanvas/client/types/agent'
 
 function setup() {
   const model = {

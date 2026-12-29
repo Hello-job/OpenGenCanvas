@@ -5,7 +5,7 @@ import {
   renderAgentPrompt,
   validAgentImageOrder,
 } from '@/pages/agent/utils/composer'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 export function AgentMessageBody({
   content,

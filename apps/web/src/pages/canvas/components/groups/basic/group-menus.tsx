@@ -1,7 +1,7 @@
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { useState } from 'react'
 import { CircleSlash2, Columns3, Grid2X2, Grip, RotateCcw, Rows3 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ColorWheel } from '@/components/ui/color-wheel'
 import { defaultGroupColor } from '@/pages/canvas/editor/groups/policy'
 import {
@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import type { SelectionLayout } from '@/pages/canvas/editor/selection'
 
 export function GroupColorMenu({

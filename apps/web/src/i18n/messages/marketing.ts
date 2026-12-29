@@ -1,4 +1,4 @@
-import { productTools } from '@openmera/client/lib/product-set/tools'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
 
 export const productTabs = [
   {

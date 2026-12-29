@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/studio"
 )
 
 type studioPatch struct {

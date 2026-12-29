@@ -12,7 +12,7 @@ func TestLoadRejectsInvalidConfigurationWithoutLeakingCredentials(t *testing.T) 
 			t.Fatalf("accepted invalid database configuration")
 		}
 	}
-	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/openmera")
+	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/opengencanvas")
 	t.Setenv("HTTP_ADDR", "invalid")
 	if _, err := Load(); err == nil {
 		t.Fatal("accepted malformed listen address")
@@ -25,7 +25,7 @@ func TestLoadRejectsInvalidConfigurationWithoutLeakingCredentials(t *testing.T) 
 }
 
 func TestAuthConfiguration(t *testing.T) {
-	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/openmera")
+	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/opengencanvas")
 	t.Setenv("HTTP_ADDR", "127.0.0.1:8088")
 	t.Setenv("SMTP_HOST", "")
 	t.Setenv("PUBLIC_URL", "http://public.example.com")
@@ -61,7 +61,7 @@ func TestAuthConfiguration(t *testing.T) {
 }
 
 func TestGoogleConfiguration(t *testing.T) {
-	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/openmera")
+	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/opengencanvas")
 	t.Setenv("GOOGLE_CLIENT_ID", "truncated-client.")
 	if _, err := Load(); err == nil {
 		t.Fatal("invalid Google client accepted")
@@ -79,7 +79,7 @@ func TestGoogleConfiguration(t *testing.T) {
 }
 
 func TestOutboundDNSConfiguration(t *testing.T) {
-	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/openmera")
+	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/opengencanvas")
 	t.Setenv("OUTBOUND_DNS_URL", "https://127.0.0.1/dns-query")
 	if _, e := Load(); e == nil {
 		t.Fatal("private DNS endpoint accepted")
@@ -92,7 +92,7 @@ func TestOutboundDNSConfiguration(t *testing.T) {
 }
 
 func TestFeishuConfiguration(t *testing.T) {
-	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/openmera")
+	t.Setenv("DATABASE_URL", "postgres://user:secret@localhost/opengencanvas")
 	t.Setenv("HTTP_ADDR", "127.0.0.1:8088")
 	t.Setenv("PUBLIC_URL", "https://example.com")
 	t.Setenv("FEISHU_APP_ID", "cli_example")

@@ -332,7 +332,7 @@ P1 需验证“flush 等待期间继续输入”的边界：执行输入必须�
 
 S01–S04 已有重要 mock 用例，继续保留；它们不能替代 S05–S07 浏览器与 D01–D03 数据库验收。
 
-现有 `canvases_integration_test.go` 是辅助函数 `exerciseCanvasPersistence`，由 `TestImageGenerationIntegration` 调用，不存在一个可以凭名称直接运行的 `TestCanvasIntegration`。实施验证应使用实际入口，并为数据库配置独立的 `TEST_DATABASE_URL`，符合现有 `/openmera_auth_test_` 名称保护。没有该变量会 skip，必须报告。
+现有 `canvases_integration_test.go` 是辅助函数 `exerciseCanvasPersistence`，由 `TestImageGenerationIntegration` 调用，不存在一个可以凭名称直接运行的 `TestCanvasIntegration`。实施验证应使用实际入口，并为数据库配置独立的 `TEST_DATABASE_URL`，符合现有 `/opengencanvas_auth_test_` 名称保护。没有该变量会 skip，必须报告。
 
 ### 9.3 正式浏览器交互
 

@@ -15,7 +15,7 @@
 
 ## 正式路由、真实数据库与网络恢复
 
-前端 3031，Go fixture 18191，真实数据库 `openmera_auth_test_agent_recovery_ui_20261028_1`，正式 `/canvas/a6e00000-0000-4000-8000-000000000001`。供应商 transport 为模拟；浏览器只模拟 POST 前断网/延迟，没有替换保存或接受响应。
+前端 3031，Go fixture 18191，真实数据库 `opengencanvas_auth_test_agent_recovery_ui_20261028_1`，正式 `/canvas/a6e00000-0000-4000-8000-000000000001`。供应商 transport 为模拟；浏览器只模拟 POST 前断网/延迟，没有替换保存或接受响应。
 
 - 延迟 POST 2 秒，期间收起、重开浮窗。请求 `8ba22836-36bb-40f5-8f74-f7b7af42c4a6` 只有一次 POST、0 次恢复查询，无旧警告，成功后 pending 缓存清理。真实 PG：succeeded，运行 1 条、River 作业 1 条。
 - POST 到达服务器前模拟断网，刷新并打开浮窗：没有橙色误报，显示简短中性恢复状态，不自动 POST。显式“检查并重试”先查询 404，然后提交原请求。请求 `ceb1ab26-9f1d-4af8-b15a-87f18ad2b6c6` 的原始与重试请求体 SHA-256 完全相同（`587f7e216cf43a1690db096763191a74f2fcccd42c292e3af600d30ab6a8d04e`），只发一次实际 POST，完成后提示及缓存清理。PG：succeeded，运行/队列各 1 条。

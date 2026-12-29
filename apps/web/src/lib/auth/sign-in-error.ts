@@ -1,5 +1,5 @@
-import { loginReturnTo, webHref } from '@openmera/client/lib/auth/login-redirect'
-import { APIError } from '@openmera/client/services/api/auth'
+import { loginReturnTo, webHref } from '@opengencanvas/client/lib/auth/login-redirect'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 
 export function signInError(cause: unknown, operation: string) {
   if (cause instanceof APIError && cause.code === 'forbidden') {

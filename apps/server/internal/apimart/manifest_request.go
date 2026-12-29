@@ -16,7 +16,7 @@ import (
 	"slices"
 	"strings"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 const (

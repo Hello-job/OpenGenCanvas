@@ -11,8 +11,8 @@ import {
   useState,
   type ComponentProps,
 } from 'react'
-import { EASE_OUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 type Variant = 'pill' | 'underline' | 'segment'
 

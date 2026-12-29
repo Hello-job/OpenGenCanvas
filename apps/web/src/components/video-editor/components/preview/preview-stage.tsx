@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { videoBounds } from '../../utils/preview-geometry'
 import { editTextBounds } from '../../rendering/draw-text'
 import { useI18n } from '../../video-editor-context'

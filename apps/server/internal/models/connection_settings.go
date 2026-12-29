@@ -100,7 +100,9 @@ func validConnectionEdit(row Connection, target string, in ConnectionInput) bool
 }
 func reservedHeader(name string) bool {
 	switch name {
-	case "authorization", "proxy-authorization", "host", "content-type", "content-length", "connection", "transfer-encoding", "upgrade", "cookie", "set-cookie", "trailer", "te", "x-openmera-request", "forwarded":
+	case "authorization", "proxy-authorization", "host", "content-type", "content-length", "connection",
+		"transfer-encoding", "upgrade", "cookie", "set-cookie", "trailer", "te",
+		"x-opengencanvas-request", "forwarded":
 		return true
 	}
 	return strings.HasPrefix(name, "x-forwarded-")

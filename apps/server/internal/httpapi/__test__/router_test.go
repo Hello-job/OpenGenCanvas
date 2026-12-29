@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/httpapi"
+	"opengencanvas.local/server/internal/httpapi"
 )
 
 func TestHealthAndFailClosedRoutes(t *testing.T) {
@@ -46,7 +46,7 @@ func TestRecoveryDoesNotLogCredentials(t *testing.T) {
 	r := httpapi.New(func(context.Context) error { return nil }, slog.New(slog.NewJSONHandler(&output, nil)))
 	r.GET("/panic", func(c *gin.Context) { panic("private-password") })
 	req := httptest.NewRequest("GET", "/panic", nil)
-	req.Header.Set("Cookie", "openmera_session=private-cookie")
+	req.Header.Set("Cookie", "opengencanvas_session=private-cookie")
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, req)
 	if w.Code != 500 || strings.Contains(output.String(), "private-") || strings.Contains(w.Body.String(), "private-") {

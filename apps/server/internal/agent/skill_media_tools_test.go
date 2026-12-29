@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/skillruntime"
 )
 
 func TestSkillMediaArguments(t *testing.T) {
@@ -44,7 +44,7 @@ func TestSkillOfflineMediaAndDependencies(t *testing.T) {
 	if os.Getenv("TEST_SKILL_RUNTIME") != "1" {
 		t.Skip("TEST_SKILL_RUNTIME required")
 	}
-	sandbox := skillruntime.Sandbox{Docker: "docker", Image: "openmera-skill-runtime:web-v2"}
+	sandbox := skillruntime.Sandbox{Docker: "docker", Image: "opengencanvas-skill-runtime:web-v2"}
 	features, err := sandbox.Capabilities(context.Background())
 	if err != nil || features["speechRecognition"] != true {
 		t.Fatal(features, err)

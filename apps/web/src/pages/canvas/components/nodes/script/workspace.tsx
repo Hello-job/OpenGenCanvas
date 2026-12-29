@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { ArrowLeft, Download, Film, Plus, X, MoreHorizontal, Copy, Trash2 } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import {
   ScriptPromptDraftContext,
   useScriptPromptDrafts,
@@ -23,7 +23,7 @@ import { CanvasScriptTable } from './canvas-table'
 import { ScriptAssets } from './assets'
 import { ScriptShots } from './shots'
 import { scriptRowColors } from '@/constants/canvas/script'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { ScriptPromptBatchControl } from './prompt-batch-control'
 import { ScriptAssetBatch } from './asset-batch'
 import { ScriptTaskStatus } from './generation-panel'

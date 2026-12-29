@@ -23,20 +23,21 @@ build-web:
 build-admin:
 	pnpm build:admin
 api:
-	pnpm --filter @openmera/agent-runtime build
-	cd apps/server && AGENT_RUNTIME_PATH="$${AGENT_RUNTIME_PATH:-../agent-runtime/dist/index.js}" go run ./cmd/openmera serve
+	pnpm --filter @opengencanvas/agent-runtime build
+	cd apps/server && OPENGENCANVAS_RELAY_PLUGIN_DIR="$${OPENGENCANVAS_RELAY_PLUGIN_DIR:-../../relay-plugins}" \
+		AGENT_RUNTIME_PATH="$${AGENT_RUNTIME_PATH:-../agent-runtime/dist/index.js}" go run ./cmd/opengencanvas serve
 build:
 	pnpm build
 	mkdir -p .runtime
-	cd apps/server && go build -o ../../.runtime/openmera ./cmd/openmera
+	cd apps/server && go build -o ../../.runtime/opengencanvas ./cmd/opengencanvas
 agent-cli:
 	mkdir -p .runtime
-	cd apps/server && go build -o ../../.runtime/openmera-agent ./cmd/openmera-agent
+	cd apps/server && go build -o ../../.runtime/opengencanvas-agent ./cmd/opengencanvas-agent
 install-agent-cli: agent-cli
 	mkdir -p "$(AGENT_CLI_BIN_DIR)"
-	install -m 755 .runtime/openmera-agent "$(AGENT_CLI_BIN_DIR)/openmera-agent"
+	install -m 755 .runtime/opengencanvas-agent "$(AGENT_CLI_BIN_DIR)/opengencanvas-agent"
 studio-sandbox:
-	docker build -f apps/scene-runtime/Dockerfile -t openmera-scene-runtime:local .
+	docker build -f apps/scene-runtime/Dockerfile -t opengencanvas-scene-runtime:local .
 test:
 	pnpm test
 	cd apps/server && go test ./... ./internal/httpapi/__test__
@@ -64,9 +65,9 @@ db-local:
 db-stop:
 	bash scripts/local-db.sh stop
 migrate:
-	cd apps/server && go run ./cmd/openmera migrate
+	cd apps/server && go run ./cmd/opengencanvas migrate
 smoke:
-	cd apps/server && go run ./cmd/openmera smoke
+	cd apps/server && go run ./cmd/opengencanvas smoke
 test-integration:
 	cd apps/server && TEST_DATABASE_URL="$$DATABASE_URL" go test ./internal/jobs -run TestRiver -count=1 -v
 generate:
@@ -77,9 +78,9 @@ compose-down:
 	docker compose down
 
 admin-init:
-	cd apps/server && go run ./cmd/openmera admin init --email "$$ADMIN_EMAIL"
+	cd apps/server && go run ./cmd/opengencanvas admin init --email "$$ADMIN_EMAIL"
 admin-recover:
-	cd apps/server && go run ./cmd/openmera admin recover --email "$$ADMIN_EMAIL"
+	cd apps/server && go run ./cmd/opengencanvas admin recover --email "$$ADMIN_EMAIL"
 test-auth:
 	python3 tests/integration/test-auth.py
 
@@ -108,14 +109,14 @@ test-canvas-collaboration:
 	python3 tests/integration/test-canvas-collaboration.py
 
 skill-sandbox:
-	docker build -t openmera-skill-runtime:local apps/skill-runtime
+	docker build -t opengencanvas-skill-runtime:local apps/skill-runtime
 
 .PHONY: new-api-up new-api-models
 new-api-up: env
 	docker compose up -d --wait new-api
 
 new-api-models:
-	cd apps/server && go run ./cmd/openmera gateway-models
+	cd apps/server && go run ./cmd/opengencanvas gateway-models
 
 .PHONY: recharge-sandbox gateway-sandbox
 gateway-sandbox: env
@@ -123,3 +124,31 @@ gateway-sandbox: env
 
 recharge-sandbox: env
 	python3 scripts/recharge-sandbox.py
+
+.PHONY: test-infrastructure
+test-infrastructure:
+	pnpm --filter @opengencanvas/agent-runtime build
+	python3 tests/integration/test-infrastructure.py
+
+SPLIT_COMPOSE = docker compose -f compose.yaml -f compose.workers.yaml
+OBSERVED_COMPOSE = $(SPLIT_COMPOSE) -f compose.monitoring.yaml
+
+.PHONY: compose-split compose-split-down compose-observed compose-observed-down check-monitoring
+compose-split: env
+	$(SPLIT_COMPOSE) up -d --build
+compose-split-down:
+	$(SPLIT_COMPOSE) down
+compose-observed: env
+	$(OBSERVED_COMPOSE) up -d --build
+compose-observed-down:
+	$(OBSERVED_COMPOSE) down
+check-monitoring:
+	$(OBSERVED_COMPOSE) config --quiet
+	docker run --rm -v "$(CURDIR)/deploy/monitoring:/rules:ro" -w /rules --entrypoint /bin/promtool prom/prometheus:v3.5.0 check config prometheus.yml
+	docker run --rm -v "$(CURDIR)/deploy/monitoring:/rules:ro" -w /rules --entrypoint /bin/promtool prom/prometheus:v3.5.0 test rules alerts.test.yml
+	docker run --rm -v "$(CURDIR)/deploy/monitoring:/rules:ro" --entrypoint /bin/amtool prom/alertmanager:v0.28.1 check-config /rules/alertmanager.yml
+	docker run --rm -v "$(CURDIR)/deploy/monitoring:/rules:ro" otel/opentelemetry-collector-contrib:0.130.0 validate --config=/rules/collector.yml
+
+.PHONY: test-monitoring
+test-monitoring:
+	python3 tests/integration/test-monitoring.py

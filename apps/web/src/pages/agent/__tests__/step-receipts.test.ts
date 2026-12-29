@@ -6,7 +6,7 @@ import {
 } from '@/pages/agent/utils/operation-presentation'
 import { agentFeed } from '@/pages/agent/utils/feed'
 import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 describe('Agent step receipts', () => {
   it('groups real reasoning separately and keeps replay stable', () => {

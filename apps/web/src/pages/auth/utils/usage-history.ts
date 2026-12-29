@@ -1,4 +1,4 @@
-import type { operations } from '@openmera/contracts'
+import type { operations } from '@opengencanvas/contracts'
 
 type Usage = operations['agentUsage']['responses'][200]['content']['application/json']
 type UsageDay = Usage['days'][number]

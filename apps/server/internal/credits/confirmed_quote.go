@@ -2,7 +2,7 @@ package credits
 
 import (
 	"errors"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 	"time"
 
 	"gorm.io/gorm"

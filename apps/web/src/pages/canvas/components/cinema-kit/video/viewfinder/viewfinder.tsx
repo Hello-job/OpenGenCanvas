@@ -10,8 +10,8 @@ import {
   Video,
   X,
 } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { useTheme } from '@openmera/ui/hooks/use-theme'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { useTheme } from '@opengencanvas/ui/hooks/use-theme'
 import { videoCinemaMessages as m } from '@/i18n/messages/video-cinema'
 import type {
   CinemaLook,

@@ -18,7 +18,7 @@ import { Scan, X } from 'lucide-react'
 
 import { EditBusyOverlay } from './edit-busy-overlay'
 import { VideoEditorFeedback } from './video-editor-feedback'
-import { TooltipProvider } from '@openmera/ui/components/ui/beui/tooltip'
+import { TooltipProvider } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { TextPreviewContext, ClipActionsContext, useI18n } from '../../video-editor-context'
 import { ProjectSettings } from './project-settings'
 import { selectedMedia, updateMediaClips } from '../../utils/media-edits'
@@ -67,7 +67,7 @@ import type {
   VideoEditDocument,
   VideoEditorProps,
 } from '../../types'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import './video-editor.css'
 
 type PreviewText = (clip?: TextClip, field?: string) => void

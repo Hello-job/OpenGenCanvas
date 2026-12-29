@@ -1,6 +1,6 @@
 import { CameraControlsHelp } from './components/camera/camera-frame-tools'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   useCallback,
   useContext,
@@ -12,11 +12,11 @@ import {
   type ReactNode,
 } from 'react'
 import { Box, CircleHelp, CloudCheck, X } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { useStore } from 'zustand'
 import { useProgress } from '@react-three/drei'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useCanvasEditor, PersistenceContext } from '@/pages/canvas/components/context'
 import { DirectorDeskShell } from './components/workspace/shell'
 import { DirectorViewport } from '@/pages/canvas/director/components/viewport/viewport'
@@ -36,7 +36,7 @@ import { useDirectorVideoExport } from '@/pages/canvas/director/hooks/use-video-
 import { getCanvasMediaUpload, uploadCanvasMedia } from '@/services/api/media-assets'
 import { normalizeVideo } from '@/lib/media/video/engine'
 import { imageResultPosition } from '@/pages/canvas/editor/image/result-position'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import type { MediaUploadInput, MediaAsset } from '@/types/media'
 import type { DirectorCameraShot } from '@/types/director'

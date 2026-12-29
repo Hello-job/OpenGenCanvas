@@ -8,7 +8,7 @@ import {
   StageIcon,
   GroupIcon,
   StoryboardIcon,
-} from '@openmera/ui/components/icons/product-icons'
+} from '@opengencanvas/ui/components/icons/product-icons'
 
 const nodeIcons: Record<string, typeof ImageIcon> = {
   image: ImageIcon,

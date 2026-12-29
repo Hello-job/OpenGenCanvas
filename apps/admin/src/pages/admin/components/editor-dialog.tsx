@@ -1,10 +1,10 @@
 import { adminMessages as messages } from '@/i18n/messages/admin'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useState, type ReactNode, type ComponentProps } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { useBlocker } from '@tanstack/react-router'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 import { X } from 'lucide-react'
 
 export function EditorCancel({ disabled }: { disabled?: boolean }) {

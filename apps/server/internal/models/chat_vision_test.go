@@ -3,7 +3,7 @@ package models
 import (
 	"testing"
 
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func TestNativeVideoRequiresProfileLimitAndEvidence(t *testing.T) {

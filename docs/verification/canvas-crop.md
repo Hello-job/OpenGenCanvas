@@ -33,7 +33,7 @@
 
 ## 浏览器运行验证
 
-使用 `agent-browser` 独立会话 `openmera-crop`、前端正式 `/canvas/:id` 路由、隔离 Go/PG/River/本地存储。模拟上游只用于准备一张原图；裁剪上传、鉴权与保存使用真实服务，没有模拟保存响应。
+使用 `agent-browser` 独立会话 `opengencanvas-crop`、前端正式 `/canvas/:id` 路由、隔离 Go/PG/River/本地存储。模拟上游只用于准备一张原图；裁剪上传、鉴权与保存使用真实服务，没有模拟保存响应。
 
 - 100 节点画布：比例选择、键盘移动/缩放期间 React Fiber 提交记录中 CanvasEditor、CanvasNodeView、ImageNode、VideoNode 均为 0 次。
 - 101 节点画布：24 步真实鼠标拖动中上述组件仍为 0 次；页面编排 CanvasWorkspace 有 2 次提交（页面查询/保存状态生命周期），不存在节点组件整体更新。裁剪几何状态不写文档。

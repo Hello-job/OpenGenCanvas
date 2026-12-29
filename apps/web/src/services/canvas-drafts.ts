@@ -1,3 +1,4 @@
+import { openDraftDatabase } from './draft-database'
 import type { CanvasBatch, CanvasSnapshot } from '@/types/canvas'
 export type CanvasJournal = {
   version: 1
@@ -18,23 +19,18 @@ export type CanvasJournal = {
 let connection: Promise<IDBDatabase> | undefined
 function database() {
   if (!connection)
-    connection = new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open('openmera-canvas', 1)
-      request.onupgradeneeded = () => request.result.createObjectStore('drafts', { keyPath: 'key' })
-      request.onerror = () => reject(new Error('本地草稿无法打开'))
-      request.onblocked = () => reject(new Error('本地草稿被其他页面占用'))
-      request.onsuccess = () => {
-        const db = request.result
+    connection = openDraftDatabase('canvas')
+      .then((db) => {
         db.onversionchange = () => {
           db.close()
           connection = undefined
         }
-        resolve(db)
-      }
-    }).catch((error: unknown) => {
-      connection = undefined
-      throw error
-    })
+        return db
+      })
+      .catch((error: unknown) => {
+        connection = undefined
+        throw error
+      })
   return connection
 }
 export async function readCanvasDraft(key: string): Promise<CanvasJournal | undefined> {

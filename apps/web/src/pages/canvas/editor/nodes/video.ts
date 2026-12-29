@@ -1,5 +1,5 @@
 import { isTimelineNode, timelineNodeSize } from '../video/timeline-node'
-import { previewSize } from '@openmera/client/lib/models/parameters'
+import { previewSize } from '@opengencanvas/client/lib/models/parameters'
 import type { NodePolicy } from './policy'
 import { readDraft, restoreDraft, serializeDraft, isRecord } from './draft-data'
 

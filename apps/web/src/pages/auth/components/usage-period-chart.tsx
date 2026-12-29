@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { cn } from '@openmera/ui/lib/utils'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { UsageWeek } from '@/pages/auth/utils/usage-history'
 
 const monthFormat = new Intl.DateTimeFormat('zh-CN', { timeZone: 'UTC', month: 'short' })

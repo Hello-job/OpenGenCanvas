@@ -5,10 +5,10 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import { type ReactNode, useEffect, useLayoutEffect, useState } from 'react'
 
-import { SPRING_GLIDE } from '@openmera/ui/lib/beui/ease'
+import { SPRING_GLIDE } from '@opengencanvas/ui/lib/beui/ease'
 import { type SliderOptions, useSlider } from '@/hooks/beui/use-slider'
-import { TOUCH_GESTURE_CLASS } from '@openmera/ui/lib/beui/touch'
-import { cn } from '@openmera/ui/lib/utils'
+import { TOUCH_GESTURE_CLASS } from '@opengencanvas/ui/lib/beui/touch'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Bouncy grab feedback for the thumb scale only.
 const SPRING_BOUNCY = { type: 'spring', stiffness: 500, damping: 14, mass: 0.7 } as const

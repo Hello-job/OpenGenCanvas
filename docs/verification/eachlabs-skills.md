@@ -46,7 +46,7 @@ go test ./internal/httpapi/__test__ -run '^TestCreativeSkillsIntegration$' -coun
 浏览器实测技能列表只有 85 项，搜索“包装设计”无匹配；该前端代理到 `127.0.0.1:8089`，
 对应 Go 进程仍运行于新增技能之前的二进制。
 
-已构建 `.runtime/openmera-eachlabs-skills-local`，确认当前数据库无 running River 作业或 running/queued
+已构建 `.runtime/opengencanvas-eachlabs-skills-local`，确认当前数据库无 running River 作业或 running/queued
 Agent 运行后，保留原进程环境、数据库、加密密钥、工作目录与运行时路径，优雅更新 8089 服务。
 使用正式 `/api/v1/system/status` 确认 ready；没有执行迁移或改变模型配置。
 

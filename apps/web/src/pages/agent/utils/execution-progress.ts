@@ -9,7 +9,7 @@ import type {
   AgentRunDetail,
   AgentMediaRequest,
   AgentCanvasOperation,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 
 export type ExecutionState = 'completed' | 'running' | 'waiting' | 'attention' | 'cancelled'
 export type ExecutionRow = {

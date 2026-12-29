@@ -25,12 +25,11 @@ export function VideoEditor({ node }: { node: CanvasNode }) {
       video
       responsive
     >
-      {(expanded, windowAction, cinemaAction, showTools) => (
+      {(expanded, windowAction, cinemaAction) => (
         <>
           <PromptInput
             node={node}
             expanded={expanded}
-            toolsOpen={showTools}
             beforeReferences={<VideoModeStatus node={node} inputs={inputs} />}
             placeholder={canvasMessages.videoPrompt.placeholder}
             referenceActions={

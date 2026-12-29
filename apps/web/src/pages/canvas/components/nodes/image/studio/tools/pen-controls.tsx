@@ -1,8 +1,8 @@
 import { Fragment, type PointerEvent } from 'react'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { EditorSession } from '../use-editor-session'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 
 export function PenControls({
   doc,

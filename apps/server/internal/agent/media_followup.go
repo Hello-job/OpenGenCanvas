@@ -27,7 +27,7 @@ func (s *Service) mediaFollowupSource(tx *gorm.DB, user, session string, options
 	if s.Media == nil || source.GenerationTaskID == nil || source.Status != "approved" {
 		return nil, ErrConflict
 	}
-	task, err := s.Media.Get(tx.Statement.Context, user, *source.GenerationTaskID)
+	task, err := s.Media.GetTx(tx, user, *source.GenerationTaskID)
 	if err != nil {
 		return nil, err
 	}

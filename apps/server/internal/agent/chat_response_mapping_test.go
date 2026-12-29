@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestMappedChatResponse(t *testing.T) {

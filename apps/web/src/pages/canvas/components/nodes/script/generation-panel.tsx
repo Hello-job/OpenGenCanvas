@@ -1,11 +1,11 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
 import {
   modelChoices,
   selectModel,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+} from '@opengencanvas/client/lib/models/parameters'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { useRef, useState } from 'react'
 import { scriptInputMention } from '@/pages/canvas/editor/script/inputs'
 import {
@@ -19,27 +19,27 @@ import {
   Minimize2,
   Languages,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { ConfirmationDialog } from '@openmera/ui/components/ui/confirmation-dialog'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { ConfirmationDialog } from '@opengencanvas/ui/components/ui/confirmation-dialog'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { ScriptOutputOptions } from './output-options'
 import { scriptOutputEligibility } from '@/pages/canvas/editor/script/output-options'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { ModelControls } from '@/pages/canvas/components/model-controls'
 import { agentRunActive, agentStatus } from '@/pages/agent'
 import type { ScriptNodeController } from '@/pages/canvas/hooks/use-script-node'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { scriptFieldClass } from '@/constants/canvas/script'
 import { ScriptInputs } from './script-inputs'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function ScriptTaskStatus({ controller: c }: { controller: ScriptNodeController }) {
   const run = c.ai.detail.data?.run

@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: OpenGenCanvas
+    type: file
+    options:
+      path: /var/lib/ogc-dashboards

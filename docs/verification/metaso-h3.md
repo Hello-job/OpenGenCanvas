@@ -10,7 +10,7 @@
 
 - `pnpm contracts`：OpenAPI provider 枚举新增 metaso，TypeScript 契约重新生成；保留工作区原有契约改动。
 - Oxfmt / Oxlint：只检查本次三个前端改动文件，通过。
-- `pnpm --filter @openmera/web typecheck`：通过。
+- `pnpm --filter @opengencanvas/web typecheck`：通过。
 - `pnpm go:lint`：通过，未扩展历史基线。
 - `go test ./internal/apimart ./internal/models ./internal/generation`：通过。
 - `go vet ./internal/apimart ./internal/models ./internal/generation ./internal/httpapi/__test__`：通过。
@@ -22,7 +22,7 @@
 
 ## 真实 PostgreSQL、River 与本地磁盘（上游模拟）
 
-`TestMetasoH3Integration` 在临时 `openmera_auth_test_*` 数据库运行，使用正式导出的 HTTP 路由。
+`TestMetasoH3Integration` 在临时 `opengencanvas_auth_test_*` 数据库运行，使用正式导出的 HTTP 路由。
 验证 Goose 00052 约束、加密凭据保存、公开目录不泄露连接、普通用户不能改配置或测试连接、
 配置版本冲突、保存与只读连接测试不生成、2K 长视频拒绝且不留任务、requestId 幂等且仅一个 River 作业、
 任务与视频素材归属、连接停用阻止新任务、已接受任务继续使用原密钥快照、MP4 归档成功、未知提交不重发。

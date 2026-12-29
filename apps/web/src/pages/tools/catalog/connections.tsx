@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, Copy } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { agentClients, type AgentClientId } from '@/pages/connections/agent-clients'
 import { agentSetup, mcpResource } from '@/pages/connections/handoff'
 import { useAgentConnections } from '@/pages/connections/hooks/use-agent-connections'
@@ -18,9 +18,9 @@ function instructions(target: Target, url?: string) {
       content: [
         'make install-agent-cli',
         'export PATH="$HOME/.local/bin:$PATH"',
-        "export OPENMERA_URL='" + origin + "'",
-        'openmera-agent login',
-        'openmera-agent models',
+        "export OPENGENCANVAS_URL='" + origin + "'",
+        'opengencanvas-agent login',
+        'opengencanvas-agent models',
       ].join('\n'),
     }
   } catch {

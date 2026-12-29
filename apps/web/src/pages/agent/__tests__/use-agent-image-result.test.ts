@@ -9,7 +9,7 @@ import {
 } from '@/pages/canvas/components/context'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
 import { useAgentImageResult } from '@/pages/agent/hooks/use-agent-image-result'
 
 const request = {

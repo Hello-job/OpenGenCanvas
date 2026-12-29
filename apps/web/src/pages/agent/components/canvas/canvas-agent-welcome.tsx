@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { ArrowRight, Clapperboard, Lightbulb, Palette, Repeat2, Sparkles } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { AgentOrb } from '@/pages/agent/components/workspace/agent-orb'
 
-import { studioSkills } from '@openmera/client/lib/creative-studios'
+import { studioSkills } from '@opengencanvas/client/lib/creative-studios'
 
 const suggestions = [
   [

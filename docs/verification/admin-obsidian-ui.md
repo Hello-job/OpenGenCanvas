@@ -7,7 +7,7 @@
 ## 静态检查与构建
 
 - 相关 6 个 TSX 文件 Oxfmt 与 Oxlint（deny-warnings、失效禁用注释检查）通过；admin 包依赖文件已格式化。
-- `pnpm --filter @openmera/admin typecheck` 通过。
+- `pnpm --filter @opengencanvas/admin typecheck` 通过。
 - 现有 admin 测试 2 文件、5 项通过（表单选择器和用户确认流程）。没有把这些测试当作供应商保存验收。
 - 独立 admin 生产构建通过。首次浏览器检查修正搜索框宽度、PNG 滤镜、列表滚动和详情返回状态后，重新检查受影响代码并构建；未运行全仓库 check、Web 构建或 Go 全量回归。
 - React 复核：路由状态驱动选中项、列表只渲染当前 20 项、MotionValue 承载悬停位置、事件注册配对清理；复用已有查询去重与保存流程，没有新增数据 waterfall 或通用组件套件。

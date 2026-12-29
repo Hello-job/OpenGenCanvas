@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useRef } from 'react'
-import { isHoveringPointer } from '@openmera/ui/lib/beui/touch'
+import { isHoveringPointer } from '@opengencanvas/ui/lib/beui/touch'
 
 interface BoundaryEvent {
   pointerId: number

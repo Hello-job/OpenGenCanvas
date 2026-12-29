@@ -1,7 +1,7 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { listImageToolTasks } from '@/lib/image-tool/services/image-tool'
 import { listMediaAssets } from '@/services/api/media-assets'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 export function useImageReferenceLibrary(
   userId: string,

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 // ModelMetadata is read-only account discovery. Neither the category nor schema is permission

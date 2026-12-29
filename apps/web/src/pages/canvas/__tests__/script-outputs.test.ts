@@ -9,7 +9,7 @@ import { prepareScriptAssets, scriptOutputGraph } from '@/pages/canvas/editor/sc
 import { cloneGraph } from '@/pages/canvas/editor/selection'
 import { pruneMembers, replaceGroupMembers } from '@/pages/canvas/editor/groups/membership'
 import { builtinModels } from '@tests/fixtures/models'
-import { selectModel } from '@openmera/client/lib/models/parameters'
+import { selectModel } from '@opengencanvas/client/lib/models/parameters'
 
 function fixture() {
   const doc = createScriptDocument()

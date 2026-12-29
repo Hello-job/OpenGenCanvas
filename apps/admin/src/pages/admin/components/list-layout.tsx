@@ -1,10 +1,10 @@
 import { adminMessages as messages } from '@/i18n/messages/admin'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import type { ComponentProps, ReactNode } from 'react'
 import { Inbox, RefreshCw, Search, type LucideIcon } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { TableScrollRegion } from '@openmera/ui/components/ui/table-scroll-region'
-import { cn } from '@openmera/ui/lib/utils'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { TableScrollRegion } from '@opengencanvas/ui/components/ui/table-scroll-region'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { Input } from '@/components/ui/beui/input'
 import {
   Table,

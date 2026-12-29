@@ -19,11 +19,11 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/connectors"
-	"openmera.local/server/internal/httpapi"
-	connectorsapi "openmera.local/server/internal/httpapi/connectors"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/httpapi"
+	connectorsapi "opengencanvas.local/server/internal/httpapi/connectors"
 )
 
 func verifyAgentCLI(
@@ -385,7 +385,7 @@ func verifyStreamAccess(t *testing.T, origin, requestID, cookie, ownerConfig, ot
 func agentCLICommand(ctx context.Context, binary, origin, config string) func(...string) *exec.Cmd {
 	return func(args ...string) *exec.Cmd {
 		cmd := exec.CommandContext(ctx, binary, args...)
-		cmd.Env = append(os.Environ(), "OPENMERA_URL="+origin, "OPENMERA_AGENT_CONFIG_DIR="+config)
+		cmd.Env = append(os.Environ(), "OPENGENCANVAS_URL="+origin, "OPENGENCANVAS_AGENT_CONFIG_DIR="+config)
 		return cmd
 	}
 }
@@ -433,7 +433,7 @@ func loginAgentCLI(t *testing.T, cmd *exec.Cmd, origin, cookie string) {
 		t.Fatal(e)
 	}
 	req.Header.Set("Origin", origin)
-	req.Header.Set("X-OpenMera-Request", "1")
+	req.Header.Set("X-OpenGenCanvas-Request", "1")
 	req.Header.Set("Content-Type", "application/json")
 	req.AddCookie(&http.Cookie{Name: sessionCookie, Value: cookie})
 	consent, e := client.Do(req)
@@ -485,7 +485,7 @@ func callAgentCLI(t *testing.T, cmd *exec.Cmd, input, wantError string) ([]byte,
 	out, e := cmd.Output()
 	if wantError == "" && e != nil ||
 		wantError != "" && (e == nil || !strings.Contains(diagnostics.String(), wantError)) {
-		t.Fatalf("openmera-agent %v: want error %q, got %v\n%s", cmd.Args[1:], wantError, e, diagnostics.String())
+		t.Fatalf("opengencanvas-agent %v: want error %q, got %v\n%s", cmd.Args[1:], wantError, e, diagnostics.String())
 	}
 	return out, diagnostics.String()
 }

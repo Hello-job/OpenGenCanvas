@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func directorTaskFixture(t *testing.T) *directorSnapshot {

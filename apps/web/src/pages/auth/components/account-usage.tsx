@@ -1,6 +1,6 @@
 import { billing } from '@/i18n/messages/billing'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useState } from 'react'
 import { useAgentUsage } from '@/pages/auth/hooks/use-agent-usage'
 import {
@@ -10,11 +10,11 @@ import {
   type UsageWeek,
 } from '@/pages/auth/utils/usage-history'
 import { UsagePeriodChart } from '@/pages/auth/components/usage-period-chart'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { HeatCalendar } from '@openmera/ui/components/ui/beui/heat-calendar'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { HeatCalendar } from '@opengencanvas/ui/components/ui/beui/heat-calendar'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const numberFormat = new Intl.NumberFormat('zh-CN')
 const compactTokenFormat = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 })

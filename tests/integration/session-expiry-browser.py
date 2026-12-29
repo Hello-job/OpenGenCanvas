@@ -30,7 +30,7 @@ def verify():
         def logout():
             response = context.request.post(
                 base + '/api/v1/auth/logout', data={},
-                headers={'Origin': base, 'X-OpenMera-Request': '1'},
+                headers={'Origin': base, 'X-OpenGenCanvas-Request': '1'},
             )
             assert response.status == 204
 

@@ -1,4 +1,4 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useState } from 'react'
 import {
   AudioLines,
@@ -12,16 +12,16 @@ import {
   SquarePlus,
   X,
 } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button, ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button, ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
 import { taskErrorMessage, taskLabel } from '@/pages/canvas/editor/image/generation'
-import { billingLabel } from '@openmera/client/lib/credits/execution'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import { billingLabel } from '@opengencanvas/client/lib/credits/execution'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 
 export function GenerationHistoryDetail({
   task,

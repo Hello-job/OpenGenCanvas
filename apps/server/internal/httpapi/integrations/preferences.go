@@ -5,9 +5,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/integrations/feishu"
 )
 
 func registerPreferences(api *gin.RouterGroup, service *feishu.Service) {

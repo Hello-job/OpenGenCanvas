@@ -3,7 +3,7 @@ package connectormcp
 
 import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"openmera.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/connectors"
 )
 
 const serverInstructions = "Delegate creative tasks to OpenGenCanvas Agent. " +

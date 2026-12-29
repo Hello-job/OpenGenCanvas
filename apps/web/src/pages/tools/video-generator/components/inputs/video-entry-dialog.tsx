@@ -1,17 +1,17 @@
 import { useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useAnimatedSidebar } from '@/components/ui/beui/animated-sidebar'
-import { videoExampleFile, videoExamples } from '@openmera/client/lib/video-examples'
+import { videoExampleFile, videoExamples } from '@opengencanvas/client/lib/video-examples'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 import type { useVideoInput } from '@/lib/media/hooks/use-video-input'
 import type { VideoAsset } from '@/types/video-tool'
 import { VideoInput } from '@/components/media/references/video-input'
 import { ToolCatalog } from '@/pages/tools/catalog'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 export function VideoEntryDialog({
   title,
   cover,

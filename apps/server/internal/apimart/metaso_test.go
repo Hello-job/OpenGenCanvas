@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func metasoTemplate(t *testing.T) (models.Template, map[string]any) {

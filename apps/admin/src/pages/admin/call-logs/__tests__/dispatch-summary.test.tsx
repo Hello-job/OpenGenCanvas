@@ -1,10 +1,10 @@
 import { expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import { getCallAnalytics } from '../services/call-logs'
 import { DispatchSummary } from '../components/analytics/dispatch-summary'
 
-vi.mock('@openmera/client/services/api/auth', () => ({
+vi.mock('@opengencanvas/client/services/api/auth', () => ({
   accountRequest: vi.fn<typeof accountRequest>(),
 }))
 

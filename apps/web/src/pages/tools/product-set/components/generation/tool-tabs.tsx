@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { Images, LayoutTemplate, Copy, WandSparkles, Palette } from 'lucide-react'
-import { productTools, type ProductTool } from '@openmera/client/lib/product-set/tools'
-import { cn } from '@openmera/ui/lib/utils'
+import { productTools, type ProductTool } from '@opengencanvas/client/lib/product-set/tools'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const icons = [Images, LayoutTemplate, Copy, WandSparkles, Palette]
 export function ProductToolTabs({

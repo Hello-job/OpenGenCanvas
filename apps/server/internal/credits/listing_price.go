@@ -4,8 +4,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
 )
 
 func (in ListingChange) retailRules(tx *gorm.DB, d models.PricingDefinition, actor string) ([]Rule, error) {

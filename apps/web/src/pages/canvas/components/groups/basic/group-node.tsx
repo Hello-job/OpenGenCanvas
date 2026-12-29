@@ -1,5 +1,5 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import {
   CanvasNodeLockBadge,
   CanvasNodeLockFrame,
@@ -11,8 +11,8 @@ import { NodeResizer, NodeToolbar, Position } from '@xyflow/react'
 import { ExecuteGroup } from '../execute-group'
 import { ScanLine, Ungroup, Download } from 'lucide-react'
 import { NodeTitle } from '@/pages/canvas/components/node-title'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { NodeViewProps } from '@/pages/canvas/components/nodes/registry'
 import { GroupColorMenu, GroupArrangeMenu } from './group-menus'
 import { GroupConnectionHandle } from './group-connection-handle'
@@ -20,9 +20,9 @@ import { canConvertToStoryboard } from '@/pages/canvas/editor/groups/membership'
 import { defaultGroupColor } from '@/pages/canvas/editor/groups/policy'
 import { downloadableMembers } from '@/pages/canvas/editor/groups/download'
 import { useGroupDownload } from '@/pages/canvas/hooks/use-group-download'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { ScriptGroupActions } from '@/pages/canvas/components/nodes/script/group-actions'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export const GroupNode = memo(function GroupNode({ node, selected }: NodeViewProps) {
   const editor = useCanvasEditor(),

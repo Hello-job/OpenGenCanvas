@@ -17,12 +17,12 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	"opengencanvas.local/server/internal/scope"
 )
 
 func TestAgentArrangementPersistenceIntegration(t *testing.T) {
@@ -31,7 +31,7 @@ func TestAgentArrangementPersistenceIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
@@ -69,7 +69,7 @@ func TestAgentArrangementPersistenceIntegration(t *testing.T) {
 		req := httptest.NewRequest(method, path, bytes.NewReader(raw))
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Origin", accounts.PublicURL)
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[actor]})
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)

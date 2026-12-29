@@ -11,11 +11,11 @@ import { useQuery } from '@tanstack/react-query'
 import { useBlocker } from '@tanstack/react-router'
 import { getImageTemplates } from '../services/image-creations'
 import { getImageToolModels } from '@/lib/image-tool/services/image-tool'
-import { getEcommerceConfiguration } from '@openmera/client/services/api/ecommerce'
+import { getEcommerceConfiguration } from '@opengencanvas/client/services/api/ecommerce'
 import { planProductSet } from '@/lib/product-set/services/product-set'
 import { combineEstimates } from '@/services/api/media-estimates'
-import { estimateCredits } from '@openmera/client/services/api/credits'
-import { deferredQuoteLabel } from '@openmera/client/lib/credits/execution'
+import { estimateCredits } from '@opengencanvas/client/services/api/credits'
+import { deferredQuoteLabel } from '@opengencanvas/client/lib/credits/execution'
 import { useImageToolReferences } from '@/lib/media/hooks/use-image-tool-references'
 import { useImageToolSubmission } from '@/lib/image-tool'
 import { useImageCreationDraft } from './use-image-creation-draft'
@@ -24,16 +24,16 @@ import {
   templatePrefix,
   templateValues,
   templateVariableIssue,
-} from '@openmera/client/lib/image-creations/templates'
+} from '@opengencanvas/client/lib/image-creations/templates'
 import {
   productToolDefaults,
   closestProductRatio,
   productSelectionFromTask,
-} from '@openmera/client/lib/product-set/tools'
+} from '@opengencanvas/client/lib/product-set/tools'
 import {
   ecommerceSettings,
   ecommerceConfigurationIssue,
-} from '@openmera/client/lib/product-set/configuration'
+} from '@opengencanvas/client/lib/product-set/configuration'
 import { imageToolIssue } from '@/lib/image-tool/generation'
 import {
   imageStyleIssue,
@@ -44,17 +44,17 @@ import {
   selectModel,
   type GenerationSettings,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
+} from '@opengencanvas/client/lib/models/parameters'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
 import type {
   ImageCreation,
   ImageCreationVersion,
   ImageTemplate,
-} from '@openmera/client/types/image-creations'
-import type { ImageToolInput, ImageToolReuse } from '@openmera/client/types/image-tool'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+} from '@opengencanvas/client/types/image-creations'
+import type { ImageToolInput, ImageToolReuse } from '@opengencanvas/client/types/image-tool'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
-import { selectShotTypes } from '@openmera/client/lib/product-set/options'
+import { selectShotTypes } from '@opengencanvas/client/lib/product-set/options'
 
 export const freeImageTemplate: ImageTemplate = {
   id: 'free',

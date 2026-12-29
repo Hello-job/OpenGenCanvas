@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useNodesInitialized } from '@xyflow/react'
 import { useStore } from 'zustand'
-import type { ImageShortcut } from '@openmera/client/lib/tool-catalog'
+import type { ImageShortcut } from '@opengencanvas/client/lib/tool-catalog'
 import { useCanvasEditor, useCanvasNodeWritable } from '@/pages/canvas/components/context'
 import { useToolWorkspace } from '@/pages/canvas/components/tools/workspace-context'
 import { useNavigate } from '@tanstack/react-router'

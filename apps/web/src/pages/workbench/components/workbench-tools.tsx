@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
-import { ImageIcon, VideoIcon, CanvasIcon } from '@openmera/ui/components/icons/product-icons'
+import { ImageIcon, VideoIcon, CanvasIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { ToolCatalog } from '@/pages/tools/catalog'
 
 const modeLink =

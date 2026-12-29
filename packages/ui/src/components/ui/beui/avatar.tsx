@@ -1,6 +1,6 @@
 // Adapted from https://beui.dev/components/motion/avatar-group (MIT), Avatar only.
 import { useState, type ComponentPropsWithRef } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export interface AvatarProps extends Omit<ComponentPropsWithRef<'span'>, 'children'> {
   name: string

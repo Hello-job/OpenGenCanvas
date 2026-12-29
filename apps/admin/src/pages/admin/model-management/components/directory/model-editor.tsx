@@ -1,12 +1,12 @@
 import { FormSelect } from '@/components/ui/form-select'
 import { offerMessages as m } from '@/i18n/messages/channel-offers'
 import { modelSaveError } from '../../services/model-admin'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { AdminDisclosure, AdminField, AdminFieldGroup } from '@/pages/admin/components/form-fields'
 import { modelFlow as f } from '@/i18n/messages/model-flow'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   EditorDialog,
   EditorCancel,
@@ -14,7 +14,7 @@ import {
   EditorBody,
 } from '@/pages/admin/components/editor-dialog'
 import { Input, Textarea } from '@/components/ui/beui/input'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import { getRouteApi } from '@tanstack/react-router'
 import { useId, useState, type FormEvent } from 'react'
 import type { Connection, ConnectionPreset, Template, Published, ModelInput } from '../../types'

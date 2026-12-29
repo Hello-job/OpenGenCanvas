@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
-import { estimateCredits } from '@openmera/client/services/api/credits'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
+import { estimateCredits } from '@opengencanvas/client/services/api/credits'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
 import { combineEstimates } from '@/services/api/media-estimates'
 import { billing } from '@/i18n/messages/billing'
 

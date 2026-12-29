@@ -13,20 +13,22 @@ import (
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/metering"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/legacy"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/platform"
 )
 
 type trialArgs struct {
 	ID string `json:"id"`
 }
 
-func (trialArgs) Kind() string { return "openmera.admin.model-trial.v1" }
+func (trialArgs) Kind() string            { return "opengencanvas.admin.model-trial.v1" }
+func (a trialArgs) KindAliases() []string { return legacy.JobKinds(a.Kind()) }
 
 type trialWorker struct {
 	river.WorkerDefaults[trialArgs]

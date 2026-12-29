@@ -1,0 +1,70 @@
+groups:
+  - name: opengencanvas
+    rules:
+      - alert: RoleUnavailable
+        expr: |
+          max by (service) (up{job="opengencanvas"}) == 0
+          or absent(up{service="server"})
+          or absent(up{service="worker-agent"})
+          or absent(up{service="worker-media"})
+          or absent(up{service="worker-system"})
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: 'No reachable {{ $labels.service }} replica' }
+      - alert: MaintenanceLeaderMissing
+        expr: absent(ogc_maintenance_leader == 1)
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: 'Check system worker database sessions and leadership' }
+      - alert: MaintenanceFailure
+        expr: sum by (operation) (increase(ogc_maintenance_failures_total[10m])) >= 3
+        labels: { severity: warning }
+        annotations: { summary: 'Repeated failures in {{ $labels.operation }}' }
+      - alert: DatabasePoolPressure
+        expr: |
+          (go_sql_in_use_connections / go_sql_max_open_connections >= 0.9)
+          and rate(go_sql_wait_duration_seconds_total[5m]) > 0.1
+        for: 3m
+        labels: { severity: warning }
+        annotations: { summary: 'Check {{ $labels.service }} connection budget and slow transactions' }
+      - alert: BacklogProbeFailure
+        expr: ogc_backlog_sample_success == 0
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: 'Backlog query failed or timed out' }
+      - alert: QueueDelayed
+        expr: max by (queue) (ogc_backlog_oldest_seconds{queue!~"uncertain|realtime"}) > 300
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: 'Runnable work in {{ $labels.queue }} is over five minutes old' }
+      - alert: RealtimeOutboxDelayed
+        expr: max(ogc_backlog_oldest_seconds{queue="realtime"}) > 60
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: 'Check Centrifugo outbox delivery' }
+      - alert: UncertainCharges
+        expr: max(ogc_backlog_items{queue="uncertain"}) > 0
+        for: 5m
+        labels: { severity: critical }
+        annotations: { summary: 'Review uncertain charges before replaying work' }
+      - alert: HTTPFailures
+        expr: |
+          sum(rate(ogc_http_request_duration_seconds_count{status=~"5.."}[5m]))
+          / sum(rate(ogc_http_request_duration_seconds_count[5m])) > 0.05
+          and sum(increase(ogc_http_request_duration_seconds_count[5m])) >= 20
+        for: 3m
+        labels: { severity: critical }
+        annotations: { summary: 'API 5xx ratio above 5%' }
+      - alert: JobFailures
+        expr: sum by (queue) (increase(ogc_job_duration_seconds_count{outcome=~"panic|error"}[5m])) >= 5
+        labels: { severity: warning }
+        annotations: { summary: 'Repeated River failures in {{ $labels.queue }}' }
+      - alert: BrowserExceptions
+        expr: sum by (app) (increase(ogc_browser_errors_total[5m])) >= 5
+        labels: { severity: warning }
+        annotations: { summary: 'Repeated browser exceptions in {{ $labels.app }}' }
+      - alert: TelemetryUnavailable
+        expr: up{job="collector"} == 0 or increase(otelcol_exporter_send_failed_spans_total[5m]) > 0 or increase(otelcol_exporter_send_failed_log_records_total[5m]) > 0
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: 'Check collector and OTLP destinations' }

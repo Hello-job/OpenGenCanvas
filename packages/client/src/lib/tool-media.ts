@@ -1,4 +1,4 @@
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 
 export type ToolMediaCatalog = {
   version: number

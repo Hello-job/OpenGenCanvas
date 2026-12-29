@@ -27,7 +27,7 @@ import {
   Tags,
 } from 'lucide-react'
 import { FormSelect as Select } from '@/components/ui/form-select'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Table,
   TableHeader,
@@ -36,9 +36,9 @@ import {
   TableCell,
   TableRowHeader,
 } from '@/components/ui/table'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import type { useModelAdmin } from '../../hooks/use-model-admin'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import {
   archiveModel,
   archiveModelBatch,
@@ -47,7 +47,7 @@ import {
   setModelTags,
 } from '../../services/model-admin'
 import { ModelTags } from './model-tags'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { useGatewayCatalog } from '../../hooks/use-gateway-catalog'
 import { ModelTrial } from '@/pages/admin/model-trials/components/model-trial'
 import { ModelUsage } from './model-usage'

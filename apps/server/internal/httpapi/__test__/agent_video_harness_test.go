@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 const videoSourceNode = "c6320000-0000-4000-8000-000000000099"

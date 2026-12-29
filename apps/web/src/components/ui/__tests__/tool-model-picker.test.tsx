@@ -3,8 +3,8 @@ import { builtinModels } from '@tests/fixtures/models'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it, vi } from 'vitest'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
 
 it('shows model names, keeps duplicate choices distinct and selects the original model', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)

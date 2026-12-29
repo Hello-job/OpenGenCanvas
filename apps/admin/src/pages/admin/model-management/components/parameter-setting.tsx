@@ -1,8 +1,8 @@
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { AdminField, AdminNumber } from '@/pages/admin/components/form-fields'
 import { FormSelect as Select } from '@/components/ui/form-select'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import type { ParameterField, ParameterValue } from '@openmera/client/lib/models/parameters'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import type { ParameterField, ParameterValue } from '@opengencanvas/client/lib/models/parameters'
 import type { Override } from '../types'
 import { modelParameterMessages as messages } from '@/i18n/messages/model-parameters'
 

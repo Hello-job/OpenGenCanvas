@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@openmera/ui/styles/theme.css';
+@import '@opengencanvas/ui/styles/theme.css';
 @import './admin-tokens.css';
 @import './admin-shell.css';
 @import './admin-controls.css';

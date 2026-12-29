@@ -3,7 +3,7 @@ import { act, useLayoutEffect, useState } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { SubtitlePanel } from '../components/subtitles/subtitle-panel'
-import { TooltipProvider } from '@openmera/ui/components/ui/beui/tooltip'
+import { TooltipProvider } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { useVideoEditor } from '../hooks/use-video-editor'
 import { isSubtitle } from '../utils/subtitles'
 import type { MediaClip, VideoEditDocument } from '../types'
@@ -123,6 +123,6 @@ it('filters cues without renumbering them or changing the selected track', async
   expect(session.selected).toBe(second.id)
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

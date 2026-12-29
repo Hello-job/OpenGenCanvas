@@ -1,7 +1,7 @@
 import { useRef, type PointerEvent } from 'react'
 import { useReactFlow } from '@xyflow/react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 
 type Size = NonNullable<CanvasNode['size']>

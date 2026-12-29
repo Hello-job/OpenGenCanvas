@@ -3,7 +3,7 @@ import { editorCardSize } from '../editor-card'
 // Adapted from tamen-web image-node-placement.ts for OpenGenCanvas's top-left, flat nodes.
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { nodePolicies } from '@/pages/canvas/editor/nodes/builtins'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 export function imageResultPosition(
   source: CanvasNode,

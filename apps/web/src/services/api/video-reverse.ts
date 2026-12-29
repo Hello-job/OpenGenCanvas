@@ -1,5 +1,5 @@
-import type { components } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 
 export type VideoReverseInput = components['schemas']['VideoReverseInput']
 export type VideoReverseTask = components['schemas']['VideoReverseTask']

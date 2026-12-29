@@ -1,7 +1,7 @@
 import type { AccountSettingsSection } from '@/pages/auth/components/account-settings'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { PanelLeftOpen } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { User } from '@/lib/auth'
 import { PlatformSidebar } from '@/components/platform/platform-sidebar'
 import {

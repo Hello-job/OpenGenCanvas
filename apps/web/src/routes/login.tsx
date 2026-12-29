@@ -1,4 +1,4 @@
-import { loginDestination, loginReturnTo } from '@openmera/client/lib/auth/login-redirect'
+import { loginDestination, loginReturnTo } from '@opengencanvas/client/lib/auth/login-redirect'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { LoginForm } from '@/pages/auth/login-page'
 import { currentUser } from '@/lib/auth'

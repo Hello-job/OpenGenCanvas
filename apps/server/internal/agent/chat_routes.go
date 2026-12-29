@@ -6,13 +6,14 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"strings"
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // Stored only inside the run's encrypted snapshot. Never forward the previous channel's headers.
@@ -100,6 +101,35 @@ func (s *Service) switchFirstChat(ctx context.Context, r *Run, step Step, snap *
 	return false, nil
 }
 
+func routedChatRequest(ctx context.Context, runID string, snap *snapshot, url string,
+	body map[string]json.RawMessage) (*http.Request, bool, error) {
+	var err error
+	useResponses := astraTools(*snap, body)
+	var payload []byte
+	if useResponses {
+		url = strings.TrimRight(snap.BaseURL, "/") + "/responses"
+		payload, err = astraRequest(*snap, body, runID)
+		if err != nil {
+			return nil, false, err
+		}
+	} else {
+		payload = raw(body)
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(payload))
+	if err != nil {
+		return nil, false, err
+	}
+	// Prevent transport-level replay of a billable POST.
+	req.GetBody = nil
+	snap.bindChatHeaders(req)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "text/event-stream")
+	if nativeVideo(*snap) {
+		req.Header.Set("Accept", "application/json")
+	}
+	return req, useResponses, nil
+}
+
 func (s *Service) sendRoutedChat(ctx context.Context, r *Run, step Step, snap *snapshot, endpoint string,
 	body map[string]json.RawMessage, billing *modelBillingReceipt) (*http.Response, error) {
 	first, err := s.admitChat(ctx, r, step, snap)
@@ -114,17 +144,9 @@ func (s *Service) sendRoutedChat(ctx context.Context, r *Run, step Step, snap *s
 	}
 	for attempt := first; ; attempt++ {
 		requestCtx := s.Models.TrackUpstreamRequests(ctx, modelBusiness(step), attempt)
-		req, err := http.NewRequestWithContext(requestCtx, http.MethodPost, endpoint, bytes.NewReader(raw(body)))
+		req, useResponses, err := routedChatRequest(requestCtx, r.ID, snap, endpoint, body)
 		if err != nil {
 			return nil, err
-		}
-		// Prevent transport-level replay of a billable POST.
-		req.GetBody = nil
-		snap.bindChatHeaders(req)
-		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("Accept", "text/event-stream")
-		if nativeVideo(*snap) {
-			req.Header.Set("Accept", "application/json")
 		}
 		if err = s.advanceModelBilling(ctx, *r, step, "sent", "", nil, nil); err != nil {
 			return nil, err
@@ -134,6 +156,9 @@ func (s *Service) sendRoutedChat(ctx context.Context, r *Run, step Step, snap *s
 		s.recordChatHealth(ctx, *r, *snap, response, err)
 		if err != nil {
 			return nil, errors.New("agent_upstream_unknown")
+		}
+		if useResponses && response.StatusCode == http.StatusOK {
+			response.Body = newAstraStream(response.Body)
 		}
 		if !rejectedChatResponse(response.StatusCode) || snap.NewAPIReceipts ||
 			response.Header.Get("X-Oneapi-Request-Id") != "" || len(snap.Alternatives) == 0 {

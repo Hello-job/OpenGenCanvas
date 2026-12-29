@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Ellipsis } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { MenuList } from '@openmera/ui/components/ui/beui/menu-list'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 
 export function TeamActionsMenu({
   label,

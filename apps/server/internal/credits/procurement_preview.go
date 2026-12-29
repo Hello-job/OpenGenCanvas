@@ -8,8 +8,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // PreviewPublishedDefinition reads the exact immutable versions selected by the admin simulator.

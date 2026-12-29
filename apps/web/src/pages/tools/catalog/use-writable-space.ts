@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { listScopes } from '@openmera/client/services/api/teams'
-import type { CatalogGroup } from '@openmera/client/lib/tool-catalog'
+import { listScopes } from '@opengencanvas/client/services/api/teams'
+import type { CatalogGroup } from '@opengencanvas/client/lib/tool-catalog'
 import { catalogMessages as copy } from '@/i18n/messages/tool-catalog'
 export type UtilityProps = {
   userId: string

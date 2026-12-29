@@ -1,10 +1,10 @@
 import { useContext, useState } from 'react'
 import { useStore } from 'zustand'
 import { Check, Copy, Ellipsis, FilePenLine, ScanText, Plus, X } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { PersistenceContext, useCanvasEditor } from '../../context'
 import type { CanvasNode } from '../../../editor/document'
@@ -43,7 +43,7 @@ export function VideoPromptActions({
 }) {
   const scope = useStore(useCanvasEditor().session, (s) => s.scopeId)
   const user = useContext(PersistenceContext)?.userId
-  const key = 'openmera.video.prompts.' + JSON.stringify([user, scope])
+  const key = 'opengencanvas.video.prompts.' + JSON.stringify([user, scope])
   const prompt = node.data.prompt.trim()
   const [panel, setPanel] = useState<'presets' | 'more'>()
   const [copied, setCopied] = useState('')

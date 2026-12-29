@@ -1,15 +1,15 @@
 import { ImageSizeControls } from '@/components/media/image-size-controls'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { RatioSymbol } from '@opengencanvas/ui/components/ui/ratio-symbol'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   imageSizeOptions,
   parameterLabel,
   type GenerationSettings,
   type ModelTemplate,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import { VideoToolParameters } from './video-parameters'
 
 export function SidebarImageParameters({

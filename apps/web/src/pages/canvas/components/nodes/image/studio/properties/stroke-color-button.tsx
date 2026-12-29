@@ -1,6 +1,6 @@
 import { Palette } from 'lucide-react'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { usePropertyMenu } from './use-property-menu'
 
 export function StrokeColorButton({

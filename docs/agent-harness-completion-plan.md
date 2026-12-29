@@ -1,5 +1,21 @@
 # OpenGenCanvas Agent Harness 规范与功能清单
 
+2026-12-29 · H0e 官方 GPT-6.3 Astra 带工具的 Agent 对话使用 Responses API。保留思考强度、分步工具授权、流式文本与按量结算。[上游拒绝复现与验收](verification/agent-recovery.md#astra-工具请求被拒绝)
+
+2026-12-29 · H0 新对话的模型菜单合并思考强度调节。沿用已发布目录、会话绑定与提交字段。[三个正式入口的本地验收](verification/agent-model-selection.md#新对话模型菜单)
+
+2026-12-29 · H0 / H5 普通对话逐次结算，图片和视频在提交生成时预占。覆盖小余额、并发、补款和媒体订单重放。[复现与分项验收](verification/credit-admission.md#普通对话按实际用量扣费)
+
+2026-12-29 · H0e 工作室。恢复本机 3030 开发入口。在正式会话核对真实父子运行、交付回执、动作时序和整轮结算。[复现与本机验收](verification/agent-studio-live.md)
+
+2026-12-28 · H0 / H5 媒体等待与复核复用事务连接。新增连接耗尽回归、独立 Worker 消费验证和浏览器到 River 的追踪校验。[复现、验收与部署范围](verification/infrastructure-p0.md)
+
+2026-12-28 · H0 / H5 / H6c 统一 OpenGenCanvas 命名。旧版任务类型、对话里的素材标记和风格修订仍可读取。Agent 记忆由迁移 00167 原地升级。[升级与本地验收](admin-deployment.md#opengencanvas-命名升级)
+
+2026-12-28 · H0e 画布 Agent 生图。按模型的像素预设逐张提交设计画幅，尺寸缺失时在入队前退回 Agent 补全。[复现与分项验收](verification/agent-execution-progress.md#逐张提交设计画幅)
+
+2026-12-28 · H0e 画布 Agent。隐藏提案阶段的画布版本过期提示，保留实际保存冲突。自动补入的媒体引用与提示词正文同行。[复现与本地验收](verification/agent-execution-progress.md#画布版本过期与提示词引用)
+
 2026-12-18 · H0 / H5 前台积分交互。自动模式发送前重复询问扣费，试算未完成时也会触发确认。现以本次发送作为提交操作，保留「询问」模式的媒体审批、已绑定报价校验和余额限制。下方 12 月 3 日的逐项积分确认记录为历史行为。[复现与分项验收](verification/credit-admission.md#前台一次提交)
 
 2026-12-16 · H0 对话附件。开启图片理解时曾强制填写数量，文档在前后端均固定为 4 个。现在按平台策略和渠道覆盖解析，超限时保留草稿并在受理前拒绝。配置、路由、队列和启用范围见[对话附件验收](verification/agent-rich-input.md#对话附件策略)。
@@ -113,15 +129,16 @@
 ### P2 按产品需求推进
 
 - [ ] **H6b 出站远程 MCP。** 有明确创作场景时新增出站客户端，验收目录/工具修订、权限、撤权和外部调用错误。当前入站 MCP 已有单独的授权及执行合同。[现有入站合同](agent-connectors.md)
-- [x] **H6c 终端委托。** `openmera-agent` 经正式 OAuth 和 MCP 完成模型与画布发现、任务提交、请求 ID 恢复、问答、成果读取、停止和撤销。使用隔离 PostgreSQL、River、Node/Pi 及模拟模型通过验收。已构建本机客户端，目标部署实例联调待验证。[使用说明](agent-connectors.md#opengencanvas-cli) · [验收记录](verification/agent-cli.md)
+- [x] **H6c 终端委托。** `opengencanvas-agent` 经正式 OAuth 和 MCP 完成模型与画布发现、任务提交、请求 ID 恢复、问答、成果读取、停止和撤销。使用隔离 PostgreSQL、River、Node/Pi 及模拟模型通过验收。已构建本机客户端，目标部署实例联调待验证。[使用说明](agent-connectors.md#opengencanvas-cli) · [验收记录](verification/agent-cli.md)
 - [x] **H6d 终端交互会话。** 直接启动 CLI 后可连续对话及回答追问，同一会话延续上下文，`/new` 和独立启动创建新的会话。通过终端伪终端测试及正式 OAuth/MCP、隔离 PostgreSQL 和 River 验收，模型使用模拟响应。[使用说明](agent-connectors.md#opengencanvas-cli) · [验收记录](verification/agent-cli.md#终端交互会话)
 - [x] **H6e 终端增量正文。** 终端在任务生成期间追加 MCP 快照中的公开正文。模拟上游在首段之后暂停，实际 CLI 在 PostgreSQL 仍记录 `running` 时已输出首段，完成后补齐正文且 `/status` 不重复输出。[使用说明](agent-connectors.md#opengencanvas-cli) · [验收记录](verification/agent-cli.md#终端增量正文)
 - [x] **H6f 终端服务端推流。** Agent 提交事件时通知 PostgreSQL，Go 通过 SSE 推送可见正文。正式 OAuth/MCP、PostgreSQL、River 和模拟模型验证运行中零状态查询、重连游标与跨授权隔离。本机已应用 Goose 00067、00068，重启 Go API/Worker、更新 CLI，并通过正式网关验证已有任务的有序回放及游标续传。[验收记录](verification/agent-cli.md#终端服务端推流)
 - [ ] **H7a 显式记忆管理。** 用户可查看、修改、删除自己授权的账户或画布记忆。验收跨作用域隔离、版本冲突及删除后的旧摘要处理。现有显式记忆工具可作为实现基础。[编排合同](agent-orchestration.md#记忆)
 - [ ] **H7b 带来源的项目知识检索。** 从真实跨文件任务确定入口，验收引用可回查、权限变更立即生效与同账户不同画布隔离。
 - [ ] **H8a 网页离页后的受控保存。** 验收合法租约、保存回执、编辑冲突和迟到结果。后台生成已能继续，网页画布绑定仍可能等待原页面恢复。[恢复验收](verification/agent-recovery.md)
-- [ ] **H8b 更多角色或并行。** 已在工作区实现短剧人物设定与分镜两种角色，分别交付独立草稿，串行等待并共享根任务预算。独立会话、只读来源及追加式采用避免子 Agent 覆盖同一文件；正式 HTTP/PostgreSQL、正式页面和目标环境验收待完成。并行调度仍待范围设计、冲突/合并和取消传播验收。[短剧委派合同](agent-orchestration.md#角色与工具) · [待验收记录](verification/agent-creative-delegation.md)
-- [x] **H8b 个人画布图像制作组。** 「开拍」按轮启用导演、美术、摄影。两名成员串行交付独立方案，导演采用后为每张图指定主导成员。正式 HTTP、隔离 PostgreSQL、River、Pi 和 Chromium 已用模拟上游验收。本机开发实例已启用并验证到开拍前的预算试算。付费模型和生产环境待验证。[编排合同](agent-orchestration.md#个人画布的图像制作组) · [验收记录](verification/agent-orchestration.md#个人画布图像制作组)
+- [x] **H8b 独立创作委派并行。** 短剧角色设计与分镜支持成对入队，独立提交，父任务统一等待并逐份采用。已验证共享限制、失败回滚、取消、依赖顺序及正式会话中的模型请求重叠。共享写入和任意角色并行仍未开放。[编排合同](agent-orchestration.md#独立任务并行) · [本机验收](verification/agent-studio-live.md#并行协作与交接)
+- [x] **H8b 个人画布图像制作组。** 「开拍」按轮启用导演、美术、摄影。两名成员可并行准备独立方案，导演采用后为每张图指定主导成员。正式 HTTP、隔离 PostgreSQL、River、Pi 和 Chromium 已用模拟上游验收。并行派工与取消另经隔离库测试。本机开发实例已启用并验证到开拍前的预算试算。付费模型和生产环境待验证。[编排合同](agent-orchestration.md#个人画布的图像制作组) · [验收记录](verification/agent-orchestration.md#个人画布图像制作组)
+- [ ] **H8b 群聊与协作。** 先验收个人群的独立发言、点名、停止和恢复，再开放并发、共享任务与画布交付。成员记忆关联 H7，主动触发关联 H8c。已有[改造方案](agent-group-chat-plan.md)、[交互设计](agent-group-chat-uiux.md)和[分阶段实施清单](agent-group-chat-checklist.md)。本地原型仅演示交互，正式群聊尚未实现或启用。
 - [ ] **H8c 定时或事件任务。** 有明确主动任务需求后立项，验收触发幂等、授权边界、费用上限及过期行为。
 
 ### 环境启用记录
@@ -129,7 +146,7 @@
 - [x] **单文件闭环在隔离环境验证。** 历史记录确认在可销毁数据库应用 Goose `00067` 并通过定向验收。[验收记录](verification/agent-code-acceptance.md)
 - [x] **首个图片闭环在隔离环境验证。** 已在一次性测试数据库应用 Goose `00068`，通过真实 API、PostgreSQL、River、Pi、归档和正式画布页面验收。[图片验收记录](verification/agent-image-acceptance.md)
 - [ ] **单文件闭环在开发实例验收。** 已核对本机 Goose `00067`、`00068` 已应用，并更新 Go API/Worker 和 Node runtime。单文件场景仍待通过正式入口复验。[升级说明](agent-code-acceptance.md#配置与兼容)
-- [ ] **短剧子 Agent 在开发实例启用。** 本机 Goose 最新已应用版本为 `00073`，短剧委派迁移 `00074` 尚未应用；运行中的 Go API/Worker 仍为旧构建。待应用迁移、构建并启用对应版本后，通过正式入口验收。[验收记录](verification/agent-creative-delegation.md)
+- [x] **短剧子 Agent 在开发实例启用。** 本机已应用 Goose 00168，已更新 Go API、Worker 和 Pi runtime。3030 正式入口完成真实文字并行委派与回执核对。线上部署待验收。[验收记录](verification/agent-studio-live.md#并行协作与交接)
 
 2026-12-03 已按记忆提取动作单独检查聊天价格。隔离 PostgreSQL 验证仅配置提取价的直选型号不会出现在实扣推理目录，见[模型发布验收](verification/model-publication.md)。本项未执行记忆提取端到端任务，未部署。
 

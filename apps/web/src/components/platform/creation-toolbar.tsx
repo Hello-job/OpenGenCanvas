@@ -10,14 +10,14 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input } from '@openmera/ui/components/ui/input'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { InlineSlider } from '@/components/ui/beui/range-slider-inline'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { cn } from '@openmera/ui/lib/utils'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type CreationLayout = 'rows' | 'original' | 'square'
 

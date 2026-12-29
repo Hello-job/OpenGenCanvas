@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
 import { attachmentMessages as m } from '@/i18n/messages/attachment-limits'
 import { AdminField } from '@/pages/admin/components/form-fields'

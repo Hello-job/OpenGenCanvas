@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
 import { productBatchProgress, productBatchTitle } from '@/lib/product-set/history'
-import { productToolDefaults } from '@openmera/client/lib/product-set/tools'
+import { productToolDefaults } from '@opengencanvas/client/lib/product-set/tools'
 import { imageToolReuse } from '@tests/fixtures/image-tool'
-import type { ProductHistoryBatch, ImageToolTask } from '@openmera/client/types/image-tool'
+import type { ProductHistoryBatch, ImageToolTask } from '@opengencanvas/client/types/image-tool'
 
 const first: ImageToolTask = {
   ...imageToolReuse.task,

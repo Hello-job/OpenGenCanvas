@@ -28,6 +28,6 @@
 ## 本地生效
 
 - Go 可执行文件构建、`go vet ./internal/agent ./internal/httpapi/__test__` 通过；未运行前端生产构建。
-- 再次确认本地 Agent（含等待输入/审批/外部状态）、媒体活动任务与正在运行的 River 作业均为 0，保留原服务环境和工作目录，优雅重载 8088 API 为 `.runtime/openmera-tool-feedback`。
+- 再次确认本地 Agent（含等待输入/审批/外部状态）、媒体活动任务与正在运行的 River 作业均为 0，保留原服务环境和工作目录，优雅重载 8088 API 为 `.runtime/opengencanvas-tool-feedback`。
 - `/api/v1/system/status` 返回 200 / ready；未登录访问 `/api/v1/agent/sessions` 仍返回 401。未改权限、连接配置或生成预算，未触发计费生成。
 - 3030 Web 开发服务沿用当前源码；隔离浏览器会话、3031 测试前端与 18191 测试 API 已关闭，隔离数据库已删除。

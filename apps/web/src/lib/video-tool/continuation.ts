@@ -1,6 +1,6 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 import { withVideoEngine } from '@/lib/media/video/engine'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 type VideoAsset = components['schemas']['VideoAsset']
 export async function joinContinuation(
   source: VideoAsset,

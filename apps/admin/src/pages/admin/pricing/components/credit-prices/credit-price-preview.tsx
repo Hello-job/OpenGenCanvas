@@ -2,26 +2,26 @@ import { ParameterPicker } from '@/pages/admin/metering/components/parameter-pic
 import { meterMessages as t } from '@/i18n/messages/metering'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Input } from '@/components/ui/beui/input'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { previewCreditPrice, quoteSupplierPrice } from '@openmera/client/services/api/credits'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { creditPriceUnits, executionActions } from '@openmera/client/lib/credits/execution'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { previewCreditPrice, quoteSupplierPrice } from '@opengencanvas/client/services/api/credits'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { creditPriceUnits, executionActions } from '@opengencanvas/client/lib/credits/execution'
 import type {
   CreditPriceModel,
   CreditPricePreviewInput,
   CreditPriceRule,
   CreditPricePreview as PriceResult,
   CreditSupplierQuote,
-} from '@openmera/client/types/credits'
-import type { Parameters } from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/types/credits'
+import type { Parameters } from '@opengencanvas/client/lib/models/parameters'
 
 type SampleTokens = { input: string; output: string; cachedInput: string }
 type PreviewRule = Pick<

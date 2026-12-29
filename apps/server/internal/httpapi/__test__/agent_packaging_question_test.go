@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
 func exercisePackagingQuestion(t *testing.T, f *imageAcceptanceHTTP) {

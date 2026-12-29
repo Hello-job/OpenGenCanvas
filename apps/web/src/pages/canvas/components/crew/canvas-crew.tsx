@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react'
 import { createPaintTargets } from './targets'
 import { Clapperboard, Megaphone } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import type { createStage } from './stage'
 
-const preference = 'openmera:canvas-crew-hidden'
+const preference = 'opengencanvas:canvas-crew-hidden'
 
 export function useCanvasCrew(personal: boolean) {
   const [available, setAvailable] = useState(true)

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"gorm.io/gorm"
 	"image"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/storage"
 	"reflect"
 )
 

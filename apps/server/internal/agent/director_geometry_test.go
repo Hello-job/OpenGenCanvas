@@ -2,7 +2,7 @@ package agent
 
 import (
 	"encoding/json"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/studio"
 	"strings"
 	"testing"
 )

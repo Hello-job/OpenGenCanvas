@@ -2,7 +2,7 @@ import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
 import { createCanvasImageBatch } from '@/services/api/image-generation'
-import type { ImageTaskInput } from '@openmera/client/types/image-generation'
+import type { ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 
 export function createImageBatchSubmission(
   editor: CanvasEditor,

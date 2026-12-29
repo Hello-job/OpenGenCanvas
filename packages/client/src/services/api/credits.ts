@@ -1,5 +1,5 @@
-import type { components as contract } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import type { components as contract } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 import type {
   CreditOverview,
   TestRechargeCatalog,
@@ -22,7 +22,7 @@ import type {
   CreditExecution,
   CreditReviewInput,
   CreditReconcileInput,
-} from '@openmera/client/types/credits'
+} from '@opengencanvas/client/types/credits'
 const scopePath = (scopeId: string, admin: boolean) =>
   admin
     ? `admin/credits/scopes/${encodeURIComponent(scopeId)}`

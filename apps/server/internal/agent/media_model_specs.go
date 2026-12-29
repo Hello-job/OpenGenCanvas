@@ -4,20 +4,22 @@ import (
 	"encoding/json"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 type mediaModelSummary struct {
-	ID         string            `json:"id"`
-	Name       string            `json:"name"`
-	Kind       string            `json:"kind"`
-	Parameters map[string]string `json:"parameters,omitempty"`
+	ID          string            `json:"id"`
+	Name        string            `json:"name"`
+	Kind        string            `json:"kind"`
+	ImageRatios []string          `json:"imageRatios,omitempty"`
+	Parameters  map[string]string `json:"parameters,omitempty"`
 }
 
 func mediaModelSummaries(catalog []models.PublicModel, options MediaOptions) []mediaModelSummary {
 	summaries := make([]mediaModelSummary, 0, len(catalog))
 	for _, model := range catalog {
-		summary := mediaModelSummary{ID: model.ID, Name: model.Name, Kind: model.Kind}
+		summary := mediaModelSummary{ID: model.ID, Name: model.Name, Kind: model.Kind,
+			ImageRatios: imageSizingFor(model).ratios()}
 		for _, selection := range options.selections(model.Kind) {
 			if selection.ID == model.ID {
 				summary.Parameters = selection.ImageParameters.values()
@@ -32,7 +34,7 @@ func mediaModelSummaries(catalog []models.PublicModel, options MediaOptions) []m
 func mediaModelDiscovery() toolDefinition {
 	return toolDefinition{"list_available_models", "查询可用模型",
 		"Find eligible media models by kind within the user's choices or the enabled skill candidates. " +
-			"Returns identifiers and locked settings. " +
+			"Returns identifiers, locked settings and imageRatios for pixel-size models. " +
 			"For a capability question, pass the relevant modelId, parameters or reference counts. " +
 			"Use field with modelId to list compatible choices for one parameter, such as quality at a given size. " +
 			"Other parameters use locked settings or defaults. This does not generate media.",
@@ -153,6 +155,8 @@ func mediaQueryParameters(model models.PublicModel, options MediaOptions, overri
 			break
 		}
 	}
+	// Invalid combinations keep the unsupported keys and fail SupportsSelection.
+	overrides, _ = imageSizingFor(model).resolve(overrides, false)
 	for key, value := range overrides {
 		parameters[key] = value
 	}

@@ -1,7 +1,7 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
-import { modelChoices } from '@openmera/client/lib/models/parameters'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { modelChoices } from '@opengencanvas/client/lib/models/parameters'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import { NodeToolbar, Position, useReactFlow } from '@xyflow/react'
@@ -19,16 +19,16 @@ import {
 import { PersistenceContext, useCanvasEditor } from '@/pages/canvas/components/context'
 import type { ToolWorkspaceProps } from '@/pages/canvas/components/tools/workspace-context'
 import { InlineImageTool } from '@/pages/canvas/components/tools/inline-image-tool'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input } from '@openmera/ui/components/ui/input'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { useImageWorkspaceFit } from '@/pages/canvas/hooks/use-image-workspace-fit'
 import { useInlineImageFrame } from '@/pages/canvas/hooks/use-inline-image-frame'
 import { useImageNodeTask } from '@/pages/canvas/hooks/use-canvas-image-data'

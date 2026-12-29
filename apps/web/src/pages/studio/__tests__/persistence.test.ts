@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createStudioSession } from '@/pages/studio/store/studio-session'
 import { StudioPersistence } from '@/pages/studio/services/persistence'
 import { emptyStudioDocument } from '@/pages/studio/scene/document'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { StudioProject, StudioSaveInput } from '@/types/studio'
 
 const project = (revision = 0): StudioProject => ({

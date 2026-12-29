@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func testAgentEnforcedCredits(
@@ -137,10 +137,11 @@ func testAgentEnforcedCredits(
 		return v
 	}
 	initial := preview("")
-	if initial.Amount != "20000" || initial.Available != "30000" || initial.FirstCall != "1250" ||
+	if initial.Amount != "0" || initial.MinimumBalance != "1250" ||
+		initial.Available != "30000" || initial.FirstCall != "1250" ||
 		initial.BudgetPreview == "" ||
-		preview("1250").Amount != "1250" ||
-		preview("25000").Amount != "20000" {
+		preview("1250").Amount != "0" ||
+		preview("25000").Amount != "0" {
 		t.Fatalf("budget preview %+v", initial)
 	}
 	in.BudgetPreview = initial.BudgetPreview
@@ -153,13 +154,13 @@ func testAgentEnforcedCredits(
 	)
 	var accepted, replay agent.Run
 	decodeBillingResponse(t, request("POST", runPath, approvedSubmission{in, "submit"}, token, true, 202), &accepted)
-	wallet(10000, 20000)
+	wallet(30000, 0)
 	saveLimit("15000")
 	decodeBillingResponse(t, request("POST", runPath, in, token, true, 202), &replay)
 	if replay.ID != accepted.ID {
 		t.Fatal("retry created a new Agent run")
 	}
-	wallet(10000, 20000)
+	wallet(30000, 0)
 	changed := in
 	changed.RunLimit = "25000"
 	request("POST", runPath, changed, token, true, 409)
@@ -220,16 +221,10 @@ func testAgentEnforcedCredits(
 		),
 		&grouped,
 	)
-	// The media fixture lends 2 x 1250 from the root. Both child holds
-	// release independently, so only 16250 is returned by the root itself.
-	wantRelease := "18750"
-	if !logical {
-		wantRelease = "16250"
-	}
 	if len(grouped.Items) == 0 || !grouped.Items[0].IsBudget || len(grouped.Items[0].Details) == 0 ||
 		grouped.Items[0].Consumed == nil ||
 		*grouped.Items[0].Consumed != "1250" ||
-		grouped.Items[0].ReleasedAmount != wantRelease {
+		!grouped.Items[0].PayPerUse || grouped.Items[0].ReleasedAmount != "" {
 		t.Fatalf("grouped orders %+v", grouped)
 	}
 	if grouped.Items[0].AgentSessionID != accepted.SessionID {
@@ -248,7 +243,7 @@ func testAgentEnforcedCredits(
 		}
 	}
 	estimate := preview("")
-	if estimate.Amount != "15000" || estimate.BudgetCeiling != "20000" || estimate.RunLimit != "15000" ||
+	if estimate.Amount != "0" || estimate.BudgetCeiling != "20000" || estimate.RunLimit != "15000" ||
 		estimate.Available != "28750" {
 		t.Fatalf("saved limit not reflected in preview %+v", estimate)
 	}
@@ -267,7 +262,7 @@ func testAgentEnforcedCredits(
 		detail.Run.Billing.State != "uncertain" || detail.Run.Billing.RunLimit != "15000" {
 		t.Fatalf("unknown model request lost its budget: %+v", detail.Run.Billing)
 	}
-	wallet(13750, 15000)
+	wallet(28750, 0)
 	if err := service.DB.ORM.Exec(
 		"UPDATE credit_execution_charges SET created_at=now()-interval '25 hours' WHERE business_id=?",
 		"run:"+unknown.ID,
@@ -280,9 +275,8 @@ func testAgentEnforcedCredits(
 		request("GET", adminPath+"/executions?heldMinutes=1440", nil, adminToken, false, 200),
 		&aged,
 	)
-	if len(aged.Items) != 1 || aged.Items[0].HeldAmount != "15000" || len(aged.Items[0].Details) != 1 ||
-		aged.Items[0].Details[0].State != "uncertain" {
-		t.Fatal("missing actionable model call", aged)
+	if len(aged.Items) != 0 {
+		t.Fatal("unconfirmed conversation created a wallet hold", aged)
 	}
 	var rows credits.ExecutionPage
 	response := request("GET", adminPath+"/executions?state=uncertain", nil, adminToken, false, 200)
@@ -328,6 +322,16 @@ func logicalAgentFixture(t *testing.T, ctx context.Context, ms *storefront.Servi
 		TemplateID: models.ChatTemplateID, Name: "Renamed", Enabled: &enabled, ChatConfig: &config}); err != nil {
 		t.Fatal(err)
 	}
+	// Direct resolution requires a listed channel even when it will later
+	// serve as the fallback for a logical model.
+	price := credits.PriceInput{TemplateRevision: "chat-v1:1", Rules: []credits.Rule{
+		{Action: "inference", When: map[string]any{}, Unit: "request", Rate: "1250"},
+		{Action: "compaction", When: map[string]any{}, Unit: "request", Rate: "1250"},
+	}}
+	if _, err = cs.Publish(ctx, "agent-test-billing-admin", backup.ID, price); err != nil {
+		t.Fatal(err)
+	}
+	listFixture(t, cs, "agent-test-billing-admin", backup.ID, 1)
 	if _, err = ms.ResolveChat(ctx, backup.ID, "chat-v1:1"); err != nil {
 		t.Fatal(err)
 	}
@@ -339,9 +343,8 @@ func logicalAgentFixture(t *testing.T, ctx context.Context, ms *storefront.Servi
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = cs.Publish(ctx, "agent-test-billing-admin", draft.ID, credits.PriceInput{TemplateRevision: draft.Revision,
-		Rules: []credits.Rule{{Action: "inference", When: map[string]any{}, Unit: "request", Rate: "1250"},
-			{Action: "compaction", When: map[string]any{}, Unit: "request", Rate: "1250"}}})
+	price.TemplateRevision = draft.Revision
+	_, err = cs.Publish(ctx, "agent-test-billing-admin", draft.ID, price)
 	if err != nil {
 		t.Fatal(err)
 	}

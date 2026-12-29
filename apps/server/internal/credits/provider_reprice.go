@@ -7,7 +7,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 type ConnectionPricePlan struct {

@@ -22,26 +22,29 @@ import {
   useState,
 } from 'react'
 import { createPortal } from 'react-dom'
-import { TooltipSurface } from '@openmera/ui/components/ui/beui/tooltip-surface'
-import { useDismiss } from '@openmera/ui/hooks/beui/use-dismiss'
-import { useHoverGesture } from '@openmera/ui/hooks/beui/use-hover-gesture'
-import { useTapGesture } from '@openmera/ui/hooks/beui/use-tap-gesture'
-import { cn } from '@openmera/ui/lib/utils'
+import { TooltipSurface } from '@opengencanvas/ui/components/ui/beui/tooltip-surface'
+import { useDismiss } from '@opengencanvas/ui/hooks/beui/use-dismiss'
+import { useHoverGesture } from '@opengencanvas/ui/hooks/beui/use-hover-gesture'
+import { useTapGesture } from '@opengencanvas/ui/hooks/beui/use-tap-gesture'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   focusFromKeyboard,
   graceArea,
   inBox,
   inPolygon,
   watchModality,
-} from '@openmera/ui/components/ui/beui/tooltip/grace'
-import { TooltipArrow, TooltipPositioner } from '@openmera/ui/components/ui/beui/tooltip/positioner'
+} from '@opengencanvas/ui/components/ui/beui/tooltip/grace'
+import {
+  TooltipArrow,
+  TooltipPositioner,
+} from '@opengencanvas/ui/components/ui/beui/tooltip/positioner'
 import {
   type TooltipAlign,
   type TooltipAnchor,
   type TooltipPoint,
   type TooltipSide,
   useTooltipPointer,
-} from '@openmera/ui/components/ui/beui/tooltip/use-position'
+} from '@opengencanvas/ui/components/ui/beui/tooltip/use-position'
 
 export type { TooltipAlign, TooltipSide }
 

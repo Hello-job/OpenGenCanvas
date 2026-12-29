@@ -15,8 +15,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import { EASE_OUT, SPRING_LAYOUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_LAYOUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type CollapsibleState = {
   open: boolean

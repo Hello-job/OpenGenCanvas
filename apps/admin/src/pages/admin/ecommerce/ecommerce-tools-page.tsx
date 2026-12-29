@@ -7,10 +7,10 @@ import {
 } from '@/pages/admin/components/list-layout'
 import { useState, type FormEvent } from 'react'
 import { Pencil, Settings2 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   Table,
   TableBody,
@@ -19,17 +19,17 @@ import {
   TableHeader,
   TableRowHeader,
 } from '@/components/ui/table'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
-import { ToolParameter } from '@openmera/ui/components/platform/tool-parameter'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { ToolParameter } from '@opengencanvas/ui/components/platform/tool-parameter'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { useEcommerceAdmin } from './hooks/use-ecommerce-admin'
-import { ecommerceModelEligible } from '@openmera/client/lib/product-set/configuration'
-import { productTools } from '@openmera/client/lib/product-set/tools'
-import { selectModel, type ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { APIError } from '@openmera/client/services/api/auth'
-import { saveEcommerceConfig } from '@openmera/client/services/api/ecommerce'
-import type { EcommerceConfig, EcommerceConfigInput } from '@openmera/client/types/ecommerce'
+import { ecommerceModelEligible } from '@opengencanvas/client/lib/product-set/configuration'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
+import { selectModel, type ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { saveEcommerceConfig } from '@opengencanvas/client/services/api/ecommerce'
+import type { EcommerceConfig, EcommerceConfigInput } from '@opengencanvas/client/types/ecommerce'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 import {

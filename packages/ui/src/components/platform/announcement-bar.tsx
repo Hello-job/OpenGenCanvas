@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
-import type { AnnouncementContent } from '@openmera/client/types/announcement'
-import { Button, ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import type { AnnouncementContent } from '@opengencanvas/client/types/announcement'
+import { Button, ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function AnnouncementBar({
   content,

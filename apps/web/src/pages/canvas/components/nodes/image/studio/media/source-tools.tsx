@@ -1,5 +1,5 @@
-import { cn } from '@openmera/ui/lib/utils'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { useRef, useState } from 'react'
 import {
   Circle,
@@ -13,13 +13,13 @@ import {
   Shapes,
   Square,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tabs, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tabs, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 import { Textarea } from '@/pages/canvas/components/nodes/image/studio/ui'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import { EditorImageHistory } from '@/pages/canvas/components/nodes/image/studio/media/history'
 import type { EditorSession } from '../use-editor-session'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import { PoseDialog } from './pose-dialog'
 
 const tools = [

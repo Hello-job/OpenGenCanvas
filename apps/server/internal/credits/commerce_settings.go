@@ -10,7 +10,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 type Product struct {
@@ -140,7 +140,7 @@ func (s *Service) SaveCommerce(ctx context.Context, actor string, in CommerceInp
 			if err := tx.Raw("SELECT current_database()").Scan(&name).Error; err != nil {
 				return err
 			}
-			if name != "openmera_recharge_test" && !strings.HasPrefix(name, "openmera_auth_test_") {
+			if name != "opengencanvas_recharge_test" && !strings.HasPrefix(name, "opengencanvas_auth_test_") {
 				return ErrForbidden
 			}
 		}

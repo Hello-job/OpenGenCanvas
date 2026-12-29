@@ -1,6 +1,6 @@
 import { getPricingPolicy } from '../services/provider-pricing'
 import { useQuery } from '@tanstack/react-query'
-import { listCreditPrices } from '@openmera/client/services/api/credits'
+import { listCreditPrices } from '@opengencanvas/client/services/api/credits'
 
 export function useCreditPrices(userId: string) {
   return useQuery({

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { APIError } from '@openmera/client/services/api/auth'
-import { mutateCredits } from '@openmera/client/services/api/credits'
-import type { CreditMutation } from '@openmera/client/types/credits'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { mutateCredits } from '@opengencanvas/client/services/api/credits'
+import type { CreditMutation } from '@opengencanvas/client/types/credits'
 // Journals without a unit suffix may already have committed under the old
 // scale. Keep the original request ID until the operator checks the ledger.
 export function useCreditJournal(legacyKey: string) {
@@ -44,7 +44,7 @@ export function useCreditJournal(legacyKey: string) {
 // An unknown response keeps the exact operation across a page refresh. Retrying
 // is always an explicit user action; CAS failures require a fresh server read.
 export function useCreditTransfer(actor: string, scopeId: string, admin: boolean) {
-  const journal = useCreditJournal(`openmera:credit-operation:${actor}:${scopeId}:${admin}`)
+  const journal = useCreditJournal(`opengencanvas:credit-operation:${actor}:${scopeId}:${admin}`)
   const key = journal.key
   const [pending, setPending] = useState<CreditMutation | null>(null)
   const [ready, setReady] = useState(false)

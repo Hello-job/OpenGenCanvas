@@ -3,7 +3,7 @@ package connectors
 import (
 	"context"
 
-	"openmera.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent"
 )
 
 // TextStream resolves the same authorization-bound run as get_agent_run and

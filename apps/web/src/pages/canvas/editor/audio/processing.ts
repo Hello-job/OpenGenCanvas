@@ -1,4 +1,4 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 import type { AudioAsset } from './assets'
 import type { MediaTrimRange } from '@/lib/media/trim-range'
 

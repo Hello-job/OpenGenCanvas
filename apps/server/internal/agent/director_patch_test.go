@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func TestDirectorCompactBanquetPreservesSceneAndSnapshot(t *testing.T) {

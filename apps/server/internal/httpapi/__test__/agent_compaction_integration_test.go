@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/database"
 )
 
 func exerciseAgentCompaction(

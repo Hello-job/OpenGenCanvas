@@ -4,10 +4,10 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { useHoverCapable } from '@openmera/ui/hooks/beui/use-hover-capable'
-import { SPRING_PRESS } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { useHoverCapable } from '@opengencanvas/ui/hooks/beui/use-hover-capable'
+import { SPRING_PRESS } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const steps = [0, 24, 46, 70, 94]
 const lift = [1.3, 1.08, 1.03]

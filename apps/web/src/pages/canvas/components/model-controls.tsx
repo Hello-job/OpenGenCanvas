@@ -1,4 +1,4 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
 import {
   selectModel,
   modelChoices,
@@ -8,21 +8,21 @@ import {
   parameterSummary,
   type ModelTemplate,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Alert } from '@openmera/ui/components/ui/alert'
+} from '@opengencanvas/client/lib/models/parameters'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useCanvasNodeWritable } from '@/pages/canvas/components/context'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { useCanvasModels, useCanvasHistory } from '@/pages/canvas/hooks/use-canvas-data'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Select, SelectTrigger, SelectContent } from '@openmera/ui/components/ui/beui/select'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Select, SelectTrigger, SelectContent } from '@opengencanvas/ui/components/ui/beui/select'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ParameterControl } from '@/pages/canvas/components/parameter-control'
 import { TextAssistant } from './text-assistant'
-import { RatioSymbol } from '@openmera/ui/components/ui/ratio-symbol'
-import { cn } from '@openmera/ui/lib/utils'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { RatioSymbol } from '@opengencanvas/ui/components/ui/ratio-symbol'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { ChevronDown, PanelsTopLeft, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { videoParameterFields } from '../editor/video/reference-mode'

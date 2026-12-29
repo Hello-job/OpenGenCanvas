@@ -1,5 +1,5 @@
 import { GroupConnectionHandle } from '../basic/group-connection-handle'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import {
   CanvasNodeLockBadge,
   CanvasNodeLockFrame,
@@ -10,13 +10,13 @@ import { useStore } from 'zustand'
 import { NodeToolbar, Position } from '@xyflow/react'
 import { Group, ListOrdered, Ungroup, Trash2, Copy } from 'lucide-react'
 import { NodeTitle } from '@/pages/canvas/components/node-title'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import type { NodeViewProps } from '@/pages/canvas/components/nodes/registry'
 import {
   storyboardSize,

@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/assets"
+	"opengencanvas.local/server/internal/assets"
 )
 
 // Parts are private to the authenticated account and the exact lease/request.
@@ -127,7 +127,7 @@ func (p *uploadParts) beginPart(c *gin.Context, key partKey, raw string, total, 
 		c.JSON(429, gin.H{"error": "too_many_uploads"})
 		return nil
 	}
-	f, err := os.CreateTemp("", "mera-video-*")
+	f, err := os.CreateTemp("", "opengencanvas-video-*")
 	if err != nil {
 		c.JSON(503, gin.H{"error": "storage_unavailable"})
 		return nil

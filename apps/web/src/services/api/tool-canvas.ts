@@ -1,4 +1,4 @@
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasBatch, SavedNode } from '@/types/canvas'
 import {
   claimCanvas,

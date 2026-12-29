@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 // The page simulator uses the real lease, ordinary atomic batch save and receipt

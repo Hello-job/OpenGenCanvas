@@ -1,15 +1,15 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
-import { reconcileCreditExecutionBatch } from '@openmera/client/services/api/credits'
+import { formatCredits, parseCredits } from '@opengencanvas/client/lib/credits/amount'
+import { reconcileCreditExecutionBatch } from '@opengencanvas/client/services/api/credits'
 import type {
   CreditExecution,
   CreditReconcileBatch as Batch,
   CreditReconcileBatchResult as Result,
-} from '@openmera/client/types/credits'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { Input } from '@openmera/ui/components/ui/input'
+} from '@opengencanvas/client/types/credits'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 
 const itemErrors: Record<NonNullable<Result['error']>, string> = {
   conflict: '订单已更新',

@@ -13,7 +13,7 @@ import (
 
 	"github.com/riverqueue/river"
 	"gorm.io/gorm"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/database"
 )
 
 func TestRiverRoundTripAndRollback(t *testing.T) {

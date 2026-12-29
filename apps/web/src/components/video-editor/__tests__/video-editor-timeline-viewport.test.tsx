@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { TransitionControl } from '../components/transitions/transition-control'
 import { EditTimeline } from '../components/timeline/edit-timeline'
 import { VideoEditorContext, defaultTranslate } from '../video-editor-context'
-import { TooltipProvider } from '@openmera/ui/components/ui/beui/tooltip'
+import { TooltipProvider } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { createSubtitle } from '../utils/subtitles'
 import type { VideoEditDocument } from '../types'
 let root: Root
@@ -323,6 +323,6 @@ it('does not scrub away an active canvas text input when crossing the timeline',
   }
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

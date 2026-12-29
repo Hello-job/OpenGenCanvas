@@ -17,7 +17,7 @@
 - 画布链路通过正式服务完成创建、租约、风格运行、准备批次、保存、回执确认与提交任务；数据库回读为 3 个节点、2 条引用连线，生成任务保留 2 张风格参考。
 - 定向 Go 测试通过：品牌冻结来源、技能资源/目录/修订匹配及媒体节点布局；HTTP 测试包参与编译但该定向名称没有匹配测试，不将其记作 HTTP 黑盒测试通过。
 - Go lint、Go 构建、改动 TS 的 Oxfmt/Oxlint、Web tsc 通过。没有运行全量 pnpm check 或 make check。
-- 后端重建为 `.runtime/openmera-skill-styles`；确认没有活跃 Agent/River 工作后保留原配置优雅重启，8088 和网页代理健康正常。
+- 后端重建为 `.runtime/opengencanvas-skill-styles`；确认没有活跃 Agent/River 工作后保留原配置优雅重启，8088 和网页代理健康正常。
 - 正式登录与 `/agent` 页面可搜索并选择主技能、打开六个风格封面。24 个图片端点均返回 image/webp；过期 revision 返回 409；禁用浏览器缓存的未登录请求返回 401。
 
 - 网页选择自然植物护肤后显示当前风格，重新打开有选中标识，可切换日式风格并通过“不使用风格”清除；390px 窄屏无横向溢出，弹层内容可滚动且名称完整显示。截图位于忽略目录 `.runtime/skill-styles-picker.png`、`.runtime/skill-styles-mobile.png`。
@@ -34,7 +34,7 @@
 - `test-skill-styles.py` 更新后通过真实 PostgreSQL 测试：内部参考保存到 generation task、画布无内置参考节点、普通入口拒绝隐式参考、素材复用、实际图片字节传参；并通过正式 HTTP 的分类读写、管理员权限、版本冲突和失败回滚验证。
 - 分类测试原 fixture 引用已退役的 ecommerce-image，改为目前启用的 brand-system-builder，并校验 packaging 默认分类与六组风格；未放宽权限或失败断言。
 - 输入框与提交生命周期的定向 Vitest 25 项通过；Web/Admin 类型检查、改动文件 Oxfmt/Oxlint、Go lint 与 Go 构建通过。
-- 无活跃任务时应用 Goose 00066，保留配置重启为 `.runtime/openmera-packaging-internal`。本轮仍未调用真实付费供应商。
+- 无活跃任务时应用 Goose 00066，保留配置重启为 `.runtime/opengencanvas-packaging-internal`。本轮仍未调用真实付费供应商。
 - 正式网页通过「品牌包装」分类展示三项技能，主技能进入内部风格弹层；切换高彩复古印刷可读取该包 5 张参考图，确认后关闭，输入区不存在独立风格按钮。
 - 在用户已有画布打开「杯子」历史会话（原选高彩复古印刷），确认已生成作品和草稿仍在，创作输入框为空、技能 token 数为 0，历史技能未再次回填。只读查看，没有提交新创作或删除历史节点。
 - 画布 Agent 内部弹层在 390px 窄屏验证通过：页面无横向溢出、图片正常加载，Escape 可关闭；截图 `.runtime/packaging-internal-library.png` 与 `.runtime/packaging-internal-mobile.png`。

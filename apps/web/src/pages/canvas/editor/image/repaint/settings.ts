@@ -5,7 +5,7 @@ import {
   type GenerationSettings,
   type ModelTemplate,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 
 // Current executable image adapters consume reference images. Never hard-code provider model names.
 export const repaintModels = (catalog: ModelTemplate[]) =>

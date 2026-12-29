@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 const mappedChatSize = 8 * 1024 * 1024

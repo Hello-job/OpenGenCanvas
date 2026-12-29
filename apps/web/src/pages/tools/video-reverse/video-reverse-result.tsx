@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { Check, Clapperboard, Copy } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { readReverseDraft, writeReverseDraft } from '@/lib/video-tool/reverse-draft'
 
 export function VideoReverseResult({

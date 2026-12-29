@@ -1,8 +1,8 @@
-import { getEcommerceConfiguration } from '@openmera/client/services/api/ecommerce'
-import { productTools } from '@openmera/client/lib/product-set/tools'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
-import type { components, operations } from '@openmera/contracts'
-import type { ConnectionTest } from '@openmera/client/types/image-generation'
+import { getEcommerceConfiguration } from '@opengencanvas/client/services/api/ecommerce'
+import { productTools } from '@opengencanvas/client/lib/product-set/tools'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
+import type { components, operations } from '@opengencanvas/contracts'
+import type { ConnectionTest } from '@opengencanvas/client/types/image-generation'
 import type { Connection, ConnectionInput, Published, ModelInput, ModelAdminScope } from '../types'
 
 export function modelSaveError(cause: unknown, existing: boolean) {

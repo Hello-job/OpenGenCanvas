@@ -72,7 +72,7 @@ export const catalogMessages = {
   recent: '查看我的画布',
   renderBody: '任选一个脚本，在本机导出一帧 PNG，再上传到图片编辑。导出不联网，不消耗积分。',
   blender: 'Blender 相机渲染',
-  blenderHelp: '在偏好设置中从磁盘安装插件，启用后选择「文件 → 导出 → OpenMera 相机渲染」。',
+  blenderHelp: '在偏好设置中从磁盘安装插件，启用后选择「文件 → 导出 → OpenGenCanvas 相机渲染」。',
   maya: 'Maya 视口导出',
   mayaHelp: '在脚本编辑器的 Python 标签下运行脚本，选择视口，导出当前帧。',
   download: '下载脚本',

@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 // Metaso's H3 API has a separate create/query envelope from APIMart and MiniMax speech.

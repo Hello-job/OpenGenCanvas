@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/integrations/feishu"
 )
 
 func testFeishuFullPermissions(t *testing.T, f *feishuFixture) {

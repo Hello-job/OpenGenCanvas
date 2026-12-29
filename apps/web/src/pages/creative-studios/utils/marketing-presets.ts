@@ -1,5 +1,5 @@
-import { studioSearch } from '@openmera/client/lib/creative-studios'
-import { catalogSearch } from '@openmera/client/lib/tool-catalog'
+import { studioSearch } from '@opengencanvas/client/lib/creative-studios'
+import { catalogSearch } from '@opengencanvas/client/lib/tool-catalog'
 import { marketingToolMessages as copy } from '@/i18n/messages/marketing-tools'
 
 export type MarketingPreset = keyof typeof copy.presets

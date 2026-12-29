@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useFrameCallback } from '../../hooks/use-frame-callback'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useI18n } from '../../video-editor-context'
 import { editTextBounds } from '../../rendering/draw-text'
 import { DEFAULT_CLIP_TRANSFORM, transformMedia, videoBounds } from '../../utils/preview-geometry'

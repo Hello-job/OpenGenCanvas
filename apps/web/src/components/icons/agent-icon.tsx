@@ -1,6 +1,6 @@
 import { Hand, ShieldCheck, type LucideProps } from 'lucide-react'
-import { ModelIcon, SkillIcon } from '@openmera/ui/components/icons/product-icons'
-import { cn } from '@openmera/ui/lib/utils'
+import { ModelIcon, SkillIcon } from '@opengencanvas/ui/components/icons/product-icons'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const icons = { model: ModelIcon, skill: SkillIcon, automatic: ShieldCheck, manual: Hand }
 

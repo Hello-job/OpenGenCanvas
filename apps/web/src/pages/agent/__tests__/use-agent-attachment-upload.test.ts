@@ -7,8 +7,8 @@ import { EditorContext, PersistenceContext } from '@/pages/canvas/components/con
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import { uploadAgentImage } from '@/services/api/image-assets'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
-import type { AgentPromptPart } from '@openmera/client/types/agent'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
+import type { AgentPromptPart } from '@opengencanvas/client/types/agent'
 import { useAgentAttachmentUpload } from '@/pages/agent/hooks/use-agent-attachment-upload'
 
 vi.mock('@/services/api/image-assets', () => ({

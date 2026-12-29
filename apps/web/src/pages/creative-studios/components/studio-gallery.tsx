@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, ChevronLeft, ChevronRight, Film, Image as ImageIcon } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { studioCover, marketingPresets, dramaPresets, type StudioPreset } from '../studio-presets'
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 
 export function MarketingHero({ onPreview }: { onPreview: (p: StudioPreset) => void }) {
   const [active, setActive] = useState(0),

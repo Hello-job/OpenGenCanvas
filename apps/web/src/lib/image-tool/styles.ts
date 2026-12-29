@@ -1,7 +1,7 @@
 import { isRegionEditPrompt, regionInstructions } from './edit-regions'
-import { templatePrefix } from '@openmera/client/lib/image-creations/templates'
-import { productShotLabel } from '@openmera/client/lib/product-set/tools'
-import type { ImageStyle, ImageToolTask } from '@openmera/client/types/image-tool'
+import { templatePrefix } from '@opengencanvas/client/lib/image-creations/templates'
+import { productShotLabel } from '@opengencanvas/client/lib/product-set/tools'
+import type { ImageStyle, ImageToolTask } from '@opengencanvas/client/types/image-tool'
 
 export const imageStyleCategories = [
   ['all', '全部'],

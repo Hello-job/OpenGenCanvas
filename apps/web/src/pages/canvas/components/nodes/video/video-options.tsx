@@ -9,11 +9,11 @@ import {
   Sparkles,
   Video,
 } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { cn } from '@openmera/ui/lib/utils'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { useCanvasEditor, useCanvasNodeWritable } from '../../context'
 import { ParameterSlider } from '../../parameter-control'

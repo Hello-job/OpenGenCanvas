@@ -101,7 +101,7 @@ test('pruning records only remaining issues and lowers complexity ceilings', () 
 })
 
 function fixture(t) {
-  const directory = mkdtempSync(join(tmpdir(), 'openmera-go-quality-test-'))
+  const directory = mkdtempSync(join(tmpdir(), 'opengencanvas-go-quality-test-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   mkdirSync(join(directory, 'scripts'), { recursive: true })
   mkdirSync(join(directory, 'apps/server'), { recursive: true })

@@ -2,13 +2,13 @@
   "version": 1,
   "toolVersion": "2.13.2",
   "issues": {
-    "cmd/openmera/admin.go": {
+    "cmd/opengencanvas/admin.go": {
       "lll": {
         "426f62f0fc3a92f57a80fce920ebce47ae744e890b8d5ce7aa173d5409f2eca1": [1, 133],
         "c416b97cd543122a483517fc050f332a68bd075bf15b5a6cc716fa7332336742": [1, 136]
       }
     },
-    "cmd/openmera/main.go": {
+    "cmd/opengencanvas/main.go": {
       "funlen": {
         "3269c7231431985529789665f79d0c7e56793dd729a4ffbc7a5527da831ee988": [1, 100]
       },

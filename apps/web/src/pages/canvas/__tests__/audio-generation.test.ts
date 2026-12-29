@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 
 const catalog: ModelTemplate[] = (['tts', 'music', 'soundEffect'] as const).map((mode) => ({
   id: crypto.randomUUID(),

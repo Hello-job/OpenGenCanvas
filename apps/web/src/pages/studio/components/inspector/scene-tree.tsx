@@ -11,9 +11,9 @@ import {
   Folder,
   Lightbulb,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { StudioSession } from '@/pages/studio/store/studio-session'
 
 export function StudioSceneTree({ session }: { session: StudioSession }) {

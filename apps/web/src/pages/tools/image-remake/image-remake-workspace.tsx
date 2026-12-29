@@ -1,16 +1,16 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { GenerationCredits } from '@/components/credits/generation-credits'
 import { CreationLibrary } from '@/components/media/image-creations/creation-library'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { useEffect, useRef, useState } from 'react'
 import { CatalogBackLink } from '@/pages/tools/catalog'
 import { History, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { ToolParameter } from '@openmera/ui/components/platform/tool-parameter'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { ToolParameter } from '@opengencanvas/ui/components/platform/tool-parameter'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { useImageCreationEditor } from '@/lib/image-creations'
 import { ImageToolReferences } from '@/components/media/references/image-reference-picker'
 import { SidebarImageParameters } from '@/components/media/generation/image-parameters'
@@ -28,7 +28,7 @@ import {
   makeoverPresets,
   remakePresets,
   type RemakePreset,
-} from '@openmera/client/lib/image-presets'
+} from '@opengencanvas/client/lib/image-presets'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 export function ImageRemakeWorkspace({

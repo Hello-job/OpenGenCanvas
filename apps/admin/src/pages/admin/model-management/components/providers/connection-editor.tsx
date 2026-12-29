@@ -1,16 +1,16 @@
 import { modelFlow as flow } from '@/i18n/messages/model-flow'
 import { modelSaveError } from '../../services/model-admin'
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { providerOptionIcon } from '@/pages/admin/components/option-icons'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
 import { useState, type FormEvent } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { Plus, Trash2 } from 'lucide-react'
 import { Input } from '@/components/ui/beui/input'
 import { FormSelect as Select } from '@/components/ui/form-select'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import {
   AdminDisclosure,
   AdminField,

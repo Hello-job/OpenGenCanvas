@@ -1,7 +1,7 @@
 import { Graph, layout, type EdgeLabel, type GraphLabel, type NodeLabel } from '@dagrejs/dagre'
 import type { CanvasDocument, CanvasNode } from './document'
 import { isContainer, memberIds } from './groups/membership'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import { nodePolicies } from './nodes/builtins'
 
 const horizontalGap = 160

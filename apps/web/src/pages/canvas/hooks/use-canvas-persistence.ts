@@ -1,4 +1,4 @@
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useEffect, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import { CanvasSaveController, type SaveStatus } from '@/pages/canvas/editor/save-controller'

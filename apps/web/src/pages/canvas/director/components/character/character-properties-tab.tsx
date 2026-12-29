@@ -1,15 +1,15 @@
 import { DirectorTransformFields } from '@/pages/canvas/director/components/scene/transform-fields'
 import { Copy, Trash2 } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import type {
   DirectorCharacterBodyType,
   DirectorCharacterModelId,

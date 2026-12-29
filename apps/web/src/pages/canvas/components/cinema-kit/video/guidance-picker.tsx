@@ -2,8 +2,8 @@ import { Star } from 'lucide-react'
 import { useStore } from 'zustand'
 import { PersistenceContext, useCanvasEditor } from '../../context'
 import { useContext, useState, type ReactNode } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { videoGuidanceMessages as g } from '@/i18n/messages/video-guidance'
 import { catalog, type Choice, type Category } from './guidance'
 import { PreviewVideo } from './playback'
@@ -58,7 +58,7 @@ export function GuidancePicker({
 }) {
   const user = useContext(PersistenceContext)?.userId
   const scope = useStore(useCanvasEditor().session, (s) => s.scopeId)
-  const key = 'openmera.video.favorites.' + JSON.stringify([user, scope, kind])
+  const key = 'opengencanvas.video.favorites.' + JSON.stringify([user, scope, kind])
   const [favorites, setFavorites] = useState(() => readFavorites(key))
   const [onlyFavorites, setOnlyFavorites] = useState(false)
   const [query, setQuery] = useState('')

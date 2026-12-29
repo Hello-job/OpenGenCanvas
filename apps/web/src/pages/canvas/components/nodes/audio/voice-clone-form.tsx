@@ -1,12 +1,12 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useEffect, useRef, useState } from 'react'
 import { Mic, Square, Upload } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { recordVoiceSample, type VoiceRecording } from '@/lib/audio/recording'
 import { cloneAudioVoice, uploadVoiceSample } from '@/services/api/audio-voices'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import type { VoiceCloneInput, VoiceSample } from '@/types/audio-voices'
 
 export function VoiceCloneForm({

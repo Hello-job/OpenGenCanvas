@@ -1,11 +1,11 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useContext, useId, useLayoutEffect, useRef, useState } from 'react'
 import { ScriptPromptDraftContext } from '@/pages/canvas/hooks/use-script-prompt-drafts'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { scriptAssetMentions } from '@/pages/canvas/editor/script/prompt'
 import type { ScriptAsset } from '@/types/script'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function ScriptTextCell({
   value,

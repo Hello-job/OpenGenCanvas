@@ -1,4 +1,4 @@
-import { modelChoices, selectModel } from '@openmera/client/lib/models/parameters'
+import { modelChoices, selectModel } from '@opengencanvas/client/lib/models/parameters'
 import { useContext, useRef, useState } from 'react'
 import { useCanvasEditor, PersistenceContext } from '@/pages/canvas/components/context'
 import { useCanvasModels } from '@/pages/canvas/hooks/use-canvas-data'
@@ -10,7 +10,7 @@ import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { ImageGenerationContext } from '../execution-context'
 import type { EditorDocument } from './document/use-editor-document'
 import type { EditorPersistence } from './document/use-editor-persistence'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 export function useEditorGeneration(
   doc: EditorDocument,
   persistence: EditorPersistence,

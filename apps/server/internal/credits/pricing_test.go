@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestPricingArithmetic(t *testing.T) {

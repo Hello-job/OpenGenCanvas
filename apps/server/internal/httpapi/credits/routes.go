@@ -5,13 +5,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func creditFail(c *gin.Context, e error) {
@@ -285,6 +285,18 @@ func registerPriceRoutes(api *gin.RouterGroup, s *credits.Service) {
 		v, e := s.Publish(c.Request.Context(), creditActor(c), c.Param("modelId"), in)
 		if e != nil {
 			creditFail(c, e)
+			return
+		}
+		c.JSON(200, v)
+	})
+	api.PUT("/prices/:modelId/estimate-plugin", func(c *gin.Context) {
+		var in credits.EstimatePluginUpdate
+		if !transport.BindWithLimit(c, &in, 8192) {
+			return
+		}
+		v, err := s.UpdateEstimatePlugin(c.Request.Context(), creditActor(c), c.Param("modelId"), in)
+		if err != nil {
+			creditFail(c, err)
 			return
 		}
 		c.JSON(200, v)

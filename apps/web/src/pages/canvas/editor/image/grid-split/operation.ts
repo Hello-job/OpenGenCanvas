@@ -1,7 +1,7 @@
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { CropUploadInput } from '@/types/image-assets'
 import { defaultStoryboard, layoutStoryboard } from '@/pages/canvas/editor/storyboard/layout'
 import { imageResultPosition } from '../result-position'

@@ -2,8 +2,8 @@ import type { CropUploadInput } from '@/types/image-assets'
 import { describe, expect, it, vi } from 'vitest'
 import { createCanvasEditor } from '@/pages/canvas/editor/editor'
 import { createImageEditOperation } from '@/pages/canvas/editor/image/edit-operation'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import { createNodeProjection } from '@/pages/canvas/editor/flow-projection'
 
 const asset: ImageAsset = {

@@ -1,13 +1,13 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { AudioLines, Clapperboard, Download, Image, SquarePlus } from 'lucide-react'
 import { useState, type MouseEventHandler } from 'react'
-import { Button, ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button, ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { taskLabel } from '@/pages/canvas/editor/image/generation'
-import { cn } from '@openmera/ui/lib/utils'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 
 export function GenerationHistoryCard({
   task,

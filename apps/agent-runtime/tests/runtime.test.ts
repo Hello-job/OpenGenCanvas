@@ -193,7 +193,7 @@ test('an output-limited reply never continues or replays a truncated checkpoint'
             role: 'assistant',
             content: [],
             api: 'openai-completions',
-            provider: 'openmera',
+            provider: 'opengencanvas',
             model: start.modelId,
             stopReason: 'length',
             usage: {
@@ -214,6 +214,40 @@ test('an output-limited reply never continues or replays a truncated checkpoint'
     ),
     /agent_output_limit/,
   )
+})
+
+test('only a validated, adjacent creative call is offered for parallel dispatch', async () => {
+  const name = 'delegate_short_drama'
+  for (const valid of [true, false]) {
+    const requests: Record<string, unknown>[] = []
+    let first = true
+    await execute({ ...start, tools: [{ ...start.tools[0], name }] }, async (request) => {
+      if (request.type === 'fetch') {
+        if (!first) return { body: sse({ content: 'Done' }, 'stop') }
+        first = false
+        const tool_calls = ['cast', 'board'].map((id, index) => ({
+          index,
+          id,
+          type: 'function',
+          function: {
+            name,
+            arguments: JSON.stringify(index && !valid ? {} : { title: id, content: id }),
+          },
+        }))
+        return { body: sse({ tool_calls }, 'tool_calls') }
+      }
+      if (request.type === 'checkpoint') return null
+      requests.push(request)
+      return { content: [{ type: 'text', text: 'receipt' }], details: {} }
+    })
+    assert.deepEqual(
+      requests.map((req) => [req.type, req.callId, req.parallelCallId]),
+      [
+        ['tool', 'cast', valid ? 'board' : undefined],
+        [valid ? 'tool' : 'tool_rejected', 'board', undefined],
+      ],
+    )
+  }
 })
 
 test('Pi schema rejection is durably recorded and sanitized before the next model request', async () => {
@@ -319,7 +353,7 @@ test('resume completes only missing checkpoint calls before making another model
             },
           ],
           api: 'openai-completions',
-          provider: 'openmera',
+          provider: 'opengencanvas',
           model: start.modelId,
           usage: {
             input: 0,
@@ -408,9 +442,9 @@ test('managed context retains Pi system instructions and tool declarations', asy
 })
 
 test('skill preview pixels remain markers until the Go vision boundary resolves them', async () => {
-  const marker = Buffer.from('openmera-skill-output:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa').toString(
-    'base64',
-  )
+  const marker = Buffer.from(
+    'opengencanvas-skill-output:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+  ).toString('base64')
   let fetches = 0
   await execute(
     {

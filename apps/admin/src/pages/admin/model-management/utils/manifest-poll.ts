@@ -1,5 +1,5 @@
 import { modelFlow } from '@/i18n/messages/model-flow'
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export type PollConfig = NonNullable<components['schemas']['MediaManifest']['poll']>
 

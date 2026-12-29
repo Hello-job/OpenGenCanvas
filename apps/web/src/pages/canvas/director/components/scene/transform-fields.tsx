@@ -1,7 +1,7 @@
 import { getDirectorCameraTransformPatch } from '../../utils/camera-transform'
 import { Diamond } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { useDirectorDeskSessionStore as session } from '@/pages/canvas/director/store/director-session'
 import {
   axes,

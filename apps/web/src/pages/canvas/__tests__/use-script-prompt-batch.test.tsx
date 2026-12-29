@@ -12,9 +12,9 @@ import {
   getAgentScriptPreview,
   submitAgentRun,
 } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { AgentRun, AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRun, AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 vi.mock('@/pages/agent/services/agent', () => ({
   getScriptModelCatalog: vi.fn<typeof getScriptModelCatalog>(),

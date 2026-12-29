@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files: [alerts.yml]
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+scrape_configs:
+  - job_name: opengencanvas
+    dns_sd_configs:
+      - names: [server, worker-media, worker-agent, worker-system]
+        type: A
+        port: 9091
+        refresh_interval: 15s
+    relabel_configs:
+      - source_labels: [__meta_dns_name]
+        target_label: service
+        regex: '([^.]+).*'
+  - job_name: collector
+    static_configs:
+      - targets: ['collector:8888']

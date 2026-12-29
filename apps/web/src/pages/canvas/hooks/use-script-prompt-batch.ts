@@ -4,14 +4,14 @@ import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import type { ScriptDraftRequest } from '@/types/script'
-import type { AgentRun } from '@openmera/client/types/agent'
+import type { AgentRun } from '@opengencanvas/client/types/agent'
 import {
   getScriptModelCatalog,
   getAgentRequest,
   getAgentScriptPreview,
   submitAgentRun,
 } from '@/pages/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { scriptPromptBatchReview } from '@/pages/canvas/editor/script/prompt-batch'
 
 export type ScriptPromptBatch = NonNullable<

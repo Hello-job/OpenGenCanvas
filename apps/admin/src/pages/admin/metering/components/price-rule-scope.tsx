@@ -1,6 +1,6 @@
 import { ParameterPicker } from '@/pages/admin/metering/components/parameter-picker'
-import type { Parameters } from '@openmera/client/lib/models/parameters'
-import { executionActions } from '@openmera/client/lib/credits/execution'
+import type { Parameters } from '@opengencanvas/client/lib/models/parameters'
+import { executionActions } from '@opengencanvas/client/lib/credits/execution'
 import type { GatewayItem } from '@/pages/admin/metering/types'
 import { FormSelect } from '@/components/ui/form-select'
 import { AdminFieldGroup } from '@/pages/admin/components/form-fields'

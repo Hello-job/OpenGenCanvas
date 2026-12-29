@@ -7,7 +7,7 @@ import {
   TEXT_SHIMMER_KEYFRAMES,
   textShimmerStyle,
 } from '@/lib/beui/text-shimmer'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 /** Beui's single-phrase shimmer, driven by the real run phase. */
 export function ReasoningText({ text, className }: { text: string; className?: string }) {

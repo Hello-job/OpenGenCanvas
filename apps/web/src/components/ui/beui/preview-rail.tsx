@@ -3,9 +3,9 @@
 
 import { motion, useReducedMotion } from 'motion/react'
 import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { SPRING_LAYOUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { SPRING_LAYOUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export interface PreviewRailItem {
   id: string

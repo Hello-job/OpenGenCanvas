@@ -8,8 +8,8 @@ import {
   Textarea,
 } from './ui'
 import { Image as ImageIcon, Video, Minus, Plus } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
 import { useI18n } from './labels'
 import type { EditorSession } from './use-editor-session'
 

@@ -1,11 +1,11 @@
 import { useEffect, useRef, type MutableRefObject } from 'react'
 import { useStore } from 'zustand'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { respondStudioScene } from '@/pages/studio/services/studios'
 import type { StudioSession } from '@/pages/studio/store/studio-session'
 import type { StudioPersistence } from '@/pages/studio/services/persistence'
 import type { StudioRuntime } from '@/pages/studio/rendering/runtime'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 import type { StudioSceneResponse } from '@/types/studio'
 
 export function useStudioSceneBridge(

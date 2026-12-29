@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { marketingHead, publicSiteFromUrl, robotsText, sitemapXml } from '@/lib/marketing/seo'
 
-const site = publicSiteFromUrl('https://create.openmera.ai')
+const site = publicSiteFromUrl('https://create.opengencanvas.ai')
 
 describe('public website indexing', () => {
   it.each([
@@ -13,9 +13,9 @@ describe('public website indexing', () => {
     'https://192.168.1.2',
     'https://preview.local',
     'https://site.test',
-    'https://user:password@create.openmera.ai',
-    'https://create.openmera.ai/path',
-    'https://create.openmera.ai/?token=secret',
+    'https://user:password@create.opengencanvas.ai',
+    'https://create.opengencanvas.ai/path',
+    'https://create.opengencanvas.ai/?token=secret',
   ])('does not publish an unconfigured, local or malformed origin: %s', (value) => {
     const parsed = publicSiteFromUrl(value)
     expect(parsed.origin).toBeNull()
@@ -35,15 +35,18 @@ describe('public website indexing', () => {
       'OpenGenCanvas',
       'OpenGenCanvas',
     ])
-    expect(head.links).toContainEqual({ rel: 'canonical', href: 'https://create.openmera.ai/' })
-    expect(sitemapXml(site)).toContain('<loc>https://create.openmera.ai/</loc>')
+    expect(head.links).toContainEqual({
+      rel: 'canonical',
+      href: 'https://create.opengencanvas.ai/',
+    })
+    expect(sitemapXml(site)).toContain('<loc>https://create.opengencanvas.ai/</loc>')
     expect(sitemapXml(site).match(/<loc>/g)).toHaveLength(1)
     expect(robotsText(site)).toContain('Disallow: /admin')
     expect(robotsText(site)).toContain('Disallow: /canvas')
-    expect(robotsText(site)).toContain('Sitemap: https://create.openmera.ai/sitemap.xml')
+    expect(robotsText(site)).toContain('Sitemap: https://create.opengencanvas.ai/sitemap.xml')
     expect(head.meta).toContainEqual({
       property: 'og:image',
-      content: 'https://create.openmera.ai/marketing/mera/hero-v1.webp',
+      content: 'https://create.opengencanvas.ai/marketing/opengencanvas/hero-v1.webp',
     })
   })
 

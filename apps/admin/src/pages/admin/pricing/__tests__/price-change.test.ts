@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest'
 import { priceChange } from '../utils/price-change'
-import type { CreditPriceRule } from '@openmera/client/types/credits'
+import type { CreditPriceRule } from '@opengencanvas/client/types/credits'
 const base: CreditPriceRule = {
   when: { ratio: '1:1', size: '1K' },
   unit: 'request',

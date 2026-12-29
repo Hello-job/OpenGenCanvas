@@ -1,4 +1,4 @@
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 import type { Connection, ConnectionPreset } from '../types'
 
 export type ModelWorkspaceSearch = {

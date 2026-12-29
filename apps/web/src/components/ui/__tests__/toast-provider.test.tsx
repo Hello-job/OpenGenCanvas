@@ -2,9 +2,9 @@
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, expect, it, vi } from 'vitest'
-import { ToastProvider, useNotifications } from '@openmera/ui/components/ui/toast-provider'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { ToastProvider, useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 
 vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
 vi.stubGlobal('matchMedia', () => ({

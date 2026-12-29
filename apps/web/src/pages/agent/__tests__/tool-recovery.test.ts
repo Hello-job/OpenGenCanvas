@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { recoveredToolSteps } from '@/pages/agent/utils/tool-recovery'
 import { agentFeed } from '@/pages/agent/utils/feed'
-import type { AgentRunDetail, AgentStep, AgentInteraction } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep, AgentInteraction } from '@opengencanvas/client/types/agent'
 
 const taskId = '24e1f8a0-0000-4000-8000-000000000001'
 function fixture(changes: unknown[], items: unknown[]): AgentRunDetail {

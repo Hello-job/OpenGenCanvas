@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/newapi"
 )
 
 // Reserved for importing the former deployment gateway during an explicit one-shot import.

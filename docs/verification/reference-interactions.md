@@ -6,7 +6,7 @@
 
 ## 本次真实浏览器验证
 
-正式 Start 路由：`http://127.0.0.1:3134/canvas/d5366c21-fc67-47a0-939c-ac35da04d41f`。Go fixture 18195、独立 PostgreSQL `openmera_auth_test_reference_flow_20261027`，测试账户。新建空画布后，使用 fixture 已有归属素材准备三张源图；fixture SQL 仅用于准备数据，后续引用、排序、删除、撤销和保存全部通过 UI/正式 API。浏览器扩展未开放文件 URL 权限，因此本轮未重新验证文件上传；沿用此前上传验收，不更改扩展权限。
+正式 Start 路由：`http://127.0.0.1:3134/canvas/d5366c21-fc67-47a0-939c-ac35da04d41f`。Go fixture 18195、独立 PostgreSQL `opengencanvas_auth_test_reference_flow_20261027`，测试账户。新建空画布后，使用 fixture 已有归属素材准备三张源图；fixture SQL 仅用于准备数据，后续引用、排序、删除、撤销和保存全部通过 UI/正式 API。浏览器扩展未开放文件 URL 权限，因此本轮未重新验证文件上传；沿用此前上传验收，不更改扩展权限。
 
 | 场景 | 结果 |
 | --- | --- |

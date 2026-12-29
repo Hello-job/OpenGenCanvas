@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/generation"
 )
 
 type agentRecoveryRequest func(string, string, any, string, bool, int) *httptest.ResponseRecorder

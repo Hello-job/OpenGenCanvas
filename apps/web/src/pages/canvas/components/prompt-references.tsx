@@ -15,10 +15,10 @@ import {
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable'
 import { ArrowRightLeft, Video } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { ReferenceTile } from '@/components/prompt/reference-tile'
 import type { PromptReference } from '@/pages/canvas/editor/prompt'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { useState } from 'react'
 
 export function ReferenceThumbnail({

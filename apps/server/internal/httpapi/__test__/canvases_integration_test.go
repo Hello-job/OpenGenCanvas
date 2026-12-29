@@ -12,10 +12,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/riverqueue/river"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
 )
 
 func exerciseCanvasPersistence(t *testing.T, ctx context.Context, db *database.DB, r *gin.Engine, images *generation.Service, user, other string, model models.Published, finished generation.Task) {
@@ -32,7 +32,7 @@ func exerciseCanvasPersistence(t *testing.T, ctx context.Context, db *database.D
 		if csrf {
 			req.Header.Set("Origin", "http://127.0.0.1:3132")
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		response := httptest.NewRecorder()
 		r.ServeHTTP(response, req)

@@ -10,7 +10,7 @@ import {
   type FabricObject,
 } from 'fabric'
 import { useEffect, useRef, useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { readMediaAssetBytes } from '@/services/api/media-assets'
 import type { ToolWorkspaceProps } from '../../tools/workspace-context'
 import { safeVectorSource } from '../../../editor/image/svg-source'

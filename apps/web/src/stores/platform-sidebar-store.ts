@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-const preferenceKey = 'openmera:platform-sidebar:open'
+const preferenceKey = 'opengencanvas:platform-sidebar:open'
 
 export const usePlatformSidebarStore = create<{
   open: boolean

@@ -9,14 +9,14 @@ import (
 	"fmt"
 	"io"
 	"net/url"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 	"strings"
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 const nativeInlineVideoLimit = 16 * 1024 * 1024

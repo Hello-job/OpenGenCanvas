@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 export type CanvasSummary = components['schemas']['CanvasSummary']
 export type SavedCanvas = components['schemas']['CanvasDocument']
 export type SavedNode = components['schemas']['CanvasNode']

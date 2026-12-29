@@ -7,11 +7,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/models"
 )
 
 func Register(r *gin.Engine, accounts *auth.Service, directory *models.Directory, upstream *apimart.Client) {

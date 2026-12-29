@@ -13,10 +13,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/riverqueue/river"
 
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
 )
 
 func exerciseCanvasVideoPersistence(t *testing.T, ctx context.Context, db *database.DB, r *gin.Engine, media *generation.Service, user, other string, finished generation.Task) {
@@ -30,7 +30,7 @@ func exerciseCanvasVideoPersistence(t *testing.T, ctx context.Context, db *datab
 		req := httptest.NewRequest(method, path, bytes.NewReader(raw))
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 		req.Header.Set("Origin", "http://127.0.0.1:3031")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		req.Header.Set("Content-Type", "application/json")
 		out := httptest.NewRecorder()
 		r.ServeHTTP(out, req)
@@ -166,10 +166,13 @@ func exerciseCanvasVideoPersistence(t *testing.T, ctx context.Context, db *datab
 	b = canvas.Batch{Access: b.Access, BaseRevision: 2, RequestID: "aba00000-0000-4000-8000-000000000011", Nodes: canvas.NodeBatch{Create: []canvas.Node{target}}, Edges: canvas.EdgeBatch{Create: []canvas.Edge{edge}}}
 	request("POST", base+"/batch", b, user, 200)
 	editInput := generation.Input{CanvasID: id, CanvasRevision: 3, SessionID: b.SessionID, LeaseGeneration: b.Generation, RequestID: "aba00000-0000-4000-8000-000000000012", NodeID: target.ID, ModelID: editModel.ID, TemplateRevision: editDefinition.Revision, Prompt: target.Data.Prompt, Parameters: parameters, InputAssetIDs: []string{}, InputVideoAssetIDs: []string{completed.Result.ID}}
-	request("POST", "/api/v1/video-tasks", editInput, user, 503)
 	oldBase := media.InputBaseURL
-	media.InputBaseURL = "https://canvas.example.com"
 	defer func() { media.InputBaseURL = oldBase }()
+	// Loopback now permits the reviewed relay upload. An absent origin still
+	// exercises the unavailable delivery path before using a public origin.
+	media.InputBaseURL = ""
+	request("POST", "/api/v1/video-tasks", editInput, user, 503)
+	media.InputBaseURL = "https://canvas.example.com"
 	var editTask generation.Task
 	json.Unmarshal(request("POST", "/api/v1/video-tasks", editInput, user, 201), &editTask)
 	var inputURL string

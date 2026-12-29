@@ -3,8 +3,8 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useId } from 'react'
-import { EASE_OUT, SPRING_PRESS } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_PRESS } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const CHECK_PATH = 'M5 13l4 4L19 7'
 const INDETERMINATE_PATH = 'M6 12h12'

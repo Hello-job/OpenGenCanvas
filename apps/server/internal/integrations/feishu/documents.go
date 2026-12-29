@@ -11,7 +11,7 @@ import (
 	"unicode/utf8"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/assets"
+	"opengencanvas.local/server/internal/assets"
 )
 
 type documentLink struct{ Kind, Token, URL string }

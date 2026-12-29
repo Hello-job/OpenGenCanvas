@@ -1,13 +1,13 @@
 import { mediaReferenceMessages } from '@/i18n/messages/media-references'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useRef, useState } from 'react'
 import type { VideoAsset } from '@/types/video-tool'
 import type { useVideoInput } from '@/lib/media/hooks/use-video-input'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { Upload, X } from 'lucide-react'
 import { VideoReference } from './video-reference'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function VideoInput({
   userId,

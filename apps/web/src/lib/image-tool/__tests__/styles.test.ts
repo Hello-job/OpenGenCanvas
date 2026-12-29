@@ -7,8 +7,8 @@ import {
 import { imageToolIssue } from '@/lib/image-tool/generation'
 import { imageToolReuse } from '@tests/fixtures/image-tool'
 import { builtinModels } from '@tests/fixtures/models'
-import { selectModel } from '@openmera/client/lib/models/parameters'
-import type { ImageStyle } from '@openmera/client/types/image-tool'
+import { selectModel } from '@opengencanvas/client/lib/models/parameters'
+import type { ImageStyle } from '@opengencanvas/client/types/image-tool'
 
 const style: ImageStyle = {
   id: 'watercolor',

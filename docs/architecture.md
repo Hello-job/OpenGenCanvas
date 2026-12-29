@@ -790,7 +790,7 @@ Start 负责登录入口、返回路径及 GIS 按钮/One Tap；Go 负责 Google
 
 ## 国内技能资源运行层（2026-11-12）
 
-当前创作目录使用国内 175 项，包、快照、分页、音频适配和隔离脚本执行的权威合同见 [创作技能](creative-skills.md)。新增包及产物表由 Goose 00062 管理；HTTP 鉴权下载与 OpenAPI 同步。`SKILL_SANDBOX_IMAGE` 默认 `openmera-skill-runtime:local`，Docker 路径复用 `STUDIO_DOCKER_BIN`。脚本在无网络容器执行，不能读取宿主机文件或继承供应商密钥。原始技能不授予桌面应用和网络操作权限。
+当前创作目录使用国内 175 项，包、快照、分页、音频适配和隔离脚本执行的权威合同见 [创作技能](creative-skills.md)。新增包及产物表由 Goose 00062 管理；HTTP 鉴权下载与 OpenAPI 同步。`SKILL_SANDBOX_IMAGE` 默认 `opengencanvas-skill-runtime:local`，Docker 路径复用 `STUDIO_DOCKER_BIN`。脚本在无网络容器执行，不能读取宿主机文件或继承供应商密钥。原始技能不授予桌面应用和网络操作权限。
 
 ### 品牌技能内部参考
 

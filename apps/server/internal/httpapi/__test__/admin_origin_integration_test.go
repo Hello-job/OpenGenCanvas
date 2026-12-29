@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/auth"
+	"opengencanvas.local/server/internal/auth"
 )
 
 func testAdminPortOrigin(t *testing.T, router http.Handler, accounts *auth.Service, adminToken, userToken string) {
@@ -15,7 +15,7 @@ func testAdminPortOrigin(t *testing.T, router http.Handler, accounts *auth.Servi
 	send := func(source, token, header, email string) *httptest.ResponseRecorder {
 		req := httptest.NewRequest("POST", "/api/v1/admin/users", strings.NewReader(`{"email":"`+email+`"}`))
 		req.Header.Set("Origin", source)
-		req.Header.Set("X-OpenMera-Request", header)
+		req.Header.Set("X-OpenGenCanvas-Request", header)
 		req.Header.Set("Content-Type", "application/json")
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 		w := httptest.NewRecorder()

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ModelKindFilter } from './model-kind-filter'
 import { Box } from 'lucide-react'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import {
   Combobox,
   ComboboxContent,
@@ -10,7 +10,7 @@ import {
   ComboboxItem,
   ComboboxList,
   ComboboxTrigger,
-} from '@openmera/ui/components/ui/beui/combobox'
+} from '@opengencanvas/ui/components/ui/beui/combobox'
 
 type Choice = {
   id: string

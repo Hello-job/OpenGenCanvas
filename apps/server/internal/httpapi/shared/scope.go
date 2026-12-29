@@ -4,8 +4,8 @@ import (
 	"errors"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/teams"
 )
 
 func TeamError(c *gin.Context, err error) {

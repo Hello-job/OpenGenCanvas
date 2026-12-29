@@ -7,9 +7,9 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
 	"strings"
 	"testing"
 )
@@ -206,7 +206,7 @@ func testTemplateCoverUpload(t *testing.T, router *gin.Engine, tokens map[string
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[actor]})
 		req.Header.Set("Content-Type", form.FormDataContentType())
 		req.Header.Set("Origin", "http://127.0.0.1:3031")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)
 		if out.Code != want {

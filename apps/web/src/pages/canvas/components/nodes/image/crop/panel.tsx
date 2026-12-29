@@ -1,5 +1,5 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 // Layout and gestures adapted from tamen-web crop-panel.tsx; provenance in docs/ui-components.md.
 import { InlineImageTool } from '@/pages/canvas/components/tools/inline-image-tool'
 import {
@@ -7,15 +7,15 @@ import {
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { useState } from 'react'
 import { Check, X } from 'lucide-react'
-import { IconButton, PrimaryButton } from '@openmera/ui/components/ui/button'
+import { IconButton, PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import type {
   CropController,
   CropResizeHandle,
 } from '@/pages/canvas/hooks/use-image-crop-controller'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const handles: {
   id: CropResizeHandle

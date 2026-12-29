@@ -1,8 +1,8 @@
 import { Fragment, useRef, useState, type RefObject } from 'react'
 import { ChevronDown, Download, FileArchive, PanelsTopLeft } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import {
   Dialog,
   DialogContent,

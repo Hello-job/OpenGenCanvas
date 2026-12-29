@@ -4,7 +4,7 @@ import { NodeToolbar, Position } from '@xyflow/react'
 import { Download } from 'lucide-react'
 import { ActiveToolWorkspaceContext } from '@/pages/canvas/components/tools/workspace-context'
 import { ToolWorkspaceTrigger } from '@/pages/canvas/components/tools/workspace-trigger'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { VideoPlayer } from './player'
 import { useStore } from 'zustand'
 import { CanvasNodeShell } from '@/pages/canvas/components/canvas-node-shell'
@@ -55,7 +55,7 @@ export const VideoNode = memo(function VideoNode(props: NodeViewProps) {
         ) : (
           <Icon size={48} strokeWidth={1.25} aria-hidden />
         )}
-        <ImageTaskStatus nodeId={props.node.id} />
+        <ImageTaskStatus nodeId={props.node.id} emptyMedia={!result} />
         <NodeHistoryButton nodeId={props.node.id} name={props.node.name} kind="video" />
       </div>
     </CanvasNodeShell>

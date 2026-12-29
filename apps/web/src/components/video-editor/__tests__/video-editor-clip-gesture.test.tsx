@@ -2,7 +2,7 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { TooltipProvider } from '@openmera/ui/components/ui/beui/tooltip'
+import { TooltipProvider } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { EditTimeline } from '../components/timeline/edit-timeline'
 import { normalizeEdit, timelineRows } from '../utils/timeline'
 import type { MediaClip, VideoEditDocument } from '../types'
@@ -313,6 +313,6 @@ it('automatically opens a layer on a free-main collision without moving the othe
   expect(next.clips.find((c) => c.id === 'b')?.start).toBe(2)
 })
 
-vi.mock('@openmera/ui/components/ui/toast-provider', () => ({
+vi.mock('@opengencanvas/ui/components/ui/toast-provider', () => ({
   useNotifications: () => ({ info() {}, error() {}, dismiss() {} }),
 }))

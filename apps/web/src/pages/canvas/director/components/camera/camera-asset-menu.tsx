@@ -1,16 +1,20 @@
 import { Video } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { directorCameraPresets } from '@/pages/canvas/director/presets/camera-presets'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function DirectorCameraAssetMenu() {
   const addCamera = useDirectorDeskSessionStore((state) => state.addCamera)

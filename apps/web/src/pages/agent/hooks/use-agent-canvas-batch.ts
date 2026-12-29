@@ -2,12 +2,12 @@ import { agentMessages } from '@/i18n/messages/agent'
 import { useCallback, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { decideAgentMediaBatch } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { validateCanvasReplay } from '@/pages/agent/components/canvas/canvas-submit'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
-import type { components } from '@openmera/contracts'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
+import type { components } from '@opengencanvas/contracts'
 
 type Decision = components['schemas']['AgentMediaBatchDecision']
 export function useAgentCanvasBatch(
@@ -26,7 +26,7 @@ export function useAgentCanvasBatch(
       if (!first || requests.length < 2 || processing.current.has(first.stepId)) return
       if (!explicit && paused.current.has(first.stepId)) return
       processing.current.add(first.stepId)
-      const key = `openmera:canvas-agent-batch:${userId}:${canvasId}:${first.stepId}`
+      const key = `opengencanvas:canvas-agent-batch:${userId}:${canvasId}:${first.stepId}`
       try {
         if (
           requests.some(

@@ -1,7 +1,7 @@
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
 import { useCallback, useEffect, useState } from 'react'
 import type { PenDraft } from '../document/types'
-import { useNotifications } from '@openmera/ui/components/ui/toast-provider'
+import { useNotifications } from '@opengencanvas/ui/components/ui/toast-provider'
 import type { EditorDocument } from '../document/use-editor-document'
 import type { DrawingOptions } from './use-drawing-options'
 

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestManifestTemplatesAndPollingHints(t *testing.T) {

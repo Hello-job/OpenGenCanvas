@@ -19,23 +19,23 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	integrationsapi "openmera.local/server/internal/httpapi/integrations"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	pluginsapi "openmera.local/server/internal/httpapi/plugins"
-	"openmera.local/server/internal/integrations/feishu"
-	"openmera.local/server/internal/plugins"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	integrationsapi "opengencanvas.local/server/internal/httpapi/integrations"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	pluginsapi "opengencanvas.local/server/internal/httpapi/plugins"
+	"opengencanvas.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // Only this test transport simulates the fixed official provider endpoints.
@@ -150,7 +150,7 @@ func newFeishuFixture(t *testing.T, origin string, guided ...bool) *feishuFixtur
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	db, err := database.Open(context.Background(), dsn)
@@ -223,9 +223,9 @@ func (f *feishuFixture) request(method, path, cookie string, body any) *httptest
 	req := httptest.NewRequest(method, path, bytes.NewReader(raw))
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Origin", f.origin)
-	req.Header.Set("X-OpenMera-Request", "1")
+	req.Header.Set("X-OpenGenCanvas-Request", "1")
 	if cookie != "" {
-		req.AddCookie(&http.Cookie{Name: "openmera_session", Value: cookie})
+		req.AddCookie(&http.Cookie{Name: "opengencanvas_session", Value: cookie})
 	}
 	result := httptest.NewRecorder()
 	f.router.ServeHTTP(result, req)
@@ -286,7 +286,7 @@ func TestFeishuIntegration(t *testing.T) {
 	root := "/api/v1/integrations/feishu"
 	feishuRequire(t, f.request("GET", root, "", nil), 401)
 	csrf := httptest.NewRequest("POST", root+"/authorize", strings.NewReader("{}"))
-	csrf.AddCookie(&http.Cookie{Name: "openmera_session", Value: f.cookie})
+	csrf.AddCookie(&http.Cookie{Name: "opengencanvas_session", Value: f.cookie})
 	csrf.Header.Set("Content-Type", "application/json")
 	denied := httptest.NewRecorder()
 	f.router.ServeHTTP(denied, csrf)

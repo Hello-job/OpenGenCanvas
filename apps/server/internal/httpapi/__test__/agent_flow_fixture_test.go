@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 // A deterministic, stateless provider for the browser's four-output journey.

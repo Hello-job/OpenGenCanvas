@@ -1,4 +1,4 @@
-import { getModel } from '@openmera/client/lib/models/parameters'
+import { getModel } from '@opengencanvas/client/lib/models/parameters'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 import { connectNodes } from '@/pages/canvas/editor/commands'

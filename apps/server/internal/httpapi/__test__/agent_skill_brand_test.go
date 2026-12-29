@@ -10,18 +10,18 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
-func setupMeraSkillHTTP(t *testing.T) *imageAcceptanceHTTP {
+func setupOpenGenCanvasSkillHTTP(t *testing.T) *imageAcceptanceHTTP {
 	t.Helper()
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	if dsn == "" {
 		t.Skip("isolated PostgreSQL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	data, err := os.ReadFile("../../../../../tests/integration/fixtures/agent-harness/image-acceptance.json")
@@ -31,8 +31,8 @@ func setupMeraSkillHTTP(t *testing.T) *imageAcceptanceHTTP {
 	return setupImageAcceptanceHTTP(t, dsn, fixture)
 }
 
-func TestMeraSkillBrandHTTP(t *testing.T) {
-	f := setupMeraSkillHTTP(t)
+func TestOpenGenCanvasSkillBrandHTTP(t *testing.T) {
+	f := setupOpenGenCanvasSkillHTTP(t)
 	f.service.Client = &http.Client{Transport: imageTransport(func(r *http.Request) (*http.Response, error) {
 		var body struct{ Messages []harnessChatMessage }
 		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
@@ -57,7 +57,7 @@ func TestMeraSkillBrandHTTP(t *testing.T) {
 	checks := map[string]string{
 		"mm-reference-video-recreation-workflow": "SKILL.md",
 		"mm-brand-kinetic-typography-promo":      "references/example-reelcraft.json",
-		"brand-system-builder":                   "references/mera/SKILL.md",
+		"brand-system-builder":                   "references/opengencanvas/SKILL.md",
 	}
 	for i, skill := range catalog.Skills {
 		path, ok := checks[skill.ID]

@@ -1,9 +1,9 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 // Adapted from EasyUI's Form and Button (MIT). See docs/ui-components.md.
 import { useState, type ComponentProps, type ReactNode } from 'react'
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { cn } from '@openmera/ui/lib/utils'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function Input({ type, className, disabled, ...props }: ComponentProps<'input'>) {
   const [visible, setVisible] = useState(false)

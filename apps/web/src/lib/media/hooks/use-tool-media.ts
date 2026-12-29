@@ -1,5 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import { getToolMedia, toolMediaQueryKey, toolMediaSource } from '@openmera/client/lib/tool-media'
+import {
+  getToolMedia,
+  toolMediaQueryKey,
+  toolMediaSource,
+} from '@opengencanvas/client/lib/tool-media'
 
 export function useToolMedia() {
   const { data } = useQuery({

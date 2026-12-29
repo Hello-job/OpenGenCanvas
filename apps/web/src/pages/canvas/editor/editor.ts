@@ -26,7 +26,7 @@ import {
   validValue,
   type ModelTemplate,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import { updateNode, connectNodes, removeNodes, removeEdges } from './commands'
 import { editPrompt, reconcilePrompts, type PromptPart } from './prompt'
 import { textColorPattern, textDataFits } from './nodes/text-document'

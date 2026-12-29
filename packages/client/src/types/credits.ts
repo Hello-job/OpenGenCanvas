@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 export type CreditConfirmation = components['schemas']['CreditConfirmation']
 export type CreditOverview = components['schemas']['CreditOverview']
 export type CreditAccount = components['schemas']['CreditAccount']

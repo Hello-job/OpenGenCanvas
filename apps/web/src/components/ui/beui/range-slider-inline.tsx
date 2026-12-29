@@ -12,10 +12,14 @@ import {
   useState,
 } from 'react'
 
-import { SPRING_GLIDE } from '@openmera/ui/lib/beui/ease'
+import { SPRING_GLIDE } from '@opengencanvas/ui/lib/beui/ease'
 import { type SliderOptions, useSlider } from '@/hooks/beui/use-slider'
-import { capturePointer, releasePointer, TOUCH_GESTURE_CLASS } from '@openmera/ui/lib/beui/touch'
-import { cn } from '@openmera/ui/lib/utils'
+import {
+  capturePointer,
+  releasePointer,
+  TOUCH_GESTURE_CLASS,
+} from '@opengencanvas/ui/lib/beui/touch'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const HANDLE_START = 8
 const HANDLE_END_INSET = 12

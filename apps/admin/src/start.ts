@@ -1,4 +1,4 @@
-import { loginHref, webHref } from '@openmera/client/lib/auth/login-redirect'
+import { loginHref, webHref } from '@opengencanvas/client/lib/auth/login-redirect'
 import { createMiddleware, createStart, createCsrfMiddleware } from '@tanstack/react-start'
 import { readSession } from '@/server/session'
 

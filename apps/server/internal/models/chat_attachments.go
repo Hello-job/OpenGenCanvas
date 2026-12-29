@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 var ErrDocumentLimit = errors.New("agent_document_limit")

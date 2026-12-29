@@ -7,10 +7,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi/shared"
-	"openmera.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/transport"
 )
 
 func registerImageTemplateAdmin(r *gin.Engine, accounts *auth.Service, s *generation.Service) {

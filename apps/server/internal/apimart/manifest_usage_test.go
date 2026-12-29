@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestManifestUsageExtraction(t *testing.T) {

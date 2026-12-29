@@ -12,7 +12,7 @@ import {
 } from '@/i18n/messages/call-logs'
 import { useQuery } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
 import { FormSelect } from '@/components/ui/form-select'
 import { AdminError } from '@/pages/admin/components/request-error'

@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/credits"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/credits"
 )
 
 func exerciseAgentSystemPromptProtection(

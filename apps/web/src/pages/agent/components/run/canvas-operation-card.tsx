@@ -1,12 +1,12 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { useContext, useState } from 'react'
-import { ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
+import { ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { CanvasAgentBridgeContext } from '@/pages/agent/components/canvas/canvas-agent-bridge-context'
 import { ConfirmationCard } from '@/components/ui/beautiful-ui/confirmation-card'
 import { ToolChips } from '@/components/ui/beautiful-ui/tool-chips'
-import type { AgentCanvasOperation } from '@openmera/client/types/agent'
+import type { AgentCanvasOperation } from '@opengencanvas/client/types/agent'
 
 export function CanvasOperationCard({
   operation,

@@ -1,10 +1,10 @@
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { MapPin, Plus, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { getModel } from '@openmera/client/lib/models/parameters'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { getModel } from '@opengencanvas/client/lib/models/parameters'
 import { videoReferences as t } from '@/i18n/messages/video-references'
 import {
   PersistenceContext,

@@ -1,6 +1,6 @@
 package credits
 
-import "openmera.local/server/internal/models"
+import "opengencanvas.local/server/internal/models"
 
 type PlannedPrice struct {
 	Key   string `json:"key"`

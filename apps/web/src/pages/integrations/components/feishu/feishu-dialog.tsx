@@ -1,10 +1,10 @@
 import { integrationsMessages } from '@/i18n/messages/integrations'
 import { useState } from 'react'
 import { X } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { FeishuPanel } from '@/pages/integrations/components/feishu/feishu-panel'
-import type { AgentFile } from '@openmera/client/types/agent'
+import type { AgentFile } from '@opengencanvas/client/types/agent'
 
 export function FeishuDialog({
   open,

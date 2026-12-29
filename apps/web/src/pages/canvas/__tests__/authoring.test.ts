@@ -102,7 +102,7 @@ describe('canvas authoring', () => {
     const parse = (type: string, authoring: Record<string, unknown>) =>
       parseClipboardNode(
         JSON.stringify({
-          format: 'openmera-node-v1',
+          format: 'opengencanvas-node-v1',
           node: { type, name: 'copy', data: { text: '', prompt: '', authoring } },
         }),
       )?.data.authoring

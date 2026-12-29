@@ -1,7 +1,7 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import type { components } from '@openmera/contracts'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import type { components } from '@opengencanvas/contracts'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { CropUploadInput, RepaintUploadInput, ImageUploadInput } from '@/types/image-assets'
 
 export const uploadPanoramaView = (input: CropUploadInput, blob: Blob) =>
@@ -30,7 +30,7 @@ async function uploadImageEdit(
     method: 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: form,
   })
   if (!response.ok) {
@@ -59,7 +59,7 @@ export async function uploadAgentImage(
     credentials: 'same-origin',
     cache: 'no-store',
     signal,
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: form,
   })
   if (!response.ok) {

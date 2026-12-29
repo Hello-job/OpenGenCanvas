@@ -4,7 +4,7 @@ import { cinemaDirections, isCinemaLook, type CinemaLook } from '../editor/cinem
 import { videoPolicy } from '../editor/nodes/video'
 import { imagePolicy } from '../editor/nodes/image'
 import { imageInput } from '../editor/image/generation'
-import { selectModel, type ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { selectModel, type ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 
 const model: ModelTemplate = {
   id: 'movie',

@@ -1,8 +1,8 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 import { selectableOutputs } from '@/pages/canvas/editor/image/outputs'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 
 export function ImageOutputSelector({
   nodeId,

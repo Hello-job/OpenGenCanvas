@@ -1,7 +1,7 @@
 import { canConnect, type CanvasDocument, type CanvasNode } from '@/pages/canvas/editor/document'
 import { changeScript } from '@/pages/canvas/editor/script/document'
 import type { MediaAsset } from '@/types/media'
-import type { AgentCatalog } from '@openmera/client/types/agent'
+import type { AgentCatalog } from '@opengencanvas/client/types/agent'
 
 export const scriptVideoFrames = 8
 

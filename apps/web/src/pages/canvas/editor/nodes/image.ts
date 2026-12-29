@@ -1,9 +1,9 @@
 import { readEditorDocument } from '@/pages/canvas/editor/image/recipes/editor-document'
 import { isImageRecipe } from '@/pages/canvas/editor/image/recipes/catalog'
-import { previewSize } from '@openmera/client/lib/models/parameters'
+import { previewSize } from '@opengencanvas/client/lib/models/parameters'
 import type { NodePolicy } from './policy'
 import { readDraft, restoreDraft, serializeDraft, isRecord } from './draft-data'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import { readLayerComposition } from '@/pages/canvas/editor/image/layers/document'
 import { readImageOperation } from '@/pages/canvas/editor/image/operations'
 

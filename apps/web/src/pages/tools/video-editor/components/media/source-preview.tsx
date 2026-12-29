@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { VideoEditorSource } from '@/components/video-editor/types'
 import { translate as t } from '../../services'
 

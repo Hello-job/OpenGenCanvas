@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 // Compact shadcn/ui Alert for persistent feedback inside a panel, node or task.
 export function Alert({ className, ...props }: ComponentProps<'div'>) {

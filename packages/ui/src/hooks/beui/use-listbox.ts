@@ -1,8 +1,8 @@
 'use client'
 
 import { type KeyboardEvent, type RefObject, useEffect, useMemo, useRef } from 'react'
-import { useOnOpen } from '@openmera/ui/hooks/beui/use-on-open'
-import { useRowCursor } from '@openmera/ui/hooks/beui/use-row-cursor'
+import { useOnOpen } from '@opengencanvas/ui/hooks/beui/use-on-open'
+import { useRowCursor } from '@opengencanvas/ui/hooks/beui/use-row-cursor'
 
 export interface ListboxRow {
   id: string

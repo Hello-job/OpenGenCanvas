@@ -1,6 +1,6 @@
-import type { AgentMediaOptions } from '@openmera/client/types/agent'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { ToolParameter } from '@openmera/ui/components/platform/tool-parameter'
+import type { AgentMediaOptions } from '@opengencanvas/client/types/agent'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { ToolParameter } from '@opengencanvas/ui/components/platform/tool-parameter'
 import { agentImageSelection } from '@/pages/agent/utils/media-selection'
 
 type Selection = NonNullable<AgentMediaOptions['imageModels']>[number]

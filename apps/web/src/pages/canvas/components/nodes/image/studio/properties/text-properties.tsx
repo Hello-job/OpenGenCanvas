@@ -9,7 +9,7 @@ import {
   Strikethrough,
   Underline,
 } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { EditorSession } from '../use-editor-session'
 import type { TextElement } from '../document/types'
 import { usePropertyMenu } from './use-property-menu'

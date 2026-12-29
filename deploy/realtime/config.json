@@ -7,14 +7,14 @@
         "endpoint": "http://server:8080/internal/realtime/connect",
         "timeout": "3s",
         "http_headers": ["Cookie"],
-        "http": {"static_headers": {"X-OpenMera-Realtime": "set-from-environment"}}
+        "http": {"static_headers": {"X-OpenGenCanvas-Realtime": "set-from-environment"}}
       },
       "refresh": {
         "enabled": true,
         "endpoint": "http://server:8080/internal/realtime/refresh",
         "timeout": "3s",
         "include_connection_meta": true,
-        "http": {"static_headers": {"X-OpenMera-Realtime": "set-from-environment"}}
+        "http": {"static_headers": {"X-OpenGenCanvas-Realtime": "set-from-environment"}}
       }
     }
   },
@@ -23,7 +23,7 @@
       "endpoint": "http://server:8080/internal/realtime/publish",
       "timeout": "3s",
       "include_connection_meta": true,
-      "http": {"static_headers": {"X-OpenMera-Realtime": "set-from-environment"}}
+      "http": {"static_headers": {"X-OpenGenCanvas-Realtime": "set-from-environment"}}
     }},
     "namespaces": [{"name": "canvas", "publish_proxy_enabled": true}]
   },

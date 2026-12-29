@@ -4,7 +4,7 @@ import {
   agentRecoveryParts,
   agentRecoveryMedia,
 } from '@/pages/agent/utils/recovery'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 it('restores original image/node and document references without resending the original request', () => {
   const image = {

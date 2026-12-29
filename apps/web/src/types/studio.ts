@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export type StudioSceneResponse = components['schemas']['StudioSceneResponse']
 export type StudioEditorContext = components['schemas']['StudioEditorContext']

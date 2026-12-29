@@ -11,7 +11,7 @@ import {
   DialogDescription,
 } from '@/pages/canvas/components/nodes/image/studio/ui'
 import { useI18n } from '@/pages/canvas/components/nodes/image/studio/labels'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { EditorSession } from '../use-editor-session'
 import type { CanvasSize } from '../document/types'
 

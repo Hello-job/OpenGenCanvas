@@ -16,7 +16,7 @@ import {
   Trash2,
   Unlock,
 } from 'lucide-react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { EditorSession } from '../use-editor-session'
 import { useLayerThumbnails } from './use-layer-thumbnails'
 import { useLayerList } from './use-layer-list'

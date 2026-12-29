@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"openmera.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/agent/skills"
 )
 
 var ErrUnavailable = errors.New("skill_runtime_unavailable")
@@ -104,7 +104,7 @@ func (s Sandbox) Run(ctx context.Context, in Input) (Result, error) {
 	if _, err := rand.Read(random[:]); err != nil {
 		return Result{}, err
 	}
-	name := "openmera-skill-" + hex.EncodeToString(random[:])
+	name := "opengencanvas-skill-" + hex.EncodeToString(random[:])
 	args := []string{"run", "--rm", "--pull=never", "--name", name, "--network=none", "--read-only",
 		"--cap-drop=ALL", "--security-opt=no-new-privileges", "--pids-limit=256", "--memory=1g",
 		"--memory-swap=1g", "--cpus=2", "--user=65534:65534", "--log-driver=none",

@@ -1,12 +1,12 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { ImageOff } from 'lucide-react'
-import { CanvasIcon } from '@openmera/ui/components/icons/product-icons'
+import { CanvasIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { useCanvasPreview } from '@/pages/workbench/hooks/use-canvas-preview'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { CanvasSummary } from '@/types/canvas'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 export function CanvasPreview({ userId, canvas }: { userId: string; canvas: CanvasSummary }) {
   const ref = useRef<HTMLDivElement>(null)

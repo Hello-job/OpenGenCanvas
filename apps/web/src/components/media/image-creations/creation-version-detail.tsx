@@ -1,13 +1,13 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { targetLabel } from '@/lib/image-tool/dedicated-tools'
 import { useId, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, Check, Download, Eye, History, Image, Pencil, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Input } from '@openmera/ui/components/ui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 import {
   getImageCreation,
   updateImageCreation,
@@ -20,13 +20,13 @@ import {
   versionComplete,
 } from '@/lib/image-creations/results'
 import { imageToolStatus, imageToolTaskActive } from '@/lib/image-tool/generation'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
-import { productShotLabel } from '@openmera/client/lib/product-set/tools'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
+import { productShotLabel } from '@opengencanvas/client/lib/product-set/tools'
 import { CreationDetail } from './creation-detail'
 import type { ImageCreationEditor } from '@/lib/image-creations/hooks/use-image-creation-editor'
-import type { ImageCreationVersion } from '@openmera/client/types/image-creations'
-import type { ImageToolTask } from '@openmera/client/types/image-tool'
-import { cn } from '@openmera/ui/lib/utils'
+import type { ImageCreationVersion } from '@opengencanvas/client/types/image-creations'
+import type { ImageToolTask } from '@opengencanvas/client/types/image-tool'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function CreationVersionDetail({
   editor: e,

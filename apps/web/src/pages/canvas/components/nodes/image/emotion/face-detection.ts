@@ -1,4 +1,4 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
 import type { FaceDetectorResult } from '@mediapipe/tasks-vision'
 import type { CanvasFaceBox } from './types'
 

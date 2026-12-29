@@ -8,8 +8,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/storage"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/storage"
 )
 
 var singleRange = regexp.MustCompile(`^bytes=([0-9]+-[0-9]*|-[0-9]+)$`)

@@ -40,7 +40,7 @@ Go 维护所有权、配置版本、加密快照、外呼安全与持久化回�
 
 **版本语义：Mem0 3.x 的提取是 ADD-only。** 新旧偏好都保留，由上游检索返回关联历史，并将来源时间传给 Agent 处理明确更正；不承诺旧事实自动物理删除。应用不自建冲突消解引擎。当前指令优先；同一目标/属性的明确新更正优先，范围不清应询问。抽取准确性、中文风格指代和长期冲突召回仍需用实际模型评测，模拟接口测试不证明语义质量。
 
-Mem0 的 PostgreSQL 表 `openmera_memories`、`openmera_memories_entities`、`memory_migrations` 由 Goose 按上游结构创建。向量列不固定维度，不同命名空间允许不同维度；使用准确搜索和 scope 索引，尚未配置 HNSW。检索规模增大时可添加维度/命名空间专用索引，无需改抽取算法或搬离 PostgreSQL。
+Mem0 的 PostgreSQL 表 `opengencanvas_memories`、`opengencanvas_memories_entities`、`memory_migrations` 由 Goose 按上游结构创建。向量列不固定维度，不同命名空间允许不同维度；使用准确搜索和 scope 索引，尚未配置 HNSW。检索规模增大时可添加维度/命名空间专用索引，无需改抽取算法或搬离 PostgreSQL。
 
 同画布写入流程通过数据库咨询锁串行化。`agent_memory_operations` 保存 search/add 状态与加密结果，`agent_memory_calls` 记录模型外呼、连接和实际返回用量；重复恢复使用已提交结果。未知外呼/部分写入不自动重放；Mem0 返回的新增 ID 会再读取核实，避免上游吞掉写入异常后假报成功。记忆失败明确反馈，已有生成结果、素材与原始聊天不删除。
 
@@ -48,7 +48,7 @@ Mem0 的 PostgreSQL 表 `openmera_memories`、`openmera_memories_entities`、`me
 
 ## 部署与验证
 
-执行 Goose 00029 前，PostgreSQL 必须安装 pgvector 扩展文件。Compose 使用 `deploy/postgres/Dockerfile` 构建 `openmera-postgres:17-pgvector-0.8.7`，保留 PostgreSQL 17/Alpine 和原有卷路径。升级前备份数据库，再构建镜像、运行 migrate、启动服务。不要直接拿 PostgreSQL 17 镜像打开其他主版本数据目录。
+执行 Goose 00029 前，PostgreSQL 必须安装 pgvector 扩展文件。Compose 使用 `deploy/postgres/Dockerfile` 构建 `opengencanvas-postgres:17-pgvector-0.8.7`，保留 PostgreSQL 17/Alpine 和原有卷路径。升级前备份数据库，再构建镜像、运行 migrate、启动服务。不要直接拿 PostgreSQL 17 镜像打开其他主版本数据目录。
 
 本机 PostgreSQL 14 使用相同 tag 源码，以本机 `pg_config` 编译 `make && make install` 后执行迁移。Goose 创建扩展和表；不使用 GORM AutoMigrate。运行依赖通过 pnpm 锁定；Mem0 依赖的 pg/Langchain 按实际接口安装，未使用 SQLite/native AI 功能。
 

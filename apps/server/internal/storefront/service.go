@@ -5,9 +5,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
 )
 
 // Service owns OpenGenCanvas's products and admission policy. Its Directory has no

@@ -1,5 +1,5 @@
 import { agentMessages } from '@/i18n/messages/agent'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import {
   Component,
   useContext,
@@ -8,6 +8,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useImperativeHandle,
   useRef,
   useState,
   type ReactNode,
@@ -17,12 +18,14 @@ import { PersistenceContext, useCanvasEditor } from '@/pages/canvas/components/c
 import { createCanvasContextOperation } from '@/pages/agent/components/canvas/canvas-context'
 import { Minus } from 'lucide-react'
 import { AgentOrb } from '@/pages/agent/components/workspace/agent-orb'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { cn } from '@openmera/ui/lib/utils'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { useStore } from 'zustand'
 import { readAgentProjectDraft } from '@/pages/agent/session/project-draft'
 import { CanvasMeetingContext } from './canvas-meeting'
 import { MeetingButton } from '@/pages/canvas/components/crew/canvas-crew'
+
+const meetingEntryEnabled = false
 
 const AgentWorkspace = lazy(() =>
   import('@/pages/agent/components/workspace/agent-workspace').then((module) => ({
@@ -82,7 +85,7 @@ export function CanvasAgentLauncher({
   const [open, setOpen] = useState(
     !initiallyMinimized && Boolean(initialSessionId || initiallyOpen),
   )
-  const sessionKey = `openmera:agent-session:${userId}:${canvasId}`
+  const sessionKey = `opengencanvas:agent-session:${userId}:${canvasId}`
   const [selection, setSelection] = useState<{ key: string; id?: string }>()
   const sessionId = selection?.key === sessionKey ? selection.id : undefined
   useEffect(() => {
@@ -110,6 +113,9 @@ export function CanvasAgentLauncher({
   )
   const trigger = useRef<HTMLButtonElement>(null)
   const crew = useContext(CanvasMeetingContext)
+  const showMeetingButton = meetingEntryEnabled || !!crew?.meeting
+  // The crew still needs a launch point for painting while the meeting entry is hidden.
+  useImperativeHandle(showMeetingButton ? null : crew?.entry, () => trigger.current!, [])
   const dismiss = crew?.dismiss
   const minimize = useCallback(() => {
     dismiss?.()
@@ -134,7 +140,7 @@ export function CanvasAgentLauncher({
       >
         <AgentOrb size={38} paused={open} />
       </IconButton>
-      {crew && (
+      {crew && showMeetingButton && (
         <MeetingButton
           entry={crew.entry}
           meeting={!!crew.meeting}

@@ -2,10 +2,10 @@ import { agentMessages } from '@/i18n/messages/agent'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { decideAgentCanvasOperation, getAgentCanvasOperations } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { AgentCanvasOperation } from '@openmera/client/types/agent'
+import type { AgentCanvasOperation } from '@opengencanvas/client/types/agent'
 
 export function useAgentCanvasOperations(
   editor: CanvasEditor,

@@ -6,7 +6,6 @@ import {
 } from '@/pages/canvas/components/context'
 import { useInlineImageToolActive } from '@/pages/canvas/components/tools/workspace-context'
 import { NodeMediaActions } from './node-media-actions'
-import { MediaPromptToolbar } from './media-prompt-toolbar'
 import { NodeTitle } from './node-title'
 import { CanvasNodeLockBadge, CanvasNodeLockFrame } from './collaboration-status'
 import { memo, useContext, useRef, type ReactNode, type Ref } from 'react'
@@ -17,7 +16,7 @@ import { TiltCard } from '@/components/ui/beui/tilt-card'
 import { CanvasConnectionHandle } from '@/pages/canvas/components/canvas-connection-handle'
 import type { NodeViewProps } from './nodes/registry'
 import { useCanvasModels } from '@/pages/canvas/hooks/use-canvas-data'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export const CanvasNodeShell = memo(function CanvasNodeShell({
   selected,
@@ -188,19 +187,21 @@ export const CanvasNodeShell = memo(function CanvasNodeShell({
           onClick={(event) => handleClick(event, 'source')}
         />
       )}
-      {Editor &&
-        selected &&
-        single &&
-        !inlineGrid &&
-        (mediaEditor ? (
-          <MediaPromptToolbar id={node.id} video={node.type === 'video'}>
-            <Editor node={node} />
-          </MediaPromptToolbar>
-        ) : (
-          <NodeToolbar isVisible position={Position.Bottom} offset={12}>
-            <Editor node={node} />
-          </NodeToolbar>
-        ))}
+      {Editor && selected && single && !inlineGrid && (
+        <NodeToolbar
+          isVisible
+          position={Position.Bottom}
+          offset={12}
+          className={cn(
+            mediaEditor && 'nodrag nopan nowheel shadow-panel',
+            node.type === 'video' && 'rounded-dialog',
+            node.type === 'image' &&
+              'max-h-[calc(100dvh-156px)] overflow-y-auto overscroll-contain rounded-[var(--radius-content)]',
+          )}
+        >
+          <Editor node={node} />
+        </NodeToolbar>
+      )}
     </div>
   )
 })

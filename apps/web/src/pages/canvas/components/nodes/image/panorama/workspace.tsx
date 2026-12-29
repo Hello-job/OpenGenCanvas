@@ -1,10 +1,10 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { InlineImageTool } from '@/pages/canvas/components/tools/inline-image-tool'
 import { useInlineImageFrame } from '@/pages/canvas/hooks/use-inline-image-frame'
 import { NodeToolbar, Position } from '@xyflow/react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import {
   Camera,
   Grid2X2,
@@ -15,7 +15,7 @@ import {
   Minimize2,
   RotateCcw,
 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   PersistenceContext,
   useCanvasEditor,

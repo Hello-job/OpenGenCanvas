@@ -1,18 +1,22 @@
 import { Ratio, RectangleHorizontal, RectangleVertical, Scan, Square } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 import type { DirectorAspectRatio } from '@/types/director'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 import { directorAspectRatioOptions } from '@/pages/canvas/director/utils/aspect-ratio'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const ratioPreviewIcons: Readonly<Record<DirectorAspectRatio, ReactNode>> = {
   auto: <Scan className="size-8" strokeWidth={1.8} />,

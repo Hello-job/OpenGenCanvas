@@ -1,9 +1,12 @@
 import { HardDrive, Plug } from 'lucide-react'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
-import { cn } from '@openmera/ui/lib/utils'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const sources: Record<string, string> = {
   apimart: '/provider-icons/apimart.png',
+  dmxapi: '/provider-icons/dmxapi.png',
+  openrouter: '/provider-icons/openrouter.png',
+  siliconflow: '/provider-icons/siliconflow.png',
   metaso: '/provider-icons/metaso.png',
   oss: '/provider-icons/alibabacloud.svg',
   cos: '/provider-icons/tencentcloud.svg',

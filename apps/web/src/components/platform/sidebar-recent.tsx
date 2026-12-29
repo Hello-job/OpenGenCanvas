@@ -1,8 +1,8 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
-import { CanvasIcon } from '@openmera/ui/components/icons/product-icons'
+import { CanvasIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { projectMessages } from '@/i18n/messages/projects'
 import { listCanvases } from '@/pages/canvas/services/canvases'
 

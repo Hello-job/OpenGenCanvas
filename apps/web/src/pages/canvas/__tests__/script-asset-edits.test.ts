@@ -18,7 +18,7 @@ import {
   scriptImageFingerprint,
   scriptImageMedia,
 } from '@/pages/canvas/editor/script/image-binding'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
 
 function fixture() {

@@ -1,34 +1,34 @@
 import { ProductHistoryCard, ProductHistoryDetail } from '@/pages/tools/product-set'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
-import { productShotLabel, type ProductTool } from '@openmera/client/lib/product-set/tools'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import { productShotLabel, type ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 import { imageToolTitle } from '@/lib/image-tool/styles'
 import { useDeferredValue, useRef, useState, type ReactNode } from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { Grid2X2, Image, Images, List, RefreshCw, Search } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { ImageGeneration } from '@/components/ui/beui/image-generation'
 import { listImageToolTasks, listProductHistory } from '@/lib/image-tool/services/image-tool'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
 import { imageToolStatus, imageToolTaskActive } from '@/lib/image-tool/generation'
 import { CreationDetail } from '@/components/media/image-creations/creation-detail'
 import { CreationListItem } from '@/components/media/image-creations/creation-list-item'
-import { cn } from '@openmera/ui/lib/utils'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
 import type {
   ImageToolReuse,
   ImageToolTask,
   ProductHistoryBatch,
-} from '@openmera/client/types/image-tool'
+} from '@opengencanvas/client/types/image-tool'
 
 export function ImageToolCreations({
   userId,

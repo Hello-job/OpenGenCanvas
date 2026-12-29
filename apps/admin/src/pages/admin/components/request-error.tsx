@@ -1,7 +1,7 @@
 import { adminMessages as messages } from '@/i18n/messages/admin'
-import { Alert } from '@openmera/ui/components/ui/alert'
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 
 export function AdminError({ error, retry }: { error: string; retry?: () => void }) {
   if (!error) return null

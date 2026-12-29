@@ -3,9 +3,9 @@ package credits
 import (
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func ValidEmbeddingCost(currency, rate string) bool {

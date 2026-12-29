@@ -2,7 +2,7 @@ package generation
 
 import (
 	"context"
-	"openmera.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/apimart"
 )
 
 // A synchronous response is encrypted in the same checkpoint that advances

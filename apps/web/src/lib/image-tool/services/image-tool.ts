@@ -1,7 +1,7 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import type { components } from '@openmera/contracts'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type {
   ImageToolBatch,
   ImageToolInput,
@@ -11,7 +11,7 @@ import type {
   ImageToolReuse,
   ProductHistoryBatch,
   ProductHistoryPage,
-} from '@openmera/client/types/image-tool'
+} from '@opengencanvas/client/types/image-tool'
 
 const base = 'tools/image-generator'
 
@@ -114,7 +114,7 @@ export async function uploadImageToolReference(input: ImageToolReferenceInput, f
     method: 'POST',
     credentials: 'same-origin',
     cache: 'no-store',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: form,
   })
   if (!response.ok) {

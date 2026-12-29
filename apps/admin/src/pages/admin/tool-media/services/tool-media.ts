@@ -1,6 +1,6 @@
-import { APIError } from '@openmera/client/services/api/auth'
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import type { ToolMediaCatalog } from '@openmera/client/lib/tool-media'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import type { ToolMediaCatalog } from '@opengencanvas/client/lib/tool-media'
 
 export function toolMediaAction(slot: string) {
   return `/api/v1/admin/settings/tool-media/${slot}`
@@ -13,7 +13,7 @@ export async function saveToolMedia(slot: string, version: number, file: File | 
   else data.set('reset', '1')
   const response = await sessionFetch(toolMediaAction(slot), {
     method: 'POST',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: data,
   })
   if (!response.ok) {

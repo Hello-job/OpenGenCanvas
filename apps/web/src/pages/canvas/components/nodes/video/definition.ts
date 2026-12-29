@@ -1,4 +1,4 @@
-import { VideoIcon } from '@openmera/ui/components/icons/product-icons'
+import { VideoIcon } from '@opengencanvas/ui/components/icons/product-icons'
 import { videoPolicy } from '@/pages/canvas/editor/nodes/video'
 import { defineNodeView } from '../registry'
 import { VideoNode } from './video-node'

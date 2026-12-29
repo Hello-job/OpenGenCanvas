@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, ChevronRight, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
 import { ProviderIcon } from '@/components/icons/provider-icon'
 import { FormSelect } from '@/components/ui/form-select'
 import { adminMessages as messages } from '@/i18n/messages/admin'
@@ -9,8 +9,11 @@ import { modelFlow as flow } from '@/i18n/messages/model-flow'
 import { AdminSearch, AdminToolbar } from '@/pages/admin/components/list-layout'
 import type { Connection, Published } from '../../types'
 import type { useRouteHealth } from '../../hooks/use-route-health'
+import { useRelayCatalog } from '../../hooks/use-relay-catalog'
+import { RelayIcon } from './relay-icon'
 
 export function ChannelOverview({
+  actor,
   connections,
   models,
   selected,
@@ -19,6 +22,7 @@ export function ChannelOverview({
   setPicker,
   onSelect,
 }: {
+  actor: string
   connections: Connection[]
   models: Published[]
   selected?: Connection
@@ -28,6 +32,8 @@ export function ChannelOverview({
   onSelect: (id?: string) => void
 }) {
   const [keyword, setKeyword] = useState('')
+  const catalog = useRelayCatalog(actor)
+  const plugins = new Map(catalog.data?.plugins.map((p) => [p.baseUrl, p]))
   const [status, setStatus] = useState('')
   const rows = connections.filter(
     (c) =>
@@ -44,6 +50,7 @@ export function ChannelOverview({
     setStatus('')
   }
   function tile(row: Connection, inDialog = false) {
+    const plugin = plugins.get(row.baseUrl)
     const current = selected?.id === row.id
     const requests = health.data?.get(row.id)?.requests24h
     return (
@@ -57,13 +64,8 @@ export function ChannelOverview({
           if (inDialog) close()
         }}
       >
-        {row.provider === 'openai-compatible' ? (
-          <span
-            aria-hidden
-            className="grid size-7 shrink-0 place-items-center rounded-control bg-muted text-sm font-semibold text-soft"
-          >
-            {Array.from(row.name)[0]?.toUpperCase()}
-          </span>
+        {plugin || row.provider === 'openai-compatible' ? (
+          <RelayIcon plugin={plugin} name={row.name} />
         ) : (
           <ProviderIcon provider={row.provider} className="size-6 rounded-md text-soft" />
         )}

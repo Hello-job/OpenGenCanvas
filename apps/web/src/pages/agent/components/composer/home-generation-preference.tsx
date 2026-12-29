@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { Check, SlidersHorizontal, Settings2 } from 'lucide-react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import type { ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { validValue } from '@openmera/client/lib/models/parameters'
-import type { AgentMediaOptions } from '@openmera/client/types/agent'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import type { ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { validValue } from '@opengencanvas/client/lib/models/parameters'
+import type { AgentMediaOptions } from '@opengencanvas/client/types/agent'
 import { defaultAgentMedia } from '@/pages/agent/utils/media-selection'
 import { CreationDialog } from '@/components/platform/creation-dialog'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function HomeGenerationPreference({
   models,

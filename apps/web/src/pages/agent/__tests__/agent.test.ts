@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { submitAgentRun } from '@/pages/agent/services/agent'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 
 afterEach(() => vi.unstubAllGlobals())
 describe('Agent acceptance response', () => {

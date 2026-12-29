@@ -9,8 +9,8 @@ it('recognizes guests even when the account service is unavailable', async () =>
   for (const cookie of [
     null,
     'theme=dark',
-    'other_openmera_session=x',
-    'openmera_session=; theme=dark',
+    'other_opengencanvas_session=x',
+    'opengencanvas_session=; theme=dark',
   ])
     expect(await readSession(cookie)).toBeNull()
   expect(fetch).not.toHaveBeenCalled()
@@ -19,7 +19,7 @@ it('recognizes guests even when the account service is unavailable', async () =>
 it('distinguishes a revoked session from a service failure', async () => {
   const fetch = vi.fn<typeof globalThis.fetch>()
   vi.stubGlobal('fetch', fetch)
-  const cookie = 'theme=dark; openmera_session=example'
+  const cookie = 'theme=dark; opengencanvas_session=example'
   fetch.mockResolvedValueOnce(new Response(null, { status: 401 }))
   expect(await readSession(cookie)).toBeNull()
   fetch.mockResolvedValueOnce(new Response(null, { status: 503 }))

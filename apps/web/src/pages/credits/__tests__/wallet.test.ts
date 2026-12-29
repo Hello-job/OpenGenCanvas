@@ -1,9 +1,48 @@
 import { describe, expect, it } from 'vitest'
 import { describeBudget } from '@/i18n/messages/billing'
-import { orderTotals, summarizeEntries } from '@openmera/client/lib/credits/wallet'
-import type { CreditExecution, CreditStatement } from '@openmera/client/types/credits'
+import { orderTotals, summarizeEntries } from '@opengencanvas/client/lib/credits/wallet'
+import type { CreditExecution, CreditStatement } from '@opengencanvas/client/types/credits'
 
 describe('wallet-facing authorization', () => {
+  it('admits paid chat below the turn ceiling but respects fixed prices, zero funds and explicit limits', () => {
+    const chat = {
+      amount: '0',
+      available: '95707763440',
+      minimumBalance: '1',
+      firstCall: '9142500000',
+      budgetCeiling: '146280000000',
+      calls: 16,
+    }
+    expect(describeBudget(chat, false)).toMatchObject({ blocked: false, summary: '按实际用量扣费' })
+    expect(describeBudget({ ...chat, available: '1' }, true).blocked).toBe(false)
+    expect(describeBudget({ ...chat, available: '0' }, true).blocker).toBe('balance')
+    expect(
+      describeBudget({ ...chat, available: '0', minimumBalance: '0', firstCall: '0' }, true)
+        .blocked,
+    ).toBe(false)
+    expect(describeBudget({ ...chat, available: '10', minimumBalance: '11' }, false).blocker).toBe(
+      'balance',
+    )
+    expect(describeBudget({ ...chat, runLimit: '100' }, false).blocker).toBe('limit')
+  })
+  it('counts direct model debits once while only media freezes the wallet', () => {
+    const root = {
+      payPerUse: true,
+      kind: 'agent',
+      mode: 'enforced',
+      state: 'reserved',
+      amount: '100000',
+    } as CreditExecution
+    const details = [
+      { ...root, kind: 'agent_model', state: 'settled' as const, consumed: '370' },
+      { ...root, kind: 'video', payPerUse: false, amount: '2500' },
+    ]
+    expect(orderTotals({ ...root, details })).toMatchObject({ spent: '370', held: '2500' })
+    expect(orderTotals({ ...root, state: 'settled', consumed: '370', details })).toMatchObject({
+      spent: '370',
+      held: '2500',
+    })
+  })
   it('limits the hold before validating funds without rounding', () => {
     const estimate = {
       amount: '15000',

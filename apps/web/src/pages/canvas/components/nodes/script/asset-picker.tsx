@@ -1,11 +1,11 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useEffect, useRef, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Upload, X, Trash2 } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { useScriptImageBinding } from '@/pages/canvas/hooks/use-script-image-binding'
 import { listImageTasks } from '@/services/api/image-generation'
 import { uploadAgentImage } from '@/services/api/image-assets'
@@ -14,7 +14,7 @@ import {
   scriptImageFingerprint,
   scriptImageMedia,
 } from '@/pages/canvas/editor/script/image-binding'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 export function ScriptAssetPicker({
   nodeId,
   assetId,

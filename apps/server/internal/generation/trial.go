@@ -6,8 +6,8 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
 )
 
 // UI trials use the same admission, queue, resource checks, polling and archival as normal tasks.

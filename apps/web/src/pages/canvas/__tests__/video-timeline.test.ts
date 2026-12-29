@@ -133,7 +133,9 @@ it('keeps an empty named editor through save, copy, reload and model initializat
   editor.commands.initializeModels()
   expect(isTimelineNode(editor.read().nodes[0])).toBe(true)
   expect(editor.snapshot().nodes).toEqual(saved.nodes)
-  const copy = parseClipboardNode(JSON.stringify({ format: 'openmera-node-v1', node: original }))
+  const copy = parseClipboardNode(
+    JSON.stringify({ format: 'opengencanvas-node-v1', node: original }),
+  )
   expect(isTimelineNode(copy ?? undefined)).toBe(true)
   expect(isTimelineNode({ ...original, data: { text: '', prompt: '' } })).toBe(false)
 })

@@ -19,7 +19,7 @@ for line in local.read_text().splitlines() if local.exists() else []:
         key, value = line.split('=', 1)
         env.setdefault(key, value)
 url = urlsplit(env['DATABASE_URL'])
-name = 'openmera_auth_test_recovery_' + uuid.uuid4().hex[:8]
+name = 'opengencanvas_auth_test_recovery_' + uuid.uuid4().hex[:8]
 admin = {**env, 'PGHOST': url.hostname or '127.0.0.1', 'PGPORT': str(url.port or 5432),
          'PGUSER': unquote(url.username or ''), 'PGPASSWORD': unquote(url.password or ''),
          'PGDATABASE': unquote(url.path.lstrip('/')), 'PGCONNECT_TIMEOUT': '5',
@@ -31,7 +31,7 @@ def sql(command):
     subprocess.run(['psql', '-X', '-v', 'ON_ERROR_STOP=1', '-q', '-c', command], env=admin, check=True)
 
 
-subprocess.run(['pnpm', '--filter', '@openmera/agent-runtime', 'build'], cwd=root, check=True)
+subprocess.run(['pnpm', '--filter', '@opengencanvas/agent-runtime', 'build'], cwd=root, check=True)
 sql('CREATE DATABASE "' + name + '"')
 try:
     env['TEST_DATABASE_URL'] = urlunsplit((url.scheme, url.netloc, '/' + name, url.query, url.fragment))

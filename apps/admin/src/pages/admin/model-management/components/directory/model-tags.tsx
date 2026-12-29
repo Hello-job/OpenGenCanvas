@@ -1,4 +1,4 @@
-import { modelIconKeys } from '@openmera/client/lib/models/icons'
+import { modelIconKeys } from '@opengencanvas/client/lib/models/icons'
 import { FormSelect } from '@/components/ui/form-select'
 import { useState } from 'react'
 import { Input } from '@/components/ui/beui/input'
@@ -10,7 +10,7 @@ import {
   EditorDialog,
   EditorFooter,
 } from '@/pages/admin/components/editor-dialog'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import { modelSaveError } from '../../services/model-admin'
 import type { Published } from '../../types'
 

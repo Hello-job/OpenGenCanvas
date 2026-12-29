@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { AgentConnectDialog } from '@/pages/connections/components/agent-connect-dialog'
 import { listAgentConnections } from '@/pages/connections/services/connectors'
 

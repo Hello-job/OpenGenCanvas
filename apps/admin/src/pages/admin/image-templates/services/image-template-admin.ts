@@ -1,13 +1,13 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
 import type {
   ImageTemplateAdminPage,
   ImageTemplateConfig,
   ImageTemplateDetail,
   ImageTemplateSaveInput,
   ImageTemplateAction,
-} from '@openmera/client/types/image-creations'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+} from '@opengencanvas/client/types/image-creations'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 const base = 'admin/image-templates'
 export const listImageTemplatesAdmin = (
@@ -45,7 +45,7 @@ export async function uploadTemplateCover(file: File) {
   const response = await sessionFetch('/api/v1/admin/image-template-covers', {
     method: 'POST',
     credentials: 'same-origin',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body,
   })
   const result = await response.json()

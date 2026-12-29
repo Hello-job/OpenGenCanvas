@@ -3,9 +3,9 @@
 
 import { AnimatePresence, type HTMLMotionProps, motion, useReducedMotion } from 'motion/react'
 import { forwardRef, type PointerEvent, type ReactNode, useCallback, useRef, useState } from 'react'
-import { EASE_OUT, SPRING_PRESS } from '@openmera/ui/lib/beui/ease'
-import { useHoverCapable } from '@openmera/ui/hooks/beui/use-hover-capable'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_PRESS } from '@opengencanvas/ui/lib/beui/ease'
+import { useHoverCapable } from '@opengencanvas/ui/hooks/beui/use-hover-capable'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export type ButtonVariant =
   | 'primary'

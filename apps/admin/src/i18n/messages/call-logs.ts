@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 
 export const upstreamRequestLabels: Record<components['schemas']['UpstreamRequestKind'], string> = {
   submit: '提交',

@@ -1,7 +1,7 @@
 import { MediaLibrary } from './media-library'
 import type { ReactNode, RefObject } from 'react'
 import { Plus, Undo2, Redo2 } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { ImageGenerationHistory } from './nodes/image/history'
 import { NavigationToolPicker, type NavigationTool } from './navigation-tool'
 

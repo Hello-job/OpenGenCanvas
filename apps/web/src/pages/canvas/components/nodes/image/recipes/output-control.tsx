@@ -1,8 +1,8 @@
 import { useContext, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { ErrorToast } from '@openmera/ui/components/ui/toast-provider'
-import { Tabs, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { ErrorToast } from '@opengencanvas/ui/components/ui/toast-provider'
+import { Tabs, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 import { InlineSlider } from '@/components/ui/beui/range-slider-inline'
 import {
   PersistenceContext,

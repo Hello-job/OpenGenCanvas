@@ -18,14 +18,14 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/teams"
 )
 
 func TestCanvasCollaborationIntegration(t *testing.T) {
@@ -34,7 +34,7 @@ func TestCanvasCollaborationIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
@@ -81,7 +81,7 @@ func TestCanvasCollaborationIntegration(t *testing.T) {
 		r := httptest.NewRequest("POST", path, bytes.NewReader(raw))
 		r.Header.Set("Content-Type", "application/json")
 		r.Header.Set("Origin", accounts.PublicURL)
-		r.Header.Set("X-OpenMera-Request", "1")
+		r.Header.Set("X-OpenGenCanvas-Request", "1")
 		r.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[actor]})
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, r)
@@ -118,7 +118,7 @@ func TestCanvasCollaborationIntegration(t *testing.T) {
 		raw, _ := json.Marshal(body)
 		req := httptest.NewRequest("POST", "/internal/realtime/"+path, bytes.NewReader(raw))
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Realtime", key)
+		req.Header.Set("X-OpenGenCanvas-Realtime", key)
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[actor]})
 		out := httptest.NewRecorder()
 		router.ServeHTTP(out, req)

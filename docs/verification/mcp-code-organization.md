@@ -12,7 +12,7 @@
 
 - 整理前 `go test ./internal/connectors ./internal/httpapi` 通过，整理后定向测试通过。
 - `pnpm format` 和完整 `make check` 通过：格式、lint、类型、126 个 Web 文件中的625项测试、Agent/Scene runtime 测试、生产构建，以及 Go 全包 test/vet。
-- `python3 tests/integration/test-connectors.py` 通过，测试创建并清理独立 `openmera_auth_test_*` PostgreSQL，运行所有 Goose 迁移、真实 River 队列与 Node runtime，启用 Go race 检查。供应商 HTTP 为模拟响应，没有调用真实付费供应商。
+- `python3 tests/integration/test-connectors.py` 通过，测试创建并清理独立 `opengencanvas_auth_test_*` PostgreSQL，运行所有 Goose 迁移、真实 River 队列与 Node runtime，启用 Go race 检查。供应商 HTTP 为模拟响应，没有调用真实付费供应商。
 - 该集成测试覆盖客户端注册、PKCE/资源/回调绑定、授权码重放、刷新令牌轮换与重放撤销、只读/跨账号/跨授权隔离、账号范围切换、任务幂等、问答恢复、图片/批量图片/视频的无网页执行与正式保存、租约冲突、输入变化、节点删除、未知计费结果不重发、结果保存重试不重复生成，以及网页任务仍需确认。
 - 静态逐字比对确认9个工具名称、描述及 Server instructions 与整理前一致；公开工具输入字段和 JSON tags 保留。未重启业务服务，未重新授权已有客户端；本轮没有浏览器 UI 变更或新增浏览器验收。
 

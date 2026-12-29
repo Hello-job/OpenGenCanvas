@@ -3,16 +3,16 @@ package connectormcp
 import (
 	"context"
 	"errors"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/sales"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/connectors"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/connectors"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func toolError(e error) (*mcp.CallToolResult, any, error) {

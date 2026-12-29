@@ -5,12 +5,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func AccountMiddleware(s *auth.Service, contentTypes ...string) (gin.HandlerFunc, gin.HandlerFunc, gin.HandlerFunc) {

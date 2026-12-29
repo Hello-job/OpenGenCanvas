@@ -3,6 +3,7 @@
 **/.output
 **/dist
 .runtime
+relay-plugins
 data
 apps/server/data
 .env

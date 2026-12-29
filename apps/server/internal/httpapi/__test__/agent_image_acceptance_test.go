@@ -22,20 +22,24 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"github.com/riverqueue/river"
+	"github.com/riverqueue/river/rivertype"
+
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/observability"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 const harnessImageUser = "image-harness@example.test"
@@ -77,7 +81,7 @@ func TestAgentImageAcceptanceHTTP(t *testing.T) {
 		t.Skip("isolated PostgreSQL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	data, err := os.ReadFile("../../../../../tests/integration/fixtures/agent-harness/image-acceptance.json")
@@ -218,13 +222,17 @@ func setupImageAcceptanceHTTP(t *testing.T, dsn string, fixture imageAcceptanceF
 	service.Client = f.reasoningProvider(t)
 	service.Media = media
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
-	queue, err := jobs.NewWithQueues(db, logger, jobs.Registration{Queue: "agents", Register: service.Register},
-		jobs.Registration{Queue: "images", Register: media.Register})
+	monitor, err := observability.New(ctx, "serve", db.SQL, logger, "")
+	imageHarnessMust(t, err)
+	t.Cleanup(monitor.Close)
+	queues := map[string]river.QueueConfig{"agents": {MaxWorkers: 4}, "images": {MaxWorkers: 4}}
+	queue, err := jobs.NewClient(db, logger, queues, []rivertype.Middleware{monitor},
+		jobs.Registration{Register: service.Register}, jobs.Registration{Register: media.Register})
 	imageHarnessMust(t, err)
 	service.Queue, media.Queue = queue, queue
 	imageHarnessMust(t, queue.Start(ctx))
 	t.Cleanup(func() { _ = queue.StopAndCancel(context.Background()) })
-	router := httpapi.New(func(context.Context) error { return nil }, logger, accounts)
+	router := httpapi.NewObserved(func(context.Context) error { return nil }, logger, monitor, accounts)
 	agentapi.Register(router, accounts, service)
 	mediaapi.Register(router, accounts, media)
 	registerModelRoutes(router, accounts, ms)
@@ -613,7 +621,7 @@ func (f *imageAcceptanceHTTP) request(t *testing.T, method, path string, body an
 	req.AddCookie(&http.Cookie{Name: sessionCookie, Value: token})
 	req.Header.Set("Origin", f.origin)
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-OpenMera-Request", "1")
+	req.Header.Set("X-OpenGenCanvas-Request", "1")
 	out := httptest.NewRecorder()
 	f.handler.ServeHTTP(out, req)
 	if out.Code != want {
@@ -794,7 +802,7 @@ func (f *imageAcceptanceHTTP) uploadReference(t *testing.T) generation.Asset {
 	req.AddCookie(&http.Cookie{Name: sessionCookie, Value: f.token})
 	req.Header.Set("Origin", f.origin)
 	req.Header.Set("Content-Type", form.FormDataContentType())
-	req.Header.Set("X-OpenMera-Request", "1")
+	req.Header.Set("X-OpenGenCanvas-Request", "1")
 	res := httptest.NewRecorder()
 	f.handler.ServeHTTP(res, req)
 	if res.Code != 201 {

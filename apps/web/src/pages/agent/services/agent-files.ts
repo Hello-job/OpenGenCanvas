@@ -1,6 +1,6 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
-import type { AgentFile } from '@openmera/client/types/agent'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
+import type { AgentFile } from '@opengencanvas/client/types/agent'
 
 export const getAgentFile = (id: string, signal?: AbortSignal) =>
   accountRequest<AgentFile>(`agent/files/${encodeURIComponent(id)}/metadata`, undefined, 'GET', {
@@ -19,7 +19,7 @@ export async function uploadAgentFile(
     credentials: 'same-origin',
     cache: 'no-store',
     signal,
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: form,
   })
   if (!response.ok) {

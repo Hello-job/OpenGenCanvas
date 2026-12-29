@@ -3,8 +3,8 @@ package generation
 import (
 	"testing"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestSourceVideoDeliveryRequiresPublicHTTPSOrigin(t *testing.T) {

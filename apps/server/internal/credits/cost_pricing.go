@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strconv"
 
-	"openmera.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/gateway"
 )
 
 var (

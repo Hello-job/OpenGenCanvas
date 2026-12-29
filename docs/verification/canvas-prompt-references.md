@@ -5,8 +5,8 @@
 - 移除生成输入的旧 `maxImages ?? 4` 兜底，与引用菜单统一为能力缺失时禁止图片输入。
 - 修复删除已排序连线后按数组插入顺序重排的问题；保留剩余资源的用户排序并压缩顺序号。提示词删除引用也复用同一规则，旧图顺序有空位时新手动连线追加到末尾，避免重复顺序和保存失败。
 - 新增六项前端回归：三图排序后删除、删除标签后手动重连、恢复带空位顺序后追加、切换较小上限保留草稿，以及零上限/缺失上限拒绝。最终 `pnpm format`、`pnpm check` 通过（Web 188 项、Agent runtime 3 项）；`go test ./...`、`go vet ./...` 通过。
-- 独立 PostgreSQL `openmera_auth_test_prompt_review_20261027` 重新运行 `TestImageGenerationIntegration`，通过。对正式画布图分别选用 Imagen 4（0 张）与 Seedance 1.5 Pro（1 张），公开目录和服务端执行协议的上限相同；直接向生成服务提交两张图片均拒绝，任务和 River 作业不增加。不兼容草稿仍可保存，既有 Seedream 有序双图输入仍可接受。
-- 浏览器使用独立数据库 `openmera_auth_test_prompt_review_ui_20261027`、正式路径 `/canvas/92721a23-1ebe-41db-a7cc-04d399e2e17d`（3133/18190）。真实上传三张图片后通过 `@` 插入，鼠标将第三张拖到第一位，全文编号同步更新；删除原第二张后剩余顺序保持为第三张、第一张。重复引用第一张时，删一次保留连线，删最后一次才移除连线，撤销恢复。
+- 独立 PostgreSQL `opengencanvas_auth_test_prompt_review_20261027` 重新运行 `TestImageGenerationIntegration`，通过。对正式画布图分别选用 Imagen 4（0 张）与 Seedance 1.5 Pro（1 张），公开目录和服务端执行协议的上限相同；直接向生成服务提交两张图片均拒绝，任务和 River 作业不增加。不兼容草稿仍可保存，既有 Seedream 有序双图输入仍可接受。
+- 浏览器使用独立数据库 `opengencanvas_auth_test_prompt_review_ui_20261027`、正式路径 `/canvas/92721a23-1ebe-41db-a7cc-04d399e2e17d`（3133/18190）。真实上传三张图片后通过 `@` 插入，鼠标将第三张拖到第一位，全文编号同步更新；删除原第二张后剩余顺序保持为第三张、第一张。重复引用第一张时，删一次保留连线，删最后一次才移除连线，撤销恢复。
 - 页面切换至 Imagen 4 后保留原标签与两条线、隐藏新增引用入口并禁用生成；Seedance 1.5 Pro 插入一张图后显示 `图片 1/1`，其他素材禁用，重复插入已有图仍是一个缩略图和一条线。刷新后检查 DOM 和 PostgreSQL，标签、占位文字及剩余顺序一致。
 
 截图：模型数量限制。日志 `.runtime/prompt-review-{check,db,go-tests,go-vet}.log`。上游仍是模拟 transport，没有付费供应商请求；本次未重复窄屏/实体触屏验收。下文保留首轮验收记录。
@@ -24,13 +24,13 @@
 
 ## 真实 PostgreSQL / River
 
-独立本地数据库 `openmera_auth_test_prompt_20261027`，运行 `TestImageGenerationIntegration`，包含新增 `exerciseCanvasPromptReferences`，通过。
+独立本地数据库 `opengencanvas_auth_test_prompt_20261027`，运行 `TestImageGenerationIntegration`，包含新增 `exerciseCanvasPromptReferences`，通过。
 
 使用真实迁移、GORM、PostgreSQL、River 和素材归属检查；供应商 HTTP 使用既有模拟 transport。验证：节点片段与连线写入失败整体回滚；同批次 requestId 重放；读取恢复；排序必须同时更新提示词；其他账户、过期租约和旧 revision 拒绝；删除边留下标签拒绝；伪造节点引用拒绝；任务冻结占位文本与有序素材 ID，并同事务入队。没有使用模拟保存响应。
 
 ## 浏览器正式路由
 
-独立本地数据库 `openmera_auth_test_prompt_ui_20261027`，正式 Start 路由 `/canvas/92a6f41e-a644-4e5b-8919-761a96215eb9`，前端 3133 / Go fixture 18190。使用测试账户、真实上传、正式保存 API、PostgreSQL、River 和本地素材存储；上游为模拟，不访问真实供应商。
+独立本地数据库 `opengencanvas_auth_test_prompt_ui_20261027`，正式 Start 路由 `/canvas/92a6f41e-a644-4e5b-8919-761a96215eb9`，前端 3133 / Go fixture 18190。使用测试账户、真实上传、正式保存 API、PostgreSQL、River 和本地素材存储；上游为模拟，不访问真实供应商。
 
 1. 上传两张本地图片，在第三个图片节点选择 Seedream 4.5。输入中文和 `@` 后可搜索画布节点，插入缩略图标签并自动建立两条连线。
 2. 鼠标拖动以及空格/方向键排序均会更新所有标签编号；点击“向后”得到相同结果。选择模型的上限在引用菜单显示为 `图片 2/4`。
@@ -47,7 +47,7 @@
 
 复现：新建媒体节点尚未选模型时，Tiptap suggestion 的 allow 返回 false，同时引用按钮被隐藏，输入 @ 没有反馈；零引用能力的模型也一样。修复后，允许可编辑节点打开资源选择器，未选模型、模型不可用、局部重绘、不支持引用分别显示简短原因；候选筛选、插入及服务端能力校验仍保留。没有扩大模型的引用能力或自动选择模型。
 
-真实浏览器使用 3132 正式 Start 路由、18190 测试 API、独立 PostgreSQL `openmera_auth_test_at_trigger_20261027` 验证：
+真实浏览器使用 3132 正式 Start 路由、18190 测试 API、独立 PostgreSQL `opengencanvas_auth_test_at_trigger_20261027` 验证：
 
 - 新节点直接键盘输入 @，显示“请先选择模型”；截图 `docs/design/screenshots/canvas-at-select-model.png`。
 - 选择 imagen-4.0-apimart 后键盘 @ 显示“当前模型不支持资源引用”，没有可选资源。

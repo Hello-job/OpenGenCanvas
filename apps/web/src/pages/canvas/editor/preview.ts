@@ -1,5 +1,5 @@
 import type { SavedNode } from '@/types/canvas'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 /** Read-only contact sheet; only server-authorized assets may become a preview. */
 export function canvasPreview(nodes: readonly SavedNode[]) {

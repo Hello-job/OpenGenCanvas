@@ -4,12 +4,12 @@
 export {
   ComboboxContent,
   type ComboboxContentProps,
-} from '@openmera/ui/components/ui/beui/combobox/content'
+} from '@opengencanvas/ui/components/ui/beui/combobox/content'
 export {
   Combobox,
   type ComboboxFilter,
   type ComboboxProps,
-} from '@openmera/ui/components/ui/beui/combobox/context'
+} from '@opengencanvas/ui/components/ui/beui/combobox/context'
 export {
   ComboboxEmpty,
   type ComboboxEmptyProps,
@@ -23,7 +23,7 @@ export {
   type ComboboxListProps,
   ComboboxSeparator,
   type ComboboxSeparatorProps,
-} from '@openmera/ui/components/ui/beui/combobox/list'
+} from '@opengencanvas/ui/components/ui/beui/combobox/list'
 export {
   ComboboxInput,
   type ComboboxInputProps,
@@ -31,4 +31,4 @@ export {
   type ComboboxTriggerProps,
   ComboboxValue,
   type ComboboxValueProps,
-} from '@openmera/ui/components/ui/beui/combobox/trigger'
+} from '@opengencanvas/ui/components/ui/beui/combobox/trigger'

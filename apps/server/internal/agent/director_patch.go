@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 const directorPatchProtocol = "scene-patch-v1"

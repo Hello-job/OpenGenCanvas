@@ -22,18 +22,19 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/teams"
 )
 
 func TestCreditsIntegration(t *testing.T) {
@@ -42,7 +43,7 @@ func TestCreditsIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()
@@ -112,6 +113,7 @@ func TestCreditsIntegration(t *testing.T) {
 		accounts,
 	)
 	creditsapi.Register(r, accounts, ms, nil, nil)
+	platformapi.Register(r, accounts, &platform.Service{DB: db.ORM}, nil, ms)
 	registerModelRoutes(r, accounts, ms)
 	canvasapi.Register(r, accounts, canvas.New(db.ORM))
 	id := func(n int) string { return fmt.Sprintf("c4440000-0000-4000-8001-%012d", n) }
@@ -125,7 +127,7 @@ func TestCreditsIntegration(t *testing.T) {
 		if body != nil {
 			request.Header.Set("Origin", accounts.PublicURL)
 			request.Header.Set("Content-Type", "application/json")
-			request.Header.Set("X-OpenMera-Request", "1")
+			request.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, request)
@@ -283,6 +285,9 @@ func TestCreditsIntegration(t *testing.T) {
 		if _, e = cs.Publish(ctx, actor("platform"), model.ID, input); !errors.Is(e, credits.ErrInvalid) {
 			t.Fatal("ambiguous prices", e)
 		}
+	})
+	t.Run("canvas image estimates and bound holds", func(t *testing.T) {
+		testCanvasImageEstimates(t, cs, actor("platform"), sc, req)
 	})
 	t.Run("transaction rollback reserved uncertainty and member removal", func(t *testing.T) {
 		before, _ := balance(actor("editor"))

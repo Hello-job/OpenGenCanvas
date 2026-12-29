@@ -1,4 +1,4 @@
-import { ToastProvider } from '@openmera/ui/components/ui/toast-provider'
+import { ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 // @vitest-environment jsdom
 import { act, type ComponentProps } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
@@ -7,9 +7,9 @@ import type * as Router from '@tanstack/react-router'
 import type { Editor } from '@tiptap/core'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { AgentPromptInput } from '@/pages/agent/components/composer/agent-prompt-input'
-import type { AgentPromptPart } from '@openmera/client/types/agent'
+import type { AgentPromptPart } from '@opengencanvas/client/types/agent'
 import { uploadAgentImage } from '@/services/api/image-assets'
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 
 vi.mock('@/services/api/image-assets', () => ({
   uploadAgentImage: vi.fn<typeof uploadAgentImage>(),
@@ -385,6 +385,7 @@ it('opens apps beside the attachment menu and dismisses only the child on Escape
   expect(parent.getAttribute('aria-hidden')).toBe('false')
   expect(parent.textContent).toContain('本地上传')
   expect(parent.textContent).toContain('全部应用')
+  expect(parent.textContent).not.toMatch(/文档|MB/)
   expect(parent.textContent).not.toContain('管理应用')
   expect(child.textContent).toContain('飞书')
   expect(child.querySelector('a')?.getAttribute('href')).toBe('/integrations')
@@ -394,6 +395,17 @@ it('opens apps beside the attachment menu and dismisses only the child on Escape
   expect(apps.getAttribute('aria-expanded')).toBe('false')
   expect(trigger.getAttribute('aria-expanded')).toBe('true')
   expect(current().getText()).toBe('保留草稿')
+})
+
+it('reports the document size limit only when a selected file exceeds it', async () => {
+  await render('保留草稿', undefined, { documentLimits: { count: 2, singleMB: 1, totalMB: 2 } })
+  const input = host.querySelector<HTMLInputElement>('input[aria-label="上传 Agent 文件"]')!
+  const file = new File([new Uint8Array(1024 * 1024 + 1)], 'brief.pdf')
+  Object.defineProperty(input, 'files', { value: [file] })
+  await act(async () => input.dispatchEvent(new Event('change', { bubbles: true })))
+  expect(document.querySelector('ol[aria-label="通知"]')?.textContent).toBe('单个文档不能超过 1 MB')
+  expect(current().getText()).toBe('保留草稿')
+  expect(changed).not.toHaveBeenCalled()
 })
 
 it('rechecks existing files on a model change and blocks Enter without clearing the draft', async () => {

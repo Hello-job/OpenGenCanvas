@@ -9,7 +9,7 @@ export const getMarketingHome = createServerFn({ method: 'GET' }).handler(async 
   const [announcement, user] = await Promise.all([
     readHomeAnnouncement(getCookie(ANNOUNCEMENT_DISMISS_COOKIE)),
     // The public page can still render if the optional account lookup is unavailable.
-    getCookie('openmera_session')
+    getCookie('opengencanvas_session')
       ? readSession(getRequestHeader('cookie') ?? null).catch(() => null)
       : null,
   ])

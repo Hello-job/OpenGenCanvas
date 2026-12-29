@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { useInlineImageFrame } from '@/pages/canvas/hooks/use-inline-image-frame'
 
 export function LayerSelection({

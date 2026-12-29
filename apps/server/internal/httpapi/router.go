@@ -7,15 +7,16 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
-	"openmera.local/server/internal/httpapi/shared"
+	"opengencanvas.local/server/internal/httpapi/shared"
 	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	accountsapi "openmera.local/server/internal/httpapi/accounts"
-	teamsapi "openmera.local/server/internal/httpapi/teams"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	accountsapi "opengencanvas.local/server/internal/httpapi/accounts"
+	teamsapi "opengencanvas.local/server/internal/httpapi/teams"
+	"opengencanvas.local/server/internal/observability"
 )
 
 type Readiness func(context.Context) error
@@ -35,7 +36,15 @@ func creationEndpoint(path string) bool {
 }
 
 func New(ready Readiness, logger *slog.Logger, accounts ...*auth.Service) *gin.Engine {
+	return NewObserved(ready, logger, nil, accounts...)
+}
+
+func NewObserved(ready Readiness, logger *slog.Logger, monitor *observability.Monitor,
+	accounts ...*auth.Service) *gin.Engine {
 	r := gin.New()
+	if monitor != nil {
+		r.Use(monitor.HTTP)
+	}
 	_ = r.SetTrustedProxies(nil)
 	r.Use(func(c *gin.Context) {
 		b := make([]byte, 16)
@@ -45,7 +54,7 @@ func New(ready Readiness, logger *slog.Logger, accounts ...*auth.Service) *gin.E
 		c.Header("Cache-Control", "no-store")
 		// A browser tab opened before the unit migration must reload before it
 		// can display balances, authorize a new debit or write monetary settings.
-		approval := c.GetHeader("X-OpenMera-Credit-Confirmation")
+		approval := c.GetHeader("X-OpenGenCanvas-Credit-Confirmation")
 		money := strings.Contains(c.FullPath(), "/credit") || (approval != "" && approval != "request")
 		if money && shared.OutdatedCreditScale(c) {
 			c.AbortWithStatusJSON(http.StatusConflict, gin.H{"error": "credit_confirmation_required",
@@ -61,8 +70,10 @@ func New(ready Readiness, logger *slog.Logger, accounts ...*auth.Service) *gin.E
 		}
 		start := time.Now()
 		c.Next()
-		logger.Info("http", "request_id", id, "method", c.Request.Method,
-			"path", c.Request.URL.Path, "status", c.Writer.Status(), "duration_ms", time.Since(start).Milliseconds())
+		if monitor == nil {
+			logger.Info("http", "request_id", id, "method", c.Request.Method,
+				"path", c.FullPath(), "status", c.Writer.Status(), "duration_ms", time.Since(start).Milliseconds())
+		}
 	})
 	// Gin's default recovery log includes request headers (including Cookie).
 	r.Use(gin.CustomRecoveryWithWriter(io.Discard, func(c *gin.Context, _ any) {
@@ -80,6 +91,10 @@ func New(ready Readiness, logger *slog.Logger, accounts ...*auth.Service) *gin.E
 		c.JSON(http.StatusOK, gin.H{"status": "ready"})
 	})
 	if len(accounts) > 0 && accounts[0] != nil {
+		if monitor != nil {
+			csrf, authenticated, _ := shared.AccountMiddleware(accounts[0])
+			r.POST("/api/v1/system/browser-errors", csrf, authenticated, monitor.BrowserError)
+		}
 		accountsapi.Register(r, accounts[0], logger)
 		teamsapi.Register(r, accounts[0])
 	}

@@ -1,4 +1,4 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { useId, useState } from 'react'
 import { AgentDisclosure, AgentDisclosureTrigger } from '@/components/ui/beui/agent-disclosure'
 import { CanvasNodeIcon, CanvasReadIcon } from '@/components/icons/canvas-node-icon'
@@ -8,7 +8,7 @@ import {
   operationPending,
   operationSummary,
 } from '@/pages/agent/utils/operation-presentation'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { AgentFeedRecord } from '@/pages/agent/utils/feed'
 import type { NodeKind } from '@/pages/canvas/editor/document'
 

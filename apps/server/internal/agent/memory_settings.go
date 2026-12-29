@@ -9,11 +9,11 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 type MemorySetting struct {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { videoCinemaMessages as m } from '@/i18n/messages/video-cinema'
 import type { CinemaLight } from '@/pages/canvas/editor/cinema-look'
 

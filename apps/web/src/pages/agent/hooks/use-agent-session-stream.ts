@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { subscribeAgentSession } from '@/pages/agent/services/agent'
 import { applyAgentDelta } from '@/pages/agent/utils/events'
-import type { AgentRunDetail } from '@openmera/client/types/agent'
+import type { AgentRunDetail } from '@opengencanvas/client/types/agent'
 
 export function useAgentSessionStream(userId: string, sessionId?: string, canvasId?: string) {
   const client = useQueryClient()

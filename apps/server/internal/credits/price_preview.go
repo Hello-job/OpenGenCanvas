@@ -11,9 +11,9 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/models"
 )
 
 type PriceSample struct {
@@ -147,7 +147,7 @@ func simulatePrice(
 	sample := QuoteInput{referenceMS: in.ReferenceDurationMS, Parameters: in.Parameters,
 		Prompt: strings.TrimSpace(in.Prompt)}
 	if rule.Program != nil && rule.Program.Metered() {
-		return previewExpression(rule, in, sample)
+		return previewExpression(rule, m, in, sample)
 	}
 	return previewStandard(rule, m, in, policy, sample)
 }
@@ -248,17 +248,22 @@ func (s *Service) SupplierQuote(ctx context.Context, actor, id string, in PriceS
 	return prices, nil
 }
 
-func previewExpression(rule *Rule, in PricePreviewInput, sample QuoteInput) (PricePreview, error) {
+func previewExpression(
+	rule *Rule, m models.PricingDefinition, in PricePreviewInput, sample QuoteInput,
+) (PricePreview, error) {
 	out := PricePreview{Unit: rule.Unit}
 	if in.Usage == nil {
-		if rule.Program.Estimate == "" {
-			return out, nil
+		var project usageProjection
+		if m.OpenAIImage {
+			project = projectUsage(m.UpstreamModel, m.PublicModel, rule, in.Parameters, in.ReferenceImageCount)
 		}
 		var estimate Estimate
-		if err := expressionEstimate(*rule, sample, in.ReferenceImageCount, &estimate); err != nil {
+		if err := expressionEstimate(*rule, sample, in.ReferenceImageCount, project, &estimate); err != nil {
 			return out, err
 		}
-		out.Estimated, out.Amount = true, &estimate.Amount
+		if estimate.Estimated {
+			out.Estimated, out.Amount = true, &estimate.Amount
+		}
 		return out, nil
 	}
 	cost, err := expressionAmount(freezeProgram(rule.Program, sample, in.ReferenceImageCount).Final(in.Usage.facts()))

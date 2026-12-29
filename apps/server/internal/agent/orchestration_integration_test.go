@@ -15,12 +15,12 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/skillruntime"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 type orchestrationFixture struct {
@@ -35,7 +35,7 @@ type orchestrationFixture struct {
 func newOrchestrationFixture(t *testing.T) *orchestrationFixture {
 	t.Helper()
 	dsn := os.Getenv("TEST_DATABASE_URL")
-	if !strings.Contains(dsn, "/openmera_auth_test_") {
+	if !strings.Contains(dsn, "/opengencanvas_auth_test_") {
 		t.Skip("isolated PostgreSQL required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
@@ -78,7 +78,7 @@ func newOrchestrationFixture(t *testing.T) *orchestrationFixture {
 	s := &Service{DB: db,
 		Models: ms,
 		SkillSandbox: skillruntime.Sandbox{Docker: "docker",
-			Image: "openmera-skill-runtime:local"}}
+			Image: "opengencanvas-skill-runtime:local"}}
 	s.Queue,
 		err = jobs.NewWithQueues(db,
 		slog.New(slog.NewTextHandler(io.Discard,

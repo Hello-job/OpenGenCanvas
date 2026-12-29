@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { ArrowLeft, BookOpen } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ProductExamples } from '@/pages/tools/product-set'
-import { productExamples } from '@openmera/client/lib/product-set/examples'
-import { productTools, type ProductTool } from '@openmera/client/lib/product-set/tools'
+import { productExamples } from '@opengencanvas/client/lib/product-set/examples'
+import { productTools, type ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 import { useToolMedia } from '@/lib/media/hooks/use-tool-media'
 
 export function ImageAcademy() {

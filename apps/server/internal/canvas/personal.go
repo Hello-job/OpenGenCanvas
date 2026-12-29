@@ -2,7 +2,7 @@ package canvas
 
 import (
 	"gorm.io/gorm"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 )
 
 // PersonalContext fences domains whose sessions, memory and jobs have not yet

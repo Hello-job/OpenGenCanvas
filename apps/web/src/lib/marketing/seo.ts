@@ -3,7 +3,7 @@ export type PublicSite = { origin: string | null }
 export const marketingTitle = 'OpenGenCanvas — AI 图片、视频与画布创作'
 export const marketingDescription =
   'OpenGenCanvas 将 AI 图片生成、视频生成、商品视觉、Agent、创作画布与 3D 导演台集中在一个创作工作台。'
-export const marketingImage = '/marketing/mera/hero-v1.webp'
+export const marketingImage = '/marketing/opengencanvas/hero-v1.webp'
 
 // Only configured public HTTPS origins are eligible for indexing. Never trust request Host.
 export function publicSiteFromUrl(value: string | undefined): PublicSite {

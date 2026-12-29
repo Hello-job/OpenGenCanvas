@@ -1,10 +1,10 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useRef, useState } from 'react'
 import { Image, Replace, Trash2, X, RotateCcw } from 'lucide-react'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { useScriptImageBinding } from '@/pages/canvas/hooks/use-script-image-binding'
 import {
   scriptImageDragType,
@@ -12,7 +12,7 @@ import {
   scriptImageFingerprint,
   scriptImageMedia,
 } from '@/pages/canvas/editor/script/image-binding'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { ScriptAssetPicker } from './asset-picker'
 
 export function ScriptAssetImageCell({

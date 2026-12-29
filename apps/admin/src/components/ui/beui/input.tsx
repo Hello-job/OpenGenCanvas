@@ -2,7 +2,7 @@
 // Adapted from beui.dev/r/input.json (MIT). Native events preserve form validation.
 
 import { forwardRef, type ComponentProps, type ReactNode } from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 const fieldClassName =
   'w-full min-w-0 admin-input rounded-admin-field border border-input bg-popover text-sm font-normal text-foreground transition-colors duration-150 focus-within:border-ring focus-within:ring-2 focus-within:ring-admin-tint motion-reduce:transition-none has-[:disabled]:opacity-50'

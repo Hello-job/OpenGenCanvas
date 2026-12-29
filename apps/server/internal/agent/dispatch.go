@@ -14,9 +14,9 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/outbound"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/studio"
 )
 
 func outputLimit(snap snapshot) int {
@@ -51,12 +51,12 @@ func (s *Service) dispatchPurpose(ctx context.Context, runID string, snap snapsh
 	if e := s.DB.ORM.WithContext(ctx).First(&ownedRun, "id = ?", runID).Error; e != nil {
 		return nil, e
 	}
-	if len(snap.Alternatives) > 0 {
+	if len(snap.Alternatives) > 0 || snap.UpstreamModel == "gpt-6.3-astra" {
 		var current snapshot
 		if err := s.Models.OpenExecution(ownedRun.ID, ownedRun.EncryptedSnapshot, &current); err != nil {
 			return nil, err
 		}
-		if current.Route.ChannelModelID != snap.Route.ChannelModelID {
+		if current.Route.ChannelModelID != snap.Route.ChannelModelID || current.Astra != nil {
 			snap = current
 		}
 	}
@@ -290,12 +290,7 @@ func (s *Service) dispatchPurpose(ctx context.Context, runID string, snap snapsh
 		}
 		return nil, e
 	}
-	e = s.DB.ORM.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		if _, e := lockRun(tx, runID); e != nil {
-			return e
-		}
-		return tx.Model(&step).Updates(map[string]any{"status": "received", "usage": usage}).Error
-	})
+	e = s.recordModelResponse(ctx, runID, &step, response.Body, usage)
 	if e != nil {
 		return nil, e
 	}
@@ -303,6 +298,34 @@ func (s *Service) dispatchPurpose(ctx context.Context, runID string, snap snapsh
 		return nil, nil
 	}
 	return raw(map[string]any{"body": string(data)}), nil
+}
+
+func (s *Service) recordModelResponse(ctx context.Context, runID string, step *Step,
+	body io.Reader, usage json.RawMessage) error {
+	return s.DB.ORM.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		current, e := lockRun(tx, runID)
+		if e != nil {
+			return e
+		}
+		if stream, ok := body.(*astraStream); ok && stream.firstCall != "" && len(stream.items) > 0 {
+			var frozen snapshot
+			if err := s.Models.OpenExecution(runID, current.EncryptedSnapshot, &frozen); err != nil {
+				return err
+			}
+			if frozen.Astra == nil || frozen.Astra.RunID != runID {
+				frozen.Astra = &astraContinuation{RunID: runID, ByCall: make(map[string][]json.RawMessage)}
+			}
+			frozen.Astra.ByCall[stream.firstCall] = stream.items
+			sealed, err := s.Models.SealExecution(runID, frozen)
+			if err != nil {
+				return err
+			}
+			if err = tx.Model(&current).Update("encrypted_snapshot", sealed).Error; err != nil {
+				return err
+			}
+		}
+		return tx.Model(step).Updates(map[string]any{"status": "received", "usage": usage}).Error
+	})
 }
 
 func (s *Service) readModelOutput(

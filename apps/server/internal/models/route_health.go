@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/platform"
 )
 
 type RouteHealth struct {

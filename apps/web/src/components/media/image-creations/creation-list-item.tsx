@@ -1,10 +1,10 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { imageToolTitle } from '@/lib/image-tool/styles'
 import { CircleAlert } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolStatus, imageToolTaskActive } from '@/lib/image-tool/generation'
-import { apiErrorMessage } from '@openmera/client/services/api/auth'
-import type { ImageToolTask } from '@openmera/client/types/image-tool'
+import { apiErrorMessage } from '@opengencanvas/client/services/api/auth'
+import type { ImageToolTask } from '@opengencanvas/client/types/image-tool'
 
 const createdTime = new Intl.DateTimeFormat('zh-CN', {
   year: 'numeric',

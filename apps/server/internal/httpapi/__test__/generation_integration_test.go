@@ -24,21 +24,21 @@ import (
 
 	"github.com/riverqueue/river"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	gatewayapi "openmera.local/server/internal/httpapi/gateway"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	gatewayapi "opengencanvas.local/server/internal/httpapi/gateway"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 type imageTransport func(*http.Request) (*http.Response, error)
@@ -64,7 +64,7 @@ func TestImageGenerationIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -191,7 +191,7 @@ func TestImageGenerationIntegration(t *testing.T) {
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		out := httptest.NewRecorder()
 		r.ServeHTTP(out, req)
@@ -293,7 +293,7 @@ func TestImageGenerationIntegration(t *testing.T) {
 		t.Fatal("request not idempotent")
 	}
 	var count int64
-	db.ORM.Table("river_job").Where("kind = ?", "openmera.image.v1").Count(&count)
+	db.ORM.Table("river_job").Where("kind = ?", "opengencanvas.image.v1").Count(&count)
 	if count != 1 {
 		t.Fatal("duplicate job")
 	}
@@ -309,7 +309,14 @@ func TestImageGenerationIntegration(t *testing.T) {
 	invalid.TemplateRevision = "old"
 	request("POST", "/api/v1/image-tasks", invalid, user, true, 409)
 	// A failed River insert must roll back the business task in the same SQL transaction.
-	if e = db.ORM.Exec(`CREATE FUNCTION reject_image_job() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.kind='openmera.image.v1' THEN RAISE EXCEPTION 'fixture insert rejected'; END IF; RETURN NEW; END $$; CREATE TRIGGER reject_image_job BEFORE INSERT ON river_job FOR EACH ROW EXECUTE FUNCTION reject_image_job()`).Error; e != nil {
+	if e = db.ORM.Exec(`CREATE FUNCTION reject_image_job()
+ RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN
+ IF NEW.kind='opengencanvas.image.v1' THEN RAISE EXCEPTION 'fixture insert rejected'; END IF;
+ RETURN NEW;
+ END $$;
+ CREATE TRIGGER reject_image_job BEFORE INSERT ON river_job
+ FOR EACH ROW EXECUTE FUNCTION reject_image_job()`).Error; e != nil {
 		t.Fatal(e)
 	}
 	invalid.TemplateRevision = input.TemplateRevision

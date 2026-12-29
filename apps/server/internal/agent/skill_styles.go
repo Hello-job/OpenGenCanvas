@@ -8,9 +8,9 @@ import (
 	"strings"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 type frozenStyleReference struct {

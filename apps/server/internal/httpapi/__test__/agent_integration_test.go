@@ -19,20 +19,20 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	platformapi "openmera.local/server/internal/httpapi/platform"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestAgentIntegration(t *testing.T)               { agentIntegrationScenario(t, "plain") }
@@ -40,6 +40,7 @@ func TestAgentBillingIntegration(t *testing.T)        { agentIntegrationScenario
 func TestLogicalAgentIntegration(t *testing.T)        { agentIntegrationScenario(t, "logical") }
 func TestAgentEnforcedCreditIntegration(t *testing.T) { agentIntegrationScenario(t, "enforced") }
 func TestAgentMeteredCreditIntegration(t *testing.T)  { agentIntegrationScenario(t, "metered") }
+func TestAgentAstraIntegration(t *testing.T)          { agentIntegrationScenario(t, "astra") }
 func TestAgentGatewayCreditIntegration(t *testing.T) {
 	t.Setenv("NEW_API_CHAT_PROFILES", `{"fixture-chat":{"compatibilityProfile":"generic-chat-v1",
  "maxTokensField":"max_tokens","contextWindow":128000,"maxOutputTokens":4096,
@@ -65,7 +66,7 @@ func agentIntegrationScenario(t *testing.T, mode string) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, e := url.Parse(dsn)
-	if e != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if e != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated test database required")
 	}
 	timeout := 90 * time.Second
@@ -106,13 +107,25 @@ func agentIntegrationScenario(t *testing.T, mode string) {
 	_, other, _ := accounts.Login(ctx, "agent-other@example.test", password)
 	modelService, _ := storefront.New(db.ORM, base64.StdEncoding.EncodeToString(bytes.Repeat([]byte{8}, 32)))
 	enabled := true
-	connection, e := modelService.SaveConnection(ctx, "", models.ConnectionInput{Name: "Agent fixture", Provider: "openai-compatible", BaseURL: "https://api.deepseek.com/v1", APIKey: "fixture-key-never-expose", Enabled: &enabled})
+	baseURL := "https://api.deepseek.com/v1"
+	if mode == "astra" {
+		baseURL = "https://api.openai.com/v1"
+	}
+	connection, e := modelService.SaveConnection(ctx, "", models.ConnectionInput{
+		Name: "Agent fixture", Provider: "openai-compatible", BaseURL: baseURL,
+		APIKey: "fixture-key-never-expose", Enabled: &enabled,
+	})
 	if e != nil {
 		t.Fatal(e)
 	}
 	upstream := "configured-deepseek-id"
 	window, maxOutput := 128000, 8192
 	config := models.ChatConfig{CompatibilityProfile: "deepseek-chat-v1", MaxTokensField: "max_tokens", IncludeUsage: true, ContextWindow: &window, MaxOutputTokens: &maxOutput, CapabilitySource: "fixture", AllowedReasoningEfforts: []string{}, ReasoningEffort: "provider-default"}
+	if mode == "astra" {
+		upstream = "gpt-6.3-astra"
+		config.CompatibilityProfile, config.MaxTokensField = "openai-chat-v1", "max_completion_tokens"
+		config.AllowedReasoningEfforts = []string{"low", "high"}
+	}
 	model, e := modelService.SaveModel(ctx, "", models.ModelInput{ConnectionID: connection.ID, TemplateID: models.ChatTemplateID, Name: "DeepSeek fixture", Enabled: &enabled, UpstreamModel: &upstream, ChatConfig: &config})
 	if e != nil {
 		t.Fatal(e)
@@ -165,7 +178,7 @@ func agentIntegrationScenario(t *testing.T, mode string) {
 		raw, _ := json.Marshal(body)
 		req := httptest.NewRequest(method, path, bytes.NewReader(raw))
 		if approval != "" {
-			req.Header.Set("X-OpenMera-Credit-Confirmation", approval)
+			req.Header.Set("X-OpenGenCanvas-Credit-Confirmation", approval)
 		}
 		if cookie != "" {
 			req.AddCookie(&http.Cookie{Name: sessionCookie, Value: cookie})
@@ -173,7 +186,7 @@ func agentIntegrationScenario(t *testing.T, mode string) {
 		if csrf {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
@@ -185,6 +198,10 @@ func agentIntegrationScenario(t *testing.T, mode string) {
 			t.Fatalf("%s %s: got %d want %d %s", method, path, w.Code, want, w.Body.String())
 		}
 		return w
+	}
+	if mode == "astra" {
+		testAgentAstra(t, ctx, service, request, token, model.ID)
+		return
 	}
 	if mode == "system-prompt-protection" {
 		exerciseAgentSystemPromptProtection(t, ctx, service, router, request, token, other, model.ID)
@@ -333,12 +350,18 @@ func agentIntegrationScenario(t *testing.T, mode string) {
 	staleModel.ModelRevision = "chat-v1:0"
 	request("POST", "/api/v1/agent/runs", staleModel, token, true, 409)
 	var jobsCount int64
-	db.ORM.Table("river_job").Where("kind = ? AND args->>'runId' = ?", "openmera.agent.v1", first.ID).Count(&jobsCount)
+	db.ORM.Table("river_job").
+		Where("kind = ? AND args->>'runId' = ?", "opengencanvas.agent.v1", first.ID).Count(&jobsCount)
 	if jobsCount != 1 {
 		t.Fatal("run/job not atomic/idempotent")
 	}
 	// A queue insertion error must roll back session, run and message together.
-	if e := db.ORM.Exec("CREATE FUNCTION agent_test_reject_job() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.kind = 'openmera.agent.v1' THEN RAISE EXCEPTION 'fixture'; END IF; RETURN NEW; END $$").Error; e != nil {
+	if e := db.ORM.Exec(`CREATE FUNCTION agent_test_reject_job()
+ RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN
+ IF NEW.kind = 'opengencanvas.agent.v1' THEN RAISE EXCEPTION 'fixture'; END IF;
+ RETURN NEW;
+ END $$`).Error; e != nil {
 		t.Fatal(e)
 	}
 	if e := db.ORM.Exec("CREATE TRIGGER agent_test_reject BEFORE INSERT ON river_job FOR EACH ROW EXECUTE FUNCTION agent_test_reject_job()").Error; e != nil {

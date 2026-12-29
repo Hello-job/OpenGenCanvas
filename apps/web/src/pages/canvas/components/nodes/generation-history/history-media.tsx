@@ -1,7 +1,7 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
 import { useState } from 'react'
 import { ImageOff, Music2 } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { MediaAsset } from '@/types/media'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { HistoryVideo } from './history-video'

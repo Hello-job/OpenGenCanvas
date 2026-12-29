@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 const viduTestID = "995640066728538112"

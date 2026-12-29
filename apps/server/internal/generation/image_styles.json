@@ -5,7 +5,7 @@
     "category": "photography",
     "promptTemplate": "A natural editorial photograph of {prompt}. Lifelike material detail, balanced daylight, restrained colors, authentic optical depth, carefully composed, no added lettering.",
     "previewUrl": "/image-styles/natural-photo.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -14,7 +14,7 @@
     "category": "photography",
     "promptTemplate": "A cinematic still of {prompt}. Directional lighting, deep shadows, subtle atmospheric haze, filmic color grading, expressive composition, realistic textures, no added lettering.",
     "previewUrl": "/image-styles/cinematic.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -23,7 +23,7 @@
     "category": "photography",
     "promptTemplate": "An analog 35mm color film photograph of {prompt}. Fine organic grain, soft highlight bloom, warm midtones, slightly faded shadows, candid tactile character, no added lettering.",
     "previewUrl": "/image-styles/film-grain.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -32,7 +32,7 @@
     "category": "photography",
     "promptTemplate": "A fine-art black-and-white photograph of {prompt}. Rich silver-gelatin tonal range, precise local contrast, deep blacks, luminous highlights, delicate photographic grain, no added lettering.",
     "previewUrl": "/image-styles/monochrome.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -41,7 +41,7 @@
     "category": "photography",
     "promptTemplate": "A premium studio product photograph of {prompt}. Controlled softbox lighting, clean seamless setting, precise material reflections, crisp realistic detail, carefully arranged shadows, no added lettering.",
     "previewUrl": "/image-styles/studio-product.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -61,7 +61,7 @@
     "category": "illustration",
     "promptTemplate": "A watercolor illustration of {prompt}. Transparent pigment washes, soft bleeding edges, pools of color, visible cold-pressed paper, generous breathing room, no added lettering.",
     "previewUrl": "/image-styles/watercolor.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -70,7 +70,7 @@
     "category": "illustration",
     "promptTemplate": "A flat vector illustration of {prompt}. Bold simplified silhouettes, solid harmonious color shapes, clean contours, geometric economy, minimal shading, no added lettering.",
     "previewUrl": "/image-styles/flat-vector.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -79,7 +79,7 @@
     "category": "illustration",
     "promptTemplate": "A colored-pencil illustration of {prompt}. Layered pencil strokes, visible tooth of ivory paper, gently blended colors, delicate hand-drawn contours, no added lettering.",
     "previewUrl": "/image-styles/colored-pencil.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -99,7 +99,7 @@
     "category": "illustration",
     "promptTemplate": "A children's storybook illustration of {prompt}. Gentle hand-painted shapes, warm playful colors, charming proportions, textured paper, a cozy imaginative atmosphere, no added lettering.",
     "previewUrl": "/image-styles/storybook.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -108,7 +108,7 @@
     "category": "illustration",
     "promptTemplate": "A retro comic-book illustration of {prompt}. Confident black ink outlines, expressive simplified forms, limited flat colors, aged paper, dynamic graphic contrast, no speech bubbles or added lettering.",
     "previewUrl": "/image-styles/retro-comic.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -117,7 +117,7 @@
     "category": "illustration",
     "promptTemplate": "Pixel art of {prompt}. Deliberate square pixel clusters, crisp stepped edges, a limited coordinated palette, selective dithering, sprite-like shading, no antialiasing or added lettering.",
     "previewUrl": "/image-styles/pixel-art.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -137,7 +137,7 @@
     "category": "painting",
     "promptTemplate": "An oil painting of {prompt}. Expressive visible brushwork, thick impasto highlights, rich blended pigments, textured canvas, carefully balanced light and shadow, no added lettering.",
     "previewUrl": "/image-styles/oil.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -146,7 +146,7 @@
     "category": "painting",
     "promptTemplate": "A gouache painting of {prompt}. Opaque matte pigments, soft-edged color blocks, dry-brush accents, tactile paper, a harmonious muted palette, no added lettering.",
     "previewUrl": "/image-styles/gouache.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -155,7 +155,7 @@
     "category": "painting",
     "promptTemplate": "A Chinese ink-wash painting of {prompt}. Expressive calligraphic brushstrokes, translucent ink gradients, restrained mineral pigment accents, absorbent rice paper, spacious composition, no seals or added lettering.",
     "previewUrl": "/image-styles/ink-wash.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -197,7 +197,7 @@
     "category": "3d",
     "promptTemplate": "A handcrafted clay miniature of {prompt}. Soft rounded forms, tiny fingerprints, matte sculpted surfaces, gentle studio lighting, tactile stop-motion character, no added lettering.",
     "previewUrl": "/image-styles/clay.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -206,7 +206,7 @@
     "category": "3d",
     "promptTemplate": "A needle-felted wool miniature of {prompt}. Visible soft fibers, fuzzy edges, carefully sculpted rounded forms, warm gentle lighting, handmade textile detail, no added lettering.",
     "previewUrl": "/image-styles/felt.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -215,7 +215,7 @@
     "category": "3d",
     "promptTemplate": "A handcrafted layered-paper sculpture of {prompt}. Precisely cut colored paper, folded edges, visible cardstock grain, stacked dimensional layers and soft cast shadows, no added lettering.",
     "previewUrl": "/image-styles/paper.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -224,7 +224,7 @@
     "category": "3d",
     "promptTemplate": "An isometric 3D miniature of {prompt}. Orthographic three-quarter composition, precisely modeled small-scale forms, clean ambient occlusion, a restrained palette, soft studio shadows, no added lettering.",
     "previewUrl": "/image-styles/isometric.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -233,7 +233,7 @@
     "category": "3d",
     "promptTemplate": "A sculptural frosted-glass rendering of {prompt}. Translucent milky surfaces, subtle colored refractions, softly diffused caustics, elegant rounded geometry, clean studio lighting, no added lettering.",
     "previewUrl": "/image-styles/frosted-glass.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -242,7 +242,7 @@
     "category": "3d",
     "promptTemplate": "A finely carved stone sculpture of {prompt}. Pale limestone with subtle mineral flecks, visible chisel marks, sculpted material relief, dramatic raking light, neutral gallery setting, no added lettering.",
     "previewUrl": "/image-styles/carved-stone.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -295,7 +295,7 @@
     "category": "design",
     "promptTemplate": "A risograph print of {prompt}. Two or three vivid spot inks, slight registration offsets, grainy ink coverage, overlapping translucent color, off-white uncoated paper, no added lettering.",
     "previewUrl": "/image-styles/risograph.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   },
   {
@@ -304,7 +304,7 @@
     "category": "design",
     "promptTemplate": "A minimalist graphic interpretation of {prompt}. Essential shapes, generous negative space, a restrained neutral palette with one color accent, elegant visual balance, no unnecessary detail or added lettering.",
     "previewUrl": "/image-styles/minimalist.webp",
-    "sourceName": "OpenMera",
+    "sourceName": "OpenGenCanvas",
     "license": "Project"
   }
 ]

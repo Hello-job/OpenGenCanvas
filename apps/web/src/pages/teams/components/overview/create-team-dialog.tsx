@@ -1,14 +1,14 @@
 import { teamsMessages } from '@/i18n/messages/teams'
 import { useRef, useState } from 'react'
 import type { User } from '@/lib/auth'
-import { PrimaryButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { TeamDialog } from '@/pages/teams/components/overview/team-dialog'
 import { useTeamAction } from '@/pages/teams/hooks/use-team-action'
-import { usePanelNavigationGuard } from '@openmera/ui/hooks/use-panel-navigation-guard'
-import { createTeam } from '@openmera/client/services/api/teams'
+import { usePanelNavigationGuard } from '@opengencanvas/ui/hooks/use-panel-navigation-guard'
+import { createTeam } from '@opengencanvas/client/services/api/teams'
 
 export function CreateTeamDialog({
   user,

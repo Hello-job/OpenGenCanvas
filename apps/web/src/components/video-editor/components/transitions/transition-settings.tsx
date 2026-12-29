@@ -1,6 +1,6 @@
 import { Trash2 } from 'lucide-react'
 import { TransitionTile } from './transition-tile'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { EditNumberField } from '../controls/edit-number-field'
 import { MIN_CLIP_DURATION, maxTransitionDuration } from '../../utils/timeline'
 import { EDIT_TRANSITIONS, type ClipTransition, type VideoEditDocument } from '../../types'

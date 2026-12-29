@@ -6,8 +6,8 @@ import (
 	"encoding/base64"
 	"mime/multipart"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 func (c *Client) SubmitMedia(ctx context.Context, conn models.RuntimeConnection, model, prompt string, parameters map[string]any, images []string, videos []string, protocol models.MediaProtocol) (string, error) {

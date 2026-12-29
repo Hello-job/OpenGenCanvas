@@ -13,8 +13,8 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/outbound"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/platform"
 )
 
 var ErrUnavailable = errors.New("storage_unavailable")
@@ -95,7 +95,7 @@ type selection struct {
 }
 
 func localConfig() Config {
-	return Config{Provider: "local", PathPrefix: "openmera", TransferTimeoutSeconds: 120}
+	return Config{Provider: "local", PathPrefix: "opengencanvas", TransferTimeoutSeconds: 120}
 }
 func (s *Store) profile(ctx context.Context, id string) (Config, error) {
 	if id == "" {

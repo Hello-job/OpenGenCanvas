@@ -1,5 +1,5 @@
-import type { components } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 type S = components['schemas']
 export type Channels = S['SalesDirectory']['channels']
 export type Group = S['SalesGroup']

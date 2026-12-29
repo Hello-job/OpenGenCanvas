@@ -11,12 +11,12 @@ import {
   useMemo,
   useRef,
 } from 'react'
-import { EASE_OUT, SPRING_LAYOUT } from '@openmera/ui/lib/beui/ease'
-import { cn } from '@openmera/ui/lib/utils'
+import { EASE_OUT, SPRING_LAYOUT } from '@opengencanvas/ui/lib/beui/ease'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import {
   ComboboxGroupContext,
   useComboboxContext,
-} from '@openmera/ui/components/ui/beui/combobox/context'
+} from '@opengencanvas/ui/components/ui/beui/combobox/context'
 
 export interface ComboboxListProps {
   children: ReactNode

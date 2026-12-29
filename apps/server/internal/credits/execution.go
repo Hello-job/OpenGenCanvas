@@ -11,7 +11,7 @@ import (
 )
 
 func ReceiptFor(c ExecutionCharge) Receipt {
-	r := Receipt{RunLimit: minorText(c.RunLimit), ID: c.ID, Mode: c.Mode, State: c.State,
+	r := Receipt{PayPerUse: c.payPerUse(), RunLimit: minorText(c.RunLimit), ID: c.ID, Mode: c.Mode, State: c.State,
 		PricingStatus: c.PricingStatus, PricingReason: c.PricingReason, QuoteID: c.QuoteID,
 		PriceRevisionID: c.PriceRevisionID, UpstreamState: c.UpstreamState, Reason: c.Reason}
 	if c.Amount != nil {
@@ -98,7 +98,7 @@ func FrozenExecutionTx(tx *gorm.DB, business string) (PriceSnapshot, error) {
 }
 
 // BeginExecutionTx freezes the price and billing mode in the caller's acceptance
-// transaction. Enforced executions reserve credit before any supplier request.
+// transaction. Conversation ceilings constrain usage but never move wallet funds.
 func BeginExecutionTx(tx *gorm.DB, in ExecutionInput) (ExecutionCharge, error) {
 	var c ExecutionCharge
 	limit, err := ParseRunLimit(in.RunLimit)
@@ -127,7 +127,7 @@ func BeginExecutionTx(tx *gorm.DB, in ExecutionInput) (ExecutionCharge, error) {
 	if e != nil {
 		return c, e
 	}
-	mode, e := billingModeForExecution(tx, in)
+	mode, e := billingModeForExecution(tx, in, &frozen)
 	if e != nil {
 		return c, e
 	}
@@ -169,7 +169,7 @@ func BeginExecutionTx(tx *gorm.DB, in ExecutionInput) (ExecutionCharge, error) {
 		return c, ErrInvalid
 	}
 	c.PriceSnapshotJSON = string(raw)
-	if e := reserveExecutionTx(tx, c, quote); e != nil {
+	if e := reserveExecutionTx(tx, c, quote, frozen, in); e != nil {
 		return c, e
 	}
 	if e = recordApproval(tx, in, c, frozen); e != nil {
@@ -380,7 +380,10 @@ func AdvanceExecutionTx(tx *gorm.DB, business, outcome, reason string, usage jso
 		c.UpstreamState = "succeeded"
 		values["upstream_state"] = c.UpstreamState
 	case "settled":
-		key, reason = settleExecution(&c, values, reason)
+		key, reason, e = settleWithBalanceCheck(tx, &c, values, reason)
+		if e != nil {
+			return e
+		}
 		if c.State == "uncertain" && c.Reason == reason {
 			return nil
 		}
@@ -395,6 +398,27 @@ func AdvanceExecutionTx(tx *gorm.DB, business, outcome, reason string, usage jso
 	c.Reason = reason
 	values["reason"] = reason
 	return updateExecution(tx, &c, key, reason, c.ActorID, "", values)
+}
+
+func settleWithBalanceCheck(
+	tx *gorm.DB, c *ExecutionCharge, values map[string]any, reason string,
+) (string, string, error) {
+	key, reason := settleExecution(c, values, reason)
+	if c.State != "settled" || c.IsBudget || !c.payPerUse() || c.Consumed == nil || *c.Consumed <= 0 {
+		return key, reason, nil
+	}
+	// Another purchase can finish while tokens stream. Keep the confirmed
+	// usage for reconciliation instead of overdrawing or losing the receipt.
+	a, err := account(tx, c.ScopeID, "")
+	if err != nil {
+		return "", "", err
+	}
+	if a.Available < *c.Consumed {
+		c.State, c.Consumed = "uncertain", nil
+		values["state"], values["consumed"] = c.State, nil
+		key, reason = "payment_pending", ErrFunds.Error()
+	}
+	return key, reason, nil
 }
 
 func failExecution(c *ExecutionCharge, values map[string]any, outcome string) string {

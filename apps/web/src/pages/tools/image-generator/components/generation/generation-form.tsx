@@ -1,23 +1,23 @@
 import { GenerationCredits } from '@/components/credits/generation-credits'
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { Sparkles, X } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-} from '@openmera/ui/components/ui/beui/select'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import {
   type GenerationSettings,
   type ModelTemplate,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
-import { ToolModelPicker } from '@openmera/ui/components/platform/tool-model-picker'
-import { ToolParameter } from '@openmera/ui/components/platform/tool-parameter'
+} from '@opengencanvas/client/lib/models/parameters'
+import { ToolModelPicker } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { ToolParameter } from '@opengencanvas/ui/components/platform/tool-parameter'
 import { ToolTabs } from '@/components/platform/tool-tabs'
 import type { ReactNode } from 'react'
 

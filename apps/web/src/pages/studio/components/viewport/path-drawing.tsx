@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Check, X } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { cameraPath } from '@/pages/studio/scene/document'
 import type { StudioRuntime } from '@/pages/studio/rendering/runtime'
 import type { StudioSession } from '@/pages/studio/store/studio-session'

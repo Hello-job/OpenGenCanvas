@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { QuestionCard } from '@/pages/agent/components/interaction/question-card'
-import type { AgentInteraction } from '@openmera/client/types/agent'
-import { cn } from '@openmera/ui/lib/utils'
+import type { AgentInteraction } from '@opengencanvas/client/types/agent'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function AgentQuestionPopover({
   interaction,

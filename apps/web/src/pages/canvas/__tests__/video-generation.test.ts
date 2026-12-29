@@ -6,9 +6,9 @@ import {
   previewSize,
   selectModel,
   type ModelTemplate,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import type { ImageTask } from '@openmera/client/types/image-generation'
+import type { ImageTask } from '@opengencanvas/client/types/image-generation'
 
 const id = '12345678-1234-4234-8234-123456789abc'
 const asset = {

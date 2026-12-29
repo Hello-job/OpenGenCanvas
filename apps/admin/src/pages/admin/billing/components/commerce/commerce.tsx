@@ -14,12 +14,12 @@ import {
   type PaymentOrder,
   type Settings,
   type Report,
-} from '@openmera/client/services/api/commerce'
-import { formatCredits, parseCredits } from '@openmera/client/lib/credits/amount'
-import { useAppConfirmation } from '@openmera/ui/hooks/use-app-confirmation'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+} from '@opengencanvas/client/services/api/commerce'
+import { formatCredits, parseCredits } from '@opengencanvas/client/lib/credits/amount'
+import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input, Textarea } from '@/components/ui/beui/input'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { Table, TableBody, TableCell, TableHead, TableHeader } from '@/components/ui/table'
 import { AdminError } from '@/pages/admin/components/request-error'
 import {

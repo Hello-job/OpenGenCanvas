@@ -36,7 +36,7 @@ it('encodes Claude composer links and uses web links for clients without verifie
 
 it('provides real client setup with no static token and safely quotes shell arguments', () => {
   const workbuddy = JSON.parse(agentSetup('workbuddy', url).content)
-  expect(workbuddy).toEqual({ mcpServers: { mera: { type: 'http', url } } })
+  expect(workbuddy).toEqual({ mcpServers: { opengencanvas: { type: 'http', url } } })
   expect(agentSetup('chatgpt', url).content).toBe(url)
   expect(agentSetup('claude', "https://foo'bar.example/api/v1/mcp").content).toContain(
     "'https://foo'\\''bar.example/api/v1/mcp'",

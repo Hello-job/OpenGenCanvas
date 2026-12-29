@@ -1,5 +1,5 @@
 import React from 'react'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { EditorSession } from '../use-editor-session'
 import { HANDLE_PADDING } from './use-stage-viewport'
 

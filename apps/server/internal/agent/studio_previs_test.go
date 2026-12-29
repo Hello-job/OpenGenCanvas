@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/studio"
 )
 
 func TestStudioPrevisFrozenSkillAndContract(t *testing.T) {

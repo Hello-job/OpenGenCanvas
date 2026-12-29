@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/plugins"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 var (
@@ -129,6 +129,13 @@ func executionSystemPrompt(snap snapshot, r Run) string {
 	}
 	if r.ExecutionSource == "connector" {
 		prompt += "\n" + externalExecutionPrompt
+	}
+	if snap.RequireImageSize {
+		prompt += `
+For models listing imageRatios, carry each approved image's width:height into its own parameters.ratio.
+If unspecified, choose for that composition (e.g. wide for side-by-side views, tall for a single standing portrait).
+Use square only when intended. Plan reference sheets independently of the final video frame.
+For exact pixel requirements use parameters.size instead. Preserve existing node settings.`
 	}
 	if snap.ImageRequirement != nil {
 		prompt += snap.ImageRequirement.prompt()
@@ -315,12 +322,13 @@ type Detail struct {
 
 // Explicit private fields: RuntimeConnection intentionally omits credentials when JSON-marshaled.
 type snapshot struct {
-	Provider                  string            `json:"provider"`
-	IPSourceRunID             string            `json:"ipSourceRunId,omitempty"`
-	IPDeliveryVersion         int               `json:"ipDeliveryVersion,omitempty"`
-	PackagingImagesOnly       bool              `json:"packagingImagesOnly,omitempty"`
-	IPReview                  bool              `json:"ipReview,omitempty"`
-	Alternatives              []chatAlternative `json:"alternatives,omitempty"`
+	Astra                     *astraContinuation `json:"astra,omitempty"`
+	Provider                  string             `json:"provider"`
+	IPSourceRunID             string             `json:"ipSourceRunId,omitempty"`
+	IPDeliveryVersion         int                `json:"ipDeliveryVersion,omitempty"`
+	PackagingImagesOnly       bool               `json:"packagingImagesOnly,omitempty"`
+	IPReview                  bool               `json:"ipReview,omitempty"`
+	Alternatives              []chatAlternative  `json:"alternatives,omitempty"`
 	Route                     storefront.RouteSelection
 	NewAPIReceipts            bool                  `json:"newApiReceipts"`
 	VideoReverse              *videoReverseSnapshot `json:"videoReverse,omitempty"`
@@ -339,6 +347,7 @@ type snapshot struct {
 	Script                    *scriptSnapshot       `json:"script,omitempty"`
 	Memory                    *memorySnapshot       `json:"memory,omitempty"`
 	MediaFollowup             *MediaRequest         `json:"mediaFollowup,omitempty"`
+	RequireImageSize          bool                  `json:"requireImageSize,omitempty"`
 	MediaModels               []models.PublicModel  `json:"mediaModels,omitempty"`
 	Policy                    *platform.Policy      `json:"policy,omitempty"`
 	SkillID                   string                `json:"skillId,omitempty"`

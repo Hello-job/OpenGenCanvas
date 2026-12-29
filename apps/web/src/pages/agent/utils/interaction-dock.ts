@@ -3,7 +3,7 @@ import type {
   AgentMediaRequest,
   AgentRun,
   AgentTodoList,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 import { agentRunActive } from '@/pages/agent/utils/presentation'
 
 /** Pin one whole manual decision; never reduce a batch to only its pending members. */

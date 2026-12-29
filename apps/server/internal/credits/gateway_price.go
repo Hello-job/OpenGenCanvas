@@ -2,12 +2,12 @@ package credits
 
 import (
 	"context"
-	"openmera.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/gateway"
 	"slices"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 const maxGatewayReserveTiers = 300

@@ -1,7 +1,10 @@
 import { zipSync } from 'fflate'
 import { readImageToolAsset } from '@/lib/image-tool/services/image-tool'
 import { downloadDetailPage } from '@/lib/product-set/detail-export'
-import type { ImageCreation, ImageCreationVersion } from '@openmera/client/types/image-creations'
+import type {
+  ImageCreation,
+  ImageCreationVersion,
+} from '@opengencanvas/client/types/image-creations'
 import { imageToolTaskActive } from '@/lib/image-tool/generation'
 
 export const creationResult = (creation: ImageCreation) =>

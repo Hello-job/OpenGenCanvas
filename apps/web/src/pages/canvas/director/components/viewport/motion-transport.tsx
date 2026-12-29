@@ -1,7 +1,7 @@
 import { Pause, Play, RotateCcw, UserRound } from 'lucide-react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { Slider } from '@/pages/canvas/director/components/slider'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 import { normalizeCharacterMotionPath } from '@/pages/canvas/director/utils/character-route'

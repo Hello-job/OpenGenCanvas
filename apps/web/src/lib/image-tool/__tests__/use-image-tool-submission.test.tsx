@@ -7,8 +7,8 @@ import { imageSizes, resolveTargets } from '@/lib/image-tool/dedicated-tools'
 import { builtinModels } from '@tests/fixtures/models'
 import { useImageToolSubmission } from '@/lib/image-tool/hooks/use-image-tool-submission'
 import { createImageToolTasks, getImageToolRequest } from '@/lib/image-tool/services/image-tool'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { ImageToolBatch, ImageToolInput } from '@openmera/client/types/image-tool'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { ImageToolBatch, ImageToolInput } from '@opengencanvas/client/types/image-tool'
 
 vi.mock('@/lib/image-tool/services/image-tool', () => ({
   createImageToolTasks: vi.fn<typeof createImageToolTasks>(),
@@ -26,7 +26,7 @@ const input: ImageToolInput = {
   parameters: { ratio: '16:9' },
   inputAssetIds: [],
 }
-const storageKey = `openmera:image-tool:pending:tool-user:${input.scopeId}`
+const storageKey = `opengencanvas:image-tool:pending:tool-user:${input.scopeId}`
 const clients: QueryClient[] = []
 const roots: ReturnType<typeof createRoot>[] = []
 

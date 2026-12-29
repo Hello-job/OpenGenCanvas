@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { useStore } from 'zustand'
 import { ChevronDown, ChevronUp, ScanEye } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
 import { VideoReversePanel } from '@/pages/tools/video-reverse/video-reverse-dialog'
 export function VideoReverseCanvasPanel({

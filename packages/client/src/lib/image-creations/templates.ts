@@ -1,4 +1,4 @@
-import type { ImageTemplate } from '@openmera/client/types/image-creations'
+import type { ImageTemplate } from '@opengencanvas/client/types/image-creations'
 
 export const templateCategories = [
   ['all', '全部'],

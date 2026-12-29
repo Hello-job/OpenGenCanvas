@@ -49,6 +49,20 @@ function fixture() {
 }
 
 describe('structured canvas prompts', () => {
+  it('renders old automatic reference prefixes inline without rewriting saved or typed breaks', () => {
+    const f = fixture()
+    const prefix = [f.ref(0), f.text(' '), f.ref(1)]
+    const body = '以参考图为起点\n第二个镜头'
+    f.editor.commands.editPrompt(f.target, [...prefix, f.text('\n'), f.text(body)])
+    const refs = promptReferences(f.editor.read(), f.target)
+    const content = toPromptContent(promptParts(f.node(), refs), refs)
+    expect(content.content).toHaveLength(2)
+    expect(fromPromptContent(content)).toEqual([...prefix, f.text(' ' + body)])
+    expect(f.node().data.prompt).toBe('[image 1] [image 2]\n' + body)
+    const typed = [...prefix, f.text('\n' + body)]
+    f.editor.commands.editPrompt(f.target, typed)
+    expect(promptParts(f.node(), refs)).toEqual(typed)
+  })
   it('does not create a dirty empty document on editor mount or clear', () => {
     const f = fixture()
     const before = f.editor.snapshot()

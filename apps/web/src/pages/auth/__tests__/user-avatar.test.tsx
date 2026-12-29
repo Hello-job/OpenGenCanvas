@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import { UserAvatar } from '@openmera/ui/components/auth/user-avatar'
+import { UserAvatar } from '@opengencanvas/ui/components/auth/user-avatar'
 
 it('keeps the same avatar after an email change and during server rendering', () => {
   const original = renderToStaticMarkup(<UserAvatar userId="user-a" name="old@example.com" />)

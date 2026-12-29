@@ -5,8 +5,8 @@ import (
 	"math/big"
 	"strconv"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
 )
 
 func groupedPreview(f PriceSnapshot, r *Rule, value string, in QuoteInput,

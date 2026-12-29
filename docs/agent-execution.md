@@ -10,16 +10,16 @@
 
 历史列表使用 `GET /api/v1/agent/sessions?canvasId=…&after=…`，分页在服务端过滤后的范围内进行；不传 `canvasId` 仅列出独立聊天，不表示全部历史。读取会话、运行/请求回执、事件/SSE、待办、媒体、画布操作、草稿，以及停止、回答和审批请求均需携带所属 `canvasId` 查询参数；范围不符或省略画布参数返回 404。专用导演台和 Studio 会话沿用已有节点/项目边界，不混入普通 Agent 历史。
 
-前端会话查询缓存按画布区分；确认会话归属后才加载关联内容和订阅事件。画布切换重建对话工作区。未确认提交保存在 `openmera:agent:pending:<user>:canvas:<canvas>`；旧账号级恢复记录仅在请求正文匹配当前画布时搬迁，保留原 requestId 和请求体，不能在另一画布恢复或重发。
+前端会话查询缓存按画布区分；确认会话归属后才加载关联内容和订阅事件。画布切换重建对话工作区。未确认提交保存在 `opengencanvas:agent:pending:<user>:canvas:<canvas>`；旧账号级恢复记录仅在请求正文匹配当前画布时搬迁，保留原 requestId 和请求体，不能在另一画布恢复或重发。
 
 部署须先运行 Goose **00063_agent_session_canvas_scope.sql**，再启用新版 API/前端。迁移检查每个会话的全部历史轮次；唯一画布归属自动回填，混用独立聊天/画布、多个画布或非法旧画布 ID 的记录标记 `scope_conflict`，保留数据、退出普通历史列表并禁止续聊，原账号仍可通过无画布的详情接口只读查看。数据库触发器禁止更换或清空已固定的范围；删除画布不会把其历史变成独立聊天。
 
-验证命令：`python3 tests/integration/test-agent-session-scope.py`。可用 `--browser` 启动隔离数据库与正式 HTTP 路由夹具；前端使用 `API_INTERNAL_URL=http://127.0.0.1:18191 API_PROXY_TARGET=http://127.0.0.1:18191 pnpm --filter @openmera/web exec vite --host 127.0.0.1 --port 3038`。夹具不启动 Worker、不请求供应商；真实数据库/队列入队验收不等于真实模型生成通过。
+验证命令：`python3 tests/integration/test-agent-session-scope.py`。可用 `--browser` 启动隔离数据库与正式 HTTP 路由夹具；前端使用 `API_INTERNAL_URL=http://127.0.0.1:18191 API_PROXY_TARGET=http://127.0.0.1:18191 pnpm --filter @opengencanvas/web exec vite --host 127.0.0.1 --port 3038`。夹具不启动 Worker、不请求供应商；真实数据库/队列入队验收不等于真实模型生成通过。
 
 ## 使用与部署
 
 1. `pnpm install --frozen-lockfile`，运行 `make migrate` 应用 Goose 00008、00010（执行事件）、00011（创作技能）及仓库后续迁移。升级保留现有图片、视频配置和图片任务；不使用 AutoMigrate。
-2. `make api` 会构建 `apps/agent-runtime`，为 Go 配置编译后的入口。直接运行 Go 二进制时，先 `pnpm --filter @openmera/agent-runtime build`，设置 `AGENT_RUNTIME_PATH` 为 `dist/index.js` 的绝对路径，`AGENT_NODE_BIN` 默认为 `node`。需要 Node 24（包最低版本 22.19.0）。变量改变后重启 Go。
+2. `make api` 会构建 `apps/agent-runtime`，为 Go 配置编译后的入口。直接运行 Go 二进制时，先 `pnpm --filter @opengencanvas/agent-runtime build`，设置 `AGENT_RUNTIME_PATH` 为 `dist/index.js` 的绝对路径，`AGENT_NODE_BIN` 默认为 `node`。需要 Node 24（包最低版本 22.19.0）。变量改变后重启 Go。
 3. Docker 服务端镜像包含 Go、Node 24 和锁定的 Pi 1.4.0；默认入口已设置。留空 `AGENT_RUNTIME_PATH` 可关闭新运行；历史接口仍可读。路径和 Node 可执行文件是运维配置，用户请求不能指定。
 4. 在 `/admin/agent?tab=connections` 新增 OpenAI 兼容连接，填写 HTTPS 根地址、API key；在 `/admin/agent?tab=models` 新增模型并选择该连接，填写账户可用的上游型号。DeepSeek 选择高级设置里的 **DeepSeek** 兼容预设，按型号官方文档填写上下文、最大输出和能力依据，启用连接与模型。不硬编码、不自动替换上游型号。
 5. `GET /api/v1/agent/models` 返回公开模型 ID、名称、修订及运行配置是否可用。当前目录仅开放已启用的 DeepSeek 兼容模型，前端固定展示 DeepSeek、无切换入口，新会话采用排序首项。`available` 代表本地执行配置齐备且目录包含 DeepSeek，不代表密钥有效或真实供应商测试通过。
@@ -28,7 +28,7 @@ DeepSeek 默认使用 `max_tokens`；默认思考值 `provider-default` 不主�
 
 ## 接口流程
 
-所有接口位于 `/api/v1/agent`，要求现有登录 Cookie。写操作沿用 Origin、`Content-Type: application/json`、`X-OpenMera-Request: 1` 检查。返回 `Cache-Control: no-store`，错误只返回稳定代码。
+所有接口位于 `/api/v1/agent`，要求现有登录 Cookie。写操作沿用 Origin、`Content-Type: application/json`、`X-OpenGenCanvas-Request: 1` 检查。返回 `Cache-Control: no-store`，错误只返回稳定代码。
 
 ```json
 {

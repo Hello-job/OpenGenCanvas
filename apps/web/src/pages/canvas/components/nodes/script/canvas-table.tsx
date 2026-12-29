@@ -1,9 +1,9 @@
 import { CanvasPreviewImage } from '@/pages/canvas/components/canvas-preview-image'
 import type { ReactNode } from 'react'
 import { Image, Film, Plus } from 'lucide-react'
-import { Checkbox } from '@openmera/ui/components/ui/beui/checkbox'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Select } from '@openmera/ui/components/ui/input'
+import { Checkbox } from '@opengencanvas/ui/components/ui/beui/checkbox'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Select } from '@opengencanvas/ui/components/ui/input'
 import {
   changeScript,
   scriptPromptState,
@@ -18,7 +18,7 @@ import { activeScriptMediaVersion } from '@/pages/canvas/editor/script/versions'
 import { ScriptDialogueCell } from './dialogue-cell'
 import { ScriptAssetImageCell } from './asset-image-cell'
 import { ScriptTextCell } from './text-cell'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export function scriptShotOutputs(
   nodes: CanvasNode[],

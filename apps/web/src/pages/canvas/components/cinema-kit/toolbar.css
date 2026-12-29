@@ -1,0 +1,93 @@
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-toolbar-core {
+    transition: transform 420ms ease-out;
+  }
+}
+
+.cinema-toolbar .reel-trigger {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 90%, var(--color-contrast) 5%);
+  box-shadow: inset 0 1px var(--color-line);
+}
+
+.cinema-toolbar .reel-trigger:hover,
+.cinema-toolbar .reel-trigger[data-state='open'] {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 86%, var(--color-contrast) 10%);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.cinema-toolbar .reel-trigger[data-state='open'] {
+  box-shadow: inset 0 0 0 1px var(--color-selection);
+}
+
+.cinema-toolbar-dial {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 31px;
+  pointer-events: none;
+}
+
+.cinema-toolbar-dial > * {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+}
+
+.cinema-toolbar-bezel,
+.cinema-toolbar-core {
+  background: url('./toolbar-dials.webp') var(--dial-x) 50.25% / 513% auto no-repeat;
+}
+
+.cinema-toolbar-dial[data-dial='style'] {
+  --dial-x: 1.48%;
+}
+.cinema-toolbar-dial[data-dial='palette'] {
+  --dial-x: 25.73%;
+}
+.cinema-toolbar-dial[data-dial='composition'] {
+  --dial-x: 49.98%;
+}
+.cinema-toolbar-dial[data-dial='pace'] {
+  --dial-x: 74.15%;
+}
+.cinema-toolbar-dial[data-dial='camera'] {
+  --dial-x: 98.4%;
+}
+
+.cinema-toolbar-face {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.cinema-toolbar-dial[data-dial='composition'] .cinema-toolbar-face {
+  background: radial-gradient(circle at top, #38404a, #0f141a 88%);
+}
+
+.cinema-toolbar-core {
+  flex: 1;
+  /* The artwork's inner disc occupies roughly three quarters of each sprite. */
+  scale: 1.34;
+}
+
+.cinema-toolbar-glint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #bcf8ff 0 6%, #35aaff99 17%, #065aff38 31%, transparent 52%);
+  mix-blend-mode: screen;
+}
+
+@container (width < 122px) {
+  .cinema-toolbar-dial {
+    width: 31px;
+  }
+}
+
+@container (width < 112px) {
+  .cinema-toolbar-dial {
+    height: 26px;
+    transform: scale(0.84);
+  }
+}

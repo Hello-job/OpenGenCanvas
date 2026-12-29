@@ -1,8 +1,8 @@
 import { useContext } from 'react'
 import { AnnotateIcon, MultiAngleIcon } from './tool-icons'
 import { Download, Maximize } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { NodeToolbar, Position } from '@xyflow/react'
 import {
   ActiveToolWorkspaceContext,

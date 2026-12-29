@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { expect, it, vi } from 'vitest'
 import { RunProgress } from '@/pages/agent/components/run/run-progress'
-import type { AgentRunDetail, AgentStep } from '@openmera/client/types/agent'
+import type { AgentRunDetail, AgentStep } from '@opengencanvas/client/types/agent'
 
 it('keeps current and unresolved steps visible, expands earlier completion and preserves row disclosure on updates', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)

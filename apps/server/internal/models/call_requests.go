@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"openmera.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/outbound"
 )
 
 const callRequestPageSize = 25

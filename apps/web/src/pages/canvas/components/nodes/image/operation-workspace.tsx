@@ -1,6 +1,6 @@
-import { ModelSelectItem } from '@openmera/ui/components/platform/tool-model-picker'
-import { modelChoices } from '@openmera/client/lib/models/parameters'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { ModelSelectItem } from '@opengencanvas/ui/components/platform/tool-model-picker'
+import { modelChoices } from '@opengencanvas/client/lib/models/parameters'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useEffect, useId, useRef, useState } from 'react'
 import { NodeToolbar, Position } from '@xyflow/react'
 import {
@@ -14,17 +14,17 @@ import {
   X,
 } from 'lucide-react'
 import { InlineImageTool } from '@/pages/canvas/components/tools/inline-image-tool'
-import { ModelIcon } from '@openmera/ui/components/icons/model-icon'
+import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import type { ToolWorkspaceProps } from '@/pages/canvas/components/tools/workspace-context'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
-import { Input } from '@openmera/ui/components/ui/input'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { useImageWorkspaceFit } from '@/pages/canvas/hooks/use-image-workspace-fit'
 import { useImageOperation } from '@/pages/canvas/hooks/use-image-operation'
 import { repaintSettings } from '@/pages/canvas/editor/image/repaint/settings'

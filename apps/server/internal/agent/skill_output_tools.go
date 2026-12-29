@@ -8,7 +8,7 @@ import (
 	"unicode/utf8"
 )
 
-const skillOutputImageMarker = "openmera-skill-output:"
+const skillOutputImageMarker = "opengencanvas-skill-output:"
 
 type skillOutputReadInput struct {
 	OutputID  string `json:"outputId"`

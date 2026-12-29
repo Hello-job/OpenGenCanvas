@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
 )
 
 func testImageCreations(t *testing.T, db *database.DB, in generation.ImageToolInput,

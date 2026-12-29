@@ -1,5 +1,5 @@
-import type { components, paths } from '@openmera/contracts'
-import { accountRequest } from '@openmera/client/services/api/auth'
+import type { components, paths } from '@opengencanvas/contracts'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
 
 type Schema = components['schemas']
 const base = 'admin/credits/'

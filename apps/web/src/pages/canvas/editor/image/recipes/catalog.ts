@@ -1,4 +1,4 @@
-import type { components } from '@openmera/contracts'
+import type { components } from '@opengencanvas/contracts'
 import { isRecord } from '@/pages/canvas/editor/nodes/draft-data'
 
 export type ImageRecipe = components['schemas']['CanvasImageRecipe']

@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	"openmera.local/server/internal/imagetools"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 // Only the user-facing prompt/marker is stored on the public task. The private

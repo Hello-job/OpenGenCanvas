@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/scope"
 	"sort"
 	"strings"
 	"time"
@@ -13,7 +13,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 const canvasDirectoryPageSize = 100

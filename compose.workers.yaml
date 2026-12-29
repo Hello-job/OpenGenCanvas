@@ -1,0 +1,22 @@
+# Use with compose.yaml. All four roles share the schema and media volume.
+x-worker: &worker
+  extends:
+    file: compose.yaml
+    service: server
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  healthcheck:
+    test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:9091/readyz']
+services:
+  server:
+    command: [api]
+  worker-media:
+    <<: *worker
+    command: [worker-media]
+  worker-agent:
+    <<: *worker
+    command: [worker-agent]
+  worker-system:
+    <<: *worker
+    command: [worker-system]

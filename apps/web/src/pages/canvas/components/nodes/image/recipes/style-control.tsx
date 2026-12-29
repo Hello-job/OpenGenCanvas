@@ -1,19 +1,19 @@
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useContext, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { useQuery } from '@tanstack/react-query'
 import { Palette, Search, Maximize2, Minimize2, X, Check, Unlink, Star } from 'lucide-react'
-import { Input } from '@openmera/ui/components/ui/input'
-import { cn } from '@openmera/ui/lib/utils'
-import * as Dialog from '@openmera/ui/components/ui/dialog'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Input } from '@opengencanvas/ui/components/ui/input'
+import { cn } from '@opengencanvas/ui/lib/utils'
+import * as Dialog from '@opengencanvas/ui/components/ui/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   PersistenceContext,
   useCanvasEditor,
   useCanvasNodeWritable,
 } from '@/pages/canvas/components/context'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import { Tabs, TabsList, TabsTrigger } from '@openmera/ui/components/ui/beui/tabs'
+import { Tabs, TabsList, TabsTrigger } from '@opengencanvas/ui/components/ui/beui/tabs'
 import {
   getImageStyles,
   getStyleLibrary,

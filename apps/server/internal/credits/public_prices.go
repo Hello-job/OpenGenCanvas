@@ -6,8 +6,8 @@ import (
 	"strconv"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/sales"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/sales"
 )
 
 // Project retail tiers without creating orders. The model catalog attaches only

@@ -1,6 +1,6 @@
-import type { ImageAsset } from '@openmera/client/types/image-generation'
+import type { ImageAsset } from '@opengencanvas/client/types/image-generation'
 import type { VideoAsset } from '@/types/video-tool'
-import { previewSize } from '@openmera/client/lib/models/parameters'
+import { previewSize } from '@opengencanvas/client/lib/models/parameters'
 import { prepareToolCanvas } from './tool-canvas'
 
 export function prepareImageToolCanvas(scopeId: string, name: string, asset: ImageAsset) {

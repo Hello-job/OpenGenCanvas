@@ -4,7 +4,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 	"strings"
 	"testing"
 )

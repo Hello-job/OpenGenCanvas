@@ -5,7 +5,7 @@
 ## 配置保存合同
 
 - `platform_settings` 保存 `runtime_policy`、`storage` 和 `announcement`，初始版本为 1。管理员通过 GET 读取，通过 PUT 提交完整草稿和读取时的版本。Go 锁定设置行并比较版本。写入成功后版本加一，冲突返回 409。
-- Start 校验进入后台的权限，Go 核对管理 API 调用者是启用的管理员。管理接口禁止缓存，写入要求同源、JSON 与 `X-OpenMera-Request`。
+- Start 校验进入后台的权限，Go 核对管理 API 调用者是启用的管理员。管理接口禁止缓存，写入要求同源、JSON 与 `X-OpenGenCanvas-Request`。
 - 配置和 `platform_setting_audits` 在同一事务提交。审计保存配置的可审计字段、版本与操作者。任一步骤失败时整体回滚。
 - 页面区分读取、草稿、保存与连接测试状态。读取失败不开放编辑；抽屉提供取消和离开保护，提交期间禁止重复操作与关闭。409 或未知保存结果保留草稿并停止再次提交，关闭后重新载入核对。
 - 所有可编辑业务策略由管理员维护，代码中的 `platform.Defaults` 与 `platform.Validate` 定义默认值、合法范围与硬上限；存储在 `platform_settings.value`。硬解码/内存边界不会因后台提高配额而放宽。
@@ -91,7 +91,7 @@ Go 按当前 UTC 时间判定公告是否处于生效区间，起点包含，终
 | localPath | 部署者 `LOCAL_STORAGE_PATH`；默认 `data/media`，展示绝对路径 | 只读，不能从浏览器输入任意服务器目录；挂载调整需由部署者完成并重启 |
 | region | 云厂商 Bucket 所属地域；OSS 表单初始 cn-hangzhou、COS ap-guangzhou | 云存储必填；3–64 位小写字母/数字/连字符，不自动推断 Bucket 真实归属 |
 | bucket | 管理员提供已有 Bucket；3–63 位小写字母/数字/连字符 | COS 需包含 `-APPID`；后端不创建 Bucket |
-| pathPrefix | 管理员；默认 openmera；1–128 位字母/数字、连字符、下划线或分层路径 | 禁止路径逃逸、空层与尾斜杠；对象 key 为前缀/素材 UUID |
+| pathPrefix | 管理员；默认 opengencanvas；1–128 位字母/数字、连字符、下划线或分层路径 | 禁止路径逃逸、空层与尾斜杠；对象 key 为前缀/素材 UUID |
 | accessKeyId | OSS AccessKey ID / COS SecretId；无默认，最多 256 字符 | 加密保存；GET 只返回是否配置，同厂商编辑留空保留；切换厂商须重新填写 |
 | accessKeySecret | OSS AccessKey Secret / COS SecretKey；无默认，最多 512 字符 | 同上；不回传明文，不放浏览器持久缓存、River Args、日志或 URL |
 | transferTimeoutSeconds | 管理员；默认 120 秒；10–600 | 随存储修订冻结，用于云对象 Put/Get/Delete 与连接测试；测试清理额外最多 30 秒 |

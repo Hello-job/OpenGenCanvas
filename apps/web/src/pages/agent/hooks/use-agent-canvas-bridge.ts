@@ -4,15 +4,15 @@ import { useAgentCanvasOperations } from '@/pages/agent/hooks/use-agent-canvas-o
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { imageInput } from '@/pages/canvas/editor/image/generation'
-import { selectModel } from '@openmera/client/lib/models/parameters'
+import { selectModel } from '@opengencanvas/client/lib/models/parameters'
 import { sameParameters, validateCanvasReplay } from '@/pages/agent/components/canvas/canvas-submit'
 import { getAgentCanvasMedia, submitAgentCanvasMedia } from '@/pages/agent/services/agent'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import { loadCanvas } from '@/pages/canvas/services/canvases'
 import type { CanvasEditor } from '@/pages/canvas/editor/editor'
 import type { CanvasSaveController } from '@/pages/canvas/editor/save-controller'
-import type { AgentMediaRequest } from '@openmera/client/types/agent'
-import type { components } from '@openmera/contracts'
+import type { AgentMediaRequest } from '@opengencanvas/client/types/agent'
+import type { components } from '@opengencanvas/contracts'
 
 type Submission = components['schemas']['AgentCanvasSubmission']
 export function useAgentCanvasBridge(
@@ -42,7 +42,7 @@ export function useAgentCanvasBridge(
     refetchInterval: 1500,
   })
   const key = useCallback(
-    (id: string) => `openmera:canvas-agent:${userId}:${canvasId}:${id}`,
+    (id: string) => `opengencanvas:canvas-agent:${userId}:${canvasId}:${id}`,
     [userId, canvasId],
   )
   const approve = useCallback(

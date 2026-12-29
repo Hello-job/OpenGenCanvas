@@ -1,6 +1,6 @@
 import { CanvasReadActivity } from '@/pages/agent/components/run/canvas-read-activity'
 import { useContext } from 'react'
-import { ButtonLink } from '@openmera/ui/components/ui/beui/button/base'
+import { ButtonLink } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { CanvasAgentBridgeContext } from '@/pages/agent/components/canvas/canvas-agent-bridge-context'
 import { MediaRequestCard } from '@/pages/agent/components/media/media-request-card'
 import { ToolChips } from '@/components/ui/beautiful-ui/tool-chips'

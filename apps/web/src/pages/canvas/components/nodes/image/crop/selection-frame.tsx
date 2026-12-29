@@ -1,7 +1,7 @@
 import { useEffect, useId, type HTMLAttributes } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { CropFrameController } from '@/pages/canvas/hooks/use-canvas-crop-frame'
 import type { CropSize } from '@/pages/canvas/editor/image/crop/geometry'
 

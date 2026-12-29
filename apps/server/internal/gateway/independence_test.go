@@ -15,12 +15,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/gateway"
-	gatewayapi "openmera.local/server/internal/httpapi/gateway"
-	"openmera.local/server/internal/httpapi/transport"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/gateway"
+	gatewayapi "opengencanvas.local/server/internal/httpapi/gateway"
+	"opengencanvas.local/server/internal/httpapi/transport"
+	"opengencanvas.local/server/internal/models"
 )
 
 // Make retail storage unavailable even for reads. This also catches accidental
@@ -28,7 +28,7 @@ import (
 func TestGatewayWithoutRetailPostgres(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Skip("isolated TEST_DATABASE_URL required")
 	}
 	ctx := t.Context()
@@ -151,7 +151,7 @@ func isolatedGateway(t *testing.T, tx *gorm.DB, directory *models.Directory) fun
 		req.AddCookie(&http.Cookie{Name: transport.SessionCookie, Value: token})
 		req.Header.Set("Origin", accounts.PublicURL)
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		result := httptest.NewRecorder()
 		r.ServeHTTP(result, req)
 		if result.Code != 200 || strings.Contains(result.Body.String(), "standalone-secret") {

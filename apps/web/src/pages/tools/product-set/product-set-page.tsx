@@ -1,7 +1,7 @@
 import { ReplicaWorkspace } from './components/generation/replica-workspace'
 import type { ReplicaPreset } from './utils/replica-presets'
 import { ImageGeneratorPage } from '@/pages/tools/image-generator'
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 import type { User } from '@/lib/auth'
 
 // Keep existing product links in the image workspace when no dedicated preset is selected.

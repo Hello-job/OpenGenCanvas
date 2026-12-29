@@ -2,7 +2,7 @@
 // content to support centered dialogs, fullscreen editors and custom portal hosts.
 import type { ComponentProps } from 'react'
 import * as Primitive from '@radix-ui/react-dialog'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 
 export const Root = Primitive.Root
 export const Portal = Primitive.Portal

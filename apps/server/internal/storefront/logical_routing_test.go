@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"testing"
 
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestLogicalRoutingFiltersBeforeWeighting(t *testing.T) {

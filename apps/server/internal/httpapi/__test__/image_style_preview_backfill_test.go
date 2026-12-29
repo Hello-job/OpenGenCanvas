@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/models"
 )
 
 func testImagePreviewBackfill(t *testing.T, db *database.DB, originalID, modelID string) {

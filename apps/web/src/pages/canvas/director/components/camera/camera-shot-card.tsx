@@ -1,9 +1,13 @@
-import { Spinner } from '@openmera/ui/components/ui/spinner'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
 import { Check, Maximize2, SendToBack, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@openmera/ui/components/ui/beui/tooltip'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@opengencanvas/ui/components/ui/beui/tooltip'
 import type { DirectorCameraShot } from '@/types/director'
 
 type DirectorCameraShotCardProps = {

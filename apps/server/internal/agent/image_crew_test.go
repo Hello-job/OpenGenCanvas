@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func TestAgentRoleImageCrew(t *testing.T) {

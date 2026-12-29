@@ -2,7 +2,7 @@ import { integrationsMessages } from '@/i18n/messages/integrations'
 import { useEffect, useState } from 'react'
 import { useBlocker } from '@tanstack/react-router'
 import { AuthLayout } from '@/layouts/auth-layout'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { FeishuPanel } from '@/pages/integrations/components/feishu/feishu-panel'
 
 export function IntegrationsPage({
@@ -21,11 +21,11 @@ export function IntegrationsPage({
   })
   useEffect(() => {
     if (!outcome) return
-    const message = { type: 'openmera:feishu-complete', result: outcome, requestId }
+    const message = { type: 'opengencanvas:feishu-complete', result: outcome, requestId }
     // A provider's COOP policy can sever window.opener. This same-origin channel
     // carries only a correlated completion notice; the parent reloads server status.
     if (typeof BroadcastChannel !== 'undefined') {
-      const channel = new BroadcastChannel('openmera:feishu')
+      const channel = new BroadcastChannel('opengencanvas:feishu')
       channel.postMessage(message)
       channel.close()
     }

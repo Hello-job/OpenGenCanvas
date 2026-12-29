@@ -1,6 +1,6 @@
-import { Alert } from '@openmera/ui/components/ui/alert'
+import { Alert } from '@opengencanvas/ui/components/ui/alert'
 import { useState } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import type { ScriptNodeController } from '@/pages/canvas/hooks/use-script-node'
 import {
   scriptMediaVersions,

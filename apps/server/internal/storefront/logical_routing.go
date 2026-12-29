@@ -9,8 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 // RouteSelection is persisted only in internal execution and accounting snapshots.

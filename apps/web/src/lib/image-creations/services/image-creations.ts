@@ -1,15 +1,15 @@
 import type { DedicatedImageTool } from '@/lib/image-tool/dedicated-tools'
-import { accountRequest } from '@openmera/client/services/api/auth'
-import type { ImageToolInput } from '@openmera/client/types/image-tool'
+import { accountRequest } from '@opengencanvas/client/services/api/auth'
+import type { ImageToolInput } from '@opengencanvas/client/types/image-tool'
 import type {
   ImageTemplate,
   ImageCreation,
   ImageCreationPage,
   ImageCreationUpdate,
   ImageCreationDraft,
-} from '@openmera/client/types/image-creations'
+} from '@opengencanvas/client/types/image-creations'
 
-import type { ProductTool } from '@openmera/client/lib/product-set/tools'
+import type { ProductTool } from '@opengencanvas/client/lib/product-set/tools'
 
 const base = 'tools/image-generator'
 export const getImageTemplates = (signal?: AbortSignal) =>

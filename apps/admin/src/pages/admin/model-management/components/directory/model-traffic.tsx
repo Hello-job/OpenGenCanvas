@@ -1,4 +1,4 @@
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { modelFlow as flow } from '@/i18n/messages/model-flow'
 import { TableCell } from '@/components/ui/table'
 import type { useRouteHealth } from '../../hooks/use-route-health'

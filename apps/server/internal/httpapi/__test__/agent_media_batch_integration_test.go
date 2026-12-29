@@ -14,9 +14,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func exerciseMediaBatch(t *testing.T, ctx context.Context, s *agent.Service, c *canvas.Service, router *gin.Engine, accounts *auth.Service, token, other, chatID string, selection *agent.MediaSelection, started *atomic.Int32) {
@@ -193,7 +193,7 @@ func exerciseMediaBatch(t *testing.T, ctx context.Context, s *agent.Service, c *
 						request.AddCookie(&http.Cookie{Name: sessionCookie, Value: cookie})
 						request.Header.Set("Origin", accounts.PublicURL)
 						request.Header.Set("Content-Type", "application/json")
-						request.Header.Set("X-OpenMera-Request", "1")
+						request.Header.Set("X-OpenGenCanvas-Request", "1")
 						response := httptest.NewRecorder()
 						router.ServeHTTP(response, request)
 						if response.Code != want {

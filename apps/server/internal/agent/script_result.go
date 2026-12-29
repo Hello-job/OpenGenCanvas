@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"golang.org/x/text/unicode/norm"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 	"strings"
 )
 

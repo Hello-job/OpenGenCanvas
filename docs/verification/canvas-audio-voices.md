@@ -21,7 +21,7 @@
 
 ## 真实 PostgreSQL / River + 模拟供应商
 
-使用独立 `openmera_auth_test_*` 数据库，执行 Goose 00032 与正式路由/会话中间件；没有修改开发数据库或跳过鉴权。测试启用 `-race`，供应商为 HTTPS Transport 模拟，输出是完整可解析 WAV。
+使用独立 `opengencanvas_auth_test_*` 数据库，执行 Goose 00032 与正式路由/会话中间件；没有修改开发数据库或跳过鉴权。测试启用 `-race`，供应商为 HTTPS Transport 模拟，输出是完整可解析 WAV。
 
 `TestVoiceLibraryIntegration` 验证：
 

@@ -5,7 +5,7 @@ import type {
   AgentRunDetail,
   AgentCanvasOperation,
   AgentMediaRequest,
-} from '@openmera/client/types/agent'
+} from '@opengencanvas/client/types/agent'
 import { canvasMessages } from '@/i18n/messages/canvas'
 import { agentRunActive, agentStatus, stepStatus } from '@/pages/agent/utils/presentation'
 import {

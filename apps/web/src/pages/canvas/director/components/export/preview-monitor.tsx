@@ -2,14 +2,14 @@ import { canvasMessages } from '@/i18n/messages/canvas'
 import { getDirectorAspectRatioValue } from '../../utils/aspect-ratio'
 import { ChevronDown, ChevronUp, Columns2, GripVertical, X } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { DirectorCameraPreview } from '@/pages/canvas/director/components/camera/camera-preview'
 import { useDirectorDeskSessionStore } from '@/pages/canvas/director/store/director-session'
 

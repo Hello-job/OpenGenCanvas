@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { getImageDraft, saveImageDraft } from '../services/image-creations'
-import type { ImageToolInput } from '@openmera/client/types/image-tool'
-import type { ImageCreationDraft } from '@openmera/client/types/image-creations'
+import type { ImageToolInput } from '@opengencanvas/client/types/image-tool'
+import type { ImageCreationDraft } from '@opengencanvas/client/types/image-creations'
 
 // One serial writer per mounted editor. A saved response never replaces newer local edits.
 export function useImageCreationDraft(

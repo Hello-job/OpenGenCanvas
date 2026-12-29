@@ -1,0 +1,43 @@
+.cinema-pocket-swatches {
+  transform-origin: 9px 10px;
+}
+
+.cinema-pocket-slate {
+  transform-origin: 21px 10px;
+}
+
+.cinema-pocket-lens {
+  transform-origin: 14px 7.8px;
+}
+
+.cinema-pocket-arrow {
+  transform-origin: 15px 16.6px;
+}
+
+.cinema-toolbar-toggle[aria-expanded='false'] .cinema-pocket {
+  transform: translateY(-2px);
+}
+
+.cinema-toolbar-toggle[aria-expanded='false'] .cinema-pocket-swatches {
+  transform: translate(3.9px, 8.3px) rotate(24deg) scale(0.77);
+}
+
+.cinema-toolbar-toggle[aria-expanded='false'] .cinema-pocket-slate {
+  transform: translate(-3px, 8.4px) rotate(-24deg) scale(0.73);
+}
+
+.cinema-toolbar-toggle[aria-expanded='false'] .cinema-pocket-lens {
+  transform: translate(1px, 7.8px) rotate(40deg) scale(0.66);
+}
+
+.cinema-toolbar-toggle[aria-expanded='false'] .cinema-pocket-arrow {
+  transform: scaleY(-1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-pocket,
+  .cinema-pocket > g,
+  .cinema-pocket-arrow {
+    transition: transform 210ms cubic-bezier(0.21, 0.86, 0.29, 1);
+  }
+}

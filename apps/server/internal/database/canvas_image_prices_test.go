@@ -18,7 +18,7 @@ func TestCanvasImagePriceUpgrade(t *testing.T) {
 	}
 	defer db.Close()
 	var allowed bool
-	if err = db.SQL.QueryRowContext(ctx, `SELECT starts_with(current_database(),'openmera_auth_test_')
+	if err = db.SQL.QueryRowContext(ctx, `SELECT starts_with(current_database(),'opengencanvas_auth_test_')
  AND NOT EXISTS (SELECT 1 FROM pg_tables WHERE schemaname=current_schema())`).Scan(&allowed); err != nil || !allowed {
 		t.Fatal("fresh isolated database required", err)
 	}
@@ -76,5 +76,25 @@ func TestCanvasImagePriceUpgrade(t *testing.T) {
               AND cost.template_revision='openai-images-sunburst-v2')))=2`).Scan(&ok)
 	if err != nil || !ok {
 		t.Fatal("price history, costs or availability changed unexpectedly", err)
+	}
+
+	upgrade(167)
+	exec(`
+      UPDATE platform_settings SET value=value ||
+        '{"imageTiers":{"base":12,"mediumStep":5,"highStep":8,
+          "xhighStep":10,"maxStep":30,"resolutionStep":20}}'::jsonb
+        WHERE key='runtime_policy';
+      INSERT INTO published_models(connection_id,template_id,name,enabled)
+        SELECT id,'apimart:seedream-4.5','other',true FROM provider_connections;`)
+	upgrade(168)
+	err = db.SQL.QueryRowContext(ctx, `
+      SELECT (SELECT count(*) FROM model_estimate_plugin_revisions)=2 AND
+        (SELECT count(*) FROM model_estimate_plugin_revisions e JOIN published_models m ON m.id=e.model_id
+           WHERE m.name IN ('flare','sunburst') AND e.plugin_id='gpt-image-2.6-tiers' AND e.enabled
+           AND e.version=1 AND e.config->>'highStep'='8')=2 AND
+        NOT EXISTS (SELECT FROM platform_settings WHERE key='runtime_policy' AND value ? 'imageTiers') AND
+        (SELECT count(*) FROM model_price_revisions)=3`).Scan(&ok)
+	if err != nil || !ok {
+		t.Fatal("plugin upgrade must copy only GPT estimates and preserve prices", err)
 	}
 }

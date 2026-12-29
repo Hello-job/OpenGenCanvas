@@ -1,12 +1,12 @@
 import { agentMessages } from '@/i18n/messages/agent'
-import { APIError } from '@openmera/client/services/api/auth'
-import type { AgentInput } from '@openmera/client/types/agent'
+import { APIError } from '@opengencanvas/client/services/api/auth'
+import type { AgentInput } from '@opengencanvas/client/types/agent'
 import { parseAgentParts, renderAgentPrompt, validAgentImageOrder } from '../utils/composer'
 
 // An unknown acceptance must retain the exact original request, including after reload.
 // Session storage is a recovery aid, never proof of ownership or execution success.
 export function pendingAgentKey(userId: string, canvasId?: string) {
-  return `openmera:agent:pending:${userId}${canvasId ? `:canvas:${canvasId}` : ''}`
+  return `opengencanvas:agent:pending:${userId}${canvasId ? `:canvas:${canvasId}` : ''}`
 }
 export function readPendingAgent(
   storage: Pick<Storage, 'getItem'>,

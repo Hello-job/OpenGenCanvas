@@ -11,7 +11,7 @@ import (
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/plugins"
+	"opengencanvas.local/server/internal/plugins"
 )
 
 type toolDefinition plugins.Tool
@@ -280,6 +280,9 @@ func (s *Service) prepareTool(tx *gorm.DB, rid, callID, name string, args json.R
 	}
 	if !allowed {
 		return r, Step{}, ErrInvalid
+	}
+	if e := lockStepBudget(tx, r); e != nil {
+		return r, Step{}, e
 	}
 	var count int64
 	if e := executionSteps(tx, r, "tool").Count(&count).Error; e != nil {

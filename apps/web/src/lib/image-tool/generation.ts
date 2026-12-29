@@ -1,13 +1,13 @@
 import { isMediaTaskActionActive } from '@/lib/media/task-actions'
-import { validProductSelection } from '@openmera/client/lib/product-set/tools'
-import { productPlatforms, productLanguages } from '@openmera/client/lib/product-set/options'
+import { validProductSelection } from '@opengencanvas/client/lib/product-set/tools'
+import { productPlatforms, productLanguages } from '@opengencanvas/client/lib/product-set/options'
 import type {
   ImageToolInput,
   ImageToolTask,
   ImageToolReuse,
-} from '@openmera/client/types/image-tool'
-import type { GenerationSettings, ModelTemplate } from '@openmera/client/lib/models/parameters'
-import { modelIssues } from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/types/image-tool'
+import type { GenerationSettings, ModelTemplate } from '@opengencanvas/client/lib/models/parameters'
+import { modelIssues } from '@opengencanvas/client/lib/models/parameters'
 
 export const imageToolTaskActive = (task: Pick<ImageToolTask, 'status' | 'mediaAction'>) =>
   isMediaTaskActionActive(task.mediaAction) ||

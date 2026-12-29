@@ -1,4 +1,4 @@
-import type { ImageToolTask } from '@openmera/client/types/image-tool'
+import type { ImageToolTask } from '@opengencanvas/client/types/image-tool'
 import { readImageToolAsset } from '@/lib/image-tool/services/image-tool'
 
 export function detailPageLayout(tasks: ImageToolTask[]) {

@@ -1,6 +1,6 @@
 import { TextAssistant } from './text-assistant'
 import { recognizeReferences } from '../editor/prompt-inference'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { useCanvasNodeWritable, useCanvasEditor } from '@/pages/canvas/components/context'
 import { InlineReferencePreview } from '@/components/prompt/inline-reference-preview'
 import { usePromptReferenceAnchor } from '@/hooks/use-prompt-reference-anchor'
@@ -20,30 +20,29 @@ import { useStore } from 'zustand'
 import { useCanvasHistory, useCanvasModels } from '@/pages/canvas/hooks/use-canvas-data'
 import { ReferencePicker } from '@/components/prompt/reference-picker'
 import type { CanvasNode } from '@/pages/canvas/editor/document'
-import { getModel } from '@openmera/client/lib/models/parameters'
+import { getModel } from '@opengencanvas/client/lib/models/parameters'
 import { promptParts, promptReferences, referenceIssue } from '@/pages/canvas/editor/prompt'
 import { fromPromptContent, toPromptContent } from '@/pages/canvas/editor/prompt-content'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import { PromptReferences } from './prompt-references'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { MousePointerSquareDashed } from 'lucide-react'
 import { CanvasReferenceTargets } from './nodes/video/references/canvas-targets'
 import { VideoReferenceTools } from './nodes/video/references/tools'
 import { VideoPromptActions } from './nodes/video/prompt-actions'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import { canvasMessages } from '@/i18n/messages/canvas'
 
 export function PromptInput({
   node,
   placeholder,
   expanded = false,
-  toolsOpen = false,
   prefix,
   referenceActions,
   tools,
@@ -52,7 +51,6 @@ export function PromptInput({
   node: CanvasNode
   placeholder: string
   expanded?: boolean
-  toolsOpen?: boolean
   prefix?: ReactNode
   referenceActions?: ReactNode
   tools?: ReactNode
@@ -486,13 +484,6 @@ export function PromptInput({
         className={cn(
           'min-w-0 overflow-y-auto overscroll-contain [&_.tiptap]:min-h-full',
           expanded ? 'h-[min(50dvh,430px)]' : 'h-24',
-          node.type === 'video' &&
-            !expanded &&
-            'motion-safe:transition-[height] motion-safe:duration-[220ms] motion-safe:ease-out',
-          toolsOpen &&
-            !expanded &&
-            (video ? 'h-[clamp(3rem,50dvh-17.5rem,4.5rem)]' : 'h-[clamp(3rem,50dvh-17.5rem,8rem)]'),
-          toolsOpen && expanded && 'max-h-[max(3rem,100dvh-19rem)]',
           !hasPrefix &&
             '[&_p.is-editor-empty:first-child]:before:pointer-events-none [&_p.is-editor-empty:first-child]:before:float-left [&_p.is-editor-empty:first-child]:before:h-0 [&_p.is-editor-empty:first-child]:before:text-placeholder [&_p.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]',
         )}

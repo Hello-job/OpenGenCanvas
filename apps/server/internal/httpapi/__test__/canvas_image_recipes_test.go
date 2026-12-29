@@ -8,9 +8,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/imagetools"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/imagetools"
 )
 
 func verifyCanvasRecipes(

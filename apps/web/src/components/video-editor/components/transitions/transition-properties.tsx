@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import { useSlider } from '@/components/video-editor/hooks/use-slider'
 import { maxTransitionDuration, MIN_CLIP_DURATION } from '../../utils/timeline'
 import type { TransitionSeam } from '../../utils/transition-seams'

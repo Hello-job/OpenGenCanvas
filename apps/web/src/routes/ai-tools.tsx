@@ -3,7 +3,7 @@ import {
   shortcutResourceId,
   findImageShortcut,
   type ImageShortcut,
-} from '@openmera/client/lib/tool-catalog'
+} from '@opengencanvas/client/lib/tool-catalog'
 import { findUtility, type CatalogUtility } from '@/pages/tools/catalog/catalog-entries'
 import { createFileRoute } from '@tanstack/react-router'
 import { requireUser } from '@/lib/auth'

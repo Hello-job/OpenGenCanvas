@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
 )
 
 func TestFrozenUsageAndSupplierCost(t *testing.T) {
@@ -79,5 +79,47 @@ func TestExpressionRequestAndChatBudget(t *testing.T) {
 	rule.Free = true
 	if e := validateModelPrices(chat, []Rule{rule}); e == nil {
 		t.Fatal("free override accepted")
+	}
+}
+
+func TestImageReceiptPreviewRespectsPriceAndUsage(t *testing.T) {
+	var def models.PricingDefinition
+	for _, template := range models.Catalog() {
+		if template.ID == "openai-compatible:gpt-image-2.6-sunburst" {
+			def = models.PricingDefinition{PublicModel: template.PublicModel,
+				UpstreamModel: template.UpstreamModel, OpenAIImage: true}
+			break
+		}
+	}
+	r := Rule{Unit: "expression", Reserve: "30000000", Program: &metering.Program{
+		Plugin: "receipt", Formula: "(usage_text + usage_image + usage_output - usage_cached_text) / 1000",
+	}}
+	in := PricePreviewInput{Prompt: " 一只猫 ", ReferenceImageCount: 1}
+	in.Parameters = map[string]any{"size": "1024x1024", "quality": "medium"}
+	check := func(want string, estimated bool) {
+		t.Helper()
+		out, err := simulatePrice(&r, def, in, CostPolicy{})
+		if err != nil || out.Estimated != estimated || (out.Amount == nil) != (want == "") ||
+			out.Amount != nil && *out.Amount != want {
+			t.Fatalf("expected %q estimated=%t, got %+v err=%v", want, estimated, out, err)
+		}
+	}
+	check("2988000", true) // 3 text + 1536 reference + 1449 output
+	in.Parameters["size"] = "auto"
+	check("", false)
+	in.Parameters["size"] = "1200x1200"
+	check("", false)
+	in.Parameters["size"] = "1024x1024"
+	r.Program.Hold = "2"
+	check("", false) // an unsupported projection must not increase the hold
+	r.Program.Estimate = "1.25"
+	check("1250000", true)
+	in.Usage = &TokenUsage{Meters: metering.Facts{
+		"usage_text": "10", "usage_image": "50", "usage_output": "300", "usage_cached_text": "4",
+	}}
+	check("356000", false)
+	delete(in.Usage.Meters, "usage_output")
+	if _, err := simulatePrice(&r, def, in, CostPolicy{}); err != ErrPricing {
+		t.Fatal("an incomplete receipt must not be filled with an estimate", err)
 	}
 }

@@ -1,7 +1,7 @@
 import { useReactFlow } from '@xyflow/react'
 import { useCanvasEditor } from '@/pages/canvas/components/context'
 
-const mime = 'application/x-openmera-storyboard'
+const mime = 'application/x-opengencanvas-storyboard'
 export function useStoryboardDrag(groupId: string, slot: number, writable: boolean) {
   const editor = useCanvasEditor(),
     flow = useReactFlow()

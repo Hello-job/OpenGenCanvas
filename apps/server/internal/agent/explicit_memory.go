@@ -6,7 +6,7 @@ import (
 	"errors"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/canvas"
 	"regexp"
 	"strings"
 	"time"

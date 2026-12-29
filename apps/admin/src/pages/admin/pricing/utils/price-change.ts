@@ -1,4 +1,4 @@
-import type { CreditPriceRule } from '@openmera/client/types/credits'
+import type { CreditPriceRule } from '@opengencanvas/client/types/credits'
 
 function comparable(rule: CreditPriceRule) {
   const { unit, action, when, items } = rule

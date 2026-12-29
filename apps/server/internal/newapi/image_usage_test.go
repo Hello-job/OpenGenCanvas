@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"openmera.local/server/internal/metering"
+	"opengencanvas.local/server/internal/metering"
 )
 
 func TestOpenAIImageReceipt(t *testing.T) {

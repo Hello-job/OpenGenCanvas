@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { ChevronRight, Wallet } from 'lucide-react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { getCredits } from '@openmera/client/services/api/credits'
-import { formatCredits } from '@openmera/client/lib/credits/amount'
-import { billingModeLabels } from '@openmera/client/lib/credits/execution'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { getCredits } from '@opengencanvas/client/services/api/credits'
+import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
+import { billingModeLabels } from '@opengencanvas/client/lib/credits/execution'
 
 export function AccountCreditLink({
   userId,

@@ -1,4 +1,4 @@
-name: openmera
+name: opengencanvas
 services:
   new-api:
     profiles: [new-api]
@@ -21,15 +21,15 @@ services:
     build:
       context: .
       dockerfile: deploy/postgres/Dockerfile
-    image: openmera-postgres:17-pgvector-0.8.7
+    image: opengencanvas-postgres:17-pgvector-0.8.7
     environment:
-      POSTGRES_USER: openmera
-      POSTGRES_DB: openmera
+      POSTGRES_USER: ${POSTGRES_USER:-opengencanvas}
+      POSTGRES_DB: ${POSTGRES_DB:-opengencanvas}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run make env first}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: [CMD-SHELL, 'pg_isready -U openmera -d openmera']
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
       timeout: 3s
       retries: 20
@@ -40,7 +40,7 @@ services:
       dockerfile: apps/server/Dockerfile
     command: [migrate]
     environment:
-      DATABASE_URL: postgres://openmera:${POSTGRES_PASSWORD}@postgres:5432/openmera?sslmode=disable
+      DATABASE_URL: postgres://${POSTGRES_USER:-opengencanvas}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-opengencanvas}?sslmode=disable
     depends_on:
       postgres:
         condition: service_healthy
@@ -49,8 +49,14 @@ services:
       context: .
       dockerfile: apps/server/Dockerfile
     environment:
-      DATABASE_URL: postgres://openmera:${POSTGRES_PASSWORD}@postgres:5432/openmera?sslmode=disable
+      DATABASE_URL: postgres://${POSTGRES_USER:-opengencanvas}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-opengencanvas}?sslmode=disable
       HTTP_ADDR: 0.0.0.0:8080
+      DB_MAX_OPEN: ${DB_MAX_OPEN:-12}
+      DB_MAX_IDLE: ${DB_MAX_IDLE:-}
+      DB_MAX_IDLE_TIME: ${DB_MAX_IDLE_TIME:-5m}
+      DB_MAX_LIFETIME: ${DB_MAX_LIFETIME:-0}
+      METRICS_ADDR: 0.0.0.0:9091
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
       GIN_MODE: release
       NEW_API_BASE_URL: ${NEW_API_COMPOSE_BASE_URL:-${NEW_API_TOKEN:+http://new-api:3000}}
       NEW_API_TOKEN: ${NEW_API_TOKEN:-}
@@ -58,6 +64,7 @@ services:
       NEW_API_CHAT_RESERVE_MINOR: ${NEW_API_CHAT_RESERVE_MINOR:-}
       NEW_API_IMAGE_RESERVE_MINOR: ${NEW_API_IMAGE_RESERVE_MINOR:-}
       LOCAL_STORAGE_PATH: /data/media
+      OPENGENCANVAS_RELAY_PLUGIN_DIR: /opt/relay-plugins
       OUTBOUND_DNS_URL: ${OUTBOUND_DNS_URL:-}
       MODEL_ENCRYPTION_KEY: ${MODEL_ENCRYPTION_KEY:?Run make env first}
       AGENT_TITLE_CONNECTION_ID: ${AGENT_TITLE_CONNECTION_ID:-}
@@ -81,6 +88,7 @@ services:
         condition: service_completed_successfully
     volumes:
       - media-data:/data/media
+      - ./relay-plugins:/opt/relay-plugins:ro
     healthcheck:
       test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/api/v1/system/status']
       interval: 10s
@@ -140,10 +148,10 @@ services:
     command: [centrifugo, -c, /centrifugo/config.json]
     environment:
       CENTRIFUGO_CLIENT_ALLOWED_ORIGINS: ${PUBLIC_URL:-http://127.0.0.1:3030}
-      CENTRIFUGO_CLIENT_PROXY_CONNECT_HTTP_STATIC_HEADERS: '{"X-OpenMera-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
-      CENTRIFUGO_CLIENT_PROXY_REFRESH_HTTP_STATIC_HEADERS: '{"X-OpenMera-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
-      CENTRIFUGO_CHANNEL_PROXY_PUBLISH_HTTP_STATIC_HEADERS: '{"X-OpenMera-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
-      CENTRIFUGO_CONSUMERS_CANVAS_POSTGRESQL_DSN: postgres://openmera:${POSTGRES_PASSWORD}@postgres:5432/openmera?sslmode=disable
+      CENTRIFUGO_CLIENT_PROXY_CONNECT_HTTP_STATIC_HEADERS: '{"X-OpenGenCanvas-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
+      CENTRIFUGO_CLIENT_PROXY_REFRESH_HTTP_STATIC_HEADERS: '{"X-OpenGenCanvas-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
+      CENTRIFUGO_CHANNEL_PROXY_PUBLISH_HTTP_STATIC_HEADERS: '{"X-OpenGenCanvas-Realtime":"${REALTIME_PROXY_KEY:?Run make env first}"}'
+      CENTRIFUGO_CONSUMERS_CANVAS_POSTGRESQL_DSN: postgres://${POSTGRES_USER:-opengencanvas}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-opengencanvas}?sslmode=disable
     volumes:
       - ./deploy/realtime/config.json:/centrifugo/config.json:ro
     depends_on:
@@ -153,8 +161,8 @@ services:
   gateway:
     image: caddy:2-alpine
     environment:
-      OPENMERA_STATIC_OSS_ORIGIN: ${OPENMERA_STATIC_OSS_ORIGIN:-}
-      OPENMERA_STATIC_OSS_PREFIX: ${OPENMERA_STATIC_OSS_PREFIX:-}
+      OPENGENCANVAS_STATIC_OSS_ORIGIN: ${OPENGENCANVAS_STATIC_OSS_ORIGIN:-}
+      OPENGENCANVAS_STATIC_OSS_PREFIX: ${OPENGENCANVAS_STATIC_OSS_PREFIX:-}
     ports:
       - 127.0.0.1:${WEB_PORT:-3030}:80
       - 127.0.0.1:${ADMIN_PORT:-3031}:81

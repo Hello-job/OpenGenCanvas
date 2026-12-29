@@ -1,12 +1,12 @@
 import { DirectorTransformFields } from '@/pages/canvas/director/components/scene/transform-fields'
-import { Input } from '@openmera/ui/components/ui/input'
+import { Input } from '@opengencanvas/ui/components/ui/input'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@openmera/ui/components/ui/beui/select'
+} from '@opengencanvas/ui/components/ui/beui/select'
 import type { DirectorCharacterModelId, DirectorCharacterPoseId } from '@/types/director'
 import { DirectorCameraInspector } from '@/pages/canvas/director/components/camera/camera-inspector'
 import { DirectorCameraShotGallery } from '@/pages/canvas/director/components/camera/camera-shot-gallery'

@@ -1,6 +1,6 @@
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { imageToolLabel as t } from '@/pages/canvas/components/nodes/image/tool-labels'
-import { cn } from '@openmera/ui/lib/utils'
+import { cn } from '@opengencanvas/ui/lib/utils'
 import type { FaceFeaturePreset } from '../types'
 import { portraitSpriteUrl } from '@/pages/canvas/components/nodes/image/emotion/portrait-sprites'
 

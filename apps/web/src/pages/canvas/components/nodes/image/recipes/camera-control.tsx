@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { ChevronUp, ChevronDown } from 'lucide-react'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import { CinemaDialog, kitButtonClass } from '@/pages/canvas/components/cinema-kit/dialog'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import { videoGuidanceMessages as messages } from '@/i18n/messages/video-guidance'
+import { CinemaDialog } from '@/pages/canvas/components/cinema-kit/dialog'
+import { CinemaToolButton } from '@/pages/canvas/components/cinema-kit/toolbar-button'
 import type { ImageRecipe } from '@/pages/canvas/editor/image/recipes/catalog'
 import options from '@/pages/canvas/editor/image/recipes/camera-options.json'
 
@@ -150,19 +152,9 @@ export function CameraControl({
     : ''
   return (
     <CinemaDialog
-      title="相机"
+      title={messages.titles.camera}
       trigger={
-        <Button
-          variant="ghost"
-          disabled={disabled}
-          className={kitButtonClass}
-          aria-label={name ? '相机：' + name : '相机'}
-        >
-          <span className="canvas-cinema-icon" aria-hidden="true">
-            <span className="canvas-cinema-camera-icon" data-configured={active ? '' : undefined} />
-          </span>
-          <span className="truncate">{name || '相机'}</span>
-        </Button>
+        <CinemaToolButton kind="camera" disabled={disabled} selection={name} irisAngle={22} />
       }
     >
       {(close) => (

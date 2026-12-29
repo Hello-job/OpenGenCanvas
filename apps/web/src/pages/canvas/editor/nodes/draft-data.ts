@@ -4,7 +4,7 @@ import {
   getModel,
   type ModelTemplate,
   type ParameterValue,
-} from '@openmera/client/lib/models/parameters'
+} from '@opengencanvas/client/lib/models/parameters'
 import type { SavedNode } from '@/types/canvas'
 import type { PromptPart } from '../prompt'
 

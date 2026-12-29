@@ -7,13 +7,13 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/gateway"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/metering"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/gateway"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/metering"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
 )
 
 func testMeteredMediaCredits(t *testing.T, request func(string, string, string, any, int) *httptest.ResponseRecorder,

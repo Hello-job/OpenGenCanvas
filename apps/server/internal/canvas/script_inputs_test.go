@@ -10,8 +10,8 @@ import (
 	"testing"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
 )
 
 func TestScriptInputProjectionAndConflict(t *testing.T) {
@@ -50,7 +50,7 @@ func TestScriptInputReferencesIntegration(t *testing.T) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_script_inputs_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_script_inputs_") {
 		t.Fatal("isolated script input database required")
 	}
 	ctx := context.Background()

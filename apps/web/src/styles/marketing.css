@@ -1,4 +1,4 @@
-@keyframes mera-marquee {
+@keyframes opengencanvas-marquee {
   to {
     transform: translateX(-50%);
   }

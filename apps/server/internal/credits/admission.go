@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"gorm.io/gorm"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/scope"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/scope"
 )
 
 // An interactive submission can create several orders. Calculate them inside the normal

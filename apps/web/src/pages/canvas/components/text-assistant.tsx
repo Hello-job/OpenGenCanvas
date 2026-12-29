@@ -4,18 +4,18 @@ import { billing } from '@/i18n/messages/billing'
 import { useStore } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import { useQuery } from '@tanstack/react-query'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import {
   Select,
   SelectTrigger,
   SelectContent,
   SelectItem,
-} from '@openmera/ui/components/ui/beui/select'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+} from '@opengencanvas/ui/components/ui/beui/select'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import { Languages, WandSparkles } from 'lucide-react'
-import { IconButton } from '@openmera/ui/components/ui/button'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
 import { TextInstruction } from './text-instruction'
-import { FormError } from '@openmera/ui/components/ui/form-error'
+import { FormError } from '@opengencanvas/ui/components/ui/form-error'
 import { PersistenceContext, useCanvasEditor, useCanvasNodeWritable } from './context'
 import type { CanvasNode } from '../editor/document'
 import { canvasTextRequest, prepareCanvasText, translationSource } from '../editor/text-assistant'

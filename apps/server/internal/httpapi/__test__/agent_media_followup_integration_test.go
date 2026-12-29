@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/canvas"
 )
 
 func exerciseMediaFollowup(t *testing.T, ctx context.Context, s *agent.Service, c *canvas.Service, chat string, model *agent.MediaSelection, mode string) {

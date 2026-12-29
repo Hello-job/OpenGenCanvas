@@ -14,8 +14,9 @@ func webPlatformResource(name string, original []byte) []byte {
 	var text string
 	switch name {
 	case "brand-system-builder/SKILL.md":
-		text = strings.ReplaceAll(string(original), "references/upstream/", "references/mera/")
-	case "brand-system-builder/references/mera/SKILL.md", "brand-system-builder/references/mera/BENCHMARK.md":
+		text = strings.ReplaceAll(string(original), "references/upstream/", "references/opengencanvas/")
+	case "brand-system-builder/references/opengencanvas/SKILL.md",
+		"brand-system-builder/references/opengencanvas/BENCHMARK.md":
 		text = strings.NewReplacer(
 			"optimized_for: Lovart Agent Thinking Mode", "adaptation: OpenGenCanvas Agent",
 			"Lovart Agent", "OpenGenCanvas Agent",
@@ -68,9 +69,9 @@ func webPlatformResource(name string, original []byte) []byte {
 func webReference(name string) string {
 	switch name {
 	case "brand-system-builder/references/upstream/SKILL.md":
-		return "references/mera/SKILL.md"
+		return "references/opengencanvas/SKILL.md"
 	case "brand-system-builder/references/upstream/BENCHMARK.md":
-		return "references/mera/BENCHMARK.md"
+		return "references/opengencanvas/BENCHMARK.md"
 	default:
 		return ""
 	}

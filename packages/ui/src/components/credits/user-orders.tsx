@@ -1,7 +1,7 @@
-import { formatCredits as amount, creditKinds } from '@openmera/client/lib/credits/amount'
-import { orderTotals, summarizeEntries } from '@openmera/client/lib/credits/wallet'
-import { executionActions, executionStates } from '@openmera/client/lib/credits/execution'
-import type { CreditStatement, CreditExecution } from '@openmera/client/types/credits'
+import { formatCredits as amount, creditKinds } from '@opengencanvas/client/lib/credits/amount'
+import { orderTotals, summarizeEntries } from '@opengencanvas/client/lib/credits/wallet'
+import { executionActions, executionStates } from '@opengencanvas/client/lib/credits/execution'
+import type { CreditStatement, CreditExecution } from '@opengencanvas/client/types/credits'
 import { walletCopy } from '../../i18n/messages/billing'
 
 const date = (value: string) => new Date(value).toLocaleString()
@@ -19,7 +19,8 @@ function receipt(row: CreditExecution) {
     [
       total.unknown ? '费用待确认' : '',
       total.priced ? '实扣 ' + amount(total.spent) + ' 积分' : '',
-      total.pending || total.unknown ? '当前冻结 ' + amount(total.held) + ' 积分' : '',
+      total.pending && row.payPerUse ? walletCopy.payPerUse : '',
+      total.held !== '0' ? '当前冻结 ' + amount(total.held) + ' 积分' : '',
     ]
       .filter(Boolean)
       .join(' · ') || executionStates[row.state]
@@ -42,13 +43,20 @@ export function UserOrders({ items }: { items: CreditExecution[] }) {
               </span>
               <span className="mt-1 block pl-5 text-xs text-muted-foreground">
                 {date(row.createdAt)} · {row.scopeId.startsWith('team:') ? '团队钱包' : '个人空间'}{' '}
-                · {row.state === 'uncertain' ? '处理中' : executionStates[row.state]}
+                ·{' '}
+                {row.state === 'uncertain'
+                  ? '处理中'
+                  : row.payPerUse && row.state === 'reserved'
+                    ? walletCopy.inProgress
+                    : executionStates[row.state]}
               </span>
             </summary>
             <div className="mt-3 grid gap-2 border-l border-line pl-5 wrap-anywhere text-muted-foreground">
               {row.mode === 'enforced' && (
                 <p>
-                  {row.amount != null && <>原预占 {amount(row.amount)} 积分 </>}
+                  {row.payPerUse
+                    ? walletCopy.payPerUse
+                    : row.amount != null && <>原预占 {amount(row.amount)} 积分 </>}
                   {row.releasedAmount != null && <> · 结算释放 {amount(row.releasedAmount)} 积分</>}
                   {row.runLimit && <> · 整轮上限 {amount(row.runLimit)} 积分</>}
                 </p>
@@ -60,7 +68,9 @@ export function UserOrders({ items }: { items: CreditExecution[] }) {
                   {d.kind === 'agent_model'
                     ? d.consumed != null
                       ? '已计入推理合计 ' + amount(d.consumed) + ' 积分'
-                      : executionStates[d.state]
+                      : d.payPerUse && d.state === 'reserved'
+                        ? walletCopy.inProgress
+                        : executionStates[d.state]
                     : receipt(d)}
                   {d.kind !== 'agent_model' && d.releasedAmount != null && (
                     <> · 释放 {amount(d.releasedAmount)} 积分</>

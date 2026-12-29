@@ -25,29 +25,29 @@ import (
 	"testing"
 	"time"
 
-	"openmera.local/server/internal/agent"
-	"openmera.local/server/internal/apimart"
-	"openmera.local/server/internal/assets"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/canvas"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/httpapi"
-	agentapi "openmera.local/server/internal/httpapi/agent"
-	canvasapi "openmera.local/server/internal/httpapi/canvas"
-	creditsapi "openmera.local/server/internal/httpapi/credits"
-	gatewayapi "openmera.local/server/internal/httpapi/gateway"
-	mediaapi "openmera.local/server/internal/httpapi/media"
-	platformapi "openmera.local/server/internal/httpapi/platform"
-	toolsapi "openmera.local/server/internal/httpapi/tools"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/teams"
+	"opengencanvas.local/server/internal/agent"
+	"opengencanvas.local/server/internal/apimart"
+	"opengencanvas.local/server/internal/assets"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/canvas"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/httpapi"
+	agentapi "opengencanvas.local/server/internal/httpapi/agent"
+	canvasapi "opengencanvas.local/server/internal/httpapi/canvas"
+	creditsapi "opengencanvas.local/server/internal/httpapi/credits"
+	gatewayapi "opengencanvas.local/server/internal/httpapi/gateway"
+	mediaapi "opengencanvas.local/server/internal/httpapi/media"
+	platformapi "opengencanvas.local/server/internal/httpapi/platform"
+	toolsapi "opengencanvas.local/server/internal/httpapi/tools"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/teams"
 )
 
 func TestResourceScopesIntegration(t *testing.T)  { resourceScopesScenario(t, false) }
@@ -58,7 +58,7 @@ func resourceScopesScenario(t *testing.T, billing bool) {
 		t.Skip("TEST_DATABASE_URL required")
 	}
 	parsed, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(parsed.Path, "/opengencanvas_auth_test_") {
 		t.Fatal("isolated database required")
 	}
 	ctx := context.Background()
@@ -365,7 +365,7 @@ func resourceScopesScenario(t *testing.T, billing bool) {
 		raw, _ := json.Marshal(body)
 		req := httptest.NewRequest(method, path, bytes.NewReader(raw))
 		if approval != "" {
-			req.Header.Set("X-OpenMera-Credit-Confirmation", approval)
+			req.Header.Set("X-OpenGenCanvas-Credit-Confirmation", approval)
 		}
 		if name != "" {
 			req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[name]})
@@ -373,7 +373,7 @@ func resourceScopesScenario(t *testing.T, billing bool) {
 		if method != "GET" {
 			req.Header.Set("Origin", accounts.PublicURL)
 			req.Header.Set("Content-Type", "application/json")
-			req.Header.Set("X-OpenMera-Request", "1")
+			req.Header.Set("X-OpenGenCanvas-Request", "1")
 		}
 		out := httptest.NewRecorder()
 		r.ServeHTTP(out, req)
@@ -426,7 +426,7 @@ func resourceScopesScenario(t *testing.T, billing bool) {
 		req.AddCookie(&http.Cookie{Name: sessionCookie, Value: tokens[name]})
 		req.Header.Set("Origin", accounts.PublicURL)
 		req.Header.Set("Content-Type", form.FormDataContentType())
-		req.Header.Set("X-OpenMera-Request", "1")
+		req.Header.Set("X-OpenGenCanvas-Request", "1")
 		out := httptest.NewRecorder()
 		r.ServeHTTP(out, req)
 		if out.Code != want {
@@ -616,7 +616,14 @@ func resourceScopesScenario(t *testing.T, billing bool) {
 			viewerInput.RequestID = uid()
 			request("POST", "/api/v1/"+kind+"-tasks", "viewer", viewerInput, 403)
 		}
-		must(db.ORM.Exec(`CREATE FUNCTION reject_scope_job() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.kind='openmera.image.v1' THEN RAISE EXCEPTION 'scope test'; END IF; RETURN NEW; END $$; CREATE TRIGGER reject_scope_job BEFORE INSERT ON river_job FOR EACH ROW EXECUTE FUNCTION reject_scope_job()`).Error)
+		must(db.ORM.Exec(`CREATE FUNCTION reject_scope_job()
+ RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN
+ IF NEW.kind='opengencanvas.image.v1' THEN RAISE EXCEPTION 'scope test'; END IF;
+ RETURN NEW;
+ END $$;
+ CREATE TRIGGER reject_scope_job BEFORE INSERT ON river_job
+ FOR EACH ROW EXECUTE FUNCTION reject_scope_job()`).Error)
 		bad := inputs["image"]
 		bad.RequestID = uid()
 		request("POST", "/api/v1/image-tasks", "editor", bad, 500)

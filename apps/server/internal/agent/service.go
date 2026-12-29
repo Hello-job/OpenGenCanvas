@@ -15,22 +15,22 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/credits"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/integrations/feishu"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/newapi"
-	"openmera.local/server/internal/outbound"
-	"openmera.local/server/internal/platform"
-	"openmera.local/server/internal/sales"
-	"openmera.local/server/internal/scope"
-	"openmera.local/server/internal/skillruntime"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
-	"openmera.local/server/internal/studio"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/credits"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/integrations/feishu"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/newapi"
+	"opengencanvas.local/server/internal/outbound"
+	"opengencanvas.local/server/internal/platform"
+	"opengencanvas.local/server/internal/sales"
+	"opengencanvas.local/server/internal/scope"
+	"opengencanvas.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/studio"
 )
 
 type Service struct {
@@ -617,7 +617,7 @@ func (s *Service) persistAcceptedRun(
 	if e := s.saveCodeRequirement(tx, *run, snap, in); e != nil {
 		return e
 	}
-	if e := s.queueAcceptedRun(tx, sqlTx, run, snap, in.RunLimit); e != nil {
+	if e := s.queueAcceptedRun(tx, sqlTx, run, snap, in); e != nil {
 		return e
 	}
 	if newSession && in.isConversation() && !in.CanvasText &&
@@ -627,12 +627,13 @@ func (s *Service) persistAcceptedRun(
 	return nil
 }
 
-func (s *Service) queueAcceptedRun(tx *gorm.DB, sqlTx *sql.Tx, run *Run, snap snapshot, limit string) error {
+func (s *Service) queueAcceptedRun(tx *gorm.DB, sqlTx *sql.Tx, run *Run, snap snapshot, in Input) error {
 	if _, err := credits.BeginExecutionTx(tx, credits.ExecutionInput{
 		Route: snap.Route, BusinessID: "run:" + run.ID, ScopeID: runChargeScope(run.UserID, snap), ActorID: run.UserID,
 		ModelID: run.ModelID, ModelName: snap.Model.Name, TemplateRevision: run.ModelRevision, InputHash: run.InputHash,
 		Kind: "agent", Action: "inference", Parameters: map[string]any{},
-		BudgetCalls: runPolicy(snap).Task.AgentModelCalls, RunLimit: limit,
+		BudgetCalls: runPolicy(snap).Task.AgentModelCalls, RunLimit: in.RunLimit,
+		PayPerUse:  in.isConversation() && !in.CanvasText && snap.VideoReverse == nil,
 		InputLimit: int64(*snap.Config.ContextWindow), OutputLimit: int64(outputLimit(snap)),
 	}); err != nil {
 		return err

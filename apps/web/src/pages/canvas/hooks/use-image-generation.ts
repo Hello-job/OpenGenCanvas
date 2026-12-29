@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { hashKey, useQuery } from '@tanstack/react-query'
 import { useStore } from 'zustand'
-import { APIError } from '@openmera/client/services/api/auth'
+import { APIError } from '@opengencanvas/client/services/api/auth'
 import {
   createAudioTask,
   listAudioTasks,
@@ -16,7 +16,7 @@ import {
   type CanvasMediaQuote,
 } from '@/pages/canvas/editor/image/generation'
 import { mergeTasks } from '@/pages/canvas/editor/image/task-cache'
-import type { ImageTaskInput } from '@openmera/client/types/image-generation'
+import type { ImageTaskInput } from '@opengencanvas/client/types/image-generation'
 import type { createCanvasEditor } from '@/pages/canvas/editor/editor'
 
 export function useImageGeneration(
@@ -143,6 +143,8 @@ export function useImageGeneration(
           input,
           pending: false,
           error: e instanceof Error ? e.message : '提交失败',
+          errorCode: attempted && e instanceof APIError ? e.code : undefined,
+          quotedAmount: previous?.retryable ? previous.quotedAmount : quote?.amount,
           retryable: attempted && (!(e instanceof APIError) || e.status >= 500),
         })
       } finally {

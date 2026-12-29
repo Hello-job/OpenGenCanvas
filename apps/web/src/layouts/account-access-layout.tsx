@@ -1,7 +1,7 @@
-import { BrandLogo } from '@openmera/ui/components/brand-logo'
+import { BrandLogo } from '@opengencanvas/ui/components/brand-logo'
 import { useId, type ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ThemeSwitcher } from '@openmera/ui/components/theme-switcher'
+import { ThemeSwitcher } from '@opengencanvas/ui/components/theme-switcher'
 
 export function AccountAccessLayout({
   title,

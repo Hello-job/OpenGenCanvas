@@ -10,10 +10,10 @@ import {
   Video,
   X,
 } from 'lucide-react'
-import { Tooltip } from '@openmera/ui/components/ui/beui/tooltip'
-import { IconButton } from '@openmera/ui/components/ui/button'
-import { Button } from '@openmera/ui/components/ui/beui/button/base'
-import * as Popover from '@openmera/ui/components/ui/beui/popover'
+import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
+import { IconButton } from '@opengencanvas/ui/components/ui/button'
+import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
+import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
 import {
   scriptInputCandidates,
   scriptInputReferences,

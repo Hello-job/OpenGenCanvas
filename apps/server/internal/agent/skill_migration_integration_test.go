@@ -16,21 +16,21 @@ import (
 
 	"gorm.io/gorm"
 
-	"openmera.local/server/internal/agent/skills"
-	"openmera.local/server/internal/auth"
-	"openmera.local/server/internal/database"
-	"openmera.local/server/internal/generation"
-	"openmera.local/server/internal/jobs"
-	"openmera.local/server/internal/models"
-	"openmera.local/server/internal/skillruntime"
-	"openmera.local/server/internal/storage"
-	"openmera.local/server/internal/storefront"
+	"opengencanvas.local/server/internal/agent/skills"
+	"opengencanvas.local/server/internal/auth"
+	"opengencanvas.local/server/internal/database"
+	"opengencanvas.local/server/internal/generation"
+	"opengencanvas.local/server/internal/jobs"
+	"opengencanvas.local/server/internal/models"
+	"opengencanvas.local/server/internal/skillruntime"
+	"opengencanvas.local/server/internal/storage"
+	"opengencanvas.local/server/internal/storefront"
 )
 
 func TestSkillMigrationPersistence(t *testing.T) {
 	dsn := os.Getenv("TEST_DATABASE_URL")
 	u, err := url.Parse(dsn)
-	if err != nil || !strings.HasPrefix(u.Path, "/openmera_auth_test_") {
+	if err != nil || !strings.HasPrefix(u.Path, "/opengencanvas_auth_test_") {
 		t.Skip("isolated PostgreSQL required")
 	}
 	ctx := context.Background()
@@ -108,7 +108,7 @@ func TestSkillMigrationPersistence(t *testing.T) {
 		Models: ms,
 		Media:  media,
 		SkillSandbox: skillruntime.Sandbox{Docker: "docker",
-			Image: "openmera-skill-runtime:web-v2"}}
+			Image: "opengencanvas-skill-runtime:web-v2"}}
 	selected := skills.Catalog()[0]
 	definition, err := skills.Resolve(selected.ID, selected.Revision)
 	must(err)

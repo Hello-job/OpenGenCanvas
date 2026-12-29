@@ -5,10 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"openmera.local/server/internal/auth"
+	"opengencanvas.local/server/internal/auth"
 )
 
-const SessionCookie = "openmera_session"
+const SessionCookie = "opengencanvas_session"
 
 // AccountMiddleware enforces origin, session and role checks. The host can attach
 // additional access rules to the request context. Admin requests clear the scoped actor.
@@ -30,7 +30,7 @@ func AccountMiddleware(s *auth.Service, decorate func(*gin.Context, string),
 		}
 		origin := c.GetHeader("Origin")
 		trustedOrigin := origin == s.PublicURL || (s.AdminPublicURL != "" && origin == s.AdminPublicURL)
-		if !trustedOrigin || c.GetHeader("X-OpenMera-Request") != "1" || !allowed {
+		if !trustedOrigin || c.GetHeader("X-OpenGenCanvas-Request") != "1" || !allowed {
 			Fail(c, auth.ErrForbidden)
 			return
 		}

@@ -18,7 +18,7 @@ func TestOfferCutover(t *testing.T) {
 	}
 	defer db.Close()
 	var allowed bool
-	if err = db.SQL.QueryRowContext(ctx, `SELECT starts_with(current_database(),'openmera_auth_test_')
+	if err = db.SQL.QueryRowContext(ctx, `SELECT starts_with(current_database(),'opengencanvas_auth_test_')
  AND NOT EXISTS (SELECT 1 FROM pg_tables WHERE schemaname=current_schema())`).Scan(&allowed); err != nil || !allowed {
 		t.Fatal("fresh isolated database required", err)
 	}

@@ -1,6 +1,6 @@
-import { sessionFetch } from '@openmera/client/services/api/session-fetch'
-import type { components } from '@openmera/contracts'
-import { accountRequest, APIError } from '@openmera/client/services/api/auth'
+import { sessionFetch } from '@opengencanvas/client/services/api/session-fetch'
+import type { components } from '@opengencanvas/contracts'
+import { accountRequest, APIError } from '@opengencanvas/client/services/api/auth'
 import type {
   VideoToolInput,
   VideoToolTask,
@@ -55,7 +55,7 @@ export async function uploadVideoReference(scopeId: string, requestId: string, f
   const response = await sessionFetch('/api/v1/tools/video-generator/references', {
     method: 'POST',
     credentials: 'same-origin',
-    headers: { 'X-OpenMera-Request': '1' },
+    headers: { 'X-OpenGenCanvas-Request': '1' },
     body: form,
   })
   if (!response.ok) {
