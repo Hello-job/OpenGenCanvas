@@ -1,4 +1,6 @@
-import { AdminRefresh, AdminSettingsTable } from '@/pages/admin/components/list-layout'
+import { MessagesSquare, Brain, Layers, Pencil } from 'lucide-react'
+import { SettingsOverview } from '../components/overview'
+import { AdminRefresh } from '@/pages/admin/components/list-layout'
 import { ProviderIcon } from '@/components/icons/provider-icon'
 import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { statusOptionIcon } from '@/pages/admin/components/option-icons'
@@ -7,7 +9,6 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { Input } from '@/components/ui/beui/input'
 import { FormSelect as Select } from '@/components/ui/form-select'
-import { Pencil } from 'lucide-react'
 import { useAgentMemory } from './hooks/use-agent-memory'
 import { useModelAdmin } from '@/pages/admin/model-management/hooks/use-model-admin'
 import { APIError } from '@opengencanvas/client/services/api/auth'
@@ -36,8 +37,13 @@ export function AgentMemoryPage() {
   const rows =
     saved && data
       ? [
-          { label: '会话压缩', value: 'Pi · 自动' },
-          { label: '跨对话记忆', value: saved.enabled ? '已启用' : '未启用' },
+          { label: '会话压缩', overview: true, icon: MessagesSquare, value: 'Pi · 自动' },
+          {
+            label: '跨对话记忆',
+            overview: true,
+            icon: Brain,
+            value: saved.enabled ? '已启用' : '未启用',
+          },
           {
             label: '记忆提取模型',
             value: extractionModel ? (
@@ -50,7 +56,7 @@ export function AgentMemoryPage() {
             ),
           },
           { label: 'Embedding 模型', value: saved.embeddingModel || '未配置' },
-          { label: '向量维度', value: saved.embeddingDimensions },
+          { label: '向量维度', overview: true, icon: Layers, value: saved.embeddingDimensions },
           {
             label: '平台向量成本 / 百万 Token',
             value: saved.embeddingCost ? saved.embeddingCurrency + ' ' + saved.embeddingCost : '—',
@@ -85,7 +91,7 @@ export function AgentMemoryPage() {
         </p>
       )}
       {(loading || (saved && data)) && (
-        <AdminSettingsTable label="记忆配置" rows={rows} loading={loading} />
+        <SettingsOverview label="记忆配置" rows={rows} loading={loading} />
       )}
       {editing && saved && data && (
         <MemoryEditor
@@ -161,101 +167,105 @@ function MemoryEditor({
         <EditorBody>
           <fieldset disabled={busy || conflict || !writable} className="min-w-0">
             <AdminError error={readError || error} />
-            <AdminField>
-              跨对话记忆
-              <Select
-                value={draft.enabled ? 'enabled' : 'disabled'}
-                onValueChange={(nextValue) => change('enabled', nextValue === 'enabled')}
-                aria-label="跨对话记忆"
-                renderOptionIcon={statusOptionIcon}
-              >
-                <option value="disabled">停用</option>
-                <option value="enabled">启用</option>
-              </Select>
-            </AdminField>
-            <AdminField>
-              记忆提取模型
-              <Select
-                required={draft.enabled}
-                value={draft.extractionModelId}
-                onValueChange={(nextValue) => change('extractionModelId', nextValue)}
-                aria-label="记忆提取模型"
-                renderOptionIcon={(value) => (
-                  <ModelIcon model={models.find((item) => item.id === value)} />
-                )}
-              >
-                <option value="">选择模型</option>
-                {models.map((m) => (
-                  <option key={m.id} value={m.id} disabled={!m.enabled}>
-                    {m.name}
-                    {m.enabled ? '' : '（已停用）'}
-                  </option>
-                ))}
-              </Select>
-            </AdminField>
-            <AdminField>
-              Embedding 连接
-              <Select
-                required={draft.enabled}
-                value={draft.embeddingConnectionId}
-                onValueChange={(nextValue) => change('embeddingConnectionId', nextValue)}
-                aria-label="Embedding 连接"
-                renderOptionIcon={(value) => (
-                  <ProviderIcon
-                    provider={connections.find((item) => item.id === value)?.provider}
-                  />
-                )}
-              >
-                <option value="">选择连接</option>
-                {connections.map((c) => (
-                  <option key={c.id} value={c.id} disabled={!c.enabled}>
-                    {c.name}
-                    {c.enabled ? '' : '（已停用）'}
-                  </option>
-                ))}
-              </Select>
-            </AdminField>
-            <AdminField>
-              Embedding 模型
-              <Input
-                required={draft.enabled}
-                maxLength={256}
-                value={draft.embeddingModel}
-                onChange={(e) => change('embeddingModel', e.target.value)}
-              />
-            </AdminField>
-            <AdminField>
-              输出向量维度
-              <Input
-                type="number"
-                required
-                min={1}
-                max={4096}
-                step={1}
-                value={draft.embeddingDimensions}
-                onChange={(e) => change('embeddingDimensions', e.target.valueAsNumber)}
-              />
-            </AdminField>
-            <AdminField>
-              向量采购币种
-              <Select
-                aria-label="向量采购币种"
-                value={draft.embeddingCurrency ?? 'CNY'}
-                onValueChange={(v) => change('embeddingCurrency', v === 'USD' ? 'USD' : 'CNY')}
-              >
-                <option value="CNY">人民币</option>
-                <option value="USD">美元</option>
-              </Select>
-            </AdminField>
-            <AdminField>
-              平台向量成本 / 百万 Token
-              <Input
-                inputMode="decimal"
-                value={draft.embeddingCost ?? ''}
-                onChange={(e) => change('embeddingCost', e.target.value)}
-              />
-            </AdminField>
-            <p className="text-sm text-muted-foreground">
+            <div className="admin-field-pair">
+              <AdminField>
+                跨对话记忆
+                <Select
+                  value={draft.enabled ? 'enabled' : 'disabled'}
+                  onValueChange={(nextValue) => change('enabled', nextValue === 'enabled')}
+                  aria-label="跨对话记忆"
+                  renderOptionIcon={statusOptionIcon}
+                >
+                  <option value="disabled">停用</option>
+                  <option value="enabled">启用</option>
+                </Select>
+              </AdminField>
+              <AdminField>
+                记忆提取模型
+                <Select
+                  required={draft.enabled}
+                  value={draft.extractionModelId}
+                  onValueChange={(nextValue) => change('extractionModelId', nextValue)}
+                  aria-label="记忆提取模型"
+                  renderOptionIcon={(value) => (
+                    <ModelIcon model={models.find((item) => item.id === value)} />
+                  )}
+                >
+                  <option value="">选择模型</option>
+                  {models.map((m) => (
+                    <option key={m.id} value={m.id} disabled={!m.enabled}>
+                      {m.name}
+                      {m.enabled ? '' : '（已停用）'}
+                    </option>
+                  ))}
+                </Select>
+              </AdminField>
+              <AdminField>
+                Embedding 连接
+                <Select
+                  required={draft.enabled}
+                  value={draft.embeddingConnectionId}
+                  onValueChange={(nextValue) => change('embeddingConnectionId', nextValue)}
+                  aria-label="Embedding 连接"
+                  renderOptionIcon={(value) => (
+                    <ProviderIcon
+                      provider={connections.find((item) => item.id === value)?.provider}
+                    />
+                  )}
+                >
+                  <option value="">选择连接</option>
+                  {connections.map((c) => (
+                    <option key={c.id} value={c.id} disabled={!c.enabled}>
+                      {c.name}
+                      {c.enabled ? '' : '（已停用）'}
+                    </option>
+                  ))}
+                </Select>
+              </AdminField>
+              <AdminField>
+                Embedding 模型
+                <Input
+                  required={draft.enabled}
+                  maxLength={256}
+                  value={draft.embeddingModel}
+                  onChange={(e) => change('embeddingModel', e.target.value)}
+                />
+              </AdminField>
+            </div>
+            <div className="admin-field-trio">
+              <AdminField>
+                输出向量维度
+                <Input
+                  type="number"
+                  required
+                  min={1}
+                  max={4096}
+                  step={1}
+                  value={draft.embeddingDimensions}
+                  onChange={(e) => change('embeddingDimensions', e.target.valueAsNumber)}
+                />
+              </AdminField>
+              <AdminField>
+                向量采购币种
+                <Select
+                  aria-label="向量采购币种"
+                  value={draft.embeddingCurrency ?? 'CNY'}
+                  onValueChange={(v) => change('embeddingCurrency', v === 'USD' ? 'USD' : 'CNY')}
+                >
+                  <option value="CNY">人民币</option>
+                  <option value="USD">美元</option>
+                </Select>
+              </AdminField>
+              <AdminField>
+                平台向量成本 / 百万 Token
+                <Input
+                  inputMode="decimal"
+                  value={draft.embeddingCost ?? ''}
+                  onChange={(e) => change('embeddingCost', e.target.value)}
+                />
+              </AdminField>
+            </div>
+            <p className="rounded-control bg-field p-3 text-xs text-muted-foreground">
               启用后，提取和检索会产生模型调用费用。保存配置不会调用模型。
             </p>
           </fieldset>

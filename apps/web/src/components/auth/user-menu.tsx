@@ -1,7 +1,6 @@
-import { adminHref } from '@opengencanvas/client/lib/auth/login-redirect'
 import type { AccountSettingsSection } from '@/pages/auth/components/account-settings'
 import { useRef, useState } from 'react'
-import { ChevronRight, ChevronUp, Settings2, ShieldCheck, Users } from 'lucide-react'
+import { ChevronRight, ChevronUp, Settings2, Users } from 'lucide-react'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { MenuList } from '@opengencanvas/ui/components/ui/beui/menu-list'
 import * as Popover from '@opengencanvas/ui/components/ui/beui/popover'
@@ -143,19 +142,6 @@ export function UserMenu({
               <span className="flex-1 text-left">账户设置</span>
               <ChevronRight className="size-3.5 text-muted-foreground" aria-hidden />
             </Button>
-            {user.role === 'admin' && (
-              <a
-                href={adminHref()}
-                className={linkClassName}
-                onClick={() => {
-                  setOpen(false)
-                  onScopeSelect()
-                }}
-              >
-                <ShieldCheck size={14} aria-hidden="true" />
-                管理后台
-              </a>
-            )}
           </MenuList>
           <div className="mt-2 border-t border-line pt-2">
             <ThemeSetting />

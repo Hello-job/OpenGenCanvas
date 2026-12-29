@@ -1,10 +1,11 @@
+import { HardDrive, Activity, History, Pencil, PlugZap } from 'lucide-react'
+import { SettingsOverview } from '../components/overview'
 import { Alert } from '@opengencanvas/ui/components/ui/alert'
-import { AdminRefresh, AdminSettingsTable } from '@/pages/admin/components/list-layout'
+import { AdminRefresh } from '@/pages/admin/components/list-layout'
 import { providerOptionIcon } from '@/pages/admin/components/option-icons'
 import { ProviderIcon } from '@/components/icons/provider-icon'
 import { useState, type FormEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { Pencil, PlugZap } from 'lucide-react'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import { FormError } from '@opengencanvas/ui/components/ui/form-error'
@@ -39,6 +40,8 @@ export function StorageSettingsPage() {
     ? [
         {
           label: '存储方式',
+          overview: true,
+          icon: HardDrive,
           value: (
             <span className="flex items-center gap-2">
               <ProviderIcon provider={saved.provider} />
@@ -61,13 +64,15 @@ export function StorageSettingsPage() {
             ]),
         {
           label: '连接测试',
+          overview: true,
+          icon: Activity,
           value: (
             <span role="status">
               {saved.lastTestedAt ? (saved.lastTestOK ? '通过' : '未通过') : '未测试'}
             </span>
           ),
         },
-        { label: '配置版本', value: saved.version },
+        { label: '配置版本', overview: true, icon: History, value: saved.version },
       ]
     : []
   async function test() {
@@ -122,7 +127,7 @@ export function StorageSettingsPage() {
         </p>
       )}
       {(query.isPending || saved) && (
-        <AdminSettingsTable label="存储配置" rows={rows} loading={query.isPending} />
+        <SettingsOverview label="存储配置" rows={rows} loading={query.isPending} />
       )}
       {editing && query.data && (
         <StorageEditor
@@ -189,7 +194,7 @@ function StorageEditor({
         <EditorBody>
           <fieldset
             disabled={busy || blocked}
-            className="grid min-w-0 gap-4 [&_label]:grid [&_label]:min-w-0 [&_label]:gap-1.5"
+            className="admin-storage-fields grid min-w-0 gap-4 [&_label]:grid [&_label]:min-w-0 [&_label]:gap-1.5"
           >
             <label>
               存储方式
@@ -222,7 +227,7 @@ function StorageEditor({
               </Select>
             </label>
             {cloud ? (
-              <>
+              <div className="admin-field-pair gap-y-4">
                 <label>
                   Region
                   <Input
@@ -290,7 +295,7 @@ function StorageEditor({
                     }}
                   />
                 </label>
-              </>
+              </div>
             ) : (
               <label>
                 本地目录

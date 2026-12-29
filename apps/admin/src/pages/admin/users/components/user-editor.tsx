@@ -43,6 +43,8 @@ export function NewUserEditor({
             新用户邮箱
             <Input
               id="new-email"
+              autoComplete="email"
+              placeholder="name@example.com"
               name="email"
               type="email"
               required
@@ -85,10 +87,9 @@ export function UserRoleEditor({
         }}
       >
         <EditorBody>
-          <AdminField>
-            邮箱
-            <Input readOnly value={user.email} />
-          </AdminField>
+          <p className="bg-admin-tint text-admin-emphasis mb-4 rounded-control px-3 py-2.5 wrap-anywhere">
+            {user.email}
+          </p>
           <AdminField>
             角色
             <Select

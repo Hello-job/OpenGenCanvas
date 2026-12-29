@@ -113,10 +113,10 @@ export function ConnectionEditor({
         onSubmit={(event) => void submit(event)}
         className="flex min-h-0 flex-1 flex-col"
       >
-        <EditorBody className="grid content-start gap-5">
-          <fieldset disabled={busy} className="m-0 grid min-w-0 gap-6 border-0 p-0">
+        <EditorBody className="grid content-start gap-4">
+          <fieldset disabled={busy} className="m-0 grid min-w-0 gap-4 border-0 p-0">
             <AdminSection title="基本信息">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
                 <AdminField className={f}>
                   名称
                   <Input
@@ -189,7 +189,7 @@ export function ConnectionEditor({
             <AdminDisclosure title={flow.advanced}>
               <div className="grid gap-6">
                 <AdminSection title="运行参数">
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
                     <Checkbox
                       className="min-h-8 sm:col-span-2"
                       label="读取 New API 消费回执"

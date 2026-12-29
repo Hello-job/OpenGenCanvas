@@ -1,18 +1,18 @@
 import type { ReactNode } from 'react'
 
 const tones = {
-  success: 'bg-admin-mint text-admin-success',
-  warning: 'bg-admin-cream text-warning',
-  error: 'bg-admin-blush text-error',
-  info: 'bg-admin-ice text-admin-info',
-  neutral: 'bg-muted text-soft',
-  accent: 'bg-admin-tint text-admin-emphasis',
+  success: 'before:bg-admin-chart',
+  warning: 'before:bg-warning text-warning',
+  error: 'before:bg-error text-error',
+  info: 'before:bg-admin-info',
+  neutral: 'before:bg-border-strong',
+  accent: 'before:bg-admin-chart text-admin-emphasis',
 }
 
 export function StatusBadge({ tone, children }: { tone: keyof typeof tones; children: ReactNode }) {
   return (
     <span
-      className={`inline-flex min-h-[23px] items-center gap-1.5 rounded-full px-2 text-[11px] font-medium whitespace-nowrap before:size-1.5 before:rounded-full before:bg-current ${tones[tone]}`}
+      className={`inline-flex items-center gap-2 whitespace-nowrap before:size-2 before:shrink-0 before:rounded-full ${tones[tone]}`}
     >
       {children}
     </span>

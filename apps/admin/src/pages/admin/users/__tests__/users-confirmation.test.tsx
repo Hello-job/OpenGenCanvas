@@ -2,13 +2,17 @@
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import type * as Router from '@tanstack/react-router'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { UsersAdmin } from '@/pages/admin/users/users-page'
 import { ConfirmationProvider } from '@opengencanvas/ui/components/ui/confirmation-provider'
 import * as authApi from '@opengencanvas/client/services/api/auth'
 import type { User } from '@/lib/auth'
 
-vi.mock('@tanstack/react-router', () => ({ useBlocker: vi.fn<() => void>() }))
+vi.mock('@tanstack/react-router', async (importOriginal) => ({
+  ...(await importOriginal<typeof Router>()),
+  useBlocker: vi.fn<() => void>(),
+}))
 
 vi.mock('@opengencanvas/client/services/api/auth', async (importOriginal) => ({
   ...(await importOriginal<typeof authApi>()),
@@ -231,4 +235,24 @@ it('disables creation and permission changes after a failed refresh of cached us
     [...document.querySelectorAll('button')].find((button) => button.textContent === '创建用户')
       ?.disabled,
   ).toBe(true)
+})
+
+it('filters the current page from the status cards and keeps zero-count filters available', async () => {
+  await render()
+  await settle()
+  const cards = Array.from(
+    host.querySelectorAll<HTMLButtonElement>('[aria-label="本页用户状态"] button'),
+  )
+  expect(cards.map((button) => button.textContent)).toEqual([
+    '本页用户1',
+    '本页正常1',
+    '本页已禁用0',
+  ])
+  const [all, , disabled] = cards
+  await act(async () => disabled.click())
+  expect(disabled.getAttribute('aria-pressed')).toBe('true')
+  expect(all.getAttribute('aria-pressed')).toBe('false')
+  expect(host.textContent).not.toContain(member.email)
+  await act(async () => all.click())
+  expect(host.textContent).toContain(member.email)
 })

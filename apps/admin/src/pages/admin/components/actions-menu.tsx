@@ -16,18 +16,27 @@ export function AdminActions({
   label,
   disabled,
   actions,
+  triggerIcon: TriggerIcon,
 }: {
   label: string
   disabled?: boolean
+  triggerIcon?: LucideIcon
   actions: Action[]
 }) {
   const [open, setOpen] = useState(false)
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
-        <Button variant="ghost" size="icon" aria-label={label} disabled={disabled}>
-          <Ellipsis className="size-4" aria-hidden />
-        </Button>
+        {TriggerIcon ? (
+          <Button variant="primary" size="sm" disabled={disabled}>
+            <TriggerIcon className="size-4" aria-hidden />
+            {label}
+          </Button>
+        ) : (
+          <Button variant="ghost" size="icon" aria-label={label} disabled={disabled}>
+            <Ellipsis className="size-4" aria-hidden />
+          </Button>
+        )}
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
@@ -36,7 +45,7 @@ export function AdminActions({
           sideOffset={6}
           collisionPadding={12}
           aria-label={label}
-          className="z-50 w-44 border border-border bg-popover p-1.5 text-foreground shadow-dropdown"
+          className="z-50 max-h-(--radix-popover-content-available-height) w-max max-w-[90vw] min-w-44 overflow-auto border border-border bg-popover p-1.5 text-foreground shadow-dropdown"
         >
           <MenuList className="admin-actions">
             {actions.map(

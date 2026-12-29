@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import { destinations } from '../navigation'
+import { destinations, navigation } from '../navigation'
 import { NavigationIcon } from '../navigation-icons'
 
 it('gives each admin destination its own two-tone icon and a searchable group', () => {
@@ -13,4 +13,14 @@ it('gives each admin destination its own two-tone icon and a searchable group', 
     expect(icon).toContain('aria-hidden="true"')
   }
   expect(destinations.every((row) => row.label && row.group)).toBe(true)
+})
+
+it('keeps the same navigation order in the rail and drawer with one direct log link', () => {
+  expect(navigation.map(({ items }) => items.map(({ to }) => to))).toEqual([
+    ['/providers', '/logical-models', '/credit-prices'],
+    ['/call-logs'],
+    ['/users', '/credits', '/settings/announcement'],
+    ['/skills', '/image-templates', '/tool-media', '/ecommerce', '/agent'],
+    ['/settings/runtime-policy', '/settings/storage'],
+  ])
 })

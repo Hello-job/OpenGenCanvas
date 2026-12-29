@@ -1,7 +1,7 @@
 import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ImagePlay, Pencil, Upload } from 'lucide-react'
+import { ImagePlay, Upload } from 'lucide-react'
 import { webHref } from '@opengencanvas/client/lib/auth/login-redirect'
 import {
   getToolMedia,
@@ -17,14 +17,9 @@ import {
 import { APIError } from '@opengencanvas/client/services/api/auth'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRowHeader,
-} from '@/components/ui/table'
+import { MediaCard } from '../components/media-card'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
+
 import { AdminRefresh, AdminSearch, AdminTablePanel, AdminToolbar } from '../components/list-layout'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
@@ -64,7 +59,7 @@ export function ToolMediaPage() {
           onClick={() => void query.refetch()}
         />
       </AdminHeading>
-      <AdminToolbar>
+      <AdminToolbar className="admin-media-toolbar">
         <div role="group" aria-label="素材用途" className="admin-segments">
           {(Object.entries(groups) as [Group, string][]).map(([key, label]) => (
             <Button
@@ -104,49 +99,28 @@ export function ToolMediaPage() {
         icon={ImagePlay}
         footer={<Pagination page={currentPage} total={matches.length} onChange={setPage} />}
       >
-        <Table>
-          <TableHeader>
-            <tr>
-              <TableHead>工具</TableHead>
-              <TableHead>素材</TableHead>
-              <TableHead>状态</TableHead>
-              <TableHead className="text-right">操作</TableHead>
-            </tr>
-          </TableHeader>
-          <TableBody>
-            {matches.slice(currentPage * 20, (currentPage + 1) * 20).map((slot) => (
-              <tr key={slot.key}>
-                <TableRowHeader>{slot.tool}</TableRowHeader>
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <MediaPreview slot={slot} src={previewSource(slot, catalog)} compact />
-                    <span>{slot.label}</span>
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <StatusBadge tone={catalog?.files[slot.key] ? 'accent' : 'neutral'}>
-                    {catalog?.files[slot.key] ? '已自定义' : '默认素材'}
-                  </StatusBadge>
-                </TableCell>
-                <TableCell className="text-right">
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    disabled={!catalog || query.isError}
-                    aria-label={`编辑${slot.tool}的${slot.label}`}
-                    onClick={() => {
-                      setSaved('')
-                      setEditing(slot)
-                    }}
-                  >
-                    <Pencil className="size-3.5" aria-hidden />
-                  </Button>
-                </TableCell>
-              </tr>
-            ))}
-          </TableBody>
-        </Table>
+        <div className="admin-media-grid">
+          {matches.slice(currentPage * 20, (currentPage + 1) * 20).map((slot) => (
+            <MediaCard
+              key={slot.key}
+              name={slot.tool}
+              label={w.mediaEditor(slot.tool, slot.label)}
+              meta={slot.label}
+              status={
+                <StatusBadge tone={catalog?.files[slot.key] ? 'accent' : 'neutral'}>
+                  {catalog?.files[slot.key] ? w.custom : w.original}
+                </StatusBadge>
+              }
+              disabled={!catalog || query.isError}
+              onEdit={() => {
+                setSaved('')
+                setEditing(slot)
+              }}
+            >
+              <MediaPreview slot={slot} src={previewSource(slot, catalog)} compact />
+            </MediaCard>
+          ))}
+        </div>
       </AdminTablePanel>
       {editing && catalog && (
         <MediaEditor
@@ -178,8 +152,9 @@ function MediaPreview({
   src: string
   compact?: boolean
 }) {
-  const size = compact ? 'h-9 w-14 shrink-0' : 'max-h-64 w-full'
-  const className = `${size} rounded-admin-tile bg-field object-contain`
+  const className = compact
+    ? 'size-full object-cover'
+    : 'max-h-64 w-full rounded-menu bg-field object-contain'
   if (slot.kind === 'video')
     return (
       <video
@@ -188,7 +163,7 @@ function MediaPreview({
         controls={!compact}
         muted
         playsInline
-        preload={compact ? 'none' : 'metadata'}
+        preload="metadata"
         aria-label={slot.label}
         className={className}
       />
@@ -287,10 +262,10 @@ function MediaEditor({
       >
         <EditorBody className="space-y-3">
           <MediaPreview slot={slot} src={preview} />
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 rounded-menu bg-field p-3">
             <label
               htmlFor={inputId}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-border px-3 focus-within:ring-1 focus-within:ring-ring"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-border bg-panel px-3 focus-within:ring-1 focus-within:ring-ring"
             >
               <Upload className="size-3.5" aria-hidden />
               {video ? '选择本地视频' : '选择本地图片'}
@@ -321,10 +296,10 @@ function MediaEditor({
                 恢复默认
               </Button>
             )}
+            <p id={`${inputId}-format`} className="ms-auto text-xs text-muted-foreground">
+              {format}
+            </p>
           </div>
-          <p id={`${inputId}-format`} className="text-muted-foreground">
-            {format}
-          </p>
           {draft && <p className="break-all text-soft">{draft.file.name}</p>}
           {reset && (
             <p role="status" className="text-soft">

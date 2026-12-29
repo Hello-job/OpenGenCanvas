@@ -17,7 +17,7 @@ import {
   EditorFooter,
   EditorCancel,
 } from '@/pages/admin/components/editor-dialog'
-import { AdminSection, AdminFieldGroup } from '@/pages/admin/components/form-fields'
+import { AdminSection, AdminDisclosure } from '@/pages/admin/components/form-fields'
 
 const emptyKeys = { private: '', public: '', apiKey: '' }
 const blank = { enabled: false, app: '', merchant: '', serial: '', platformId: '', sandbox: false }
@@ -92,7 +92,7 @@ export function PaymentSettings({
             checked={v.enabled}
             onCheckedChange={(checked) => set({ ...v, enabled: checked })}
           />
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="admin-field-pair gap-y-3">
             <label>
               注册赠送积分
               <Input value={v.signup} onChange={(e) => set({ ...v, signup: e.target.value })} />
@@ -176,50 +176,52 @@ export function PaymentSettings({
                   >
                     移除
                   </Button>
-                  <AdminFieldGroup title="销售时段与限购" className="col-span-full">
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {(['startsAt', 'endsAt'] as const).map((k) => (
-                        <label key={k}>
-                          {k === 'startsAt' ? '开售时间' : '结束时间'}
-                          <Input
-                            type="datetime-local"
-                            value={localTime(p[k])}
-                            onChange={(e) =>
-                              update({
-                                [k]: e.target.value
-                                  ? new Date(e.target.value).toISOString()
-                                  : undefined,
-                              })
-                            }
-                          />
-                        </label>
-                      ))}
-                      {(['stock', 'perUser'] as const).map((k) => (
-                        <label key={k}>
-                          {k === 'stock' ? '总库存' : '每人限购'}
-                          <Input
-                            type="number"
-                            placeholder="不限"
-                            min={0}
-                            max={1000000000}
-                            value={p[k] || ''}
-                            onChange={(e) => update({ [k]: Number(e.target.value) })}
-                          />
-                        </label>
-                      ))}
-                      <FormSelect
-                        aria-label="限购周期"
-                        disabled={busy || conflict}
-                        value={p.period ?? 'all'}
-                        onValueChange={(value) => update({ period: value as typeof p.period })}
-                      >
-                        <option value="all">累计限购</option>
-                        <option value="day">每日限购</option>
-                        <option value="week">每周限购</option>
-                        <option value="month">每月限购</option>
-                      </FormSelect>
-                    </div>
-                  </AdminFieldGroup>
+                  <div className="col-span-full">
+                    <AdminDisclosure title="销售时段与限购">
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {(['startsAt', 'endsAt'] as const).map((k) => (
+                          <label key={k}>
+                            {k === 'startsAt' ? '开售时间' : '结束时间'}
+                            <Input
+                              type="datetime-local"
+                              value={localTime(p[k])}
+                              onChange={(e) =>
+                                update({
+                                  [k]: e.target.value
+                                    ? new Date(e.target.value).toISOString()
+                                    : undefined,
+                                })
+                              }
+                            />
+                          </label>
+                        ))}
+                        {(['stock', 'perUser'] as const).map((k) => (
+                          <label key={k}>
+                            {k === 'stock' ? '总库存' : '每人限购'}
+                            <Input
+                              type="number"
+                              placeholder="不限"
+                              min={0}
+                              max={1000000000}
+                              value={p[k] || ''}
+                              onChange={(e) => update({ [k]: Number(e.target.value) })}
+                            />
+                          </label>
+                        ))}
+                        <FormSelect
+                          aria-label="限购周期"
+                          disabled={busy || conflict}
+                          value={p.period ?? 'all'}
+                          onValueChange={(value) => update({ period: value as typeof p.period })}
+                        >
+                          <option value="all">累计限购</option>
+                          <option value="day">每日限购</option>
+                          <option value="week">每周限购</option>
+                          <option value="month">每月限购</option>
+                        </FormSelect>
+                      </div>
+                    </AdminDisclosure>
+                  </div>
                 </div>
               )
             })}
@@ -244,7 +246,7 @@ export function PaymentSettings({
                   />
                 }
               >
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="admin-field-pair gap-y-3">
                   <label>
                     应用 ID
                     <Input value={m.app} onChange={(e) => change({ app: e.target.value.trim() })} />
@@ -282,8 +284,7 @@ export function PaymentSettings({
                     />
                   )}
                 </div>
-                <AdminFieldGroup
-                  className="mt-3"
+                <AdminDisclosure
                   title={
                     initial.policy.gateway[k].merchant ? '商户密钥（已配置，整组替换）' : '商户密钥'
                   }
@@ -333,7 +334,7 @@ export function PaymentSettings({
                       清除当前渠道配置
                     </Button>
                   </div>
-                </AdminFieldGroup>
+                </AdminDisclosure>
               </AdminSection>
             )
           })}

@@ -1,3 +1,6 @@
+import { OverviewFilter } from '../components/overview'
+import { AdminActions } from '../components/actions-menu'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
 import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { Link } from '@tanstack/react-router'
 import { modelFlow as flow } from '@/i18n/messages/model-flow'
@@ -12,6 +15,7 @@ import { usePlatformSetting } from '@/pages/admin/settings/hooks/use-platform-se
 import { ListingEditor, PurchaseSummary } from './components/listings/listing-editor'
 import {
   sharedChatRate,
+  listingGroup,
   listingStatus,
   canConvert,
   currentPrice,
@@ -46,12 +50,14 @@ import { ModelKindFilter } from '@/pages/admin/model-management/components/direc
 import { PriceEditor } from './components/credit-prices/credit-price-editor'
 import { priceScopeName } from '@/pages/admin/metering/components/price-rule-scope'
 import { PriceRateSummary } from './components/supplier-pricing/supplier-rate-fields'
-import { Pencil, Wallet } from 'lucide-react'
+import { Pencil, Plug, ArrowDownFromLine, Wallet } from 'lucide-react'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { Pagination } from '@/pages/admin/components/pagination'
 import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
+
+const pageSize = 8
 
 export function CreditPricesAdmin({ userId }: { userId: string }) {
   const query = useCreditPrices(userId)
@@ -59,7 +65,7 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
   const [settings, setSettings] = useState(false)
   const [pluginModel, setPluginModel] = useState<CreditPriceModel>()
   const [editor, setEditor] = useState<CreditPriceModel[]>()
-  const [tab, setTab] = useState('all')
+  const [tab, setTab] = useState<'all' | ReturnType<typeof listingGroup>>('all')
   const [checked, setChecked] = useState<string[]>([])
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -123,18 +129,17 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
     batch.length > 0 &&
     batch.length <= 100 &&
     (batch.length === 1 || batch.every(canConvert) || batch.every(currentPrice))
-  const rows = items.filter(
+  const matching = items.filter(
     (item) =>
-      (tab === 'all' ||
-        (tab === 'live'
-          ? item.listed || item.provider === 'logical'
-          : item.enabled && !item.listed && item.provider !== 'logical')) &&
       (!kind || item.model.kind === kind) &&
       (selectedConnection === '*' || sourceId(item) === selectedConnection) &&
       [item.model.name, item.upstreamModel, item.connectionName].some((value) =>
         value.toLowerCase().includes(search),
       ),
   )
+  const counts = { live: 0, pending: 0, blocked: 0 }
+  for (const item of matching) counts[listingGroup(item)]++
+  const rows = tab === 'all' ? matching : matching.filter((item) => listingGroup(item) === tab)
   rows.sort(
     (a, b) =>
       a.model.name.localeCompare(b.model.name, 'zh-CN') ||
@@ -142,7 +147,7 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
       a.connectionName.localeCompare(b.connectionName, 'zh-CN') ||
       a.model.id.localeCompare(b.model.id),
   )
-  const currentPage = Math.min(page, Math.max(0, Math.ceil(rows.length / 20) - 1))
+  const currentPage = Math.min(page, Math.max(0, Math.ceil(rows.length / pageSize) - 1))
   async function reload() {
     const [result, currentPolicy] = await Promise.all([query.refetch(), policy.refetch()])
     if (currentPolicy.error) throw currentPolicy.error
@@ -153,10 +158,28 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
   }
   return (
     <>
-      <AdminHeading title={flow.prices}>
-        <Link to="/settings/runtime-policy" className="text-xs text-soft hover:underline">
-          {mode ? modes[mode] : modes.unavailable}
-        </Link>
+      <AdminHeading
+        title={flow.prices}
+        summary={
+          <>
+            <Link to="/settings/runtime-policy" className="text-xs text-soft hover:underline">
+              {mode ? modes[mode] : modes.unavailable}
+            </Link>{' '}
+            ·{' '}
+            <Link to="/providers" className="text-xs text-muted-foreground hover:underline">
+              {t.goGateway}
+            </Link>
+          </>
+        }
+      >
+        <AdminRefresh
+          disabled={query.isFetching}
+          onClick={() => {
+            void query.refetch()
+            void policy.refetch()
+          }}
+        />
+
         <Button
           size="sm"
           variant="secondary"
@@ -167,17 +190,7 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
         >
           {t.settings}
         </Button>
-        <AdminRefresh
-          disabled={query.isFetching}
-          onClick={() => {
-            void query.refetch()
-            void policy.refetch()
-          }}
-        />
 
-        <Link to="/providers" className="text-xs text-muted-foreground hover:underline">
-          {t.goGateway}
-        </Link>
         {batch.length > 0 ? (
           <PrimaryButton disabled={busy || !batchOK} onClick={() => setEditor(batch)}>
             {t.batch} ({batch.length})
@@ -198,6 +211,29 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
           )
         )}
       </AdminHeading>
+      <OverviewFilter
+        label={t.status}
+        value={tab}
+        onChange={(value) => {
+          setTab(value)
+          setPage(0)
+          setChecked([])
+        }}
+        options={[
+          { value: 'all', label: w.allModels, count: query.data ? matching.length : undefined },
+          {
+            value: 'live',
+            label: w.listed,
+            count: query.data ? counts.live : undefined,
+          },
+          {
+            value: 'pending',
+            label: t.ready,
+            count: query.data ? counts.pending : undefined,
+          },
+          { value: 'blocked', label: t.blocked, count: query.data ? counts.blocked : undefined },
+        ]}
+      />
       <AdminToolbar className="justify-between">
         <ModelKindFilter
           value={kind}
@@ -208,19 +244,6 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
           }}
         />
         <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
-          <FormSelect
-            aria-label={t.status}
-            value={tab}
-            onValueChange={(value) => {
-              setTab(value)
-              setPage(0)
-              setChecked([])
-            }}
-          >
-            <option value="all">{t.all}</option>
-            <option value="live">{t.live}</option>
-            <option value="pending">{t.ready}</option>
-          </FormSelect>
           <AdminSearch
             aria-label="筛选模型"
             placeholder={t.filters}
@@ -265,22 +288,29 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
         loading={query.isPending}
         empty={!rows.length && !query.isError}
         icon={Wallet}
-        footer={<Pagination page={currentPage} total={rows.length} onChange={setPage} />}
+        footer={
+          <Pagination
+            pageSize={pageSize}
+            page={currentPage}
+            total={rows.length}
+            onChange={setPage}
+          />
+        }
       >
-        <Table className="admin-stacked-table">
+        <Table className="admin-stacked-table admin-prices">
           <TableHeader className="max-md:sr-only">
             <tr>
               <TableHead>{t.item}</TableHead>
-              <TableHead>渠道</TableHead>
+
               <TableHead>{t.status}</TableHead>
               <TableHead>用户售价</TableHead>
-              <TableHead>售价修订</TableHead>
+
               <TableHead>{t.cost}</TableHead>
               <TableHead className="text-right">操作</TableHead>
             </tr>
           </TableHeader>
           <TableBody>
-            {rows.slice(currentPage * 20, (currentPage + 1) * 20).map((item) => (
+            {rows.slice(currentPage * pageSize, (currentPage + 1) * pageSize).map((item) => (
               <tr key={item.model.id}>
                 <TableRowHeader>
                   <span className="flex min-w-0 items-center gap-2">
@@ -297,14 +327,19 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
                       />
                     )}
                     <ModelIcon className="size-5" model={item.model} />
-                    <span className="max-w-[min(12rem,40vw)] truncate" title={item.model.name}>
-                      {item.model.name}
+                    <span className="max-w-[min(14rem,40vw)] min-w-0">
+                      <span className="block truncate" title={item.model.name}>
+                        {item.model.name}
+                      </span>
+                      <span
+                        className="block truncate text-xs text-muted-foreground"
+                        title={item.connectionName}
+                      >
+                        {item.connectionName}
+                      </span>
                     </span>
                   </span>
                 </TableRowHeader>
-                <TableCell className="wrap-anywhere whitespace-normal max-md:col-span-2 max-md:row-start-2 max-md:text-sm max-md:text-muted-foreground md:max-w-32">
-                  {item.connectionName}
-                </TableCell>
                 <TableCell className="max-md:col-start-2 max-md:row-start-1 max-md:text-right">
                   <StatusBadge
                     tone={
@@ -352,60 +387,59 @@ export function CreditPricesAdmin({ userId }: { userId: string }) {
                           </details>
                         )))}
                 </TableCell>
-                <TableCell className="tabular-nums max-md:hidden">{item.version || '—'}</TableCell>
+
                 <TableCell className="wrap-anywhere whitespace-normal max-md:col-span-2 max-md:flex max-md:items-baseline md:max-w-48">
                   <span className="mr-2 shrink-0 text-muted-foreground md:hidden">{t.cost}</span>
                   {item.provider === 'logical' ? t.route : <PurchaseSummary item={item} />}
                 </TableCell>
                 <TableCell className="max-md:col-span-2">
-                  <div className="flex justify-end gap-1">
-                    {item.estimatePlugin && hasEstimatePluginEditor(item.estimatePlugin.id) && (
+                  <div className="flex items-center justify-end gap-1">
+                    {item.provider !== 'logical' && item.enabled && (
                       <Button
-                        variant="ghost"
+                        variant={item.listed ? 'ghost' : 'secondary'}
                         size="sm"
-                        disabled={query.isFetching || query.isError || saving}
-                        aria-label={estimatePlugins.edit(item.model.name, item.connectionName)}
-                        onClick={() => setPluginModel(item)}
+                        disabled={busy}
+                        onClick={() => setEditor([item])}
                       >
-                        {item.estimatePlugin.enabled
-                          ? estimatePlugins.label
-                          : estimatePlugins.disabled}
+                        {item.listed ? t.change : t.publish}
                       </Button>
                     )}
-                    {item.provider !== 'logical' && (
-                      <>
-                        {item.enabled && (
-                          <Button
-                            variant={item.listed ? 'ghost' : 'secondary'}
-                            size="sm"
-                            disabled={busy}
-                            onClick={() => setEditor([item])}
-                          >
-                            {item.listed ? t.change : t.publish}
-                          </Button>
-                        )}
-                        {item.listed && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            disabled={busy}
-                            onClick={() => void withdraw(item)}
-                          >
-                            {t.withdraw}
-                          </Button>
-                        )}
-                      </>
-                    )}
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={t.advanced + ' ' + item.model.name}
-                      title={t.advanced}
-                      disabled={busy}
-                      onClick={() => setSelected(item)}
-                    >
-                      <Pencil className="size-3.5" aria-hidden />
-                    </Button>
+                    <AdminActions
+                      label={w.pricingActions(item.model.name, item.connectionName)}
+                      actions={[
+                        {
+                          label: item.version
+                            ? `${t.advanced} · ${w.revision} ${item.version}`
+                            : t.advanced,
+                          icon: Pencil,
+                          disabled: busy,
+                          onSelect: () => setSelected(item),
+                        },
+                        ...(item.estimatePlugin && hasEstimatePluginEditor(item.estimatePlugin.id)
+                          ? [
+                              {
+                                label: item.estimatePlugin.enabled
+                                  ? estimatePlugins.label
+                                  : estimatePlugins.disabled,
+                                icon: Plug,
+                                disabled: query.isFetching || query.isError || saving,
+                                onSelect: () => setPluginModel(item),
+                              },
+                            ]
+                          : []),
+                        ...(item.provider !== 'logical' && item.listed
+                          ? [
+                              {
+                                label: t.withdraw,
+                                icon: ArrowDownFromLine,
+                                destructive: true,
+                                disabled: busy,
+                                onSelect: () => void withdraw(item),
+                              },
+                            ]
+                          : []),
+                      ]}
+                    />
                   </div>
                 </TableCell>
               </tr>

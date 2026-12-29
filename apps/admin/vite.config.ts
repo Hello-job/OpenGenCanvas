@@ -45,6 +45,18 @@ export default defineConfig(({ command, mode }) => {
       hmr: { path: '_hmr' },
     },
     plugins: [
+      {
+        name: 'admin-startup-url',
+        apply: 'serve',
+        configureServer(server) {
+          const printUrls = server.printUrls.bind(server)
+          server.printUrls = () => {
+            printUrls()
+            const url = server.resolvedUrls?.local[0] ?? server.resolvedUrls?.network[0]
+            if (url) server.config.logger.info(`  ➜  管理后台  ${url}`)
+          }
+        },
+      },
       tailwind(),
       tanstackStart(),
       nitro({

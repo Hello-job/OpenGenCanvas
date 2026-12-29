@@ -216,75 +216,82 @@ function TemplateEditor({
       >
         <EditorBody>
           <fieldset disabled={disabled} className="min-w-0">
-            <AdminField>
-              {messages.name}
-              <Input
-                required
-                maxLength={80}
-                value={draft.name}
-                disabled={disabled}
-                onChange={(event) => patch({ name: event.target.value })}
-              />
-            </AdminField>
-            <div className="mb-4 grid gap-4 sm:grid-cols-2">
-              <ProductOption
-                label={messages.category}
-                value={draft.category}
-                options={templateCategories
-                  .slice(1)
-                  .map(([id, label]): [string, string] => [id, label])}
-                disabled={disabled}
-                onChange={(category) => patch({ category })}
-              />
-              <ProductOption
-                label={messages.generationMode}
-                value={draft.productTool ?? ''}
-                options={[
-                  ['', messages.imageGeneration],
-                  ...productTools.map((tool): [typeof tool.id, string] => [tool.id, tool.name]),
-                ]}
-                disabled={disabled}
-                onChange={(productTool) =>
-                  patch({
-                    productTool: productTool || undefined,
-                    minReferences: productTool === 'hot-seller-replicate' ? 2 : productTool ? 1 : 0,
-                    maxReferences:
-                      productTool === 'product-retouch' || productTool === 'product-recolor'
-                        ? 1
-                        : productTool && productTool !== 'hot-seller-replicate'
-                          ? 3
-                          : 4,
-                  })
-                }
-              />
-            </div>
-            <div className="mb-4 grid gap-1.5">
-              <span>{messages.cover}</span>
-              <div className="flex flex-wrap items-center gap-3">
-                {draft.previewUrl && (
-                  <img
-                    src={templateCoverSrc(draft.previewUrl)}
-                    alt={messages.templateCover}
-                    className="rounded-admin-tile h-28 w-36 object-cover"
-                  />
-                )}
-                <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-border px-3 focus-within:ring-1 focus-within:ring-ring">
-                  <Upload className="size-3.5" aria-hidden />
-                  {messages.uploadCover}
-                  <input
-                    type="file"
-                    aria-label={messages.uploadTemplateCover}
-                    accept="image/png,image/jpeg,image/webp"
-                    className="sr-only"
-                    disabled={disabled}
-                    onChange={(event) => {
-                      void upload(event.target.files?.[0])
-                      event.target.value = ''
-                    }}
-                  />
-                </label>
+            <div className="admin-cover-fields mb-3">
+              {' '}
+              <div className="grid content-start gap-1.5 text-xs text-soft">
+                <span>{messages.cover}</span>
+                <div className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-menu bg-field p-2">
+                  {draft.previewUrl && (
+                    <img
+                      src={templateCoverSrc(draft.previewUrl)}
+                      alt={messages.templateCover}
+                      className="h-24 w-full rounded-control object-contain"
+                    />
+                  )}
+                  <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-border bg-panel px-3 focus-within:ring-1 focus-within:ring-ring">
+                    <Upload className="size-3.5" aria-hidden />
+                    {messages.uploadCover}
+                    <input
+                      type="file"
+                      aria-label={messages.uploadTemplateCover}
+                      accept="image/png,image/jpeg,image/webp"
+                      className="sr-only"
+                      disabled={disabled}
+                      onChange={(event) => {
+                        void upload(event.target.files?.[0])
+                        event.target.value = ''
+                      }}
+                    />
+                  </label>
+                </div>
               </div>
-            </div>
+              <div>
+                {' '}
+                <AdminField>
+                  {messages.name}
+                  <Input
+                    required
+                    maxLength={80}
+                    value={draft.name}
+                    disabled={disabled}
+                    onChange={(event) => patch({ name: event.target.value })}
+                  />
+                </AdminField>
+                <div className="mb-4 grid gap-4 sm:grid-cols-2">
+                  <ProductOption
+                    label={messages.category}
+                    value={draft.category}
+                    options={templateCategories
+                      .slice(1)
+                      .map(([id, label]): [string, string] => [id, label])}
+                    disabled={disabled}
+                    onChange={(category) => patch({ category })}
+                  />
+                  <ProductOption
+                    label={messages.generationMode}
+                    value={draft.productTool ?? ''}
+                    options={[
+                      ['', messages.imageGeneration],
+                      ...productTools.map((tool): [typeof tool.id, string] => [tool.id, tool.name]),
+                    ]}
+                    disabled={disabled}
+                    onChange={(productTool) =>
+                      patch({
+                        productTool: productTool || undefined,
+                        minReferences:
+                          productTool === 'hot-seller-replicate' ? 2 : productTool ? 1 : 0,
+                        maxReferences:
+                          productTool === 'product-retouch' || productTool === 'product-recolor'
+                            ? 1
+                            : productTool && productTool !== 'hot-seller-replicate'
+                              ? 3
+                              : 4,
+                      })
+                    }
+                  />
+                </div>
+              </div>
+            </div>{' '}
             <AdminField>
               {messages.internalPrompt}
               <Textarea

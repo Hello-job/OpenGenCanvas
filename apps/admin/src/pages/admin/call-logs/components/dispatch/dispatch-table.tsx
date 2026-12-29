@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react'
 import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { Table, TableBody, TableCell, TableHead, TableHeader } from '@/components/ui/table'
@@ -36,12 +37,12 @@ export function DispatchTable({
       loading={loading}
       footer={<Pagination page={page} total={total} disabled={busy} onChange={onPage} />}
     >
-      <Table>
-        <TableHeader>
+      <Table className="admin-stacked-table admin-log-table">
+        <TableHeader className="max-md:sr-only">
           <tr>
-            <TableHead>{messages.time}</TableHead>
             <TableHead>{messages.model}</TableHead>
-            <TableHead>{messages.channel}</TableHead>
+            <TableHead>{messages.time}</TableHead>
+
             <TableHead>{messages.status}</TableHead>
             <TableHead>{messages.upstreamId}</TableHead>
             <TableHead>{messages.latency}</TableHead>
@@ -51,7 +52,6 @@ export function DispatchTable({
         <TableBody>
           {rows.map((call) => (
             <tr key={`${call.businessId}:${call.attempt}`}>
-              <TableCell>{date(call.createdAt)}</TableCell>
               <TableCell>
                 <button
                   type="button"
@@ -59,12 +59,21 @@ export function DispatchTable({
                   onClick={() => onDispatch(call)}
                 >
                   <ModelIcon model={{ name: call.modelName || call.modelId }} className="size-5" />
-                  <span className="truncate" title={call.modelName || call.modelId}>
+                  <span
+                    className="min-w-0 truncate text-start"
+                    title={call.modelName || call.modelId}
+                  >
                     {call.modelName || call.modelId}
+                    <span
+                      className="block truncate text-xs text-muted-foreground"
+                      title={call.connectionName || call.connectionId}
+                    >
+                      {call.connectionName || call.connectionId}
+                    </span>
                   </span>
                 </button>
               </TableCell>
-              <TableCell>{call.connectionName || call.connectionId}</TableCell>
+              <TableCell>{date(call.createdAt)}</TableCell>
               <TableCell>
                 <StatusBadge
                   tone={
@@ -83,14 +92,20 @@ export function DispatchTable({
                 </StatusBadge>
               </TableCell>
               <TableCell>
-                <span className="block max-w-44 truncate" title={call.upstreamRequestId}>
+                <span className="block truncate md:max-w-44" title={call.upstreamRequestId}>
+                  <span className="mr-2 md:hidden">{messages.upstreamId}</span>
                   {call.upstreamRequestId || '—'}
                 </span>
               </TableCell>
               <TableCell>{duration(call.durationMs)}</TableCell>
               <TableCell>
-                <Button variant="ghost" size="sm" onClick={() => onDispatch(call)}>
-                  {messages.show}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={messages.show}
+                  onClick={() => onDispatch(call)}
+                >
+                  <ArrowUpRight className="size-4" aria-hidden />
                 </Button>
               </TableCell>
             </tr>

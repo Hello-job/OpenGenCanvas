@@ -3,7 +3,6 @@ import { modelFlow as flow } from '@/i18n/messages/model-flow'
 import { groupModelsByChannel } from '../../utils/workspace'
 import { ModelTraffic } from './model-traffic'
 import { SegmentedFilter } from '@/pages/admin/components/segmented-filter'
-import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { ProcurementEditor, procurementLabel } from '../procurement/procurement-editor'
 import { missingCost } from '../../utils/procurement'
 import { useRouteHealth } from '../../hooks/use-route-health'
@@ -14,11 +13,10 @@ import { getRouteApi } from '@tanstack/react-router'
 import {
   ArrowDown,
   ArrowUp,
-  AudioLines,
+  Archive,
   Boxes,
-  Clapperboard,
-  Cpu,
-  Image as ImageIcon,
+  Coins,
+  LayoutGrid,
   Pencil,
   Play,
   X,
@@ -58,6 +56,8 @@ import { AdminError } from '@/pages/admin/components/request-error'
 import { Pagination } from '@/pages/admin/components/pagination'
 import type { Connection, Published, ModelAdminScope } from '../../types'
 
+const pageSize = 8
+
 export function ModelList({
   admin,
   connection: channel,
@@ -86,6 +86,7 @@ export function ModelList({
     price: GatewayItem
   }>()
   const [costEditing, setCostEditing] = useState<GatewayItem>()
+  const [usage, setUsage] = useState<Published>()
   const [tagEditor, setTagEditor] = useState<Published>()
   const [choosing, setChoosing] = useState(false)
   const [selected, setSelected] = useState<string[]>([])
@@ -112,10 +113,6 @@ export function ModelList({
     (row) => connections.has(row.connectionId) && (!channel || row.connectionId === channel.id),
   )
   const orders = groupModelsByChannel(models)
-  const peak = models.reduce(
-    (max, row) => Math.max(max, health.data?.get(row.id)?.requests24h ?? 0),
-    1,
-  )
   const presets = data?.connectionPresets ?? []
   const available = data?.templates ?? []
   const templates = new Map(available.map((template) => [template.id, template]))
@@ -156,7 +153,31 @@ export function ModelList({
     },
   ] as const
   const rows = matching.filter((row) => !filters.status || statusOf(row) === filters.status)
-  const currentPage = Math.min(filters.page ?? 0, Math.max(0, Math.ceil(rows.length / 20) - 1))
+  const currentPage = Math.min(
+    filters.page ?? 0,
+    Math.max(0, Math.ceil(rows.length / pageSize) - 1),
+  )
+  async function toggleEnabled(model: Published) {
+    if (
+      model.affectedModels?.length &&
+      !(await confirm({
+        title: model.enabled ? '停用模型？' : '启用模型？',
+        description: '受影响的前台模型　' + model.affectedModels.join('、'),
+        confirmLabel: model.enabled ? '停用' : '启用',
+        cancelLabel: '取消',
+      }))
+    )
+      return
+    void mutate(() =>
+      saveModel(model, {
+        name: model.name,
+        connectionId: model.connectionId,
+        templateId: model.templateId,
+        enabled: !model.enabled,
+        version: model.version,
+      }),
+    ).catch(() => {})
+  }
   async function removeModel(model: Published) {
     if (
       !(await confirm({
@@ -243,15 +264,21 @@ export function ModelList({
             )}
             <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
               <Button
-                variant="secondary"
-                size="sm"
+                variant="ghost"
+                size="icon"
+                aria-label={choosing ? flow.cancelSelection : flow.batchArchive}
+                title={choosing ? flow.cancelSelection : flow.batchArchive}
                 disabled={!writable}
                 onClick={() => {
                   setSelected([])
                   setChoosing(!choosing)
                 }}
               >
-                {choosing ? '取消选择' : '批量归档'}
+                {choosing ? (
+                  <X className="size-4" aria-hidden />
+                ) : (
+                  <Archive className="size-4" aria-hidden />
+                )}
               </Button>
               {choosing && (
                 <Button
@@ -264,8 +291,8 @@ export function ModelList({
                 </Button>
               )}
               <AdminSearch
-                aria-label="搜索模型"
-                placeholder="搜索模型名称"
+                aria-label={flow.searchModel}
+                placeholder={flow.searchModel}
                 value={searchText}
                 onChange={(event) => {
                   setSearchText(event.target.value)
@@ -296,26 +323,25 @@ export function ModelList({
               <Pagination
                 page={currentPage}
                 total={rows.length}
+                pageSize={pageSize}
                 onChange={(page) => change({ page: page || undefined })}
               />
             }
           >
-            <Table>
+            <Table className="admin-model-table">
               <TableHeader>
                 <tr>
                   {choosing && <TableHead>选择</TableHead>}
-                  <TableHead>模型名称</TableHead>
-                  {!channel && <TableHead className="max-sm:hidden">{flow.channel}</TableHead>}
-                  <TableHead className="max-sm:hidden">{flow.type}</TableHead>
+                  <TableHead className="admin-model-name">模型名称</TableHead>
+                  <TableHead>{flow.type}</TableHead>
                   <TableHead>状态</TableHead>
                   <TableHead>{flow.requests}</TableHead>
                   <TableHead>{flow.successRate}</TableHead>
-                  <TableHead>{flow.cost}</TableHead>
-                  <TableHead className="w-24 text-right">操作</TableHead>
+                  <TableHead className="w-20">操作</TableHead>
                 </tr>
               </TableHeader>
               <TableBody>
-                {rows.slice(currentPage * 20, currentPage * 20 + 20).map((model) => {
+                {rows.slice(currentPage * pageSize, (currentPage + 1) * pageSize).map((model) => {
                   const template = templates.get(model.templateId) ?? model.boundTemplate
                   const price = gatewayByModel.get(model.id)
                   const kind = template?.kind ?? price?.model.kind
@@ -335,19 +361,12 @@ export function ModelList({
                     (!model.chatConfig?.contextWindow ||
                       !model.chatConfig?.maxOutputTokens ||
                       !model.chatConfig?.capabilitySource?.trim())
-                  const TypeIcon =
-                    kind === 'image'
-                      ? ImageIcon
-                      : kind === 'video'
-                        ? Clapperboard
-                        : kind === 'audio'
-                          ? AudioLines
-                          : Cpu
+                  const status = statusOf(model)
                   const index = order.findIndex((item) => item.id === model.id)
                   return (
                     <tr key={model.id}>
                       {choosing && (
-                        <TableCell>
+                        <TableCell className="admin-model-check">
                           <Checkbox
                             aria-label={`选择 ${model.name}`}
                             checked={selected.includes(model.id)}
@@ -367,7 +386,7 @@ export function ModelList({
                         </TableCell>
                       )}
                       <TableRowHeader>
-                        <span className="flex min-w-0 items-center gap-3 font-medium">
+                        <span className="flex min-w-0 items-center gap-3">
                           <ModelIcon
                             className="size-[22px]"
                             model={
@@ -380,20 +399,25 @@ export function ModelList({
                             type="button"
                             disabled={!writable || (!model.enabled && catalog.isPending)}
                             onClick={() => setEditing(model)}
-                            className="hover:text-admin-emphasis block max-w-[min(14rem,39vw)] truncate text-left max-sm:max-w-[32vw]"
-                            title={model.name}
+                            className="hover:text-admin-emphasis block max-w-[min(14rem,39vw)] truncate text-left"
+                            title={[
+                              model.name,
+                              model.upstreamModel !== model.name && model.upstreamModel,
+                              connection.name,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
                           >
                             {model.name}
-                            <span className="block truncate text-[11px] font-normal text-muted-foreground sm:hidden">
-                              {[!channel && connection.name, kind && flow.kinds[kind]]
-                                .filter(Boolean)
-                                .join(' · ')}
+                            <span className="block truncate text-xs text-muted-foreground">
+                              {connection.name}
+                              {kind && (
+                                <span className="admin-model-kind-mobile hidden">
+                                  {' '}
+                                  · {flow.kinds[kind]}
+                                </span>
+                              )}
                             </span>
-                            {model.upstreamModel && model.name !== model.upstreamModel && (
-                              <span className="hidden truncate text-[11px] font-normal text-muted-foreground sm:block">
-                                {model.upstreamModel}
-                              </span>
-                            )}
                           </button>
                         </span>
                         {!!model.tags?.length && (
@@ -404,140 +428,94 @@ export function ModelList({
                           </div>
                         )}
                       </TableRowHeader>
-                      {!channel && (
-                        <TableCell className="max-sm:hidden">
-                          <span className="block max-w-32 truncate" title={connection.name}>
-                            {connection.name}
-                          </span>
-                        </TableCell>
-                      )}
-                      <TableCell className="max-sm:hidden">
-                        <span className="flex items-center gap-2">
-                          {kind && <TypeIcon className="size-3.5" aria-hidden />}
-                          {kind ? flow.kinds[kind] : '—'}
-                        </span>
+                      <TableCell className="admin-model-kind">
+                        {kind ? flow.kinds[kind] : '—'}
                       </TableCell>
-                      <TableCell>
-                        <StatusBadge
-                          tone={
-                            model.enabled
-                              ? 'success'
-                              : statusOf(model) === 'draft'
-                                ? 'warning'
-                                : 'neutral'
-                          }
-                        >
-                          {model.enabled
+                      <TableCell className="admin-model-state">
+                        <span className="admin-model-status" data-status={status}>
+                          {status === 'enabled'
                             ? flow.statusEnabled
-                            : statusOf(model) === 'draft'
+                            : status === 'draft'
                               ? flow.draftStatus
                               : flow.statusDisabled}
-                        </StatusBadge>
+                        </span>
                         {(blocker || incomplete) && (
                           <small title={blocker || '启用配置未完成'}>
                             {blocker || '启用配置未完成'}
                           </small>
                         )}
                       </TableCell>
-                      <ModelTraffic health={health} id={model.id} name={model.name} peak={peak} />
-                      <TableCell>
-                        {price && !catalog.isError ? (
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            aria-label={flow.cost + ' ' + model.name}
-                            disabled={!writable || catalog.isFetching}
-                            onClick={() => setCostEditing(price)}
-                          >
-                            {missingCost(price) && !price.procurement?.tiers.length
-                              ? flow.setCost
-                              : procurementLabel(price)}
-                          </Button>
-                        ) : catalog.isError ? (
-                          '读取失败'
-                        ) : (
-                          '—'
-                        )}
-                      </TableCell>
-                      <TableCell className="py-2.5">
-                        <div className="flex items-center justify-end gap-1">
-                          <ModelUsage scope={modelScope(model)} model={model} />
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={`编辑 ${model.name}`}
-                            disabled={!writable || (!model.enabled && catalog.isPending)}
-                            onClick={() => setEditing(model)}
-                          >
-                            <Pencil className="size-3.5" aria-hidden />
-                          </Button>
-                          <AdminActions
-                            label={`${model.name} 更多操作`}
-                            disabled={!writable}
-                            actions={[
-                              {
-                                label: '试运行',
-                                icon: Play,
-                                disabled: !price || catalog.isError,
-                                onSelect: () => {
-                                  if (price) setTrial({ model, provider: connection, price })
-                                },
+                      <ModelTraffic health={health} id={model.id} name={model.name} />
+                      <TableCell className="admin-model-actions">
+                        <AdminActions
+                          label={flow.modelActions(model.name)}
+                          actions={[
+                            {
+                              label: flow.edit,
+                              icon: Pencil,
+                              disabled: !writable || (!model.enabled && catalog.isPending),
+                              onSelect: () => setEditing(model),
+                            },
+                            {
+                              label: flow.usage,
+                              icon: LayoutGrid,
+                              onSelect: () => setUsage(model),
+                            },
+                            {
+                              label:
+                                !price || catalog.isError
+                                  ? flow.cost
+                                  : missingCost(price) && !price.procurement?.tiers.length
+                                    ? flow.setCost
+                                    : `${flow.cost} · ${procurementLabel(price)}`,
+                              icon: Coins,
+                              disabled:
+                                !writable || !price || catalog.isFetching || catalog.isError,
+                              onSelect: () => {
+                                if (price) setCostEditing(price)
                               },
-                              {
-                                label: model.enabled ? flow.disable : flow.enable,
-                                icon: Power,
-                                disabled: !model.enabled && (!!blocker || incomplete),
-                                onSelect: async () => {
-                                  if (
-                                    model.affectedModels?.length &&
-                                    !(await confirm({
-                                      title: model.enabled ? '停用模型？' : '启用模型？',
-                                      description:
-                                        '受影响的前台模型　' + model.affectedModels.join('、'),
-                                      confirmLabel: model.enabled ? '停用' : '启用',
-                                      cancelLabel: '取消',
-                                    }))
-                                  )
-                                    return
-                                  void mutate(() =>
-                                    saveModel(model, {
-                                      name: model.name,
-                                      connectionId: model.connectionId,
-                                      templateId: model.templateId,
-                                      enabled: !model.enabled,
-                                      version: model.version,
-                                    }),
-                                  ).catch(() => {})
-                                },
+                            },
+                            {
+                              label: flow.runTrial,
+                              icon: Play,
+                              disabled: !writable || !price || catalog.isError,
+                              onSelect: () => {
+                                if (price) setTrial({ model, provider: connection, price })
                               },
-                              {
-                                label: '上移',
-                                icon: ArrowUp,
-                                disabled: index <= 0,
-                                onSelect: () => move(model, -1),
-                              },
-                              {
-                                label: '下移',
-                                icon: ArrowDown,
-                                disabled: index === order.length - 1,
-                                onSelect: () => move(model, 1),
-                              },
-                              {
-                                label: '展示设置',
-                                icon: Tags,
-                                onSelect: () => setTagEditor(model),
-                              },
-                              {
-                                label: '删除模型',
-                                icon: Trash2,
-                                destructive: true,
-                                disabled: !model.canArchive,
-                                onSelect: () => void removeModel(model),
-                              },
-                            ]}
-                          />
-                        </div>
+                            },
+                            {
+                              label: model.enabled ? flow.disable : flow.enable,
+                              icon: Power,
+                              disabled: !writable || (!model.enabled && (!!blocker || incomplete)),
+                              onSelect: () => void toggleEnabled(model),
+                            },
+                            {
+                              label: '上移',
+                              icon: ArrowUp,
+                              disabled: !writable || index <= 0,
+                              onSelect: () => move(model, -1),
+                            },
+                            {
+                              label: '下移',
+                              icon: ArrowDown,
+                              disabled: !writable || index === order.length - 1,
+                              onSelect: () => move(model, 1),
+                            },
+                            {
+                              label: '展示设置',
+                              icon: Tags,
+                              disabled: !writable,
+                              onSelect: () => setTagEditor(model),
+                            },
+                            {
+                              label: '删除模型',
+                              icon: Trash2,
+                              destructive: true,
+                              disabled: !writable || !model.canArchive,
+                              onSelect: () => void removeModel(model),
+                            },
+                          ]}
+                        />
                       </TableCell>
                     </tr>
                   )
@@ -546,6 +524,9 @@ export function ModelList({
             </Table>
           </AdminTablePanel>
         </>
+      )}
+      {usage && (
+        <ModelUsage model={usage} scope={modelScope(usage)} close={() => setUsage(undefined)} />
       )}
       {tagEditor && (
         <ModelTags

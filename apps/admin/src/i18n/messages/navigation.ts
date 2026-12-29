@@ -1,6 +1,6 @@
 export const adminNavigationMessages = {
-  gateway: '模型网关',
-  retail: '商业运营',
+  gateway: '模型管理',
+  operations: '用户运营',
   channelsAndModels: '供应商与模型',
   publishedModels: '自动选路',
   modelPrices: '模型上架与定价',
@@ -12,7 +12,7 @@ export const adminNavigationMessages = {
   toolMedia: '工具封面与示例',
   imageTemplates: '图片模板',
   creativeSkills: '创作技能',
-  platformManagement: '平台管理',
+  platformManagement: '系统设置',
   users: '用户',
   announcement: '顶部公告',
   runtimePolicy: '资源与运行策略',
@@ -34,5 +34,4 @@ export const adminNavigationMessages = {
   model: '模型',
   channel: '渠道',
   navigation: '后台导航',
-  backToWorkbench: '返回工作台',
 }

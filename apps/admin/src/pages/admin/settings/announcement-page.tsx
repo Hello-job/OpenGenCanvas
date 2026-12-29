@@ -1,12 +1,14 @@
+import { Megaphone, CalendarClock, CalendarCheck, Pencil } from 'lucide-react'
+import { AnnouncementBar } from '@opengencanvas/ui/components/platform/announcement-bar'
+import { SettingsOverview } from '../components/overview'
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { Pencil } from 'lucide-react'
 import type { AnnouncementSetting } from '@opengencanvas/client/types/announcement'
 import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
 import { usePlatformSetting } from './hooks/use-platform-setting'
 import { announcementDateInput } from './utils/schedule'
 import { AnnouncementEditor } from './components/announcement/announcement-editor'
-import { AdminRefresh, AdminSettingsTable } from '@/pages/admin/components/list-layout'
+import { AdminRefresh } from '@/pages/admin/components/list-layout'
 import { AdminError } from '@/pages/admin/components/request-error'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
 
@@ -27,16 +29,19 @@ export function AnnouncementPage() {
   const rows =
     setting && announcement
       ? [
-          { label: '状态', value: statusLabels[setting.status] },
-          { label: '公告文案', value: announcement.message || '—' },
+          { label: '状态', overview: true, icon: Megaphone, value: statusLabels[setting.status] },
           { label: '按钮文字', value: announcement.link?.label ?? '—' },
           { label: '跳转链接', value: announcement.link?.href ?? '—' },
           {
             label: '开始时间（UTC+8）',
+            overview: true,
+            icon: CalendarClock,
             value: announcementDateInput(announcement.startsAt).replace('T', ' ') || '立即',
           },
           {
             label: '结束时间（UTC+8）',
+            overview: true,
+            icon: CalendarCheck,
             value: announcementDateInput(announcement.endsAt).replace('T', ' ') || '—',
           },
           { label: '允许关闭', value: announcement.dismissible ? '是' : '否' },
@@ -71,7 +76,13 @@ export function AnnouncementPage() {
         </p>
       )}
       {(query.isPending || setting) && (
-        <AdminSettingsTable label="顶部公告" rows={rows} loading={query.isPending} />
+        <SettingsOverview label="顶部公告" rows={rows} loading={query.isPending}>
+          {announcement?.message && (
+            <div className="mb-2 overflow-hidden rounded-menu">
+              <AnnouncementBar content={announcement} />
+            </div>
+          )}
+        </SettingsOverview>
       )}
       {editing && setting && (
         <AnnouncementEditor

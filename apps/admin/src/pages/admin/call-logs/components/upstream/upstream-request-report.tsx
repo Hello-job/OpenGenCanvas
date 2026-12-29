@@ -41,7 +41,7 @@ export function UpstreamRequestReport({
           <tr>
             <TableHead>{messages.operation}</TableHead>
             <TableHead>{messages.time}</TableHead>
-            <TableHead>{messages.channel}</TableHead>
+
             <TableHead>{messages.model}</TableHead>
             <TableHead>{messages.response}</TableHead>
             <TableHead>{messages.elapsed}</TableHead>
@@ -55,8 +55,15 @@ export function UpstreamRequestReport({
               <tr key={id}>
                 <TableRowHeader>{upstreamRequestLabels[kind]}</TableRowHeader>
                 <TableCell>{new Date(startedAt).toLocaleString('zh-CN')}</TableCell>
-                <TableCell>{dispatch.connectionName || dispatch.connectionId}</TableCell>
-                <TableCell>{dispatch.modelName || dispatch.modelId}</TableCell>
+                <TableCell>
+                  <span
+                    className="block max-w-48 truncate"
+                    title={dispatch.modelName || dispatch.modelId}
+                  >
+                    {dispatch.modelName || dispatch.modelId}
+                  </span>
+                  <small>{dispatch.connectionName || dispatch.connectionId}</small>
+                </TableCell>
                 <TableCell>
                   {method} {statusCode ?? '—'}
                   {failure === 'transport' && messages.transportInterrupted}

@@ -26,6 +26,21 @@ export function groupModelsByChannel<T extends { connectionId: string }>(models:
   return groups
 }
 
+// The health index contains both channel and model entries. Never add partial totals.
+export function channelRequestTotal(
+  channels: readonly Pick<Connection, 'id'>[],
+  traffic?: ReadonlyMap<string, { requests24h: number }>,
+) {
+  if (!traffic) return undefined
+  let total = 0
+  for (const { id } of channels) {
+    const row = traffic.get(id)
+    if (!row) return undefined
+    total += row.requests24h
+  }
+  return total
+}
+
 export function connectionPreset(
   connection: Pick<Connection, 'provider' | 'baseUrl'>,
   presets: ConnectionPreset[],

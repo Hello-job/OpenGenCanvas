@@ -1,4 +1,6 @@
-import { SlidersHorizontal } from 'lucide-react'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
+import { AdminActions } from '../components/actions-menu'
+import { SlidersHorizontal, Download, FileSpreadsheet, ReceiptText } from 'lucide-react'
 import { DispatchSummary } from './components/analytics/dispatch-summary'
 import { SegmentedFilter } from '@/pages/admin/components/segmented-filter'
 import { CallAnalytics } from './components/analytics/call-analytics'
@@ -101,10 +103,7 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
   }
   return (
     <>
-      <AdminHeading
-        title={views[view]}
-        summary={view === 'dispatch' ? messages.overview : undefined}
-      >
+      <AdminHeading title={views.dispatch}>
         <AdminRefresh
           disabled={query.isFetching}
           onClick={() => {
@@ -112,57 +111,61 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
             if (view === 'dispatch') void stats.refetch()
           }}
         />
-        <FormSelect
-          aria-label={messages.view}
-          value={view}
-          onValueChange={(value) => {
-            setView(value as keyof typeof views)
-            setPage(0)
-            setError('')
-          }}
-        >
-          {Object.entries(views).map(([key, label]) => (
-            <option value={key} key={key}>
-              {label}
-            </option>
-          ))}
-        </FormSelect>
-        {view !== 'analytics' && (
-          <Button
-            size="sm"
-            variant="secondary"
-            disabled={exporting || query.isError}
-            onClick={() =>
-              runExport(() =>
-                exportCallReconciliation(view === 'upstream' ? filter : dispatchFilter),
-              )
-            }
-          >
-            {messages.exportReconciliation}
-          </Button>
-        )}
-        <Button
-          size="sm"
-          variant="primary"
+        <AdminActions
+          label={w.exportData}
+          triggerIcon={Download}
           disabled={exporting || query.isError || (view === 'analytics' && !stats.data)}
-          onClick={() => {
-            setError('')
-            if (view === 'analytics' && stats.data) {
-              exportCallAnalytics(stats.data, dispatchFilter)
-              return
-            }
-            runExport(() =>
-              view === 'upstream' ? exportUpstreamRequests(filter) : exportCallLogs(dispatchFilter),
-            )
-          }}
-        >
-          {view === 'analytics'
-            ? messages.exportAnalytics
-            : view === 'upstream'
-              ? messages.exportRequests
-              : messages.exportDispatch}
-        </Button>
+          actions={[
+            {
+              label:
+                view === 'analytics'
+                  ? messages.exportAnalytics
+                  : view === 'upstream'
+                    ? messages.exportRequests
+                    : messages.exportDispatch,
+              icon: FileSpreadsheet,
+              onSelect: () => {
+                setError('')
+                if (view === 'analytics') {
+                  if (stats.data) exportCallAnalytics(stats.data, dispatchFilter)
+                  return
+                }
+                runExport(() =>
+                  view === 'upstream'
+                    ? exportUpstreamRequests(filter)
+                    : exportCallLogs(dispatchFilter),
+                )
+              },
+            },
+            ...(view === 'analytics'
+              ? []
+              : [
+                  {
+                    label: messages.exportReconciliation,
+                    icon: ReceiptText,
+                    onSelect: () =>
+                      runExport(() =>
+                        exportCallReconciliation(view === 'upstream' ? filter : dispatchFilter),
+                      ),
+                  },
+                ]),
+          ]}
+        />
       </AdminHeading>
+      <SegmentedFilter
+        label={messages.view}
+        value={view}
+        options={Object.entries(views).map(([value, label]) => ({
+          value: value as keyof typeof views,
+          label,
+        }))}
+        onChange={(value) => {
+          setView(value)
+          setPage(0)
+          setError('')
+        }}
+      />
+
       {view === 'dispatch' &&
         (stats.isError ? (
           <AdminError error={messages.statsError} retry={() => void stats.refetch()} />
@@ -228,7 +231,7 @@ export function CallLogsAdmin({ userId }: { userId: string }) {
             <SlidersHorizontal className="size-3.5" aria-hidden />
             {messages.moreFilters}
           </Button>
-          <Button type="submit" size="sm" variant="secondary">
+          <Button type="submit" size="sm" variant="primary">
             {messages.filter}
           </Button>
         </div>

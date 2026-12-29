@@ -6,15 +6,11 @@ import {
   AdminTablePanel,
   AdminRefresh,
 } from '@/pages/admin/components/list-layout'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRowHeader,
-} from '@/components/ui/table'
-import { Pencil, Sparkles } from 'lucide-react'
+import { MediaCard } from '../components/media-card'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
+import { SegmentedFilter } from '../components/segmented-filter'
+
+import { Sparkles } from 'lucide-react'
 import { skillCategoryOptionIcon } from '@/pages/admin/components/option-icons'
 import { useState, type FormEvent } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -41,12 +37,14 @@ import type { AdminCreativeSkill, SkillPresentationInput } from '@opengencanvas/
 export function CreativeSkillsAdmin() {
   const query = useAdminCreativeSkills()
   const [search, setSearch] = useState('')
+  const [featured, setFeatured] = useState(false)
   const [category, setCategory] = useState('all')
   const [page, setPage] = useState(0)
   const [editing, setEditing] = useState<AdminCreativeSkill | null>(null)
   const [saved, setSaved] = useState('')
   const matches = (query.data?.skills ?? []).filter(
     (skill) =>
+      (!featured || skill.featured) &&
       (category === 'all' || skill.category === category) &&
       `${skill.name} ${skill.id} ${skill.description}`.toLowerCase().includes(search.toLowerCase()),
   )
@@ -56,7 +54,19 @@ export function CreativeSkillsAdmin() {
       <AdminHeading title="创作技能">
         <AdminRefresh disabled={query.isFetching} onClick={() => void query.refetch()} />
       </AdminHeading>
-      <AdminToolbar>
+      <AdminToolbar className="admin-media-toolbar">
+        <SegmentedFilter
+          label={w.skillFilter}
+          options={[
+            { value: 'all', label: w.all },
+            { value: 'featured', label: w.featured },
+          ]}
+          value={featured ? 'featured' : 'all'}
+          onChange={(v) => {
+            setFeatured(v === 'featured')
+            setPage(0)
+          }}
+        />
         <AdminSearch
           aria-label="搜索技能"
           placeholder="搜索技能"
@@ -100,52 +110,24 @@ export function CreativeSkillsAdmin() {
         icon={Sparkles}
         footer={<Pagination page={currentPage} total={matches.length} onChange={setPage} />}
       >
-        <Table>
-          <TableHeader>
-            <tr>
-              <TableHead>技能</TableHead>
-              <TableHead>分类</TableHead>
-              <TableHead>精选</TableHead>
-              <TableHead className="w-20 text-right">操作</TableHead>
-            </tr>
-          </TableHeader>
-          <TableBody>
-            {matches.slice(currentPage * 20, (currentPage + 1) * 20).map((skill) => (
-              <tr key={skill.id}>
-                <TableRowHeader>
-                  <span className="flex items-center gap-3">
-                    <SkillCover
-                      url={skill.coverUrl}
-                      name={skill.name}
-                      className="rounded-admin-tile w-14 shrink-0 [&_svg]:size-3.5"
-                    />
-                    <span className="max-w-[min(16rem,40vw)] truncate" title={skill.name}>
-                      {skill.name}
-                    </span>
-                  </span>
-                </TableRowHeader>
-                <TableCell>{skillCategoryLabel(skill.category)}</TableCell>
-                <TableCell>
-                  {skill.featured ? <StatusBadge tone="accent">是</StatusBadge> : '—'}
-                </TableCell>
-                <TableCell className="text-right">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`配置 ${skill.name}`}
-                    disabled={query.isError || query.isFetching}
-                    onClick={() => {
-                      setEditing(skill)
-                      setSaved('')
-                    }}
-                  >
-                    <Pencil className="size-3.5" aria-hidden />
-                  </Button>
-                </TableCell>
-              </tr>
-            ))}
-          </TableBody>
-        </Table>
+        <div className="admin-media-grid">
+          {matches.slice(currentPage * 20, (currentPage + 1) * 20).map((skill) => (
+            <MediaCard
+              key={skill.id}
+              name={skill.name}
+              label={w.skillEditor(skill.name)}
+              meta={skillCategoryLabel(skill.category)}
+              status={skill.featured && <StatusBadge tone="accent">{w.featured}</StatusBadge>}
+              disabled={query.isError || query.isFetching}
+              onEdit={() => {
+                setEditing(skill)
+                setSaved('')
+              }}
+            >
+              <SkillCover url={skill.coverUrl} name={skill.name} className="size-full" />
+            </MediaCard>
+          ))}
+        </div>
       </AdminTablePanel>
       {editing && (
         <SkillEditor
@@ -215,62 +197,68 @@ function SkillEditor({
         className="flex min-h-0 flex-1 flex-col"
       >
         <EditorBody>
-          <SkillCover url={draft.coverUrl} name={skill.name} className="rounded-admin-tile mb-4" />
-          <AdminField htmlFor="skill-cover">
-            封面地址
-            <Tooltip content="公开 HTTPS 图片或内置封面路径，不含查询参数；留空显示占位图。">
-              <Input
-                id="skill-cover"
-                value={draft.coverUrl}
-                disabled={busy}
-                maxLength={2048}
-                placeholder="https://… 或 /skill-covers/…"
-                onChange={(event) => setDraft({ ...draft, coverUrl: event.target.value })}
-              />
-            </Tooltip>
-          </AdminField>
-          <AdminField htmlFor="skill-description">
-            描述
-            <Textarea
-              id="skill-description"
-              rows={5}
-              required
-              maxLength={1000}
-              value={draft.description}
-              disabled={busy}
-              onChange={(event) => setDraft({ ...draft, description: event.target.value })}
-            />
-          </AdminField>
-          <AdminField htmlFor="skill-category">
-            分类
-            <Select
-              id="skill-category"
-              value={draft.category}
-              disabled={busy}
-              onValueChange={(nextValue) =>
-                setDraft({
-                  ...draft,
-                  category: nextValue as SkillPresentationInput['category'],
-                })
-              }
-              aria-label="分类"
-              renderOptionIcon={skillCategoryOptionIcon}
-            >
-              {skillCategories.map((item) => (
-                <option key={item.value} value={item.value}>
-                  {item.label}
-                </option>
-              ))}
-            </Select>
-          </AdminField>
-          <div className="flex items-center justify-between">
-            <span>精选</span>
-            <Switch
-              ariaLabel="精选"
-              checked={draft.featured}
-              disabled={busy}
-              onCheckedChange={(featured) => setDraft({ ...draft, featured })}
-            />
+          <div className="admin-cover-fields">
+            <div>
+              <SkillCover url={draft.coverUrl} name={skill.name} className="mb-3 rounded-menu" />
+              <AdminField htmlFor="skill-cover">
+                封面地址
+                <Tooltip content="公开 HTTPS 图片或内置封面路径，不含查询参数；留空显示占位图。">
+                  <Input
+                    id="skill-cover"
+                    value={draft.coverUrl}
+                    disabled={busy}
+                    maxLength={2048}
+                    placeholder="https://… 或 /skill-covers/…"
+                    onChange={(event) => setDraft({ ...draft, coverUrl: event.target.value })}
+                  />
+                </Tooltip>
+              </AdminField>
+            </div>
+            <div>
+              <AdminField htmlFor="skill-description">
+                描述
+                <Textarea
+                  id="skill-description"
+                  rows={4}
+                  required
+                  maxLength={1000}
+                  value={draft.description}
+                  disabled={busy}
+                  onChange={(event) => setDraft({ ...draft, description: event.target.value })}
+                />
+              </AdminField>
+              <AdminField htmlFor="skill-category">
+                分类
+                <Select
+                  id="skill-category"
+                  value={draft.category}
+                  disabled={busy}
+                  onValueChange={(nextValue) =>
+                    setDraft({
+                      ...draft,
+                      category: nextValue as SkillPresentationInput['category'],
+                    })
+                  }
+                  aria-label="分类"
+                  renderOptionIcon={skillCategoryOptionIcon}
+                >
+                  {skillCategories.map((item) => (
+                    <option key={item.value} value={item.value}>
+                      {item.label}
+                    </option>
+                  ))}
+                </Select>
+              </AdminField>
+              <div className="flex items-center justify-between">
+                <span>精选</span>
+                <Switch
+                  ariaLabel="精选"
+                  checked={draft.featured}
+                  disabled={busy}
+                  onCheckedChange={(featured) => setDraft({ ...draft, featured })}
+                />
+              </div>
+            </div>
           </div>
           <AdminError error={error || (stale ? '读取失败，请重新加载后再保存' : '')} />
           {needsReload && (

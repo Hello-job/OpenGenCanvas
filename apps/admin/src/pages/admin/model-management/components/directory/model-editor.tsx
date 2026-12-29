@@ -290,7 +290,7 @@ export function ModelEditor({
         <form id={formId} method="post" onSubmit={(event) => void submit(event)}>
           <fieldset disabled={locked} className="min-w-0 [&_input]:w-full [&_input]:text-sm">
             {!model && (
-              <div className="mb-6">
+              <div className="bg-admin-tint mb-4 rounded-menu p-3">
                 <p className="mb-3 text-sm text-muted-foreground">{f.select}</p>
                 <AdminModelPicker
                   choices={choices}
@@ -301,11 +301,7 @@ export function ModelEditor({
                 />
               </div>
             )}
-            <div
-              className={
-                chat && !model && choice === 'custom' ? 'grid gap-x-4 sm:grid-cols-2' : undefined
-              }
-            >
+            <div className={chat && !model && choice === 'custom' ? 'admin-field-pair' : undefined}>
               {(model || selected) && (
                 <AdminField>
                   显示名称

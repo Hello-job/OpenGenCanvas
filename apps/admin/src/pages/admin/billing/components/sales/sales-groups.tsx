@@ -79,7 +79,7 @@ function Rates({
   change: (v: Override) => void
 }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="admin-field-trio gap-y-3">
       <AdminField>
         倍率（基点）
         <Input
@@ -301,7 +301,7 @@ export function SalesGroups({ userId, prices }: { userId: string; prices?: Credi
     <>
       <AdminToolbar>
         <SalesHistory />
-        <Button size="sm" disabled={disabled} onClick={() => setEdit(blank)}>
+        <Button size="sm" className="ms-auto" disabled={disabled} onClick={() => setEdit(blank)}>
           新建销售组
         </Button>
         <Button

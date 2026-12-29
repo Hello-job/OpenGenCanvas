@@ -25,6 +25,7 @@ import {
   SelectContent,
   SelectItem,
 } from '@opengencanvas/ui/components/ui/beui/select'
+import { PriceTierSection } from '@/pages/admin/metering/components/price-tier-section'
 import { AdminSection } from '@/pages/admin/components/form-fields'
 import {
   EditorBody,
@@ -346,7 +347,7 @@ function DirectPriceEditor({
           onSubmit={(event) => void publish(event)}
         >
           <FormError>{error}</FormError>
-          <fieldset disabled={busy || conflict || readFailed} className="grid gap-5">
+          <fieldset disabled={busy || conflict || readFailed} className="grid gap-3">
             <legend className="sr-only">售价档位</legend>
             {paid && (
               <AdminSection title="计价">
@@ -388,10 +389,14 @@ function DirectPriceEditor({
               </AdminSection>
             )}
             {rules.map((rule, index) => (
-              <AdminSection
+              <PriceTierSection
                 key={index}
+                scope={priceScopeName(
+                  { action: rule.action ?? item.actions[0], when: rule.when ?? {} },
+                  item.model,
+                )}
+                last={index === rules.length - 1}
                 title={rules.length > 1 ? `档位 ${index + 1}` : '价格档位'}
-                className="border-t border-admin-line pt-4"
                 action={
                   rules.length > 1 && (
                     <IconButton
@@ -704,7 +709,7 @@ function DirectPriceEditor({
                     </>
                   )}
                 </div>
-              </AdminSection>
+              </PriceTierSection>
             ))}
           </fieldset>
         </form>

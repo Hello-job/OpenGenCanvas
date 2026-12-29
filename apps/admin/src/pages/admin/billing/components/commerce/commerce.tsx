@@ -1,3 +1,6 @@
+import { AdminActions } from '@/pages/admin/components/actions-menu'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
+import { Download, FileSpreadsheet } from 'lucide-react'
 import {
   AdminRefresh,
   AdminSearch,
@@ -147,7 +150,7 @@ export function CommerceAdmin({ userId }: { userId: string }) {
   const data = q.data
   return (
     <>
-      <AdminToolbar>
+      <AdminToolbar className="admin-subtoolbar">
         <div className="admin-segments">
           {(Object.keys(tabs) as (keyof typeof tabs)[]).map((k) => (
             <Button
@@ -205,21 +208,20 @@ export function CommerceAdmin({ userId }: { userId: string }) {
             />
           )}
           {(tab === 'orders' || tab === 'reports') && (
-            <div className="ms-auto flex flex-wrap gap-2">
-              {(tab === 'orders'
-                ? (['orders', 'refunds'] as const)
-                : (['reports', 'differences'] as const)
-              ).map((k) => (
-                <Button
-                  key={k}
-                  variant="secondary"
-                  disabled={busy || q.isError || q.isFetching}
-                  onClick={() => void run(() => download(k, filter))}
-                >
-                  导出{{ orders: '订单', refunds: '退款', reports: '对账', differences: '差异' }[k]}{' '}
-                  CSV
-                </Button>
-              ))}
+            <div className="ms-auto">
+              <AdminActions
+                triggerIcon={Download}
+                label={w.exportData}
+                disabled={busy || q.isError || q.isFetching}
+                actions={(tab === 'orders'
+                  ? (['orders', 'refunds'] as const)
+                  : (['reports', 'differences'] as const)
+                ).map((k) => ({
+                  label: w.exports[k],
+                  icon: FileSpreadsheet,
+                  onSelect: () => void run(() => download(k, filter)),
+                }))}
+              />
             </div>
           )}
           {tab === 'codes' && (

@@ -5,7 +5,7 @@
 }
 [data-slot='dialog-content'] [data-slot='dialog-title'] {
   font-size: var(--admin-dialog-title);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.45;
 }
 .admin-editor > form {
@@ -25,8 +25,9 @@
 [role='alertdialog'] button {
   min-height: var(--admin-control);
   height: auto;
-  padding: 6px 14px;
-  font-size: var(--text-xs);
+  padding: 6px 18px;
+  border-radius: var(--radius-action);
+  font-size: var(--text-sm);
 }
 button.border:is(.bg-transparent, .bg-secondary):not([aria-pressed]) {
   background-color: var(--color-popover);
@@ -103,9 +104,9 @@ button[role='checkbox']:enabled:hover {
   border-color: var(--color-ring);
 }
 button[role='checkbox']:is([aria-checked='true'], [aria-checked='mixed']) {
-  background: var(--color-admin-violet);
-  border-color: var(--color-admin-violet);
-  color: white;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-foreground);
 }
 [data-framer-portal-id='select'] > div,
 [data-combobox-content] [role='listbox'] {
@@ -126,7 +127,7 @@ button[role='checkbox']:is([aria-checked='true'], [aria-checked='mixed']) {
 [role='listbox'] [role='option'][aria-selected='true'] {
   background-color: var(--color-admin-tint);
   color: var(--color-admin-emphasis);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* Shared shadow utilities compile their default values into the declaration. */
@@ -147,6 +148,9 @@ details > summary {
   cursor: pointer;
   color: var(--color-soft);
   border-radius: var(--radius-control);
+}
+.admin-price-tier > summary {
+  min-height: 48px;
 }
 details > summary::-webkit-details-marker {
   display: none;
@@ -177,7 +181,7 @@ details > summary:hover {
   gap: 6px;
   color: var(--color-soft);
   font-size: var(--text-xs);
-  font-weight: 500;
+  font-weight: 400;
 }
 [data-framer-portal-id='popover'] [data-tabs-indicator] {
   background: var(--color-admin-tint);
@@ -188,4 +192,82 @@ details > summary:hover {
 .admin-table-panel td button[aria-haspopup='listbox'] {
   height: var(--admin-control);
   font-size: var(--text-xs);
+}
+
+/* Keep the actions in reach when a long editor scrolls. */
+.admin-editor > header {
+  padding-block: 18px 14px;
+  gap: 12px;
+}
+.admin-editor > header button {
+  border-radius: 50%;
+  background: var(--color-field);
+}
+.admin-editor footer {
+  padding-block: 14px;
+  background: var(--color-panel);
+  border-top: 1px solid var(--color-line);
+}
+.admin-editor-body {
+  padding-block: 6px 18px;
+  container-type: inline-size;
+}
+.admin-editor-body .admin-input,
+.admin-editor-body button[aria-haspopup='listbox'],
+.admin-editor-body .admin-model-trigger {
+  background-color: var(--admin-editor-field);
+  border-color: var(--admin-editor-border);
+  box-shadow: none;
+}
+.admin-editor-body :is(.admin-input, .admin-model-trigger, button[aria-haspopup='listbox']):hover {
+  border-color: var(--color-border-strong);
+}
+.admin-editor-body
+  :is(.admin-input, .admin-model-trigger, button[aria-haspopup='listbox']):is(
+    :focus-within,
+    [aria-expanded='true']
+  ) {
+  border-color: var(--color-ring);
+  background-color: var(--color-popover);
+  box-shadow: var(--admin-focus-shadow);
+}
+.admin-editor-body
+  :is(
+    .admin-input[aria-invalid='true'],
+    .admin-input:has([aria-invalid='true']),
+    button[aria-invalid='true']
+  ) {
+  border-color: var(--color-error);
+}
+.admin-editor-body :is(legend, h3) {
+  color: var(--color-admin-emphasis);
+  font-size: var(--text-sm);
+}
+.admin-field-pair,
+.admin-field-trio,
+.admin-cover-fields {
+  display: grid;
+  align-items: start;
+  column-gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+@container (width >= 480px) {
+  .admin-field-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-field-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .admin-cover-fields {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 22px;
+  }
+}
+.admin-disclosure {
+  background-color: var(--color-accent);
+  border-color: transparent;
+}
+.admin-disclosure:has([aria-expanded='true']) {
+  background-color: var(--color-panel);
+  border-color: var(--color-line);
 }

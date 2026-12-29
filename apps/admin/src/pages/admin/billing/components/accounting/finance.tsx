@@ -1,3 +1,4 @@
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
 import { billingMessages } from '@/i18n/messages/billing'
 import { Accounting } from './accounting'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
@@ -56,13 +57,13 @@ function Totals({
       </TableCell>
       <TableCell>{yuan(t.estimatedCny, t.partialEstimate)}</TableCell>
       <TableCell>{yuan(t.estimatedProfit, t.partialEstimate, 'profit')}</TableCell>
-      <TableCell>
-        {t.receipted} / {t.settled}
-      </TableCell>
-      <TableCell>{yuan(t.receiptCny, t.partialReceipt)}</TableCell>
-      <TableCell>{yuan(t.receiptProfit, t.partialReceipt, 'profit')}</TableCell>
       {expanded && (
         <>
+          <TableCell>
+            {t.receipted} / {t.settled}
+          </TableCell>
+          <TableCell>{yuan(t.receiptCny, t.partialReceipt)}</TableCell>
+          <TableCell>{yuan(t.receiptProfit, t.partialReceipt, 'profit')}</TableCell>
           <TableCell>{t.quotaReceipts}</TableCell>
           <TableCell>{t.unknown}</TableCell>
           <TableCell>{t.pending}</TableCell>
@@ -270,82 +271,131 @@ export function Finance({ userId }: { userId: string }) {
           (value) => value.toLowerCase().includes(search),
         ),
       )
+  const extraCount = (Object.keys(labels) as (keyof typeof labels)[]).filter(
+    (key) => filters[key],
+  ).length
   const current = Math.min(page, Math.max(0, Math.ceil(rows.length / 20) - 1))
   return (
     <>
-      <Accounting report={q.data} />
-      <form
-        className="admin-toolbar mb-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-5"
-        onSubmit={(e) => {
-          e.preventDefault()
-          setFilters(draft)
-          setPage(0)
-        }}
-      >
-        <FormSelect
-          aria-label="时间口径"
-          value={draft.basis}
-          onValueChange={(basis) => setDraft({ ...draft, basis })}
+      <div className="mb-3 rounded-content bg-panel">
+        <Accounting report={q.data} />
+        <form
+          className="admin-toolbar grid gap-2 border-t border-line p-4 sm:grid-cols-2 lg:grid-cols-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            setFilters(draft)
+            setPage(0)
+          }}
         >
-          <option value="created">下单日</option>
-          <option value="settled">结算或释放日</option>
-        </FormSelect>
-        <Input
-          type="date"
-          aria-label="起始日期（北京时间）"
-          value={draft.from}
-          required={!!draft.to}
-          onChange={(e) => setDraft({ ...draft, from: e.target.value })}
-        />
-        <Input
-          type="date"
-          aria-label="结束日期（北京时间）"
-          min={draft.from}
-          value={draft.to}
-          required={!!draft.from}
-          onChange={(e) => setDraft({ ...draft, to: e.target.value })}
-        />
-        <FormSelect
-          aria-label="销售组"
-          value={draft.group || 'all'}
-          onValueChange={(group) => setDraft({ ...draft, group: group === 'all' ? '' : group })}
-        >
-          <option value="all">全部销售组</option>
-          {groups.data?.groups.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.name}
-            </option>
-          ))}
-        </FormSelect>
-        {(Object.keys(labels) as (keyof typeof labels)[]).map((k) => (
-          <Input
-            key={k}
-            aria-label={labels[k]}
-            placeholder={labels[k]}
-            value={draft[k]}
-            onChange={(e) => setDraft({ ...draft, [k]: e.target.value })}
-          />
-        ))}
-        <div className="flex gap-2">
-          <Button type="submit" size="sm">
-            筛选
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              setFilters(defaults)
-              setDraft(defaults)
-              setFilter('')
-              setPage(0)
-            }}
+          <FormSelect
+            aria-label="时间口径"
+            value={draft.basis}
+            onValueChange={(basis) => setDraft({ ...draft, basis })}
           >
-            重置
-          </Button>
-        </div>
-      </form>
+            <option value="created">下单日</option>
+            <option value="settled">结算或释放日</option>
+          </FormSelect>
+          <Input
+            type="date"
+            aria-label="起始日期（北京时间）"
+            value={draft.from}
+            required={!!draft.to}
+            onChange={(e) => setDraft({ ...draft, from: e.target.value })}
+          />
+          <Input
+            type="date"
+            aria-label="结束日期（北京时间）"
+            min={draft.from}
+            value={draft.to}
+            required={!!draft.from}
+            onChange={(e) => setDraft({ ...draft, to: e.target.value })}
+          />
+          <FormSelect
+            aria-label="销售组"
+            value={draft.group || 'all'}
+            onValueChange={(group) => setDraft({ ...draft, group: group === 'all' ? '' : group })}
+          >
+            <option value="all">全部销售组</option>
+            {groups.data?.groups.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.name}
+              </option>
+            ))}
+          </FormSelect>
+          <details className="col-span-full sm:col-end-[-2]">
+            <summary>
+              {w.moreConditions}
+              {extraCount > 0 && (
+                <span className="bg-admin-tint text-admin-emphasis rounded-control px-2 text-xs">
+                  {extraCount}
+                </span>
+              )}
+            </summary>
+            <div className="grid gap-2 py-2 sm:grid-cols-2 lg:grid-cols-4">
+              {(Object.keys(labels) as (keyof typeof labels)[]).map((k) => (
+                <Input
+                  key={k}
+                  aria-label={labels[k]}
+                  placeholder={labels[k]}
+                  value={draft[k]}
+                  onChange={(e) => setDraft({ ...draft, [k]: e.target.value })}
+                />
+              ))}
+            </div>
+          </details>
+          <div className="flex items-start justify-end gap-2">
+            <Button type="submit" size="sm">
+              筛选
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setFilters(defaults)
+                setDraft(defaults)
+                setFilter('')
+                setPage(0)
+              }}
+            >
+              重置
+            </Button>
+          </div>
+        </form>
+      </div>
       <AdminError error={groups.error?.message ?? ''} />
+      <AdminError error={q.error?.message ?? ''} retry={() => void q.refetch()} />
+      {q.data && (
+        <section
+          aria-label="统计口径"
+          className="mb-3 grid gap-1 rounded-content bg-panel px-4 py-2 text-sm text-soft tabular-nums"
+        >
+          <div>
+            筛选合计（不含本地搜索） · 实扣 {formatCredits(q.data.total.revenue)} 积分 · 待结算{' '}
+            {q.data.total.pending} 单 · {billingMessages.unknownCost} {q.data.total.unknown} 单 ·
+            估算覆盖 {q.data.total.estimated}/{q.data.total.settled} · 金额回执覆盖{' '}
+            {q.data.total.receipted}/{q.data.total.settled}
+          </div>
+          <details>
+            <summary>{w.financeBasis}</summary>
+            {period && (
+              <>
+                <div>
+                  同期全站 · 充值实收 {cash(period.receivedFen)} · 已退款 {cash(period.refundedFen)}{' '}
+                  · 注册和签到赠送 {formatCredits(period.granted)} 积分
+                </div>
+                <div>
+                  平台承担的会话标题 · 已知用量 {period.titleUsage}/{period.titles} · 结果未知{' '}
+                  {period.titleUnknown} · 成本未计入毛利
+                </div>
+              </>
+            )}
+            <div className="text-muted-foreground">
+              毛利按积分面值估算。充值按收款时间、退款按退款时间汇总，仅受日期限制。缺少成本凭证的订单不计入对应小计。
+            </div>
+          </details>
+        </section>
+      )}
       <AdminToolbar>
         <Button
           variant="outline"
@@ -391,46 +441,17 @@ export function Finance({ userId }: { userId: string }) {
             </option>
           ))}
         </FormSelect>
+        <Button
+          className="ms-auto"
+          size="sm"
+          variant="outline"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+        >
+          {expanded ? '精简列' : '显示全部指标'}
+        </Button>
         <AdminRefresh disabled={q.isFetching} onClick={() => void q.refetch()} />
       </AdminToolbar>
-      <AdminError error={q.error?.message ?? ''} retry={() => void q.refetch()} />
-      {q.data && (
-        <section
-          aria-label="统计口径"
-          className="mb-3 grid gap-2 rounded-menu border border-line bg-field p-3 text-xs text-soft tabular-nums"
-        >
-          <div>
-            筛选合计（不含本地搜索） · 实扣 {formatCredits(q.data.total.revenue)} 积分 · 待结算{' '}
-            {q.data.total.pending} 单 · {billingMessages.unknownCost} {q.data.total.unknown} 单 ·
-            估算覆盖 {q.data.total.estimated}/{q.data.total.settled} · 金额回执覆盖{' '}
-            {q.data.total.receipted}/{q.data.total.settled}
-          </div>
-          {period && (
-            <>
-              <div>
-                同期全站 · 充值实收 {cash(period.receivedFen)} · 已退款 {cash(period.refundedFen)} ·
-                注册和签到赠送 {formatCredits(period.granted)} 积分
-              </div>
-              <div>
-                平台承担的会话标题 · 已知用量 {period.titleUsage}/{period.titles} · 结果未知{' '}
-                {period.titleUnknown} · 成本未计入毛利
-              </div>
-            </>
-          )}
-          <div className="text-muted-foreground">
-            毛利按积分面值估算。充值按收款时间、退款按退款时间汇总，仅受日期限制。缺少成本凭证的订单不计入对应小计。
-          </div>
-          <Button
-            className="justify-self-start"
-            size="sm"
-            variant="outline"
-            aria-expanded={expanded}
-            onClick={() => setExpanded((v) => !v)}
-          >
-            {expanded ? '精简列' : '显示全部指标'}
-          </Button>
-        </section>
-      )}
       <AdminTablePanel
         label="经营统计"
         icon={Wallet}
@@ -465,7 +486,7 @@ export function Finance({ userId }: { userId: string }) {
                 '释放有损单 · 已知损失',
                 '可比单 · 回执减估算',
               ]
-                .slice(0, expanded ? undefined : 10)
+                .slice(0, expanded ? undefined : 7)
                 .map((label) => (
                   <TableHead key={label}>{label}</TableHead>
                 ))}

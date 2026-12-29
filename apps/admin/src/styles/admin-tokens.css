@@ -1,109 +1,133 @@
 /* Only the admin entry imports this theme. Use the document color scheme so
    portaled menus, dialogs and the mobile drawer inherit the same tokens. */
 @theme {
-  --color-admin-violet: #7c53f9;
-  --color-admin-emphasis: light-dark(#653dd3, #bbacff);
-  --color-admin-tint: light-dark(#f4f1ff, #251d42);
-  --color-admin-outline: light-dark(#cebfff, #625399);
-  --color-admin-success: light-dark(#007c5d, #45dbaa);
-  --color-admin-mint: light-dark(#e7fff9, #0f2a22);
-  --color-admin-blush: light-dark(#ffeff0, #361a20);
-  --color-admin-cream: light-dark(#fff8e7, #342815);
-  --color-admin-info: light-dark(#3657ac, #99baff);
-  --color-admin-ice: light-dark(#edf4ff, #1b2c4b);
-  --color-admin-track: light-dark(#efedf6, #312e3b);
-  --color-admin-shade: light-dark(#19162947, #0009);
-  --radius-admin-tile: 11px;
-  --radius-admin-field: 9px;
+  --color-admin-chart: light-dark(#8968db, #c2acff);
+  --color-admin-emphasis: light-dark(#58448d, #d5c5ff);
+  --color-admin-tint: light-dark(#efe9ff, #403354);
+  --color-admin-outline: light-dark(#b9a4ef, #8875ad);
+  --color-admin-success: light-dark(#087554, #61dfb5);
+  --color-admin-mint: light-dark(#e3f7ed, #13372f);
+  --color-admin-blush: light-dark(#ffedef, #421f2d);
+  --color-admin-cream: light-dark(#fff5db, #392e1b);
+  --color-admin-info: light-dark(#4f5793, #c1c4f8);
+  --color-admin-ice: light-dark(#ecedff, #393b57);
+  --color-admin-overview: light-dark(#fcfaff, #2c2938);
+  --color-admin-shade: light-dark(#201e3247, #090811aa);
+  --radius-admin-tile: 18px;
+  --radius-admin-field: 11px;
 }
 
 :root {
   --font-sans: 'Geist', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
-  --text-sm: 13px;
-  --text-sm--line-height: 1.45;
-  --radius-control: 8px;
-  --radius-navigation: 9px;
-  --radius-menu: 12px;
+  --font-weight-medium: 400;
+  --font-weight-semibold: 400;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.5;
+  --radius-control: 10px;
+  --radius-navigation: 14px;
+  --radius-menu: 14px;
   --radius-action: 999px;
-  --radius-content: 16px;
-  --radius-dialog: 19px;
-  --admin-header: 61px;
-  --admin-sidebar: clamp(168px, 19vw, 208px);
-  --admin-rail: 58px;
-  --admin-gutter: clamp(13px, 1.8vw, 22px);
-  --admin-inset: 14px;
-  --admin-control: 32px;
+  --radius-content: 20px;
+  --radius-dialog: 20px;
+  --admin-inset: clamp(10px, 1.1vw, 16px);
+  --admin-header: clamp(68px, 8.8dvh, 90px);
+  --admin-sidebar: clamp(180px, 16.2vw, 240px);
+  --admin-rail: 66px;
+  --admin-gutter: clamp(16px, 1.65vw, 26px);
+  --admin-control: 38px;
   --admin-field-height: 38px;
   --admin-field-gap: 13px;
   --admin-dialog-inset: clamp(16px, 3vw, 21px);
-  --admin-dialog-title: 17px;
+  --admin-dialog-title: 19px;
   --admin-dialog-sm: 440px;
   --admin-dialog-md: 540px;
   --admin-dialog-lg: 720px;
   --admin-dialog-xl: 1024px;
   --admin-menu-row: 34px;
   --admin-focus-shadow: 0 0 0 3px var(--color-admin-tint);
-  --admin-control-shadow: 0 1px 2px #1612290a;
-  --shadow-panel: 0 18px 56px -12px light-dark(#19162938, #000a), 0 3px 12px #1612290d;
-  --shadow-dropdown: 0 9px 26px -6px light-dark(#19162924, #000b), 0 2px 5px #1612290a;
-  --admin-table-head: 39px;
-  --admin-row: 53px;
-  --admin-title: 19px;
+  --admin-control-shadow: 0 1px 2px #0e244409;
+  --shadow-panel: 0 20px 60px -12px light-dark(#0e244440, #000b), 0 3px 12px #0e24440d;
+  --shadow-dropdown: 0 10px 28px -6px light-dark(#0e244426, #000b), 0 2px 5px #0e24440a;
+  --admin-table-head: 42px;
+  --admin-row: clamp(54px, 5.8dvh, 62px);
+  --admin-title: clamp(24px, 2vw, 31px);
   --admin-icon: 18px;
-  --admin-icon-tint: 40%;
+  --admin-icon-tint: 46%;
 
-  --color-shell: light-dark(#f5f5f5, #0b0b0b);
+  --color-shell: light-dark(#eeeff6, #141418);
   --color-background: var(--color-shell);
   --color-workspace: var(--color-shell);
-  --color-sidebar: var(--color-shell);
+  --color-sidebar: light-dark(#212025, #1d1c23);
   --color-admin-bg: var(--color-shell);
-  --color-panel: light-dark(#fff, #101010);
+  --color-panel: light-dark(#fff, #222129);
   --color-surface: var(--color-panel);
   --color-admin-surface: var(--color-panel);
   --color-card: var(--color-panel);
-  --color-popover: light-dark(#fff, #161616);
+  --color-popover: light-dark(#fff, #2c2b34);
   --color-surface-raised: var(--color-popover);
-  --color-field: light-dark(#fafafa, #0d0d0d);
-  --color-muted: light-dark(#f3f3f4, #242426);
+  --color-field: light-dark(#f5f4fa, #2b2b34);
+  --admin-editor-field: light-dark(var(--color-field), #1f1e26);
+  --admin-editor-border: light-dark(transparent, var(--color-border));
+  --color-muted: light-dark(#f0eff6, #34333e);
   --color-secondary: var(--color-muted);
-  --color-accent: light-dark(#f8f8fb, #1c1c20);
+  --color-accent: light-dark(#f6f4fc, #393744);
   --color-surface-hover: var(--color-line);
-  --color-foreground: light-dark(#222, #ededed);
+  --color-foreground: light-dark(#3c3a46, #efedf7);
   --color-secondary-foreground: var(--color-foreground);
   --color-card-foreground: var(--color-foreground);
   --color-popover-foreground: var(--color-foreground);
   --color-accent-foreground: var(--color-foreground);
-  --color-soft: light-dark(#515762, #c7c7ce);
-  --color-muted-foreground: light-dark(#6a707c, #a7a7af);
-  --color-placeholder: light-dark(#737783, #9d9da7);
-  --color-border: light-dark(#e3e3e3, #303030);
-  --color-line: light-dark(#ededed, #262626);
+  --color-soft: light-dark(#474550, #dedce6);
+  --color-muted-foreground: light-dark(#706e7d, #bbb8cb);
+  --color-placeholder: light-dark(#777483, #b3b0c7);
+  --color-border: light-dark(#e1e0ea, #444250);
+  --color-line: light-dark(#ecebf3, #373641);
   --color-admin-line: var(--color-line);
   --color-input: var(--color-border);
-  --color-border-strong: light-dark(#cbccd1, #55555b);
-  --color-nav-active: light-dark(#ececed, #232323);
-  --admin-nav-border: light-dark(#dfe1e6, #393939);
-  --admin-nav-icon: light-dark(#505460, #c6c7d0);
-  --admin-nav-selected: light-dark(#6942df, #bbacff);
-  --color-ring: var(--color-admin-violet);
+  --color-border-strong: light-dark(#bdbacb, #716d82);
+  --color-nav-active: var(--color-admin-tint);
+  --admin-nav-icon: var(--color-muted-foreground);
+  --color-ring: light-dark(#7860bf, #c3affc);
   --color-selection: var(--color-admin-outline);
-  --color-error: light-dark(#bd3846, #ff9ea5);
+  --color-error: light-dark(#b92e44, #ff9ea9);
   --color-destructive: var(--color-error);
-  --color-warning: light-dark(#93610e, #ffc767);
-  --color-primary: light-dark(#222, #d4d4d4);
-  --color-primary-hover: light-dark(#303030, #ebebeb);
-  --color-primary-active: light-dark(#111, #c5c5c5);
-  --color-primary-foreground: var(--color-panel);
-  --admin-action-fill: linear-gradient(light-dark(#686868, #f5f5f5), var(--color-primary));
-  --admin-action-shadow: 0 5px 8px -2px #0003, inset 0 1px 1px #ffffff47, inset 0 -1px 1px #0002;
-  --admin-segment-shadow: 0 1px 4px #17122114, inset 0 0 0 1px #8881;
+  --color-warning: light-dark(#905909, #ffca75);
+  --color-primary: light-dark(#25242c, #e4d9ff);
+  --color-primary-hover: light-dark(#393641, #f2eeff);
+  --color-primary-active: light-dark(#191820, #c8b6fd);
+  --color-primary-foreground: light-dark(#fff, #25242c);
+  --color-nav-active-foreground: var(--color-admin-emphasis);
+  --admin-overview-fill: linear-gradient(
+    125deg,
+    light-dark(#e2dcff, #413761),
+    light-dark(#c8bef0, #554678)
+  );
+  --admin-overview-ink: light-dark(#423666, #f0eaff);
+  --admin-overview-orbit: light-dark(#fae1ff6b, #e8cfff24);
+  --admin-brand: #c5b2fa;
   accent-color: var(--color-ring);
+}
+
+.admin-navigation-surface {
+  --color-foreground: #faf9ff;
+  --color-soft: #e8e7ef;
+  --color-muted-foreground: #b7b6be;
+  --color-accent: #ffffff10;
+  --color-nav-active: #d2c2fa;
+  --color-nav-active-foreground: #392e53;
+  --admin-nav-icon: currentColor;
+  --color-ring: #ddd2ff;
+  background: var(--color-sidebar);
 }
 
 @media (width < 695px) {
   :root {
-    --admin-header: 52px;
+    --admin-header: 58px;
     --admin-inset: 8px;
+    --admin-gutter: 10px;
+    --radius-content: 16px;
+    --radius-admin-tile: 13px;
+    --admin-title: 20px;
     --admin-rail: 52px;
     --admin-control: 38px;
   }

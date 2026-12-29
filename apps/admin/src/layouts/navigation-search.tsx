@@ -58,17 +58,13 @@ export function NavigationSearch() {
     <Dialog.Root open={open} onOpenChange={toggle}>
       <Dialog.Trigger asChild>
         <Button
-          size="sm"
-          variant="outline"
-          className="w-8 bg-popover px-0 text-xs text-muted-foreground shadow-control sm:w-36 sm:justify-start sm:px-2"
+          size="icon"
+          variant="ghost"
+          title={messages.searchAdmin + ' (⌘ / Ctrl K)'}
           aria-label={messages.searchAdmin}
           aria-keyshortcuts="Meta+k Control+k"
         >
-          <Search className="size-3.5" aria-hidden />
-          <span className="hidden sm:inline">{messages.search}</span>
-          <kbd className="ms-auto hidden rounded bg-shell px-1.5 py-0.5 font-sans text-[11px] sm:inline">
-            ⌘ K
-          </kbd>
+          <Search className="size-4" aria-hidden />
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>

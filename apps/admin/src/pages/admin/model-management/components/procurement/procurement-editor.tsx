@@ -19,7 +19,8 @@ import {
   EditorCancel,
   EditorFooter,
 } from '@/pages/admin/components/editor-dialog'
-import { PriceRuleScope } from '@/pages/admin/metering/components/price-rule-scope'
+import { PriceTierSection } from '@/pages/admin/metering/components/price-tier-section'
+import { priceScopeName, PriceRuleScope } from '@/pages/admin/metering/components/price-rule-scope'
 import { MeterItems } from '@/pages/admin/metering/components/meter-items'
 import { MoneyRateFields } from '@/pages/admin/metering/components/money-rate-fields'
 
@@ -262,9 +263,12 @@ export function ProcurementEditor({
             )}
             {share && <p className="text-sm text-muted-foreground">{offerMessages.chatCost}</p>}
             {tiers.map((tier, i) => (
-              <section key={i} className="grid gap-3 border-b border-line pb-4">
-                <div className="flex items-center justify-between">
-                  <h3>成本档位 {i + 1}</h3>
+              <PriceTierSection
+                key={i}
+                title={`成本档位 ${i + 1}`}
+                scope={priceScopeName(tier, item.model)}
+                last={i === tiers.length - 1}
+                action={
                   <Button
                     type="button"
                     variant="ghost"
@@ -272,13 +276,14 @@ export function ProcurementEditor({
                   >
                     移除
                   </Button>
-                </div>
+                }
+              >
                 <TierEditor
                   target={item}
                   tier={tier}
                   change={(next) => setTiers(tiers.map((t, j) => (i === j ? next : t)))}
                 />
-              </section>
+              </PriceTierSection>
             ))}
             <div className="flex flex-wrap gap-2">
               <Button

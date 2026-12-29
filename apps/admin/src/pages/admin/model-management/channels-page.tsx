@@ -4,9 +4,11 @@ import { RouteHealth } from './components/channels/route-health'
 import { useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { flushSync } from 'react-dom'
-import { getRouteApi, Link } from '@tanstack/react-router'
+import { getRouteApi } from '@tanstack/react-router'
 import {
   Plug,
+  RefreshCw,
+  ListFilter,
   Copy,
   Download,
   Upload,
@@ -25,7 +27,6 @@ import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation
 import { ErrorToast, ToastProvider } from '@opengencanvas/ui/components/ui/toast-provider'
 import { useModelAdmin } from './hooks/use-model-admin'
 import { AdminHeading } from '@/pages/admin/components/page-heading'
-import { AdminRefresh } from '@/pages/admin/components/list-layout'
 import { ConnectionEditor } from './components/providers/connection-editor'
 import { ModelList } from './components/directory/model-list'
 import { ChannelArchive } from './components/channels/channel-archive'
@@ -137,36 +138,40 @@ export function ChannelsPage({
   }
   return (
     <ToastProvider modalErrors>
-      <AdminHeading
-        title={nav.channelsAndModels}
-        summary={
-          admin.query.data &&
-          flow.summary(
-            connections.length,
-            models.length,
-            models.filter((row) => row.enabled).length,
-          )
-        }
-      >
-        <Link
-          to="/credit-prices"
-          className="hover:text-admin-emphasis hidden px-1 text-xs text-muted-foreground hover:underline sm:inline"
-        >
-          {flow.retail}
-        </Link>
-        <AdminRefresh
-          label="刷新渠道"
-          disabled={admin.query.isFetching}
-          onClick={() => {
-            void refresh()
-          }}
-        />
+      <AdminHeading title={nav.channelsAndModels}>
         <AdminActions
-          label={flow.migrate}
-          disabled={!writable}
+          label={flow.channelActions}
           actions={[
-            { label: flow.importChannel, icon: Download, onSelect: () => setTransfer('') },
-            { label: flow.moveChannels, icon: Upload, onSelect: () => setArchive(true) },
+            {
+              label: flow.refresh,
+              icon: RefreshCw,
+              disabled: admin.query.isFetching,
+              onSelect: () => void refresh(),
+            },
+            {
+              label: flow.searchChannel,
+              icon: ListFilter,
+              disabled: !connections.length,
+              onSelect: () => setPicker('filter'),
+            },
+            {
+              label: relayMessages.title,
+              icon: Plug,
+              disabled: !writable,
+              onSelect: () => setRelay(true),
+            },
+            {
+              label: flow.importChannel,
+              icon: Download,
+              disabled: !writable,
+              onSelect: () => setTransfer(''),
+            },
+            {
+              label: flow.moveChannels,
+              icon: Upload,
+              disabled: !writable,
+              onSelect: () => setArchive(true),
+            },
           ]}
         />
         <Button
@@ -176,22 +181,17 @@ export function ChannelsPage({
           disabled={!writable}
           onClick={() => setEditing('new')}
         >
-          <Plus className="size-3.5" aria-hidden />
           {flow.newChannel}
         </Button>
-        <Button
-          variant={connections.length ? 'outline' : 'primary'}
-          size="sm"
-          className="rounded-action max-sm:px-2"
-          disabled={!writable}
-          onClick={() => setRelay(true)}
-        >
-          <Plug className="size-3.5" aria-hidden />
-          {relayMessages.title}
-        </Button>
+        {!connections.length && (
+          <PrimaryButton disabled={!writable} onClick={() => setRelay(true)}>
+            <Plug className="size-3.5" aria-hidden />
+            {relayMessages.title}
+          </PrimaryButton>
+        )}
         {!!connections.length && (
           <PrimaryButton
-            className="max-sm:px-2.5"
+            className="max-sm:px-2"
             type="button"
             disabled={!writable || !connections.length}
             onClick={() => {
@@ -274,7 +274,7 @@ export function ChannelsPage({
           className="admin-toolbar mb-3 flex flex-wrap items-center gap-2 border-b border-line pb-3"
         >
           <div className="min-w-0 flex-1 basis-56">
-            <h2 className="truncate font-semibold">{selected.name}</h2>
+            <h2 className="truncate">{selected.name}</h2>
             <p className="truncate text-xs text-muted-foreground" title={selected.baseUrl}>
               {selected.baseUrl}
             </p>

@@ -55,38 +55,40 @@ export function LogicalProductSettings({
   const customized = Object.keys(draft.overrides ?? {}).length
   return (
     <>
-      <AdminFieldGroup title="展示设置">
-        <AdminField>
-          模型系列
-          <FormSelect
-            aria-label="模型系列"
-            value={display.icon || 'auto'}
-            onValueChange={(icon) => update({ icon: icon === 'auto' ? '' : icon })}
-          >
-            <option value="auto">自动识别</option>
-            {modelIconKeys.map((key) => (
-              <option value={key} key={key}>
-                {key}
-              </option>
-            ))}
-          </FormSelect>
-        </AdminField>
+      <AdminFieldGroup title="展示设置" className="border-t border-line pt-3">
+        <div className="admin-field-pair">
+          <AdminField>
+            模型系列
+            <FormSelect
+              aria-label="模型系列"
+              value={display.icon || 'auto'}
+              onValueChange={(icon) => update({ icon: icon === 'auto' ? '' : icon })}
+            >
+              <option value="auto">自动识别</option>
+              {modelIconKeys.map((key) => (
+                <option value={key} key={key}>
+                  {key}
+                </option>
+              ))}
+            </FormSelect>
+          </AdminField>
+          <AdminField>
+            排序
+            <AdminNumber
+              label="排序"
+              value={display.sortOrder ?? 0}
+              min={0}
+              max={1000000}
+              onChange={(sortOrder) => update({ sortOrder })}
+            />
+          </AdminField>
+        </div>
         <AdminField>
           模型描述
           <Input
             maxLength={200}
             value={display.description ?? ''}
             onChange={(e) => update({ description: e.target.value })}
-          />
-        </AdminField>
-        <AdminField>
-          排序
-          <AdminNumber
-            label="排序"
-            value={display.sortOrder ?? 0}
-            min={0}
-            max={1000000}
-            onChange={(sortOrder) => update({ sortOrder })}
           />
         </AdminField>
       </AdminFieldGroup>

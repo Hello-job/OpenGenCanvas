@@ -35,14 +35,16 @@ export function AdminCreditAccount({
           返回
         </Button>
       </AdminHeading>
-      <CreditLedger
-        key={scopeId}
-        userId={userId}
-        scopeId={scopeId}
-        admin
-        initialAdjustment={initialAdjustment}
-        grantRecipient={grantOnly ? name : undefined}
-      />
+      <div className="admin-ledger min-w-0 rounded-content bg-panel p-4 sm:p-5">
+        <CreditLedger
+          key={scopeId}
+          userId={userId}
+          scopeId={scopeId}
+          admin
+          initialAdjustment={initialAdjustment}
+          grantRecipient={grantOnly ? name : undefined}
+        />
+      </div>
     </PanelNavigationGuardContext.Provider>
   )
 }

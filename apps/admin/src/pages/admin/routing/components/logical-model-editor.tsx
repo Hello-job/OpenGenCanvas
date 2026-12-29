@@ -111,7 +111,7 @@ export function LogicalModelEditor({
       <form className="flex min-h-0 flex-1 flex-col" onSubmit={(event) => void submit(event)}>
         <EditorBody>
           <fieldset disabled={busy || blocked} className="min-w-0">
-            <div className="grid gap-x-4 sm:grid-cols-2">
+            <div className="admin-field-pair">
               <AdminField>
                 显示名称
                 <Input
@@ -153,7 +153,7 @@ export function LogicalModelEditor({
               checked={draft.enabled}
               onCheckedChange={(enabled) => setDraft({ ...draft, enabled })}
             />
-            <h3 className="mt-6 mb-2 font-semibold">供应线路</h3>
+            <h3 className="mt-2 mb-3 border-t border-line pt-4">供应线路</h3>
             <AdminModelPicker
               key={draft.routes.map((r) => r.channelModelId).join(',')}
               choices={choices}
@@ -170,7 +170,7 @@ export function LogicalModelEditor({
                 })
               }}
             />
-            <ul className="mt-3 min-h-36 divide-y divide-admin-line">
+            <ul className="mt-3 mb-2 divide-y divide-admin-line">
               {draft.routes.map((route) => {
                 const id = route.channelModelId
                 const channel = channels.get(id)

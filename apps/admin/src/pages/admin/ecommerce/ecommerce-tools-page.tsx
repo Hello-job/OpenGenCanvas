@@ -38,7 +38,8 @@ import {
   EditorFooter,
   EditorCancel,
 } from '@/pages/admin/components/editor-dialog'
-import { Pagination } from '@/pages/admin/components/pagination'
+import { SegmentedFilter } from '../components/segmented-filter'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
 import { AdminFieldGroup } from '@/pages/admin/components/form-fields'
 
 export function EcommerceToolsPage() {
@@ -46,24 +47,41 @@ export function EcommerceToolsPage() {
   const [editing, setEditing] = useState<EcommerceConfig | null>(null)
   const [search, setSearch] = useState('')
   const [notice, setNotice] = useState('')
-  const rows = productTools.flatMap((tool) => {
+  const [state, setState] = useState('all')
+  const matching = productTools.flatMap((tool) => {
     const row = query.data?.tools.find((item) => item.tool === tool.id)
     return row && `${tool.name} ${row.modelName}`.toLowerCase().includes(search.toLowerCase())
       ? [{ row, name: tool.name }]
       : []
   })
+  const enabled = matching.filter(({ row }) => row.enabled && row.modelId).length
+  const rows = matching.filter(
+    ({ row }) => state === 'all' || Boolean(row.enabled && row.modelId) === (state === 'enabled'),
+  )
   return (
     <>
       <AdminHeading title="电商功能配置">
         <AdminRefresh disabled={query.isFetching} onClick={() => void query.refetch()} />
       </AdminHeading>
       <AdminToolbar>
-        <AdminSearch
-          aria-label="搜索电商功能"
-          placeholder="搜索"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
+        <SegmentedFilter
+          label={w.activation}
+          value={state}
+          onChange={setState}
+          options={[
+            { value: 'all', label: w.all, count: matching.length },
+            { value: 'enabled', label: w.enabled, count: enabled },
+            { value: 'inactive', label: w.inactive, count: matching.length - enabled },
+          ]}
         />
+        <div className="ms-auto max-sm:w-full">
+          <AdminSearch
+            aria-label="搜索电商功能"
+            placeholder={w.searchFeature}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </div>
       </AdminToolbar>
       <AdminError error={query.error?.message ?? ''} retry={() => void query.refetch()} />
       {notice && (
@@ -77,15 +95,14 @@ export function EcommerceToolsPage() {
           loading={query.isPending}
           empty={!rows.length}
           icon={Settings2}
-          footer={<Pagination page={0} total={rows.length} onChange={() => {}} />}
         >
-          <Table>
-            <TableHeader>
+          <Table className="admin-stacked-table admin-feature-table">
+            <TableHeader className="max-md:sr-only">
               <tr>
                 <TableHead>功能</TableHead>
                 <TableHead>模型</TableHead>
                 <TableHead>状态</TableHead>
-                <TableHead>版本</TableHead>
+
                 <TableHead className="w-20 text-right">操作</TableHead>
               </tr>
             </TableHeader>
@@ -94,7 +111,12 @@ export function EcommerceToolsPage() {
                 const model = query.data?.models.find((item) => item.id === row.modelId)
                 return (
                   <tr key={row.tool}>
-                    <TableRowHeader>{name}</TableRowHeader>
+                    <TableRowHeader>
+                      {name}
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {w.version} {row.version}
+                      </span>
+                    </TableRowHeader>
                     <TableCell>
                       <span className="flex items-center gap-2">
                         {model && <ModelIcon className="size-5" model={model} />}
@@ -114,7 +136,7 @@ export function EcommerceToolsPage() {
                         <StatusBadge tone="success">已启用</StatusBadge>
                       )}
                     </TableCell>
-                    <TableCell>{row.version}</TableCell>
+
                     <TableCell className="text-right">
                       <Button
                         variant="ghost"
@@ -246,7 +268,7 @@ function EcommerceEditor({
               使用当前模型配置
             </Button>
           )}
-          <div className="flex min-h-8 items-center gap-3">
+          <div className="flex min-h-8 items-center gap-3 rounded-control bg-field px-3 py-2">
             <Checkbox
               label="启用"
               checked={draft.enabled}

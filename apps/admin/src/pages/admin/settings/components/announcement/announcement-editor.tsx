@@ -95,7 +95,7 @@ export function AnnouncementEditor({
       <form method="post" onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
         <EditorBody>
           <fieldset disabled={busy || blocked} className="min-w-0">
-            <div className="mb-4 flex flex-wrap gap-x-6 gap-y-3">
+            <div className="mb-4 flex flex-wrap gap-x-6 gap-y-3 rounded-control bg-field px-3 py-2.5">
               <Switch
                 label="启用"
                 checked={draft.enabled}
@@ -116,52 +116,54 @@ export function AnnouncementEditor({
                 onChange={(event) => set('message', event.target.value)}
               />
             </AdminField>
-            <AdminField>
-              按钮文字
-              <Input
-                value={draft.label}
-                maxLength={20}
-                required={!!href}
-                onChange={(event) => set('label', event.target.value)}
-              />
-            </AdminField>
-            <AdminField>
-              跳转链接
-              <Input
-                value={draft.href}
-                inputMode="url"
-                maxLength={2048}
-                required={!!label}
-                onChange={(event) => set('href', event.target.value)}
-              />
-            </AdminField>
-            <AdminField>
-              开始时间（UTC+8）
-              <Input
-                type="datetime-local"
-                value={draft.startsAt}
-                max="9999-12-31T23:59"
-                onChange={(event) => set('startsAt', event.target.value)}
-              />
-            </AdminField>
-            <div className="mb-4">
-              <AdminField className="mb-0">
-                结束时间（UTC+8）
+            <div className="admin-field-pair">
+              <AdminField>
+                按钮文字
                 <Input
-                  ref={endInput}
-                  type="datetime-local"
-                  value={draft.endsAt}
-                  max="9999-12-31T23:59"
-                  aria-invalid={dateError || undefined}
-                  aria-describedby={dateError ? errorId : undefined}
-                  onChange={(event) => set('endsAt', event.target.value)}
+                  value={draft.label}
+                  maxLength={20}
+                  required={!!href}
+                  onChange={(event) => set('label', event.target.value)}
                 />
               </AdminField>
-              {dateError && (
-                <FieldError id={errorId} className="mt-1.5">
-                  结束时间必须晚于开始时间
-                </FieldError>
-              )}
+              <AdminField>
+                跳转链接
+                <Input
+                  value={draft.href}
+                  inputMode="url"
+                  maxLength={2048}
+                  required={!!label}
+                  onChange={(event) => set('href', event.target.value)}
+                />
+              </AdminField>
+              <AdminField>
+                开始时间（UTC+8）
+                <Input
+                  type="datetime-local"
+                  value={draft.startsAt}
+                  max="9999-12-31T23:59"
+                  onChange={(event) => set('startsAt', event.target.value)}
+                />
+              </AdminField>
+              <div className="mb-4">
+                <AdminField className="mb-0">
+                  结束时间（UTC+8）
+                  <Input
+                    ref={endInput}
+                    type="datetime-local"
+                    value={draft.endsAt}
+                    max="9999-12-31T23:59"
+                    aria-invalid={dateError || undefined}
+                    aria-describedby={dateError ? errorId : undefined}
+                    onChange={(event) => set('endsAt', event.target.value)}
+                  />
+                </AdminField>
+                {dateError && (
+                  <FieldError id={errorId} className="mt-1.5">
+                    结束时间必须晚于开始时间
+                  </FieldError>
+                )}
+              </div>
             </div>
             <AdminField>
               样式

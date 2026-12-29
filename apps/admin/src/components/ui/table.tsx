@@ -7,7 +7,7 @@ export function Table({ className, ...props }: ComponentProps<'table'>) {
   return (
     <table
       className={cn(
-        'w-full border-separate border-spacing-0 text-start text-[12.5px] whitespace-nowrap text-soft',
+        'w-full border-separate border-spacing-0 text-start text-sm whitespace-nowrap text-soft',
         className,
       )}
       {...props}
@@ -31,7 +31,7 @@ export function TableBody({ className, ...props }: ComponentProps<'tbody'>) {
   return (
     <tbody
       className={cn(
-        '[&>tr:hover]:bg-accent [&>tr:hover>th]:bg-field [&>tr:last-child>*]:border-b-0',
+        '[&>tr:hover]:bg-accent [&>tr:hover>th]:bg-accent [&>tr:last-child>*]:border-b-0',
         className,
       )}
       {...props}

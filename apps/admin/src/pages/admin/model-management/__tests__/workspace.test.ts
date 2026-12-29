@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { groupModelsByChannel, modelWorkspaceSearch } from '../utils/workspace'
+import { channelRequestTotal, groupModelsByChannel, modelWorkspaceSearch } from '../utils/workspace'
 
 it('keeps each channel in server order when the directory mixes channels', () => {
   const a = { id: 'a', connectionId: 'one' }
@@ -21,4 +21,17 @@ it('accepts model search links and ignores invalid filter types', () => {
     connection: undefined,
     model: undefined,
   })
+})
+
+it('counts channel traffic once, distinguishing missing statistics from zero calls', () => {
+  const channels = [{ id: 'one' }, { id: 'two' }]
+  const traffic = new Map([
+    ['one', { requests24h: 0 }],
+    ['model', { requests24h: 9 }],
+  ])
+  expect(channelRequestTotal(channels)).toBeUndefined()
+  expect(channelRequestTotal(channels, traffic)).toBeUndefined()
+  expect(channelRequestTotal(channels.slice(0, 1), traffic)).toBe(0)
+  traffic.set('two', { requests24h: 9 })
+  expect(channelRequestTotal(channels, traffic)).toBe(9)
 })

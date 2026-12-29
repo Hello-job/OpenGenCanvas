@@ -17,10 +17,16 @@ export function canConvert(item: CreditPriceModel) {
     )
   )
 }
+export function listingGroup(item: CreditPriceModel) {
+  if (item.provider === 'logical') return 'live'
+  if (!item.enabled) return 'blocked'
+  return item.listed ? 'live' : 'pending'
+}
 export function listingStatus(item: CreditPriceModel) {
   if (item.provider === 'logical') return t.route
-  if (!item.enabled) return t.blocked
-  if (!item.listed) return t.ready
+  const group = listingGroup(item)
+  if (group === 'blocked') return t.blocked
+  if (group === 'pending') return t.ready
   return currentPrice(item) ? t.live : t.stale
 }
 export function preferredStrategy(items: CreditPriceModel[]): Strategy {

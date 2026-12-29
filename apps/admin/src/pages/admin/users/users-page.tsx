@@ -1,5 +1,5 @@
 import { loginHref } from '@opengencanvas/client/lib/auth/login-redirect'
-import { Pencil, Plus, Power, KeyRound, Users } from 'lucide-react'
+import { Pencil, Plus, Coins, Power, KeyRound, Users } from 'lucide-react'
 import {
   Table,
   TableBody,
@@ -12,7 +12,8 @@ import { adminMessages } from '@/i18n/messages/admin'
 import { FormSelect } from '@/components/ui/form-select'
 import { roleOptionIcon } from '@/pages/admin/components/option-icons'
 import { StatusBadge } from '@/pages/admin/components/status-badge'
-import { SegmentedFilter } from '@/pages/admin/components/segmented-filter'
+import { OverviewFilter } from '../components/overview'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
 import {
   AdminTablePanel,
   AdminToolbar,
@@ -176,17 +177,25 @@ export function UsersAdmin({ self }: { self: User }) {
           </Button>
         </section>
       )}
+      <OverviewFilter
+        label={t.status}
+        value={status}
+        onChange={setStatus}
+        options={[
+          { value: 'all', label: w.pageUsers, count: users.data ? matching.length : undefined },
+          {
+            value: 'normal',
+            label: w.pageActive,
+            count: users.data ? matching.length - disabledCount : undefined,
+          },
+          {
+            value: 'disabled',
+            label: w.pageDisabled,
+            count: users.data ? disabledCount : undefined,
+          },
+        ]}
+      />
       <AdminToolbar>
-        <SegmentedFilter
-          label={t.status}
-          value={status}
-          onChange={setStatus}
-          options={[
-            { value: 'all', label: t.all, count: matching.length },
-            { value: 'normal', label: t.normal, count: matching.length - disabledCount },
-            { value: 'disabled', label: t.disabled, count: disabledCount },
-          ]}
-        />
         <div className="ms-auto flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
           <AdminSearch
             aria-label={t.search}
@@ -220,14 +229,14 @@ export function UsersAdmin({ self }: { self: User }) {
           />
         }
       >
-        <Table>
-          <TableHeader>
+        <Table className="admin-stacked-table admin-user-table">
+          <TableHeader className="max-md:sr-only">
             <tr>
               <TableHead>邮箱</TableHead>
-              <TableHead>角色</TableHead>
+
               <TableHead>状态</TableHead>
               <TableHead>{t.created}</TableHead>
-              <TableHead className="w-36 text-right">操作</TableHead>
+              <TableHead className="w-24 text-right">操作</TableHead>
             </tr>
           </TableHeader>
           <TableBody>
@@ -243,38 +252,26 @@ export function UsersAdmin({ self }: { self: User }) {
                     />
                     <span className="max-w-[min(16rem,40vw)] truncate" title={user.email}>
                       {user.email}
+                      <span className="block text-xs text-muted-foreground">
+                        {user.role === 'admin' ? t.admin : t.user}
+                      </span>
                     </span>
                   </span>
                 </TableRowHeader>
-                <TableCell>
-                  {user.role === 'admin' ? (
-                    <StatusBadge tone="accent">{t.admin}</StatusBadge>
-                  ) : (
-                    t.user
-                  )}
-                </TableCell>
+
                 <TableCell>
                   <StatusBadge tone={user.disabled ? 'error' : 'success'}>
                     {user.disabled ? t.disabled : t.normal}
                   </StatusBadge>
                 </TableCell>
                 <TableCell>
+                  <span className="mr-2 md:hidden">{t.created}</span>
                   <time dateTime={user.createdAt}>
                     {new Date(user.createdAt).toLocaleDateString('zh-CN')}
                   </time>
                 </TableCell>
                 <TableCell>
                   <div className="flex justify-end gap-1">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      aria-label={`给 ${user.email} 加积分`}
-                      disabled={!writable || user.disabled}
-                      onClick={() => setCreditUser(user)}
-                    >
-                      加积分
-                    </Button>
                     <Button
                       variant="ghost"
                       size="icon"
@@ -291,6 +288,12 @@ export function UsersAdmin({ self }: { self: User }) {
                       label={`${user.email} 用户操作`}
                       disabled={!writable}
                       actions={[
+                        {
+                          label: w.addCredit,
+                          icon: Coins,
+                          disabled: user.disabled,
+                          onSelect: () => setCreditUser(user),
+                        },
                         {
                           label: user.disabled ? '启用' : '禁用',
                           icon: Power,

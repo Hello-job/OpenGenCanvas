@@ -10,6 +10,7 @@ import { AdminSearch, AdminToolbar } from '@/pages/admin/components/list-layout'
 import type { Connection, Published } from '../../types'
 import type { useRouteHealth } from '../../hooks/use-route-health'
 import { useRelayCatalog } from '../../hooks/use-relay-catalog'
+import { channelRequestTotal } from '../../utils/workspace'
 import { RelayIcon } from './relay-icon'
 
 export function ChannelOverview({
@@ -42,6 +43,8 @@ export function ChannelOverview({
   )
   const counts = new Map<string, number>()
   for (const row of models) counts.set(row.connectionId, (counts.get(row.connectionId) ?? 0) + 1)
+  const traffic = health.isError ? undefined : health.data
+  const total = channelRequestTotal(connections, traffic)
   const visible = connections.slice(0, 3)
   if (selected && !visible.includes(selected)) visible[2] = selected
   function close() {
@@ -49,83 +52,101 @@ export function ChannelOverview({
     setKeyword('')
     setStatus('')
   }
-  function tile(row: Connection, inDialog = false) {
+  function tile(row?: Connection) {
+    const current = selected?.id === row?.id
+    const requests = row ? traffic?.get(row.id)?.requests24h : total
+    return (
+      <button
+        type="button"
+        key={row?.id}
+        aria-pressed={current}
+        className="admin-channel-tile rounded-admin-tile flex min-w-0 flex-col items-start bg-panel text-start"
+        onClick={() => onSelect(current ? undefined : row?.id)}
+      >
+        <span className="flex w-full items-center gap-1.5">
+          <span className="truncate" title={row?.name}>
+            {row?.name ?? flow.allChannels}
+          </span>
+          {current && (
+            <Check
+              aria-hidden
+              className="text-admin-emphasis ms-auto size-5 shrink-0 rounded-full bg-panel p-1 sm:size-6"
+            />
+          )}
+        </span>
+        <span className="mt-1 flex flex-wrap gap-x-2 text-xs text-muted-foreground">
+          {flow.modelCount(row ? (counts.get(row.id) ?? 0) : models.length)}
+          {row && !row.enabled && <span className="text-warning">{flow.statusDisabled}</span>}
+        </span>
+        <span
+          className="mt-auto flex max-w-full items-baseline gap-1.5 pt-2 text-sm"
+          title={flow.recent}
+        >
+          <span className="sr-only">{flow.recent}</span>
+          {requests === undefined ? (
+            flow.notAvailable
+          ) : (
+            <>
+              <span className="truncate text-[1.8em] leading-tight">
+                {requests.toLocaleString('zh-CN')}
+              </span>
+              {flow.callUnit}
+            </>
+          )}
+        </span>
+      </button>
+    )
+  }
+  function option(row: Connection) {
     const plugin = plugins.get(row.baseUrl)
-    const current = selected?.id === row.id
-    const requests = health.data?.get(row.id)?.requests24h
     return (
       <button
         type="button"
         key={row.id}
-        aria-pressed={current}
-        className="rounded-admin-tile aria-pressed:border-admin-outline aria-pressed:bg-admin-tint/60 flex min-h-[62px] min-w-0 items-center gap-2.5 border border-line bg-panel px-3 py-2 text-start shadow-control hover:border-border-strong hover:bg-accent"
+        aria-pressed={selected?.id === row.id}
+        className="rounded-admin-tile hover:border-admin-outline aria-pressed:bg-admin-tint flex min-h-[62px] min-w-0 items-center gap-3 border border-border bg-panel px-3 py-2 text-start hover:bg-accent aria-pressed:border-primary"
         onClick={() => {
-          onSelect(!inDialog && current ? undefined : row.id)
-          if (inDialog) close()
+          onSelect(row.id)
+          close()
         }}
       >
         {plugin || row.provider === 'openai-compatible' ? (
           <RelayIcon plugin={plugin} name={row.name} />
         ) : (
-          <ProviderIcon provider={row.provider} className="size-6 rounded-md text-soft" />
+          <ProviderIcon provider={row.provider} className="size-7 shrink-0 rounded-md text-soft" />
         )}
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium" title={row.name}>
+          <span className="block truncate" title={row.name}>
             {row.name}
           </span>
-          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
-            {inDialog
-              ? row.baseUrl
-              : requests === undefined || health.isError
-                ? flow.notAvailable
-                : flow.calls(requests)}
-          </span>
+          <span className="mt-0.5 block truncate text-xs text-muted-foreground">{row.baseUrl}</span>
+          {!row.enabled && <span className="text-xs text-warning">{flow.statusDisabled}</span>}
         </span>
-        {!row.enabled && <span className="text-xs text-warning">{flow.statusDisabled}</span>}
-        {current && !inDialog ? (
-          <Check aria-hidden className="text-admin-emphasis size-4 shrink-0" />
-        ) : (
-          <span className="shrink-0 text-xs text-muted-foreground">
-            {flow.modelCount(counts.get(row.id) ?? 0)}
-          </span>
-        )}
+        <span className="shrink-0 text-xs text-muted-foreground">
+          {flow.modelCount(counts.get(row.id) ?? 0)}
+        </span>
       </button>
     )
   }
   return (
-    <section
-      aria-label={flow.overview}
-      className="-mx-(--admin-gutter) -mt-3 mb-3 border-b border-line px-(--admin-gutter) pt-2 pb-3.5"
-    >
-      <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs">
-        <h2 className="font-medium text-soft">{flow.overview}</h2>
-        <span className="text-muted-foreground">{flow.recent}</span>
-        <div className="ms-auto flex items-center gap-1">
-          {selected && (
-            <Button
-              size="sm"
-              variant="ghost"
-              className="text-admin-emphasis h-7 px-1.5 text-xs"
-              onClick={() => onSelect()}
-            >
-              {flow.clearChannel}
-              <X className="size-3" />
-            </Button>
-          )}
+    <section aria-label={flow.overview} className="@container mb-5">
+      <div className="admin-channel-grid grid gap-2 sm:gap-3">
+        {tile()}
+        {visible.map(tile)}
+      </div>
+      {connections.length > visible.length && (
+        <div className="mt-1 flex justify-end">
           <Button
             size="sm"
             variant="ghost"
-            className="h-7 px-1.5 text-xs text-foreground"
+            className="text-admin-emphasis"
             onClick={() => setPicker('filter')}
           >
-            {flow.allChannels}
+            {flow.moreChannels(connections.length)}
             <ChevronRight className="size-3.5" />
           </Button>
         </div>
-      </div>
-      <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 max-sm:[&>button]:flex-col max-sm:[&>button]:items-start max-sm:[&>button]:gap-1 max-sm:[&>button]:px-2 max-sm:[&>button>span]:max-w-full">
-        {visible.map((row) => tile(row))}
-      </div>
+      )}
       <Dialog.Root
         open={!!picker}
         onOpenChange={(open) => {
@@ -162,7 +183,7 @@ export function ChannelOverview({
               </FormSelect>
             </AdminToolbar>
             <div className="grid max-h-[55dvh] min-h-0 grid-cols-1 gap-2 overflow-auto p-0.5">
-              {rows.map((row) => tile(row, true))}
+              {rows.map(option)}
               {!rows.length && (
                 <p role="status" className="py-4 text-center text-muted-foreground">
                   {flow.noMatches}

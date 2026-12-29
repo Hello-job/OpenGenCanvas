@@ -146,26 +146,28 @@ Web 与管理后台共用 `@opengencanvas/ui/components/ui`。优先复用已接
 
 ### 管理后台主题
 
-管理后台采用已确认的 MailPulse 浅灰侧栏和双色图标方案。这里统一记录后台规范。颜色、圆角、字号、间距及尺寸由 [admin-tokens.css](apps/admin/src/styles/admin-tokens.css) 配置。[globals.css](apps/admin/src/styles/globals.css) 加载共享主题和后台配置，[admin-shell.css](apps/admin/src/styles/admin-shell.css) 负责导航、工具栏和表格，[admin-controls.css](apps/admin/src/styles/admin-controls.css) 负责表单、菜单和弹窗。后台皮肤随文档的浅色、深色或系统偏好切换，传送到页面根部的菜单和弹窗沿用同一套变量。调整后台时保持 Web、画布和 Agent 的共享默认值不变。
+后台使用内收的炭黑侧栏、淡紫选中项和独立页头。页头、菜单、表格使用常规字重，依靠字号、间距与背景区分层级。颜色、圆角、字号、间距及尺寸由 [admin-tokens.css](apps/admin/src/styles/admin-tokens.css) 配置。[globals.css](apps/admin/src/styles/globals.css) 加载共享主题和后台配置，[admin-shell.css](apps/admin/src/styles/admin-shell.css) 负责导航、工具栏和表格，[admin-workspace.css](apps/admin/src/styles/admin-workspace.css) 负责概览、素材网格和业务页面，[admin-controls.css](apps/admin/src/styles/admin-controls.css) 负责表单、菜单和弹窗。后台皮肤随文档的浅色、深色或系统偏好切换，传送到页面根部的菜单和弹窗沿用同一套变量。调整后台时保持 Web、画布和 Agent 的共享默认值不变。
 
 | 用途 | 浅色 | 深色 | 规则 |
 | --- | --- | --- | --- |
-| 侧栏与顶部背景 | `#F5F5F5` | `#0B0B0B` | 共用 shell，展开上限 208px，折叠 58px |
-| 主工作区 | `#FFFFFF` | `#101010` | 单个 16px 圆角面板，边框使用 border，内部用 line 分隔 |
-| 当前导航 | `#ECECED` | `#232323` | 9px 圆角，细描边，保留文字对比度 |
-| 当前导航图标 | `#6942DF` | `#BBACFF` | 双色实心图标，展开 18px、折叠 20px，折叠支持键盘及悬停提示 |
-| 主按钮 | `#686868 → #222222` | `#F5F5F5 → #D4D4D4` | 中性渐变胶囊，禁用使用 secondary，普通按钮圆角 8px |
-| 菜单选中项 | `#F4F1FF` / `#653DD3` | `#251D42` / `#BBACFF` | 淡紫底、强调色文字和对勾，悬停使用 accent |
-| 强调和焦点 | `#7C53F9` | `#7C53F9` | 用于键盘焦点、数据图形及选中辅助色，状态文字使用对应语义颜色 |
+| 侧栏 | `#212025` | `#1D1C23` | 淡紫标志，展开上限 240px，手动折叠 66px，窄屏图标栏 52px |
+| 主工作区 | `#EEEFF6` | `#141418` | 页头与内容同底，搜索和外观操作在页头右侧 |
+| 数据表面 | `#FFFFFF` | `#222129` | 表格外框 20px 圆角，表头使用 field，行间使用 line |
+| 当前导航 | `#D2C2FA` | `#D2C2FA` | 14px 圆角，文字与图标使用 `#392E53` |
+| 主按钮 | `#25242C` | `#E4D9FF` | 页头使用胶囊形按钮，表格操作使用图标 |
+| 菜单选中项 | `#EFE9FF` / `#58448D` | `#403354` / `#D5C5FF` | 浅紫底、强调色文字和对勾，悬停使用 accent |
+| 键盘焦点 | `#7860BF` | `#C3AFFC` | 侧栏使用 `#DDD2FF`，状态文字使用对应语义颜色 |
 
-- 所有路由共用 [AdminShell](apps/admin/src/layouts/admin-layout.tsx)。从[导航配置](apps/admin/src/layouts/navigation.ts)派生侧栏、面包屑和搜索入口。宽度 481–694px 使用紧凑图标栏，480px 及以下从顶部打开导航。主内容独立滚动，宽表在表格区域横向滚动。
+- 所有路由共用 [AdminShell](apps/admin/src/layouts/admin-layout.tsx)。[导航配置](apps/admin/src/layouts/navigation.ts)按模型管理、调用日志、用户运营、创作配置、系统设置排列，同时用于后台搜索。调用日志直接打开，其他分组悬停或点击显示子菜单。底部只保留折叠开关。宽度 481–694px 使用紧凑图标栏，480px 及以下从页头打开抽屉。主内容独立滚动。
 - 滚动条默认透明，鼠标移入时只显示最近且内容实际溢出的区域。键盘或触屏滚动时临时显示当前区域的滑块。显示和隐藏不改变布局，系统强制颜色模式保留原生滚动条。
-- 页头使用 `AdminHeading`，标题 19px，摘要 12px，操作区靠右。筛选使用 `AdminToolbar`、`SegmentedFilter` 和 `FormSelect`。列表复用 `AdminTablePanel`、[Table](apps/admin/src/components/ui/table.tsx) 和 `Pagination`，表头 39px、常规行最小高度 53px，数字等宽。状态使用 `StatusBadge`，文字与颜色同时表达含义。
-- 供应商与模型默认跨渠道展示，渠道卡片切换筛选，排序和写入始终绑定具体渠道。调用日志的汇总与列表共用已提交的筛选条件。用户分页数据明确标注本页范围。缺失的统计值显示占位符，保留真实的零值。
-- 编辑器使用 [EditorDialog、EditorBody 和 EditorFooter](apps/admin/src/pages/admin/components/editor-dialog.tsx)。短表单随内容增高，长表单只滚动正文，标题和提交栏始终可达。宽度上限按内容选用 440、540、720 或 1024px，圆角 19px，标题 17px，遮罩模糊 2px。确认、错误提示和编辑弹窗共用层级与间距规则，保留草稿保护、危险操作确认、请求锁定与权限校验。
-- 表单使用后台 `Input`、`Textarea`、`FormSelect` 和共享 `Checkbox`。标签 12px，单行字段 38px 高、9px 圆角，工具栏控件桌面 32px 高、窄屏 38px 高。复选框有独立勾选样式。所有控件保留清晰的焦点、禁用和校验提示。
-- 行内操作使用 `AdminActions`，菜单圆角 12px、选项至少 34px 高。删除和归档与普通操作分隔，并显示危险色文字和图标。可搜索的模型菜单使用 `ComboboxContent`，避免被弹窗裁剪。按 Esc 先关闭当前菜单，再处理弹窗。
-- 动态计价公式默认折叠，采购币种常显，展开后全文在单元格内换行。模型定价和自动选路表格在 768px 以下使用 `admin-stacked-table` 分行展示，同一条记录内保留状态、详情入口和操作。其他宽表仅在命名的表格区域内滚动。
+- 页头使用 `AdminHeading`，标题 24–31px，窄屏 20px，摘要 12px。渠道页的刷新、插件与导入迁移收纳在页头更多菜单。筛选使用 `AdminToolbar`、`SegmentedFilter` 和 `FormSelect`。列表复用 `AdminTablePanel`、[Table](apps/admin/src/components/ui/table.tsx) 和 `Pagination`，表头 42px、常规行最小高度 54px，数字等宽。紧邻表格的筛选栏与表格共用外框，横向滚动时筛选栏保持原位。状态使用 `StatusBadge`，文字与颜色同时表达含义。
+- 供应商与模型默认跨渠道展示，渠道卡片切换筛选，排序和写入始终绑定具体渠道。第一张卡汇总全部渠道，另显示最多三个渠道和各自近 24 小时调用次数。模型列表每页 8 条，按模型名称、类型、状态、24 小时调用、成功率和操作排列。渠道名放在模型名下，状态用圆点和文字表示。表格可用宽度不足 640px 时，调用次数和成功率放到第二行。调用日志的汇总与列表共用已提交的筛选条件。用户分页数据明确标注本页范围。缺失的统计值显示占位符，保留真实的零值。
+- 定价和用户页使用 [OverviewFilter](apps/admin/src/pages/admin/components/overview.tsx) 切换状态，数字跟随搜索和其他筛选条件。选中项用淡紫底、对勾和 `aria-pressed` 标识。只读概览用 `AdminOverview`，运行策略按用途分为六组，逐组编辑。
+- 创作技能、图片模板、工具封面与示例共用 [MediaCard](apps/admin/src/pages/admin/components/media-card.tsx)。封面和编辑图标指向同一编辑器，窄屏展示双列，375px 以下单列。公告用前台公告条预览。
+- 编辑器使用 [EditorDialog、EditorBody 和 EditorFooter](apps/admin/src/pages/admin/components/editor-dialog.tsx)。短表单随内容增高，长表单只滚动正文，标题和提交栏始终可达。宽度上限按内容选用 440、540、720 或 1024px，圆角 20px，标题 19px，遮罩模糊 2px。确认、错误提示和编辑弹窗共用层级与间距规则，保留草稿保护、危险操作确认、请求锁定与权限校验。
+- 表单使用后台 `Input`、`Textarea`、`FormSelect` 和共享 `Checkbox`。标签 12px，单行字段 38px 高、11px 圆角，工具栏控件 38px 高。相关字段在弹窗正文宽度达到 480px 时并排，窄屏改为单列。分档定价与采购成本按规格折叠，保留表单校验。所有控件保留清晰的焦点、禁用和校验提示。
+- 行内操作使用 `AdminActions`，菜单圆角 14px、选项至少 34px 高。删除和归档与普通操作分隔，并显示危险色文字和图标。可搜索的模型菜单使用 `ComboboxContent`，避免被弹窗裁剪。按 Esc 先关闭当前菜单，再处理弹窗。
+- 动态计价公式默认折叠，采购币种常显，展开后全文在单元格内换行。模型定价、自动选路、用户、积分账户、调用日志和电商配置表格在 768px 以下使用 `admin-stacked-table` 分行展示，同一条记录内保留状态、详情入口和操作。其他宽表仅在命名的表格区域内滚动。
 
 ### 各页面布局
 

@@ -2,6 +2,7 @@
 @import '@opengencanvas/ui/styles/theme.css';
 @import './admin-tokens.css';
 @import './admin-shell.css';
+@import './admin-workspace.css';
 @import './admin-controls.css';
 
 @source '../../../../packages/ui/src';

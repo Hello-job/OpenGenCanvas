@@ -151,13 +151,13 @@ export function ListingEditor({
     >
       <EditorBody
         key={preview ? 'preview' : 'configure'}
-        className="grid content-start gap-5 text-sm"
+        className="grid content-start gap-3 text-sm"
       >
-        <div className="divide-y divide-admin-line">
+        <div className="divide-y divide-admin-line rounded-menu bg-field p-3">
           {items.map((item) => {
             const result = preview?.results.find((row) => row.modelId === item.model.id)
             return (
-              <section key={item.model.id} className="grid gap-2 py-3 first:pt-0">
+              <section key={item.model.id} className="grid gap-1 py-3 first:pt-0 last:pb-0">
                 <h3 className="font-medium wrap-anywhere">
                   {item.model.name} · {item.connectionName}
                 </h3>

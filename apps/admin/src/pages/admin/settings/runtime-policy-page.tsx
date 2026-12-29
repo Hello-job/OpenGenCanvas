@@ -1,11 +1,11 @@
+import { Info, Pencil, Wallet, Paperclip, Database, Timer, Bot, Gauge } from 'lucide-react'
 import { useAppConfirmation } from '@opengencanvas/ui/hooks/use-app-confirmation'
 import { formatCredits } from '@opengencanvas/client/lib/credits/amount'
 import { billingMessages } from '../../../i18n/messages/billing'
 import { Alert } from '@opengencanvas/ui/components/ui/alert'
-import { AdminTablePanel, AdminRefresh } from '@/pages/admin/components/list-layout'
+import { AdminRefresh } from '@/pages/admin/components/list-layout'
 import { useId, useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Info, Pencil } from 'lucide-react'
 import { Tooltip } from '@opengencanvas/ui/components/ui/beui/tooltip'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
 import { PrimaryButton } from '@opengencanvas/ui/components/ui/button'
@@ -14,14 +14,8 @@ import { FormSelect } from '@/components/ui/form-select'
 import { billingModeLabels } from '@opengencanvas/client/lib/credits/execution'
 import { Input } from '@/components/ui/beui/input'
 
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRowHeader,
-} from '@/components/ui/table'
+import { Spinner } from '@opengencanvas/ui/components/ui/spinner'
+import { adminMessages } from '@/i18n/messages/admin'
 import { policySections, policyFieldValue, type PolicySection } from './constants/runtime-policy'
 import { usePlatformSetting } from './hooks/use-platform-setting'
 import { APIError } from '@opengencanvas/client/services/api/auth'
@@ -35,6 +29,15 @@ import {
   EditorFooter,
   EditorCancel,
 } from '@/pages/admin/components/editor-dialog'
+
+const policyIcons = {
+  billing: Wallet,
+  attachments: Paperclip,
+  resources: Database,
+  tasks: Timer,
+  agent: Bot,
+  requests: Gauge,
+}
 
 export function RuntimePolicyPage() {
   const query = usePlatformSetting('runtime-policy')
@@ -53,71 +56,58 @@ export function RuntimePolicyPage() {
           {notice}
         </p>
       )}
-      {(query.isPending || saved) && (
-        <AdminTablePanel
-          label="资源与运行策略"
-          loading={query.isPending}
-          footer={
-            saved && (
-              <div className="px-1 py-2 text-muted-foreground tabular-nums">
-                版本 {saved.version}
-              </div>
-            )
-          }
-        >
-          <Table className="table-fixed whitespace-normal">
-            <TableHeader>
-              <tr>
-                <TableHead className="w-28 sm:w-48">配置</TableHead>
-                <TableHead>当前值</TableHead>
-                <TableHead className="w-16 text-right sm:w-20">操作</TableHead>
-              </tr>
-            </TableHeader>
-            <TableBody>
-              {saved &&
-                policySections.map((item) => (
-                  <tr key={item.id}>
-                    <TableRowHeader className="py-3">{item.label}</TableRowHeader>
-                    <TableCell className="py-3">
-                      {item.id === 'billing' &&
-                        billingModeLabels[saved.policy.creditBillingMode ?? 'shadow']}
-                      {item.fields.length > 0 && (
-                        <dl className="grid gap-2">
-                          {item.fields
-                            .filter((field) => !field.advanced)
-                            .map((field) => (
-                              <div
-                                key={field.name}
-                                className="grid grid-cols-1 gap-x-3 gap-y-1 sm:grid-cols-[minmax(8rem,35%)_1fr]"
-                              >
-                                <dt className="text-muted-foreground">{field.label}</dt>
-                                <dd className="font-medium wrap-anywhere text-foreground tabular-nums">
-                                  {policyFieldValue(saved.policy, field)} {field.unit}
-                                </dd>
-                              </div>
-                            ))}
-                        </dl>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label={`编辑 ${item.label}`}
-                        disabled={query.isError || query.isFetching}
-                        onClick={() => {
-                          setNotice('')
-                          setSection(item)
-                        }}
-                      >
-                        <Pencil size={14} />
-                      </Button>
-                    </TableCell>
-                  </tr>
-                ))}
-            </TableBody>
-          </Table>
-        </AdminTablePanel>
+      {query.isPending && <Spinner aria-label={adminMessages.loadingRecords} />}
+      {saved && (
+        <>
+          <div className="admin-policy-grid grid gap-3">
+            {policySections.map((item) => {
+              const Icon = policyIcons[item.id as keyof typeof policyIcons] ?? Gauge
+              return (
+                <section key={item.id} className="min-w-0 rounded-content bg-panel p-5">
+                  <header className="mb-3 flex items-center gap-3">
+                    <span className="bg-admin-tint text-admin-emphasis grid size-9 place-items-center rounded-control">
+                      <Icon className="size-[18px]" aria-hidden />
+                    </span>
+                    <h2 className="flex-1 text-base">{item.label}</h2>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`编辑 ${item.label}`}
+                      disabled={query.isError || query.isFetching}
+                      onClick={() => {
+                        setNotice('')
+                        setSection(item)
+                      }}
+                    >
+                      <Pencil size={14} />
+                    </Button>
+                  </header>
+                  {item.id === 'billing' && (
+                    <p className="mt-5 text-2xl">
+                      {billingModeLabels[saved.policy.creditBillingMode ?? 'shadow']}
+                    </p>
+                  )}
+                  <dl className="grid gap-2.5">
+                    {item.fields
+                      .filter((field) => !field.advanced)
+                      .map((field) => (
+                        <div
+                          key={field.name}
+                          className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
+                        >
+                          <dt className="text-muted-foreground">{field.label}</dt>
+                          <dd>
+                            {policyFieldValue(saved.policy, field)} {field.unit}
+                          </dd>
+                        </div>
+                      ))}
+                  </dl>
+                </section>
+              )
+            })}
+          </div>
+          <p className="px-1 py-3 text-end text-xs text-muted-foreground">版本 {saved.version}</p>
+        </>
       )}
       {section && saved && (
         <PolicyEditor
@@ -208,7 +198,7 @@ function PolicyEditor({
   const fields = section.fields.map((field) => {
     const id = `${fieldPrefix}-${field.name}`
     return (
-      <div key={field.name} className="grid gap-1.5">
+      <div key={field.name} className="grid min-w-0 content-end gap-1.5 text-xs text-soft">
         <div className="flex items-center gap-2">
           <label htmlFor={id}>
             {field.label} <span className="text-soft">（{field.unit}）</span>
@@ -324,7 +314,7 @@ function PolicyEditor({
               </button>
             </section>
           )}
-          {fields}
+          {!!fields.length && <div className="admin-field-pair gap-y-4">{fields}</div>}
           <FormError>{error}</FormError>
           {blocked && <Alert>请关闭编辑并重新载入，核对服务端版本后再修改。</Alert>}
         </EditorBody>

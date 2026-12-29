@@ -68,7 +68,7 @@ export function GlobalPricingDialog({
     <EditorDialog title="全局计费设置" dirty={dirty} busy={busy} close={close}>
       <form className="flex min-h-0 flex-1 flex-col" onSubmit={submit}>
         <EditorBody className="space-y-4">
-          <fieldset disabled={busy || blocked} className="grid gap-4">
+          <fieldset disabled={busy || blocked} className="admin-field-trio gap-y-3">
             <legend className="sr-only">积分换算</legend>
             {(
               [
@@ -77,7 +77,7 @@ export function GlobalPricingDialog({
                 ['markupPercent', '默认成本加价率（%）'],
               ] as const
             ).map(([key, label]) => (
-              <label key={key} className="grid gap-2">
+              <label key={key} className="grid min-w-0 gap-2 text-xs text-soft">
                 {label}
                 <Input
                   required={key !== 'cnyPerUsd'}
@@ -95,7 +95,7 @@ export function GlobalPricingDialog({
           </fieldset>
           <FormError>{error}</FormError>
           {preview && (
-            <section className="grid gap-3">
+            <section className="grid gap-3 rounded-menu bg-field p-4">
               <h3 className="font-medium">受影响模型（{preview.models.length}）</h3>
               {preview.skipped?.map((row) => (
                 <p key={row.modelId}>

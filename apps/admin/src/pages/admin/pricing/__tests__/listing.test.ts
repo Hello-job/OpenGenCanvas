@@ -3,6 +3,7 @@ import {
   sharedChatRate,
   canConvert,
   listingChange,
+  listingGroup,
   listingStatus,
   preferredStrategy,
 } from '../utils/listing'
@@ -39,6 +40,13 @@ describe('业务上架', () => {
       strategy: 'markup',
       markup: '12.5',
     })
+  })
+  it('筛选卡将每条记录归入一个分组，停用优先于上架标记', () => {
+    expect(listingGroup(item)).toBe('pending')
+    expect(listingGroup({ ...item, listed: true })).toBe('live')
+    expect(listingGroup({ ...item, enabled: false })).toBe('blocked')
+    expect(listingGroup({ ...item, enabled: false, listed: true })).toBe('blocked')
+    expect(listingGroup({ ...item, provider: 'logical', enabled: false })).toBe('live')
   })
   it('停用、未上架、价格过期与生效独立判断', () => {
     const live = {

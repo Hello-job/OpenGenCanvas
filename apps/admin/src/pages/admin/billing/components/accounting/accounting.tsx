@@ -1,3 +1,15 @@
+import {
+  ListFilter,
+  Search,
+  ReceiptText,
+  ShoppingBag,
+  FileCheck,
+  ArchiveRestore,
+  UsersRound,
+  CircleAlert,
+} from 'lucide-react'
+import { AdminActions } from '@/pages/admin/components/actions-menu'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
 import { MediaTaskActions } from '../../../media-tasks/components/media-task-actions'
 import { PurchaseIssueList } from './purchase-issue-list'
 import { useState } from 'react'
@@ -87,7 +99,7 @@ export function SalesHistory() {
 function AuditDetail({ data }: { data: Schema['OrderAudit'] }) {
   const o = data.order
   return (
-    <div className="space-y-4 text-sm break-all">
+    <div className="admin-audit-details space-y-4 text-sm break-all">
       <div>
         {o.modelName} · {o.businessId} · {o.state} · 实扣 {amount(o.consumed)}
       </div>
@@ -398,23 +410,27 @@ export function Accounting({ report }: { report?: Schema['CreditFinance'] }) {
   const rows = (open === '用户分析' ? report?.users : report?.failures) ?? []
   return (
     <>
-      <AdminToolbar>
-        {['订单溯源', '供应商账单', '渠道采购', '采购凭证', '媒体恢复', '用户分析', '失败分析'].map(
-          (x) => (
-            <Button
-              key={x}
-              size="sm"
-              variant="ghost"
-              onClick={() => {
-                setPage(0)
-                setOrderId('')
-                setOpen(x)
-              }}
-            >
-              {x}
-            </Button>
-          ),
-        )}
+      <AdminToolbar className="admin-subtoolbar mb-0">
+        <AdminActions
+          triggerIcon={ListFilter}
+          label={w.auditTools}
+          actions={[
+            { label: '订单溯源', icon: Search },
+            { label: '供应商账单', icon: ReceiptText },
+            { label: '渠道采购', icon: ShoppingBag },
+            { label: '采购凭证', icon: FileCheck },
+            { label: '媒体恢复', icon: ArchiveRestore },
+            { label: '用户分析', icon: UsersRound },
+            { label: '失败分析', icon: CircleAlert },
+          ].map((item) => ({
+            ...item,
+            onSelect: () => {
+              setPage(0)
+              setOrderId('')
+              setOpen(item.label)
+            },
+          }))}
+        />
         {report && (
           <span className="text-sm">
             当前全站排队 · 媒体 {report.queuedMedia} · Agent {report.queuedRuns}

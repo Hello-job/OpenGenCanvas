@@ -1,3 +1,6 @@
+import { AdminOverview } from '../components/overview'
+import { SegmentedFilter } from '../components/segmented-filter'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
 import { CommerceAdmin } from './components/commerce/commerce'
 import { SalesGroups } from './components/sales/sales-groups'
 import { Finance } from './components/accounting/finance'
@@ -20,7 +23,7 @@ import {
   TableHeader,
   TableRowHeader,
 } from '@/components/ui/table'
-import { ArrowUpRight, Wallet } from 'lucide-react'
+import { ArrowUpRight, Wallet, Users, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
@@ -70,13 +73,7 @@ export function CreditsAdmin({
   return (
     <>
       <AdminHeading title="积分运营">
-        <Button
-          size="sm"
-          disabled={!policy.data || !prices.data || policy.isError || prices.isError}
-          onClick={() => setSettings(true)}
-        >
-          积分策略
-        </Button>
+        <AdminRefresh disabled={scopes.isFetching} onClick={() => void scopes.refetch()} />
         <Button
           size="sm"
           variant="secondary"
@@ -87,7 +84,13 @@ export function CreditsAdmin({
         >
           人工调账
         </Button>
-        <AdminRefresh disabled={scopes.isFetching} onClick={() => void scopes.refetch()} />
+        <Button
+          size="sm"
+          disabled={!policy.data || !prices.data || policy.isError || prices.isError}
+          onClick={() => setSettings(true)}
+        >
+          积分策略
+        </Button>
       </AdminHeading>
       {settings && prices.data && policy.data && (
         <GlobalPricingDialog
@@ -100,54 +103,21 @@ export function CreditsAdmin({
           }}
         />
       )}
-      <div role="group" aria-label="积分运营视图" className="admin-segments mb-4">
-        <Button
-          variant={view === 'accounts' ? 'secondary' : 'ghost'}
-          size="sm"
-          aria-pressed={view === 'accounts'}
-          onClick={() => setView('accounts')}
-        >
-          积分账户
-        </Button>
-        <Button
-          variant={view === 'review' ? 'secondary' : 'ghost'}
-          size="sm"
-          aria-pressed={view === 'review'}
-          onClick={() => {
-            setAdjusting(false)
-            setView('review')
-          }}
-        >
-          计费核对
-        </Button>
-        <Button
-          size="sm"
-          aria-pressed={view === 'sales'}
-          variant={view === 'sales' ? 'secondary' : 'ghost'}
-          onClick={() => setView('sales')}
-        >
-          销售组
-        </Button>
-        <Button
-          size="sm"
-          variant={view === 'commerce' ? 'secondary' : 'ghost'}
-          aria-pressed={view === 'commerce'}
-          onClick={() => setView('commerce')}
-        >
-          充值管理
-        </Button>
-        <Button
-          variant={view === 'finance' ? 'secondary' : 'ghost'}
-          size="sm"
-          aria-pressed={view === 'finance'}
-          onClick={() => {
-            setAdjusting(false)
-            setView('finance')
-          }}
-        >
-          经营统计
-        </Button>
-      </div>
+      <SegmentedFilter<CreditView>
+        label={w.creditsView}
+        value={view}
+        options={[
+          { value: 'accounts', label: w.accounts },
+          { value: 'review', label: w.review },
+          { value: 'sales', label: w.sales },
+          { value: 'commerce', label: w.commerce },
+          { value: 'finance', label: w.finance },
+        ]}
+        onChange={(next) => {
+          if (next !== 'accounts') setAdjusting(false)
+          setView(next)
+        }}
+      />
       {view === 'commerce' ? (
         <CommerceAdmin userId={userId} />
       ) : view === 'sales' ? (
@@ -158,8 +128,27 @@ export function CreditsAdmin({
         <AuditableOrders userId={userId} />
       ) : (
         <>
+          <AdminOverview
+            items={[
+              {
+                label: search ? w.matchedAccounts : w.pageAccounts,
+                value: scopes.data?.total,
+                icon: Wallet,
+              },
+              {
+                label: w.personal,
+                value: scopes.data?.items.filter((item) => item.kind !== 'team').length,
+                icon: UserRound,
+              },
+              {
+                label: w.teams,
+                value: scopes.data?.items.filter((item) => item.kind === 'team').length,
+                icon: Users,
+              },
+            ]}
+          />
           {adjusting && (
-            <div className="mb-2 flex items-center gap-3">
+            <div className="bg-admin-tint text-admin-emphasis mb-3 flex items-center justify-between rounded-menu px-4 py-2">
               <h2>选择调账账户</h2>
               <Button size="sm" variant="ghost" onClick={() => setAdjusting(false)}>
                 取消
@@ -195,13 +184,13 @@ export function CreditsAdmin({
             icon={Wallet}
             footer={<Pagination page={page} total={scopes.data?.total ?? 0} onChange={setPage} />}
           >
-            <Table>
-              <TableHeader>
+            <Table className="admin-stacked-table admin-account-table">
+              <TableHeader className="max-md:sr-only">
                 <tr>
                   <TableHead>空间</TableHead>
-                  <TableHead>类型</TableHead>
-                  <TableHead>可用积分</TableHead>
-                  <TableHead>在途积分</TableHead>
+
+                  <TableHead>{w.availableCredits}</TableHead>
+                  <TableHead>{w.reservedCredits}</TableHead>
                   <TableHead className="w-20 text-right">操作</TableHead>
                 </tr>
               </TableHeader>
@@ -212,12 +201,23 @@ export function CreditsAdmin({
                       <span className="block max-w-[min(16rem,40vw)] truncate" title={item.name}>
                         {item.name}
                       </span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {item.kind === 'team' ? '团队' : '个人'}
+                      </span>
                     </TableRowHeader>
-                    <TableCell className="text-muted-foreground">
-                      {item.kind === 'team' ? '团队' : '个人'}
+
+                    <TableCell className="tabular-nums">
+                      <span className="mr-2 text-xs text-muted-foreground md:hidden">
+                        {w.availableCredits}
+                      </span>
+                      {formatCredits(item.available)}
                     </TableCell>
-                    <TableCell className="tabular-nums">{formatCredits(item.available)}</TableCell>
-                    <TableCell className="tabular-nums">{formatCredits(item.reserved)}</TableCell>
+                    <TableCell className="tabular-nums">
+                      <span className="mr-2 text-xs text-muted-foreground md:hidden">
+                        {w.reservedCredits}
+                      </span>
+                      {formatCredits(item.reserved)}
+                    </TableCell>
                     <TableCell className="text-right">
                       <Button
                         variant="ghost"

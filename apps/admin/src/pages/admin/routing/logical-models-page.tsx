@@ -1,9 +1,12 @@
+import { AdminOverview } from '../components/overview'
+import { workspaceMessages as w } from '@/i18n/messages/workspace'
+import { modelFlow as flow } from '@/i18n/messages/model-flow'
 import { StatusBadge } from '@/pages/admin/components/status-badge'
 import { offerMessages as messages } from '@/i18n/messages/channel-offers'
 import { creditPriceStatus } from '@/pages/admin/pricing/utils/credit-price-status'
 import { useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Network, Pause, Pencil, Plus, Trash2, Waypoints } from 'lucide-react'
+import { Layers, Network, Pause, Pencil, Plus, Trash2, Waypoints } from 'lucide-react'
 import type { CreditPriceModel } from '@opengencanvas/client/types/credits'
 import { ModelIcon } from '@opengencanvas/ui/components/icons/model-icon'
 import { Button } from '@opengencanvas/ui/components/ui/beui/button/base'
@@ -61,7 +64,9 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
   const submitting = useRef(false)
   const priceById = new Map(prices.data?.items.map((item) => [item.model.id, item]))
   const channels = new Map([...priceById].filter(([, item]) => item.provider !== 'logical'))
-  const rows = (query.data?.models ?? []).filter(
+  const models = query.data?.models ?? []
+  const routes = models.flatMap((row) => row.routes)
+  const rows = models.filter(
     (row) =>
       (!kind || row.model.kind === kind) &&
       row.name.toLowerCase().includes(keyword.trim().toLowerCase()),
@@ -123,12 +128,25 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
   return (
     <>
       <AdminHeading title={messages.routing} summary={messages.routingInfo}>
+        <AdminRefresh disabled={busy || query.isFetching || prices.isFetching} onClick={reload} />
         <PrimaryButton disabled={!writable || !channels.size} onClick={() => setEditing('new')}>
           <Plus className="size-3.5" />
           新增前台模型
         </PrimaryButton>
-        <AdminRefresh disabled={busy || query.isFetching || prices.isFetching} onClick={reload} />
       </AdminHeading>
+      {query.data && (
+        <AdminOverview
+          items={[
+            { label: w.allModels, value: models.length, icon: Layers },
+            { label: w.routeCount, value: routes.length, icon: Network },
+            {
+              label: w.liveRoutes,
+              value: routes.filter((route) => route.enabled).length,
+              icon: Waypoints,
+            },
+          ]}
+        />
+      )}
       <AdminToolbar className="justify-between">
         <ModelKindFilter
           value={kind}
@@ -173,7 +191,20 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
                   <TableRowHeader>
                     <span className="flex items-center gap-2">
                       <ModelIcon className="size-5" model={row.model} />
-                      {row.name}
+                      <button
+                        type="button"
+                        className="hover:text-admin-emphasis min-w-0 text-start"
+                        aria-label={`编辑 ${row.name}`}
+                        disabled={!writable}
+                        onClick={() => setEditing(row)}
+                      >
+                        <span className="block max-w-[min(16rem,44vw)] truncate" title={row.name}>
+                          {row.name}
+                        </span>
+                        <span className="block text-xs text-muted-foreground">
+                          {flow.kinds[row.model.kind]}
+                        </span>
+                      </button>
                     </span>
                   </TableRowHeader>
                   <TableCell className="wrap-anywhere whitespace-normal max-md:col-span-2 md:max-w-72">
@@ -231,19 +262,11 @@ export function LogicalModelsPage({ userId }: { userId: string }) {
                   </TableCell>
                   <TableCell className="max-md:col-start-2 max-md:self-center">
                     <div className="flex justify-end gap-1">
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label={`编辑 ${row.name}`}
-                        disabled={!writable}
-                        onClick={() => setEditing(row)}
-                      >
-                        <Pencil className="size-3.5" />
-                      </Button>
                       <AdminActions
                         label={`${row.name} 更多操作`}
                         disabled={!writable}
                         actions={[
+                          { label: flow.edit, icon: Pencil, onSelect: () => setEditing(row) },
                           {
                             label: '模拟选路',
                             icon: Waypoints,
